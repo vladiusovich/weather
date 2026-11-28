@@ -1,55 +1,60 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import UI from "src/shared/components/ui";
 import Format from "src/shared/components/format";
-import { useTranslation } from "react-i18next";
 
 type Props = {
+    temperature?: number;
     apparentTemperature?: number;
-    temperature2mMax?: number;
-    temperature2mMin?: number;
+    max?: number;
+    min?: number;
     weatherCode?: number;
 };
 
 const LabelTemp: React.FC<{ label: string; value?: number | null }> = ({ label, value }) => {
     if (value == null) return null;
     return (
-        <UI.XStack gap="$1">
-            <UI.Typo.Text>{label}</UI.Typo.Text>
-            <Format.Temp value={value} />
+        <UI.XStack gap="$1" items="center">
+            <UI.Typo.Text fontSize="$3" opacity={0.7}>{label}</UI.Typo.Text>
+            <Format.Temp fontSize="$3" fontWeight="600" value={value} />
         </UI.XStack>
     );
 };
 
+/**
+ * Full-width "hero" card: big current temperature + weather icon,
+ * and a single line of secondary values below.
+ */
 const CurrentTemperatureCard: React.FC<Props> = ({
+    temperature,
     apparentTemperature,
-    temperature2mMax,
-    temperature2mMin,
+    max,
+    min,
     weatherCode,
 }) => {
     const { t } = useTranslation();
 
-    const showExtremes = temperature2mMax != null || temperature2mMin != null;
-
     return (
-        <UI.Paper flex={1}>
-            <UI.YStack justify="center" gap="$2">
-                <UI.YStack gap="$1">
-                    <Format.WmoCode fontSize="$1" value={weatherCode} />
-                    <Format.Temp fontSize="$10" value={apparentTemperature} />
+        <UI.Paper p="$5" gap="$3">
+            <UI.XStack items="center" justify="space-between" gap="$3">
+                <UI.YStack flex={1} gap="$1">
+                    <Format.Temp
+                        fontSize="$12"
+                        lineHeight="$12"
+                        fontWeight="300"
+                        value={temperature ?? apparentTemperature}
+                    />
+                    <Format.WmoCode fontSize="$4" value={weatherCode} />
                 </UI.YStack>
 
-                <UI.XStack gap="$2" items="center">
-                    <UI.Typo.Text>{t("meteo.glossary.apparent_temperature")}</UI.Typo.Text>
-                    <Format.Temp value={apparentTemperature} />
-                </UI.XStack>
+                <Format.WmoIcon size={88} strokeWidth={1} value={weatherCode} />
+            </UI.XStack>
 
-                {showExtremes && (
-                    <UI.XStack gap="$2">
-                        <LabelTemp label={t("meteo.glossary.temperature_2m_max")} value={temperature2mMax} />
-                        <LabelTemp label={t("meteo.glossary.temperature_2m_min")} value={temperature2mMin} />
-                    </UI.XStack>
-                )}
-            </UI.YStack>
+            <UI.XStack gap="$4" flexWrap="wrap">
+                <LabelTemp label={t("meteo.glossary.apparent_temperature")} value={apparentTemperature} />
+                <LabelTemp label={t("meteo.glossary.temperature_2m_max")} value={max} />
+                <LabelTemp label={t("meteo.glossary.temperature_2m_min")} value={min} />
+            </UI.XStack>
         </UI.Paper>
     );
 };

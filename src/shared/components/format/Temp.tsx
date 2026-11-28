@@ -11,7 +11,7 @@ type TempProps = {
 const TEMP_SYMBOL = "°";
 
 const Temp: React.FC<TempProps> = ({ unit, value, ...props }) => {
-    if (!value) {
+    if (value == null || value === "") {
         return null;
     }
 

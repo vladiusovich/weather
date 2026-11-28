@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { observer } from "mobx-react-lite";
+import { Calendar } from "@tamagui/lucide-icons";
 import useAppContext from "@hooks/useAppContext";
 import Format from "src/shared/components/format";
-import { Calendar } from "@tamagui/lucide-icons";
 import { isSameDay, getNow } from "@utils/datetime.helper";
 import ScrollableForecast from "../scrollableForecast/ScrollableForecast";
 import ForecastItem from "../scrollableForecast/ForecastItem";
@@ -13,25 +13,23 @@ const DailyForecast: React.FC = () => {
 
     const daily = appStore.weather.weatherData.daily;
     const now = getNow();
+
     return (
         <ScrollableForecast
             header={t("meteo.daily.nDayForecast.title")}
-            headerIcon={<Calendar size={"$1"} />}
+            headerIcon={<Calendar size={16} />}
         >
-            {daily.map((i) => {
-                const isCurrent = isSameDay(now, i.time);
-                return (
-                    <ForecastItem key={i.time} current={isCurrent}>
-                        <Format.Date variant='dayOfWeek' value={i.time} asDayOfWeek />
-                        <Format.Temp value={i.temperature2mMax} />
-                        <Format.WmoIcon value={i.weatherCode} />
-                        <Format.Precipitation
-                            value={i.precipitationProbabilityMean}
-                        />
-                        <Format.Temp value={i.temperature2mMin} />
-                    </ForecastItem>
-                );
-            })}
+            {daily.map((i) => (
+                <ForecastItem
+                    key={i.time}
+                    current={isSameDay(now, i.time)}
+                    label={<Format.Date fontSize="$2" variant="dayOfWeek" value={i.time} asDayOfWeek />}
+                    icon={<Format.WmoIcon size={26} strokeWidth={1.5} value={i.weatherCode} />}
+                    value={<Format.Temp fontSize="$5" fontWeight="600" value={i.temperature2mMax} />}
+                    secondary={<Format.Temp fontSize="$2" opacity={0.7} value={i.temperature2mMin} />}
+                    precipitation={i.precipitationProbabilityMean}
+                />
+            ))}
         </ScrollableForecast>
     );
 };

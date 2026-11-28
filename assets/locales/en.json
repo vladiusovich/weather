@@ -30,6 +30,7 @@
             "temperature_2m_max": "Max",
             "temperature_2m_min": "Min",
             "apparent_temperature": "Feels like",
+            "kp_index": "Kp index",
             "weather_code": "",
             "time": "Time"
         },

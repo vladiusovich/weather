@@ -7,7 +7,7 @@ type PrecipitationProps = {
 } & TextStyle;
 
 const KIndex: React.FC<PrecipitationProps> = ({ value, ...props }) => {
-    if (!value) {
+    if (value == null) {
         return null;
     }
 

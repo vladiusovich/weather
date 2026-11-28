@@ -59,18 +59,21 @@ class WeatherDataStore {
         const time = hourly?.time ?? [];
 
         const now = getNow();
-        const currentIndex = time.findIndex(t => isSameHour(now, t));
+        const currentIndex = Math.max(0, time.findIndex(t => isSameHour(now, t)));
         const actualTime = time.slice(currentIndex);
-        return actualTime.map((t: string, index: number) => ({
-            time: t,
-            temperature2m: hourly!.temperature2m[index],
-            relativeHumidity2m: hourly!.relativeHumidity2m[index],
-            weatherCode: hourly!.weatherCode[index],
-            apparentTemperature: hourly!.apparentTemperature[index],
-            precipitationProbability: hourly!.precipitationProbability[index],
-            pressureMsl: hourly!.pressureMsl[index],
-            surfacePressure: hourly!.surfacePressure[index],
-        }));
+        return actualTime.map((t: string, offset: number) => {
+            const index = currentIndex + offset;
+            return {
+                time: t,
+                temperature2m: hourly!.temperature2m[index],
+                relativeHumidity2m: hourly!.relativeHumidity2m[index],
+                weatherCode: hourly!.weatherCode[index],
+                apparentTemperature: hourly!.apparentTemperature[index],
+                precipitationProbability: hourly!.precipitationProbability[index],
+                pressureMsl: hourly!.pressureMsl[index],
+                surfacePressure: hourly!.surfacePressure[index],
+            };
+        });
     }
 }
 

@@ -1,25 +1,25 @@
 import React from "react";
-import UI from "src/shared/components/ui";
+import { useTranslation } from "react-i18next";
 import Format from "src/shared/components/format";
 import { Magnet } from "@tamagui/lucide-icons";
+import StatTile from "../statTile/StatTile";
 
-type Props = { value?: number };
+type Props = { value?: number | null };
 
 const KIndexCard: React.FC<Props> = ({ value }) => {
-    if (!value) {
+    const { t } = useTranslation();
+
+    if (value == null) {
         return null;
     }
 
     return (
-        <UI.Paper flex={1}>
-            <UI.YStack gap='$2' items={"center"} justify={"center"}>
-                <Magnet size={"$4"} strokeWidth={1} />
-                <Format.KIndex
-                    value={value}
-                    fontSize={"$9"}
-                />
-            </UI.YStack>
-        </UI.Paper>
+        <StatTile
+            icon={<Magnet size={22} strokeWidth={1.5} />}
+            label={t("meteo.glossary.kp_index")}
+        >
+            <Format.KIndex value={value} fontSize="$7" fontWeight="600" />
+        </StatTile>
     );
 };
 

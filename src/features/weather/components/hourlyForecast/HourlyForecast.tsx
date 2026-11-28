@@ -1,14 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { observer } from "mobx-react-lite";
+import { Clock3 } from "@tamagui/lucide-icons";
 import useAppContext from "@hooks/useAppContext";
 import Format from "src/shared/components/format";
-import {
-    Clock3,
-} from "@tamagui/lucide-icons";
 import { getNow, isSameHour } from "@utils/datetime.helper";
 import ScrollableForecast from "../scrollableForecast/ScrollableForecast";
 import ForecastItem from "../scrollableForecast/ForecastItem";
-
 
 const HourlyForecast: React.FC = () => {
     const { t } = useTranslation();
@@ -16,27 +13,23 @@ const HourlyForecast: React.FC = () => {
 
     const hourly = appStore.weather.weatherData.hourly;
     const now = getNow();
+
     return (
         <ScrollableForecast
             header={t("meteo.hourly.hourlyForecast.title")}
-            headerIcon={<Clock3 size={"$1"} />}
+            headerIcon={<Clock3 size={16} />}
         >
-            {hourly.map((i) => {
-                const isCurrent = isSameHour(now, i.time);
-                return (
-                    <ForecastItem key={i.time} current={isCurrent}>
-                        <Format.Date variant='time' value={i.time} />
-                        <Format.Temp value={i.temperature2m} />
-                        <Format.WmoIcon value={i.weatherCode} />
-                        <Format.Precipitation
-                            value={i.precipitationProbability}
-                        />
-                        <Format.Humidity
-                            value={i.relativeHumidity2m}
-                        />
-                    </ForecastItem>
-                );
-            })}
+            {hourly.map((i) => (
+                <ForecastItem
+                    key={i.time}
+                    current={isSameHour(now, i.time)}
+                    label={<Format.Date fontSize="$2" variant="time" value={i.time} />}
+                    icon={<Format.WmoIcon size={26} strokeWidth={1.5} value={i.weatherCode} />}
+                    value={<Format.Temp fontSize="$5" fontWeight="600" value={i.temperature2m} />}
+                    secondary={<Format.Humidity fontSize="$1" opacity={0.7} value={i.relativeHumidity2m} />}
+                    precipitation={i.precipitationProbability}
+                />
+            ))}
         </ScrollableForecast>
     );
 };

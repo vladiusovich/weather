@@ -4,7 +4,7 @@ const radius = 15;
 
 const Papper = styled(View, {
     p: "$4",
-    bg: "$background0",
+    bg: "$background04",
     rounded: radius,
 });
 

@@ -30,6 +30,7 @@
             "temperature_2m_max": "Макс.",
             "temperature_2m_min": "Мин.",
             "apparent_temperature": "Ощ. как",
+            "kp_index": "Kp-индекс",
             "weather_code": "Погодные условия",
             "time": "Время"
         },

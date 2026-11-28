@@ -30,6 +30,7 @@ class OpenMeteoService {
 
             current: response?.current ? {
                 weatherCode: response?.current?.weather_code ?? undefined,
+                temperature2m: response.current.temperature_2m ?? undefined,
                 apparentTemperature: response.current.apparent_temperature ?? undefined,
                 temperature2mMax: response.current?.temperature_2m_max ?? undefined,
                 temperature2mMin: response.current?.temperature_2m_min ?? undefined,
