@@ -1,10 +1,12 @@
 import React from "react";
+import { ChevronRight } from "@tamagui/lucide-icons";
 import UI from "src/shared/components/ui";
 
 type Props = {
-    icon: React.ReactNode;
-    label: string;
+    icon?: React.ReactNode;
+    label?: string;
     children: React.ReactNode;
+    /** When set, the tile is pressable and shows a chevron */
     onPress?: () => void;
 };
 
@@ -26,9 +28,11 @@ const StatTile: React.FC<Props> = ({ icon, label, children, onPress }) => {
         >
             {icon}
             {children}
-            <UI.Typo.Text fontSize="$1" opacity={0.7} numberOfLines={1}>
-                {label}
-            </UI.Typo.Text>
+            {label && (
+                <UI.Typo.Text fontSize="$1" opacity={0.7} numberOfLines={1}>
+                    {label}
+                </UI.Typo.Text>
+            )}
         </UI.Paper>
     );
 };

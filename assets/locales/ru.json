@@ -77,6 +77,32 @@
             "Thu": "Четверг",
             "Fri": "Пятница",
             "Sat": "Суббота"
+        },
+        "daysOfWeekShort": {
+            "Sun": "Вс",
+            "Mon": "Пн",
+            "Tue": "Вт",
+            "Wed": "Ср",
+            "Thu": "Чт",
+            "Fri": "Пт",
+            "Sat": "Сб"
+        },
+        "solar": {
+            "title": "Восход и закат",
+            "today": "Сегодня",
+            "byDays": "По дням",
+            "sunrise": "Восход",
+            "sunset": "Закат",
+            "daylight": "Световой день",
+            "untilSunset": "До заката",
+            "untilSunrise": "До восхода",
+            "vsYesterday": "к вчерашнему дню",
+            "empty": "Нет данных о восходе и закате",
+            "duration": "{{h}} ч {{m}} мин",
+            "durationShort": "{{h}} ч {{m}} м",
+            "deltaMinutes": "{{sign}}{{m}} мин",
+            "deltaSeconds": "{{sign}}{{s}} с",
+            "noChange": "без изменений"
         }
     },
     "screens": {

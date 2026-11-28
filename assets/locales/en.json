@@ -77,6 +77,32 @@
             "Thu": "Thursday",
             "Fri": "Friday",
             "Sat": "Saturday"
+        },
+        "daysOfWeekShort": {
+            "Sun": "Sun",
+            "Mon": "Mon",
+            "Tue": "Tue",
+            "Wed": "Wed",
+            "Thu": "Thu",
+            "Fri": "Fri",
+            "Sat": "Sat"
+        },
+        "solar": {
+            "title": "Sunrise and sunset",
+            "today": "Today",
+            "byDays": "By days",
+            "sunrise": "Sunrise",
+            "sunset": "Sunset",
+            "daylight": "Daylight",
+            "untilSunset": "Until sunset",
+            "untilSunrise": "Until sunrise",
+            "vsYesterday": "vs yesterday",
+            "empty": "No sunrise and sunset data",
+            "duration": "{{h}} h {{m}} min",
+            "durationShort": "{{h}}h {{m}}m",
+            "deltaMinutes": "{{sign}}{{m}} min",
+            "deltaSeconds": "{{sign}}{{s}} s",
+            "noChange": "no change"
         }
     },
     "screens": {

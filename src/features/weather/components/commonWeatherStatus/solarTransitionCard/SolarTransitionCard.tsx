@@ -1,43 +1,61 @@
+import React, { useMemo } from "react";
 import { observer } from "mobx-react-lite";
 import { useRouter } from "expo-router";
-import { Sunrise, Sunset } from "@tamagui/lucide-icons";
+import { Dayjs } from "dayjs";
+import { Moon, Sun } from "@tamagui/lucide-icons";
 import useAppContext from "@hooks/useAppContext";
-import Format from "src/shared/components/format";
+import { useNow } from "@hooks/useNow";
 import UI from "src/shared/components/ui";
+import { TIME_FORMAT } from "@utils/datetime.helper";
+import { toSolarDays } from "src/features/solarTransition/solar.helpers";
+import StatTile from "../statTile/StatTile";
 
+type RowProps = {
+    Icon: typeof Sun;
+    time: Dayjs;
+    /** The nearest upcoming event is bright, the other one is dimmed */
+    active: boolean;
+};
+
+const Row: React.FC<RowProps> = ({ Icon, time, active }) => (
+    <UI.XStack gap="$2" items="center" opacity={active ? 1 : 0.45}>
+        <Icon size={18} strokeWidth={1.5} />
+        <UI.Typo.Text fontSize="$6" fontWeight={active ? "600" : "400"}>
+            {time.format(TIME_FORMAT)}
+        </UI.Typo.Text>
+    </UI.XStack>
+);
+
+/**
+ * ☀ 07:12
+ * ☾ 16:40
+ * Opens the detailed "Sunrise and sunset" screen on press.
+ */
 const SolarTransitionCard: React.FC = () => {
     const { appStore } = useAppContext();
     const router = useRouter();
+    const now = useNow();
 
-    const today = appStore.weather.weatherData.daily[0];
+    const daily = appStore.weather.weatherData.daily;
+    const nowDay = now.format("YYYY-MM-DD");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const days = useMemo(() => toSolarDays(daily, now), [daily, nowDay]);
+
+    const today = days.find(d => d.isToday) ?? days[0];
     if (!today) {
         return null;
     }
 
-    const onPress = () => {
-        router.push("/solarTransition");
-    };
+    // daytime → sunset is next; otherwise (morning or after sunset) → sunrise
+    const isDay = now.isAfter(today.sunrise) && now.isBefore(today.sunset);
 
     return (
-        <UI.Paper
-            flex={1}
-            p="$3"
-            minH={104}
-            gap="$2"
-            justify="center"
-            items="center"
-            onPress={onPress}
-            pressStyle={{ opacity: 0.7 }}
-        >
-            <UI.XStack gap="$2" items="center">
-                <Sunrise size={20} strokeWidth={1.5} />
-                <Format.Date fontSize="$4" fontWeight="600" variant="time" value={today.sunrise as string} />
-            </UI.XStack>
-            <UI.XStack gap="$2" items="center">
-                <Sunset size={20} strokeWidth={1.5} />
-                <Format.Date fontSize="$4" fontWeight="600" variant="time" value={today.sunset as string} />
-            </UI.XStack>
-        </UI.Paper>
+        <StatTile onPress={() => router.push("/solarTransition")}>
+            <UI.YStack gap="$2">
+                <Row Icon={Sun} time={today.sunrise} active={!isDay} />
+                <Row Icon={Moon} time={today.sunset} active={isDay} />
+            </UI.YStack>
+        </StatTile>
     );
 };
 

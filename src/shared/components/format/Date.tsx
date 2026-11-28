@@ -2,6 +2,7 @@ import React from "react";
 import UI from "src/shared/components/ui";
 import { DateVariantType, getDatetimeFormatter } from "@utils/datetime.helper";
 import { TextStyle } from "tamagui";
+import { useTranslation } from "react-i18next";
 
 type DateProps = {
     value: string | undefined;
@@ -15,6 +16,8 @@ const Date: React.FC<DateProps> = ({
     variant = "date",
     ...props
 }) => {
+    const { t } = useTranslation();
+
     if (!value) {
         return null;
     }
@@ -26,9 +29,13 @@ const Date: React.FC<DateProps> = ({
         return null;
     }
 
+    const text = variant === "dayOfWeek"
+        ? t(`meteo.daysOfWeekShort.${formatedValue}`, { defaultValue: formatedValue })
+        : formatedValue;
+
     return (
         <UI.XStack>
-            <UI.Typo.Text {...props}>{formatedValue}</UI.Typo.Text>
+            <UI.Typo.Text {...props}>{text}</UI.Typo.Text>
         </UI.XStack>
     );
 };
