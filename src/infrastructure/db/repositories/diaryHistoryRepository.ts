@@ -58,6 +58,30 @@ export class DiaryHistoryRepository {
         await this.db.delete(diaryHistoryRecords).where(eq(diaryHistoryRecords.id, id));
     }
 
+    /** Bulk insert of ready-made records (used by seeders); chunked to stay under SQLite's variable limit */
+    async createRange(items: DiaryHistoryItem[], chunkSize = 200) {
+        const records = items.map(({ id, date, comment }) => ({ id, date, comment }));
+        const links = items.flatMap((item) => item.symptoms.map((symptom) => ({
+            diaryHistoryRecordId: item.id,
+            symptomId: symptom.id,
+            strengthOfPain: symptom.strengthOfPain,
+        })));
+
+        for (let i = 0; i < records.length; i += chunkSize) {
+            await this.db.insert(diaryHistoryRecords).values(records.slice(i, i + chunkSize));
+        }
+
+        for (let i = 0; i < links.length; i += chunkSize) {
+            await this.db.insert(diaryHistoryRecordsToSymptoms).values(links.slice(i, i + chunkSize));
+        }
+    }
+
+    /** Delete every record together with its symptom links */
+    async deleteAll() {
+        await this.db.delete(diaryHistoryRecordsToSymptoms);
+        await this.db.delete(diaryHistoryRecords);
+    }
+
     private async insertSymptomLinks(recordId: string, data: DiaryHistoryItem) {
         if (data.symptoms.length === 0) {
             return;

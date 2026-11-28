@@ -8,6 +8,7 @@ import initAppStore from "./appStore.init";
 import { AppApiLayer } from "@api/rest/AppApiLayer";
 import initApiLayer from "./apiLayer.init";
 import { AppContextType } from "./types/AppContextType";
+import { installDevTools } from "./devTools";
 
 export class AppContextCreator {
     private appStore!: AppStoreType;
@@ -29,6 +30,7 @@ export class AppContextCreator {
             await this.runStep(this.initApi);
             await this.runStep(this.initServices);
             await this.runStep(this.initStores);
+            await this.runStep(this.initDevTools);
 
             // console.info('[AppContext] ✅ init complete');
         } catch (err) {
@@ -75,6 +77,10 @@ export class AppContextCreator {
     private async initStores() {
         if (!this.services) throw new Error("Services not ready");
         this.appStore = await initAppStore(this.services);
+    }
+
+    private async initDevTools() {
+        installDevTools(this.dbContext, this.appStore);
     }
 
     private async runStep(fn: () => Promise<void>) {
