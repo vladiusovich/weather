@@ -1,8 +1,9 @@
 import React, { useContext } from "react";
-import { LayoutChangeEvent } from "react-native";
+import { LayoutChangeEvent, StyleSheet } from "react-native";
 import { BottomTabBarHeightCallbackContext, BottomTabBarProps } from "@react-navigation/bottom-tabs";
-import { useTheme, XStack } from "tamagui";
+import { useTheme, useThemeName, XStack } from "tamagui";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { BlurView } from "expo-blur";
 import TabButton from "./TabButton";
 
 /**
@@ -13,6 +14,8 @@ import TabButton from "./TabButton";
  * `BottomTabBarHeightContext` (see `useScreenBottomInset` / `ScreenWrapper`) to keep their content
  * above the bar. Keep the bottom offset included in the reported height if you change it.
  *
+ * Visuals: blurred translucent background (expo-blur).
+ *
  * See docs/safe-area.md.
  */
 export const AppTabs: React.FC<BottomTabBarProps> = ({
@@ -21,6 +24,7 @@ export const AppTabs: React.FC<BottomTabBarProps> = ({
     navigation,
 }) => {
     const theme = useTheme();
+    const isDark = useThemeName().startsWith("dark");
     const insets = useSafeAreaInsets();
     const bottomOffset = insets.bottom + 5;
     // Custom tab bars must report their height themselves (the default BottomTabBar does it internally).
@@ -37,57 +41,72 @@ export const AppTabs: React.FC<BottomTabBarProps> = ({
             position="fixed"
             b={bottomOffset}
             onLayout={handleLayout}
-            background={"transparent"}
             bg={"transparent"}
             borderColor={"transparent"}
             borderTopWidth={0}
             paddingInline={25}
-            // opacity={0.8}
         >
+            {/* shadow lives on this layer: overflow:hidden below would clip it */}
             <XStack
-                position="fixed"
-                justify={"center"}
-                bg={theme.background02}
-                borderWidth={1}
-                borderColor={theme.borderColor}
-                rounded={999}
                 width={"100%"}
-                paddingBlock={25}
+                rounded={999}
+                style={{ boxShadow: "0 8px 24px rgba(0,0,0,0.25)" }}
             >
-                {state.routes.map((route, index) => {
-                    const { options } = descriptors[route.key];
-                    const isFocused = state.index === index;
+                <XStack
+                    flex={1}
+                    rounded={999}
+                    overflow="hidden"
+                    borderWidth={1}
+                    borderColor={isDark ? "rgba(255,255,255,0.12)" : theme.borderColor}
+                >
+                    <BlurView
+                        intensity={60}
+                        tint={isDark ? "dark" : "light"}
+                        // required for real blur on Android
+                        experimentalBlurMethod="dimezisBlurView"
+                        style={StyleSheet.absoluteFill}
+                    />
+                    <XStack
+                        flex={1}
+                        justify={"center"}
+                        paddingBlock={25}
+                    >
+                        {state.routes.map((route, index) => {
+                            const { options } = descriptors[route.key];
+                            const isFocused = state.index === index;
 
-                    const onPress = () => {
-                        const event = navigation.emit({
-                            type: "tabPress",
-                            target: route.key,
-                            canPreventDefault: true,
-                        });
+                            const onPress = () => {
+                                const event = navigation.emit({
+                                    type: "tabPress",
+                                    target: route.key,
+                                    canPreventDefault: true,
+                                });
 
-                        if (!isFocused && !event.defaultPrevented) {
-                            navigation.navigate(route.name);
-                        }
-                    };
+                                if (!isFocused && !event.defaultPrevented) {
+                                    navigation.navigate(route.name);
+                                }
+                            };
 
-                    const onLongPress = () => {
-                        navigation.emit({
-                            type: "tabLongPress",
-                            target: route.key,
-                        });
-                    };
+                            const onLongPress = () => {
+                                navigation.emit({
+                                    type: "tabLongPress",
+                                    target: route.key,
+                                });
+                            };
 
-                    return (
-                        <TabButton
-                            key={route.key}
-                            route={route}
-                            isFocused={isFocused}
-                            options={options}
-                            onPress={onPress}
-                            onLongPress={onLongPress}
-                        />
-                    );
-                })}
+                            return (
+                                <TabButton
+                                    key={route.key}
+                                    route={route}
+                                    isFocused={isFocused}
+                                    options={options}
+                                    onPress={onPress}
+                                    onLongPress={onLongPress}
+                                />
+                            );
+                        })}
+                    </XStack>
+                </XStack>
             </XStack>
         </XStack>
     );
