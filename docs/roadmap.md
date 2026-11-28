@@ -1,0 +1,92 @@
+# Roadmap & improvement ideas
+
+## Product direction
+
+The app started as "weather + geomagnetic activity + symptom diary" to look for links between conditions and well-being. The core need turned out to be different: **keeping a well-being diary and tracking recovery dynamics over time**. Weather correlation is a nice-to-have, not the point.
+
+**Decision: the diary is the core; weather becomes an optional module ("factors").**
+
+### 1. Rename the app
+
+"WeatherSense" promises weather. Pick a neutral name about well-being and dynamics so that weather can stay a feature without contradicting the name.
+
+Candidates: "Samochuvstvie" (Well-being), "Pulse", "How I Feel", "Recovery Log".
+
+Places to update: `app.json` (`name`, `slug`), `README.md`, i18n strings.
+
+### 2. Reorder tabs
+
+1. **Diary**: the default tab on launch
+2. **Dynamics**: the current health statistic screen
+3. **Weather**: can be hidden with a "Show weather factors" toggle in settings
+
+Today `index` (weather) opens first, see `app/(tabs)/_layout.tsx`.
+
+### 3. Statistics about dynamics, not weather
+
+- A chart per symptom, not only the average pain per note
+- Weekly and monthly trends ("getting better or worse?")
+- Count "feeling good" notes (no symptoms) as pain = 0. Today they are filtered out in `DiaryStatisticService.getDiaryData()` (`filter(r => r.symptoms.length > 0)`), so the chart shows only bad days.
+- Weather/Kp overlay: an optional toggle, off by default
+
+### 4. Weather as one of several "factors"
+
+- Save a weather snapshot with every diary note in the background: pressure, 24h pressure change, Kp, temperature, humidity. It is cheap and invisible. The data is there if the correlation is ever interesting, and it doesn't get in the way if not.
+  - New table such as `weatherSnapshots` linked to `diaryHistoryRecords`
+  - Backfill old notes from the Open-Meteo archive API and GFZ history
+- Generalize to a "diary + factors" model. Other factors are likely more relevant for recovery: **sleep, medications/procedures, physical activity**.
+
+### 5. Recovery-oriented features
+
+- Reminder to fill in the diary (`expo-notifications`)
+- Export to PDF / CSV to show a doctor
+- Custom user-defined symptoms
+- Event markers ("started physical therapy", "changed medication") shown on charts, to see what followed them
+
+### 6. Optional: weather alerts
+
+Push notifications like "pressure will drop by 8 hPa tomorrow" or "geomagnetic storm expected, Kp ≥ 5". Needs `expo-notifications` and background fetch. NOAA SWPC provides a 3-day Kp forecast. Low priority under the new direction.
+
+### 7. Offline cache
+
+Weather data lives only in memory. Persisting the last response (AsyncStorage or SQLite) gives instant start and offline mode.
+
+## Technical improvements
+
+### Error handling
+
+In `src/features/weather/hooks/useWeatherData.ts`:
+- An error is shown only when **both** requests fail. A partial failure (only weather or only Kp) is silent.
+- The `"Cant get data"` message is hardcoded and not translated with i18n.
+
+### Timezone
+
+`WeatherDataStore.fetch()` sends `timezone: "GMT"`, so daily aggregates (min/max, precipitation probability) are computed over GMT days, not local ones. Use `timezone: "auto"`.
+
+### Database schema
+
+`src/infrastructure/db/schema.ts`:
+- Typo in the column name: `strengtOfPain` should be `strengthOfPain`. Fix it now, while there is only one migration.
+- Foreign keys have no `onDelete: "cascade"`
+- No index on `diaryHistoryRecords.date`
+
+### Cleanup
+
+- `src/features/uikit/typography copy/` looks like an accidental duplicate
+- Check for dependencies that look unused: `dom-to-image`, `react-native-redash`, `react-native-localize` (`expo-localization` is already there), and `mobx-react` alongside `mobx-react-lite`
+- `d3` is imported as a whole; `d3-scale` and `d3-shape` are probably enough
+- The `android` script in `package.json` hardcodes the `Pixel_6_API_30` device
+
+### Tests
+
+There are only 4 test files. The easiest wins are almost pure logic:
+- `DiaryStatisticService`
+- `WeatherDataStore` computed fields (`daily`, `hourly`)
+
+## Suggested order
+
+1. Rename the app and make the diary the default tab (small change, big shift in meaning)
+2. Rework statistics around symptom dynamics, including the "feeling good" fix
+3. Weather visibility toggle plus background weather snapshots
+4. Recovery features: reminders, export, custom symptoms, event markers
+5. Technical cleanup and tests along the way (schema typo first)
