@@ -17,19 +17,21 @@ class DiaryStatisticService {
             })),
         })) as DiaryHealthItem[];
 
-        const sorted = sortByDate(historyItems, "date", "desc");
+        const sorted = sortByDate(historyItems, "date", "asc");
 
-        const m = sorted.map(r => {
-            const sum = r.symptoms.reduce((acc, i) => {
-                return acc + i.strengthOfPain;
-            }, 0);
+        const m = sorted
+            .filter(r => r.symptoms.length > 0)
+            .map(r => {
+                const sum = r.symptoms.reduce((acc, i) => {
+                    return acc + i.strengthOfPain;
+                }, 0);
 
-            return {
-                id: r.id,
-                date: r.date,
-                averageSymptomsPain: sum / r.symptoms.length,
-            };
-        }) as DiaryHealthStatisticItem[];
+                return {
+                    id: r.id,
+                    date: r.date,
+                    averageSymptomsPain: sum / r.symptoms.length,
+                };
+            }) as DiaryHealthStatisticItem[];
 
         return m;
     }

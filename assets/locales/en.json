@@ -167,7 +167,12 @@
             }
         },
         "healthStatistic": {
-            "header": "Health statistic"
+            "header": "Health statistic",
+            "errors": {
+                "header": "Hmm, something went wrong...",
+                "description": "Can't load the statistic.",
+                "submit": "Try again"
+            }
         },
         "notFound": {
             "header": "Oops! Can't find the path",

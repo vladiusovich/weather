@@ -7,20 +7,39 @@ type ConstructorArgsType = {
 };
 
 class HealthStatisticStore {
-    public data?: DiaryHealthStatisticItem[];
+    // Every field needs an initializer: Babel strips bare declarations,
+    // so makeAutoObservable would not see them and the UI would not react
+    public data: DiaryHealthStatisticItem[] = [];
+    public isLoading: boolean = false;
+    public error: unknown = null;
 
     constructor(protected args: ConstructorArgsType) {
         makeAutoObservable(this);
     }
 
     async fetch() {
-        const data = await this.args.diaryStatisticService.getDiaryData();
-
-        console.log("HealthStatisticStore", data)
-
         runInAction(() => {
-            this.data = data;
+            this.isLoading = true;
+            this.error = null;
         });
+
+        try {
+            const data = await this.args.diaryStatisticService.getDiaryData();
+
+            runInAction(() => {
+                this.data = data;
+            });
+        } catch (e) {
+            console.warn("HealthStatisticStore: failed to load statistic", e);
+
+            runInAction(() => {
+                this.error = e;
+            });
+        } finally {
+            runInAction(() => {
+                this.isLoading = false;
+            });
+        }
     }
 }
 

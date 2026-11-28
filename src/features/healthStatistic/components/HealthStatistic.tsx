@@ -1,55 +1,63 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { observer } from "mobx-react-lite";
+import { useTranslation } from "react-i18next";
 import UI from "src/shared/components/ui";
 import { View } from "react-native";
 import Charts from "src/shared/components/charts";
-import useHealthStatisticContext from "../hook/useHealthStatisticContext";
-
-const getRandom = (min: number, max: number) =>
-    Math.floor(Math.random() * (Math.floor(max) - Math.ceil(min) + 1) + Math.ceil(min));
-
-const generateData = (daysCount: number, startDate: Date, min: number, max: number) =>
-    Array.from({ length: daysCount }, (_, i) => ({
-        x: new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i),
-        y: getRandom(min, max),
-    }));
-
-const daysCount = 100;
-const startDate = new Date(2025, 9, 1);
-
-const dataL2 = generateData(daysCount, startDate, -105, 5);
+import useAppContext from "@hooks/useAppContext";
+import HealthStatisticStore from "../store/HealthStatisticStore";
+import DiaryStatisticService from "../service/DiaryStatisticService";
 
 const HealthStatistic = (() => {
-    const { Provider, store } = useHealthStatisticContext();
+    const { t } = useTranslation();
+    const { unitOfWork } = useAppContext();
+
+    const [store] = useState(() => new HealthStatisticStore({
+        diaryStatisticService: new DiaryStatisticService(unitOfWork),
+    }));
 
     useEffect(() => {
         store.fetch();
     }, [store]);
 
-    const data = (store.data ?? []).map(i => ({ x: i.date, y: i.averageSymptomsPain }));
-
-    const sets = [
+    const sets = useMemo(() => [
         {
-            data,
+            data: store.data.map(i => ({ x: new Date(i.date), y: i.averageSymptomsPain })),
             color: "#76b537ff",
-        }
-    ];
+        },
+    ], [store.data]);
 
-    return (
-        <Provider>
+    if (store.error) {
+        return (
             <UI.ScreenWrapper
                 Component={View}
             >
-                <UI.Paper>
-                    <Charts.LineChart
-                        height={500}
-                        dataSet={sets}
-                        xKind='time'
-                        enableGestures={true}
-                    />
-                </UI.Paper>
-            </UI.ScreenWrapper >
-        </Provider>
+                <UI.FallbackMessage
+                    header={t("screens.healthStatistic.errors.header")}
+                    description={t("screens.healthStatistic.errors.description")}
+                    actions={[{
+                        children: t("screens.healthStatistic.errors.submit"),
+                        onPress: () => store.fetch(),
+                        mt: "$3",
+                    }]}
+                />
+            </UI.ScreenWrapper>
+        );
+    }
+
+    return (
+        <UI.ScreenWrapper
+            Component={View}
+        >
+            <UI.Paper>
+                <Charts.LineChart
+                    height={500}
+                    dataSet={sets}
+                    xKind='time'
+                    enableGestures={true}
+                />
+            </UI.Paper>
+        </UI.ScreenWrapper>
     );
 });
 
