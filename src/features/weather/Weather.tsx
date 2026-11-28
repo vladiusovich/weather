@@ -12,7 +12,7 @@ import { useLocationPermission } from "./hooks/useLocationPermission";
 import AccessDenied from "@shared/components/accessDenied/AccessDenied";
 
 const Weather = () => {
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
 
     const {
         permissionStatus,

@@ -1,9 +1,8 @@
-import AppStoreType from "@store/AppStoreType";
 import React from "react";
+import { AppContextType } from "../types/AppContextType";
 
-// TODO: now - use appStoreType, in future: extend to services and etc???
-const AppContext = React.createContext<AppStoreType>(
-    null as unknown as AppStoreType,
+const AppContext = React.createContext<AppContextType>(
+    null as unknown as AppContextType,
 );
 
 export default AppContext;

@@ -102,7 +102,7 @@ export const createYScales = (
  * Extract numeric values from points for extent calculation
  */
 export const extractXValues = (
-    points: { x: number | Date; y: number }[],
+    points: { x: number | Date | string; y: number }[],
     kind: ScaleKind
 ): number[] => {
     return points.map(p =>

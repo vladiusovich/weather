@@ -11,7 +11,7 @@ export const useCreateForm = <T, Args extends unknown[]>(
     FormClass: Constructor<T, Args>,
     ...args: Args
 ): T => {
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
     const { t } = useTranslation();
     const [form] = useState<T>(() => new FormClass(appStore, t, ...args));
     return form;

@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 import AppContext from "./AppStoreContext";
 import { AppContextCreator } from "src/appInit/appContextCreator";
-import AppStoreType from "../../appStore/AppStoreType";
 import { SplashScreen } from "expo-router";
+import { AppContextType } from "../types/AppContextType";
 
 export interface AppStoreProviderProps {
     children: React.ReactNode;
@@ -14,13 +14,13 @@ export interface AppStoreProviderProps {
 */
 const AppContextProvider: React.FC<AppStoreProviderProps> = ({ children }) => {
     // TODO: provide servesies also?
-    const [appStore, setAppStore] = useState<AppStoreType | null>(null);
+    const [appStore, setAppStore] = useState<AppContextType | null>(null);
 
     useEffect(() => {
         const init = (async () => {
             const ctx = new AppContextCreator();
-            await ctx.init();
-            setAppStore(ctx.appStore!);
+            const context = await ctx.create();
+            setAppStore(context);
         });
 
         if (appStore) {

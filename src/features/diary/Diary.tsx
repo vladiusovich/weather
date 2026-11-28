@@ -10,7 +10,7 @@ import NoData from "./common/noData/NoData";
 import UI from "src/shared/components/ui";
 
 const Diary = () => {
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
 
     useEffect(() => {
         appStore.diary.history.fetch();

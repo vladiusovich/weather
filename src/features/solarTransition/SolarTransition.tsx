@@ -6,7 +6,7 @@ import { observer } from "mobx-react-lite";
 type RenderType = { time: string; sunrise: string; sunset: string; daylight: string; };
 
 const SolarTransition = () => {
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
 
     const daily = appStore.weather.weatherData.daily;
 

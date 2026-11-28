@@ -12,7 +12,7 @@ import ForecastItem from "../scrollableForecast/ForecastItem";
 
 const HourlyForecast: React.FC = () => {
     const { t } = useTranslation();
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
 
     const hourly = appStore.weather.weatherData.hourly;
     const now = getNow();

@@ -1,4 +1,4 @@
-import HealthStatistic from "src/features/healthStatistic/HealthStatistic";
+import HealthStatistic from "@features/healthStatistic";
 
 const HealthStatisticScreen = () => {
     return (<HealthStatistic />);

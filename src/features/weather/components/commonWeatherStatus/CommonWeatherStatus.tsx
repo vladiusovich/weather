@@ -7,7 +7,7 @@ import KIndexCard from "./KIndexCard/KIndexCard";
 import CurrentTemperatureCard from "./currentTemperatureCard/CurrentTemperatureCard";
 
 const CurrentWeatherStatus: React.FC = () => {
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
     const current = appStore.weather.weatherData?.current ?? {};
     const currentKpIndex = appStore.weather.geoMagneticStore.currentKpIndex;
 

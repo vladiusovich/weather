@@ -11,7 +11,7 @@ interface UseLocationPermissionReturn {
 }
 
 export const useLocationPermission = (): UseLocationPermissionReturn => {
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
     const [status, requestExpoPermission] = Location.useForegroundPermissions();
     const [isLoading, setIsLoading] = useState(true);
 

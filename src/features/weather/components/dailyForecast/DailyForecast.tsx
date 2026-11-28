@@ -9,7 +9,7 @@ import ForecastItem from "../scrollableForecast/ForecastItem";
 
 const DailyForecast: React.FC = () => {
     const { t } = useTranslation();
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
 
     const daily = appStore.weather.weatherData.daily;
     const now = getNow();

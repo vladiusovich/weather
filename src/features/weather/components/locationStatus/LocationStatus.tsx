@@ -3,7 +3,7 @@ import { observer } from "mobx-react-lite";
 import useAppContext from "@hooks/useAppContext";
 
 const LocationStatus: React.FC = () => {
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
     const currentLocation = appStore.weather.weatherSettings.currentLocation;
 
     return (

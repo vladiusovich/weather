@@ -7,43 +7,43 @@ import { AppServicesRootType } from "../services/AppServicesRootType";
 import initAppStore from "./appStore.init";
 import { AppApiLayer } from "@api/rest/AppApiLayer";
 import initApiLayer from "./apiLayer.init";
+import { AppContextType } from "./types/AppContextType";
 
-type InitStageType =
-    | "db"
-    | "i18n"
-    | "migrations"
-    | "seeding"
-    | "api"
-    | "services"
-    | "stores"
-    | "ready"
-    | "failed";
-
-// TODO: status?: ready | inProgress | fail
 export class AppContextCreator {
-    public appStore?: AppStoreType;
-    public services?: AppServicesRootType;
-    public stage: InitStageType = "db";
+    private appStore!: AppStoreType;
+    private services!: AppServicesRootType;
     private api!: AppApiLayer;
     private dbContext!: DbContextType;
 
-    async init() {
-        try {
-            await this.runStep("db", this.initDb);
-            await this.runStep("migrations", this.runMigrations);
-            await this.runStep("seeding", this.seedData);
-            await this.runStep("i18n", this.initI18n);
-            await this.runStep("api", this.initApi);
-            await this.runStep("services", this.initServices);
-            await this.runStep("stores", this.initStores);
+    async create(): Promise<AppContextType> {
+        await this.init();
+        return this.getContext();
+    }
 
-            this.stage = "ready";
+    private async init() {
+        try {
+            await this.runStep(this.initDb);
+            await this.runStep(this.runMigrations);
+            await this.runStep(this.seedData);
+            await this.runStep(this.initI18n);
+            await this.runStep(this.initApi);
+            await this.runStep(this.initServices);
+            await this.runStep(this.initStores);
+
             // console.info('[AppContext] ✅ init complete');
         } catch (err) {
-            this.stage = "failed";
             console.error("[AppContext] ❌ init failed:", err);
             throw err;
         }
+    }
+
+    private getContext(): AppContextType {
+        return {
+            appStore: this?.appStore,
+            services: this?.services,
+            unitOfWork: this?.dbContext?.unitOfWork,
+            api: this?.api,
+        };
     }
 
     // eslint-disable-next-line class-methods-use-this
@@ -77,9 +77,8 @@ export class AppContextCreator {
         this.appStore = await initAppStore(this.services);
     }
 
-    private async runStep(name: InitStageType, fn: () => Promise<void>) {
+    private async runStep(fn: () => Promise<void>) {
         // console.info(`[AppContext] ▶️ ${name}`);
-        this.stage = name;
         await fn.call(this);
         // console.info(`[AppContext] ✔️ ${name}`);
     }

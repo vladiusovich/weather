@@ -1,4 +1,3 @@
-import { radius } from "node_modules/@tamagui/themes/types/v4-tokens";
 import React from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { styled, View } from "tamagui";

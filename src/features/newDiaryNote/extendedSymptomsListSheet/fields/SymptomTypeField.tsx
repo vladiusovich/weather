@@ -6,7 +6,7 @@ import Form from "@shared/form/index";
 import { useEffect } from "react";
 
 const SymptomTypeField: React.FC = () => {
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
     const { t } = useTranslation();
 
     useEffect(() => {

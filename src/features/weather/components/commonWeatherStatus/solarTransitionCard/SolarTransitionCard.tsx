@@ -6,7 +6,7 @@ import { Moon, Sun } from "@tamagui/lucide-icons";
 import { useRouter } from "expo-router";
 
 const SolarTransitionCard: React.FC = () => {
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
     const router = useRouter();
 
     const onPress = () => {

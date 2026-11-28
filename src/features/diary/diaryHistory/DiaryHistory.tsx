@@ -4,7 +4,7 @@ import UI from "src/shared/components/ui";
 import HistoryItem from "./historyItem/HistoryItem";
 
 const DiaryHistory: React.FC = () => {
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
     const history = appStore.diary.history.data;
 
     return (

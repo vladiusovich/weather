@@ -19,7 +19,7 @@ export const useWeatherData = ({
     currentLocation,
     enabled,
 }: UseWeatherDataOptions): UseWeatherDataReturn => {
-    const appStore = useAppContext();
+    const { appStore } = useAppContext();
     const [isInitialLoading, setIsInitialLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
