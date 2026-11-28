@@ -5,7 +5,7 @@ import { observer } from "mobx-react-lite";
 import React from "react";
 import SymptomItems from "../../common/symptomItems/SymptomItems";
 import Comment from "./comment/Comment";
-import { getMaxPain, getPainLevel, painColors } from "../../utils/painLevel";
+import { getMaxPain, getPainLevel, painColors } from "@utils/painLevel";
 
 const STRIPE_WIDTH = 4;
 

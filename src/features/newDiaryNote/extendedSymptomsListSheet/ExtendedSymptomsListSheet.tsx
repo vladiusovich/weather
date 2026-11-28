@@ -5,7 +5,6 @@ import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import Form from "@shared/form/index";
 import ExtendedSymptomsList from "./fields/extendedSymptomsList/ExtendedSymptomsList";
-import NewUserSymptomForm from "./newUserSymptomForm/NewUserSymptomForm";
 import NewNoteFormStore from "../store/NewNoteFormStore";
 
 interface Props {
@@ -19,13 +18,17 @@ const ExtendedSymptomsListSheet: React.FC<Props> = ({
 }) => {
     const { t } = useTranslation();
     const form = useFormContext<NewNoteFormStore>();
-    const [searchingValue, setSearchingValueValue] = useState("");
-    const onChangeSearchBar = (text: string) => setSearchingValueValue(text);
+    const [searchingValue, setSearchingValue] = useState("");
+
+    const close = () => {
+        setSearchingValue("");
+        onClose();
+    };
 
     return (
         <UI.SheetView
             open={open}
-            onClose={onClose}
+            onClose={close}
             snapPoints={[70, 85]}
         >
             <Form.Provider form={form}>
@@ -33,16 +36,19 @@ const ExtendedSymptomsListSheet: React.FC<Props> = ({
                     <UI.Typo.H6>
                         {t("screens.newDiaryNote.extendedSymptomsList.header")}
                     </UI.Typo.H6>
-                    <UI.YStack items='stretch' gap='$4'>
-                        <UI.Searchbar
-                            placeholder={t("screens.newDiaryNote.fields.searchSymptom.placeholder")}
-                            onValueChange={onChangeSearchBar}
-                            value={searchingValue}
-                            bg={"$background06"}
+                    <UI.Searchbar
+                        placeholder={t("screens.newDiaryNote.fields.searchSymptom.placeholder")}
+                        onValueChange={setSearchingValue}
+                        value={searchingValue}
+                        bg={"$background06"}
+                    />
+                    <UI.ScrollView flex={1} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+                        <ExtendedSymptomsList
+                            searchingValue={searchingValue}
+                            // the new symptom is already selected: clear the query to show the full list again
+                            onSymptomAdded={() => setSearchingValue("")}
                         />
-                        <NewUserSymptomForm />
-                        <ExtendedSymptomsList searchingValue={searchingValue} />
-                    </UI.YStack>
+                    </UI.ScrollView>
                 </UI.YStack>
             </Form.Provider>
         </UI.SheetView>

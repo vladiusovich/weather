@@ -16,7 +16,13 @@ class SymptomsService {
         return await this.unitOfWork.symptomRepository.getLatest(5);
     }
 
-    // TODO: add, delete, update
+    /** symptomId -> number of diary notes that mention it */
+    public async getUsage(): Promise<Record<string, number>> {
+        const rows = await this.unitOfWork.symptomRepository.getUsageCounts();
+        return Object.fromEntries(rows.map((r) => [r.symptomId, r.count]));
+    }
+
+    // TODO: delete, update
 
     public async add(symptom: { name: string }) {
         return this.unitOfWork.symptomRepository.create({

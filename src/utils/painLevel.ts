@@ -1,6 +1,6 @@
 import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
 
-/** Pain is scored 0–10 (see PainIntensity slider) */
+/** Pain is scored 1–10 in the form (0 may exist in older notes) */
 export type PainLevel = "none" | "low" | "medium" | "high";
 
 export const getPainLevel = (strength: number): PainLevel => {
@@ -33,4 +33,9 @@ export const getMaxPain = (symptoms: Symptom[]): number => {
 /** Strongest first, so the most important symptom is read first */
 export const sortByPainDesc = (symptoms: Symptom[]): Symptom[] => {
     return [...symptoms].sort((a, b) => b.strengthOfPain - a.strengthOfPain);
+};
+
+/** i18n key of a human-readable level name ("Mild", "Moderate", "Severe") */
+export const getPainLabelKey = (strength: number): string => {
+    return `common.painLevel.${getPainLevel(strength)}`;
 };

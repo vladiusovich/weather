@@ -124,46 +124,47 @@
                 "description": "Select what is bothering you today",
                 "popularSymptoms": "Most popular",
                 "buttons": {
-                    "useFormHistory": "Use last symptoms",
-                    "addNew": "More..."
-                }
+                    "addNew": "More",
+                    "repeatLast": "Repeat last note"
+                },
+                "feelingGood": "I feel good"
             },
             "selectedSymptomsSection": {
                 "header": "Score",
                 "emptyList": "Please select the symptoms listed above"
             },
             "addSymptom": {
-                "header": "You symptom",
-                "submit": "Add"
+                "submit": "Add \"{{name}}\"",
+                "hint": "Can't find it? Type the name in the search to add your own symptom"
             },
             "extendedSymptomsList": {
                 "header": "All symptoms",
-                "emptySyptomsList": "Can't find symptoms"
-            },
-            "createdSuccess": {
-                "header": "The note has been created",
-                "submit": "Go to Diary history"
+                "emptySymptomsList": "Can't find symptoms"
             },
             "fields": {
                 "painPower": {
                     "title": "Intensity"
                 },
-                "symptom": {
-                    "title": "Type of symptom",
-                    "palceholder": "Select symptom"
-                },
                 "comment": {
-                    "placeholder": "Type comment here if you want..."
+                    "placeholder": "Type comment here if you want...",
+                    "title": "Comment"
                 },
                 "searchSymptom": {
                     "placeholder": "Search by name"
-                },
-                "symptomName": {
-                    "placeholder": "Example: \"Headache\""
                 }
             },
             "editHeader": "Edit note",
-            "save": "Save"
+            "save": "Save",
+            "errors": {
+                "noSymptoms": "Select at least one symptom or mark that you feel good"
+            },
+            "removeSymptom": "Remove symptom",
+            "discard": {
+                "title": "Discard changes?",
+                "description": "The note will not be saved",
+                "confirm": "Discard",
+                "cancel": "Keep editing"
+            }
         },
         "healthStatistic": {
             "header": "Health statistic"
@@ -192,6 +193,11 @@
             "delete": {
                 "title": "Delete note?",
                 "description": "This action cannot be undone"
+            },
+            "notice": {
+                "created": "Note saved",
+                "updated": "Changes saved",
+                "deleted": "Note deleted"
             }
         }
     },
@@ -223,7 +229,15 @@
         "actions": {
             "cancel": "Cancel",
             "delete": "Delete",
-            "edit": "Edit"
+            "edit": "Edit",
+            "apply": "Apply",
+            "ok": "OK"
+        },
+        "painLevel": {
+            "none": "None",
+            "low": "Mild",
+            "medium": "Moderate",
+            "high": "Severe"
         }
     }
 }

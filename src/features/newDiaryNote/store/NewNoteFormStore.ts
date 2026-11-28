@@ -1,15 +1,21 @@
 import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
 import AppStoreType from "@store/AppStoreType";
 import { TFunction } from "i18next";
+import { computed, makeObservable } from "mobx";
 import { ValidatorBuilder } from "@shared/validation/index";
 import constraints from "@shared/validation/constraints";
 import { generateUUID } from "@utils/generateUUID";
 import LocalizedFormStore from "@shared/form/formStore/LocalizedFormStore";
 
+export const DEFAULT_PAIN = 5;
+export const COMMENT_MAX_LENGTH = 150;
+
 type NewNoteFormFields = {
     date: Date;
     symptoms: Symptom[];
     comment?: string;
+    /** "I feel good": a note without symptoms */
+    feelingGood: boolean;
 }
 
 class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
@@ -23,6 +29,11 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
     ) {
         super(store, t);
 
+        makeObservable(this, {
+            isDirty: computed,
+            lastNote: computed,
+        });
+
         const note = noteId ? store.diary.history.getById(noteId) : undefined;
         this.noteId = note?.id;
 
@@ -30,8 +41,11 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
             this.values.date = new Date(note.date);
             this.values.symptoms = note.symptoms.map((s) => ({ ...s }));
             this.values.comment = note.comment ?? "";
+            this.values.feelingGood = note.symptoms.length === 0;
         } else {
             this.values.date = new Date();
+            this.values.symptoms = [];
+            this.values.feelingGood = false;
         }
 
         this.initValidation({
@@ -40,14 +54,22 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
                 .build({
                     required: this.t("common.fields.errors.required"),
                 }),
-            symptoms: ValidatorBuilder.create<Symptom[]>()
-                .add("required", constraints.requiredSymptoms)
-                .build({
-                    required: this.t("common.fields.errors.required"),
-                }),
+            // a note needs at least one symptom, unless the user says they feel good
+            symptoms: (value) => (this.values.feelingGood || (value?.length ?? 0) > 0)
+                ? undefined
+                : this.t("screens.newDiaryNote.errors.noSymptoms"),
         });
 
         this.store.diary.symptoms.fetch();
+    }
+
+    public get isEditing() {
+        return this.noteId !== undefined;
+    }
+
+    /** The user changed something (prefilled edit values don't count) */
+    public get isDirty() {
+        return Object.keys(this.touched).length > 0;
     }
 
     public get allSymptoms() {
@@ -62,16 +84,17 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
         return this.values.symptoms ?? [];
     }
 
-    public get isEditing() {
-        return this.noteId !== undefined;
+    /** Most recent note with symptoms, offered as "repeat last note" */
+    public get lastNote() {
+        return this.store.diary.history.data.find((n) => n.id !== this.noteId && n.symptoms.length > 0);
     }
 
     async submit(): Promise<void> {
         const note = {
             id: this.noteId ?? generateUUID(),
-            date: this.values.date.toString(), // TODO
-            comment: this.values?.comment ?? "",
-            symptoms: this.values.symptoms,
+            date: new Date(this.values.date).toString(),
+            comment: this.values?.comment?.trim() ?? "",
+            symptoms: this.values.feelingGood ? [] : this.values.symptoms,
         };
 
         if (this.noteId) {
@@ -82,6 +105,22 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
         await this.store.diary.history.addNote(note);
     }
 
+    public setFeelingGood(state: boolean) {
+        this.setValue("feelingGood", state);
+        if (state) {
+            this.setValue("symptoms", []);
+            // clears a "no symptoms" error; turning it off doesn't flag an error before the user picks anything
+            this.validateField("symptoms");
+        }
+    }
+
+    public repeatLastNote() {
+        const last = this.lastNote;
+        if (!last) return;
+
+        this.setSymptoms(last.symptoms.map((s) => ({ ...s })));
+    }
+
     public updateSymptom(s: Symptom) {
         const newState = (this.values?.symptoms ?? []).map(i =>
             i.id === s.id ? s : i
@@ -89,6 +128,7 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
 
         this.setValue("symptoms", newState);
     }
+
     public addOrDeleteSymptom(id: string) {
         if (this.isSymptomAdded(id)) {
             this.deleteSymptom(id);
@@ -98,13 +138,32 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
         const symptom = this.findSymptom(id);
 
         if (symptom) {
-            const v = this.values.symptoms ?? [];
-            this.setValue("symptoms", [...v, { ...symptom, strengthOfPain: 5 }]);
+            this.setSymptoms([...this.selectedSymptoms, { ...symptom, strengthOfPain: DEFAULT_PAIN }]);
         }
     }
+
     public deleteSymptom(id: string) {
-        const symptoms = this.values.symptoms.filter(s => s.id !== id);
+        const symptoms = this.selectedSymptoms.filter(s => s.id !== id);
         this.setValue("symptoms", [...symptoms]);
+    }
+
+    /** Creates a user symptom and selects it right away */
+    public async addCustomSymptom(name: string) {
+        const trimmed = name.trim();
+        if (!trimmed) return;
+
+        const created = await this.store.diary.symptoms.add({ name: trimmed });
+        if (created) {
+            this.addOrDeleteSymptom(created.id);
+        }
+    }
+
+    /** Picking a symptom means the user doesn't "feel good" anymore */
+    private setSymptoms(symptoms: Symptom[]) {
+        if (this.values.feelingGood) {
+            this.setValue("feelingGood", false);
+        }
+        this.setValue("symptoms", symptoms);
     }
 
     private isSymptomAdded(id: string) {

@@ -17,7 +17,7 @@ export interface SelectorOption {
 export interface SelectorProps extends SelectProps {
     options?: SelectorOption[];
     label?: string;
-    palceholder?: string;
+    placeholder?: string;
     disabled?: boolean;
 };
 
@@ -27,7 +27,7 @@ export interface SelectorProps extends SelectProps {
  */
 const Selector: React.FC<SelectorProps> = ({
     options = [],
-    palceholder,
+    placeholder,
     label,
     disabled = false,
     open = false,
@@ -38,7 +38,7 @@ const Selector: React.FC<SelectorProps> = ({
         <Select {...props}>
             {/* The trigger button for the select */}
             <Select.Trigger iconAfter={ChevronDown} disabled={disabled}>
-                <Select.Value placeholder={palceholder} />
+                <Select.Value placeholder={placeholder} />
             </Select.Trigger>
 
             {/* Use Adapt to render a Sheet for touch platforms */}

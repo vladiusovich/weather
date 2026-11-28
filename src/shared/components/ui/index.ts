@@ -24,6 +24,7 @@ import Searchbar from "./searchbar/Searchbar";
 import { Separator, View } from "tamagui";
 import List from "./list/List";
 import FallbackMessage from "./fallbackMessage/FallbackMessage";
+import ConfirmSheet from "./confirmSheet/ConfirmSheet";
 
 export * from "./table/Table";
 export * from "./selector/Selector";
@@ -32,6 +33,7 @@ export * from "./searchbar/Searchbar";
 export * from "./datepicker/Datepicker";
 export * from "./list/List";
 export * from "./fallbackMessage/FallbackMessage";
+export * from "./confirmSheet/ConfirmSheet";
 
 const UI = {
     Typo: Typo,
@@ -61,6 +63,7 @@ const UI = {
 
     Paper,
     SheetView,
+    ConfirmSheet,
     Modal,
     ScrollView,
     View,

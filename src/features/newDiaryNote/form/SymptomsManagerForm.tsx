@@ -1,41 +1,62 @@
 import { observer } from "mobx-react-lite";
 import React from "react";
+import { KeyboardAwareScrollView, KeyboardStickyView } from "react-native-keyboard-controller";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { getTokenValue } from "tamagui";
 import UI from "src/shared/components/ui";
-import CommentField from "./fileds/commentField/CommentField";
+import CommentField from "./fields/commentField/CommentField";
 import useModalController from "@hooks/useModalController";
 import { useTranslation } from "react-i18next";
-import SymptomChipsField from "./fileds/symptomChipsField/SymptomChipsField";
+import SymptomChipsField from "./fields/symptomChipsField/SymptomChipsField";
 import Form from "@shared/form/index";
-import Date from "./fileds/date/Date";
+import DateField from "./fields/date/Date";
 import ExtendedSymptomsListSheet from "../extendedSymptomsListSheet/ExtendedSymptomsListSheet";
-import SelectedSymptomCards from "./fileds/selectedSymptoms/SelectedSymptomCards";
-import { View } from "tamagui";
+import SelectedSymptomCards from "./fields/selectedSymptoms/SelectedSymptomCards";
 import { useFormContext } from "@shared/form/formStore/FormContext";
 import NewNoteFormStore from "../store/NewNoteFormStore";
+
+/** Gap between the submit button and the top of the keyboard */
+const KEYBOARD_GAP = 8;
 
 const SymptomsManagerForm: React.FC = () => {
     const { t } = useTranslation();
     const { open, onOpen, onClose } = useModalController();
     const form = useFormContext<NewNoteFormStore>();
+    const insets = useSafeAreaInsets();
+
+    const submitHeight = getTokenValue("$5", "size");
+    const submitMarginTop = getTokenValue("$2", "space");
 
     return (
-        <UI.YStack gap={"$3"} flex={1}>
+        <UI.YStack flex={1}>
             <ExtendedSymptomsListSheet open={open} onClose={onClose} />
-            <View flex={1}>
-                <UI.YStack flex={1} gap={"$5"}>
-                    <UI.YStack gap={"$5"}>
-                        <Date />
-                        <SymptomChipsField onPressOpen={onOpen} />
-                        <CommentField />
-                    </UI.YStack>
 
+            <KeyboardAwareScrollView
+                style={{ flex: 1 }}
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+                // the focused field must stay visible above the button that rides on the keyboard
+                bottomOffset={submitHeight + submitMarginTop + KEYBOARD_GAP * 2}
+                contentContainerStyle={{ paddingBottom: getTokenValue("$4", "space") }}
+            >
+                {/* order follows how a note is filled: when → what → how strong → notes */}
+                <UI.YStack gap={"$5"}>
+                    <DateField />
+                    <SymptomChipsField onPressOpen={onOpen} />
                     <SelectedSymptomCards />
+                    <CommentField />
                 </UI.YStack>
+            </KeyboardAwareScrollView>
 
-                <Form.Submit size={"$5"} mt={"$2"}>
+            {/*
+              Moves up with the keyboard. The screen already reserves `insets.bottom` under the button
+              (system nav bar), and that area is covered by the keyboard too — so travel that much less.
+            */}
+            <KeyboardStickyView offset={{ closed: 0, opened: insets.bottom - KEYBOARD_GAP }}>
+                <Form.Submit size={"$5"} mt={"$2"} loading={form.isSubmitting}>
                     {form.isEditing ? t("screens.newDiaryNote.save") : t("screens.newDiaryNote.submit")}
                 </Form.Submit>
-            </View>
+            </KeyboardStickyView>
         </UI.YStack>
     );
 };

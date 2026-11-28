@@ -2,17 +2,28 @@ import DiaryHistoryService from "@services/diary/diaryHistoryService";
 import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
 import { makeObservable, observable, runInAction } from "mobx";
 
+export type DiaryNoticeKind = "created" | "updated" | "deleted";
+
+export interface DiaryNotice {
+    /** Changes on every notify, so the same kind twice in a row still shows */
+    id: number;
+    kind: DiaryNoticeKind;
+}
+
 class DiaryHistoryStore {
     public data: DiaryHistoryItem[] = [];
     public isLoading: boolean = false;
     /** True once the first fetch has finished: lets the UI tell "loading" from "empty" */
     public isLoaded: boolean = false;
+    /** Short confirmation shown on the diary screen after a change */
+    public notice: DiaryNotice | null = null;
 
     constructor(protected diaryHistoryService: DiaryHistoryService) {
         makeObservable(this, {
             data: observable,
             isLoading: observable,
             isLoaded: observable,
+            notice: observable,
         });
     }
 
@@ -33,6 +44,18 @@ class DiaryHistoryStore {
                 this.isLoaded = true;
             });
         }
+    }
+
+    public notify(kind: DiaryNoticeKind) {
+        runInAction(() => {
+            this.notice = { id: Date.now(), kind };
+        });
+    }
+
+    public clearNotice() {
+        runInAction(() => {
+            this.notice = null;
+        });
     }
 
     public getById(id: string) {
@@ -57,6 +80,7 @@ class DiaryHistoryStore {
 
         try {
             await this.diaryHistoryService.deleteNote(id);
+            this.notify("deleted");
         } finally {
             this.fetch();
         }

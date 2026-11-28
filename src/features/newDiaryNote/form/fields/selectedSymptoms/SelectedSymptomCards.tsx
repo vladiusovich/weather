@@ -11,21 +11,23 @@ const SelectedSymptomCards: React.FC = () => {
     const { t } = useTranslation();
     const form = useFormContext<NewNoteFormStore>();
 
-    const symptoms = form.values.symptoms ?? [];
-    const isEmpty = symptoms.length === 0;
+    // a "feeling good" note has nothing to score
+    if (form.values.feelingGood) {
+        return null;
+    }
+
+    const symptoms = form.selectedSymptoms;
 
     return (
-        <UI.ScrollView showsVerticalScrollIndicator={false} >
-            <UI.YStack gap='$2'>
-                <UI.Typo.H6 color={"$color08"} fontWeight={900}>
-                    {t("screens.newDiaryNote.selectedSymptomsSection.header")}
-                </UI.Typo.H6>
-                {isEmpty
-                    ? <EmptySymptomsList />
-                    : symptoms.map(s => (<SymptomCard key={s.id} {...s} />))
-                }
-            </UI.YStack>
-        </UI.ScrollView>
+        <UI.YStack gap='$2'>
+            <UI.Typo.H6 color={"$color08"} fontWeight={900}>
+                {t("screens.newDiaryNote.selectedSymptomsSection.header")}
+            </UI.Typo.H6>
+            {symptoms.length === 0
+                ? <EmptySymptomsList />
+                : symptoms.map(s => (<SymptomCard key={s.id} {...s} />))
+            }
+        </UI.YStack>
     );
 };
 

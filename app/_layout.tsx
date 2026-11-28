@@ -8,6 +8,7 @@ import { useColorScheme } from "react-native";
 import BackgroundUpdateProvider from "@theme/BackgroundUpdateProvider";
 import Router from "src/shared/route";
 import AppContextProvider from "src/appInit/appContext/AppContextProvider";
+import { KeyboardProvider } from "react-native-keyboard-controller";
 
 SplashScreen.preventAutoHideAsync();
 const RootLayout = () => {
@@ -15,18 +16,21 @@ const RootLayout = () => {
     const [theme] = useState(colorScheme ?? "dark");
 
     return (
-        <AppContextProvider>
-            <TamaguiProvider config={config} defaultTheme={theme}>
-                <PortalProvider shouldAddRootHost>
-                    <BackgroundUpdateProvider />
-                    <StatusBar style={theme === "dark" ? "light" : "dark"} />
-                    <Router.Stack>
-                        <Stack.Screen name='(tabs)' />
-                        <Stack.Screen name='+not-found' options={{ headerShown: false }} />
-                    </Router.Stack>
-                </PortalProvider>
-            </TamaguiProvider>
-        </AppContextProvider>
+        // one source of keyboard height/animation for both platforms (see react-native-keyboard-controller)
+        <KeyboardProvider>
+            <AppContextProvider>
+                <TamaguiProvider config={config} defaultTheme={theme}>
+                    <PortalProvider shouldAddRootHost>
+                        <BackgroundUpdateProvider />
+                        <StatusBar style={theme === "dark" ? "light" : "dark"} />
+                        <Router.Stack>
+                            <Stack.Screen name='(tabs)' />
+                            <Stack.Screen name='+not-found' options={{ headerShown: false }} />
+                        </Router.Stack>
+                    </PortalProvider>
+                </TamaguiProvider>
+            </AppContextProvider>
+        </KeyboardProvider>
     );
 };
 

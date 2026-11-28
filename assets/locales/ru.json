@@ -121,46 +121,47 @@
                 "description": "Укажите что вас беспокоит сегодня",
                 "popularSymptoms": "Самые популярные",
                 "buttons": {
-                    "useFormHistory": "Использовать последние симптомы",
-                    "addNew": "Еще..."
-                }
+                    "addNew": "Ещё",
+                    "repeatLast": "Повторить прошлую запись"
+                },
+                "feelingGood": "Чувствую себя хорошо"
             },
             "selectedSymptomsSection": {
                 "header": "Оценка",
                 "emptyList": "Пожалуйста, выберите симптомы, перечисленные выше"
             },
             "addSymptom": {
-                "header": "Ваш симптом",
-                "submit": "Добавить"
+                "submit": "Добавить «{{name}}»",
+                "hint": "Не нашли? Введите название в поиск, чтобы добавить свой симптом"
             },
             "extendedSymptomsList": {
                 "header": "Все симптомы",
-                "emptySyptomsList": "Не могу ничего найти"
-            },
-            "createdSuccess": {
-                "header": "Запись создана",
-                "submit": "Перейти к истории дневника"
+                "emptySymptomsList": "Симптомы не найдены"
             },
             "fields": {
                 "painPower": {
                     "title": "Сила боли:"
                 },
-                "symptom": {
-                    "title": "Тип симптома",
-                    "palceholder": "Выберите симптом"
-                },
                 "comment": {
-                    "placeholder": "Дополнительные пометки"
+                    "placeholder": "Дополнительные пометки",
+                    "title": "Комментарий"
                 },
                 "searchSymptom": {
                     "placeholder": "Поиск по названию"
-                },
-                "symptomName": {
-                    "placeholder": "Например: \"Головная боль\""
                 }
             },
             "editHeader": "Редактирование записи",
-            "save": "Сохранить"
+            "save": "Сохранить",
+            "errors": {
+                "noSymptoms": "Выберите хотя бы один симптом или отметьте, что чувствуете себя хорошо"
+            },
+            "removeSymptom": "Убрать симптом",
+            "discard": {
+                "title": "Не сохранять изменения?",
+                "description": "Запись не будет сохранена",
+                "confirm": "Не сохранять",
+                "cancel": "Продолжить"
+            }
         },
         "healthStatistic": {
             "header": "Статистика здоровья"
@@ -189,6 +190,11 @@
             "delete": {
                 "title": "Удалить запись?",
                 "description": "Это действие нельзя отменить"
+            },
+            "notice": {
+                "created": "Запись сохранена",
+                "updated": "Изменения сохранены",
+                "deleted": "Запись удалена"
             }
         }
     },
@@ -231,7 +237,15 @@
         "actions": {
             "cancel": "Отмена",
             "delete": "Удалить",
-            "edit": "Редактировать"
+            "edit": "Редактировать",
+            "apply": "Применить",
+            "ok": "ОК"
+        },
+        "painLevel": {
+            "none": "Нет",
+            "low": "Слабая",
+            "medium": "Умеренная",
+            "high": "Сильная"
         }
     }
 }

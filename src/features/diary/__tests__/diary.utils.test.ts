@@ -1,5 +1,5 @@
 import { groupByDay } from "../utils/groupByDay";
-import { getMaxPain, getPainLevel, sortByPainDesc } from "../utils/painLevel";
+import { getMaxPain, getPainLevel, sortByPainDesc } from "@utils/painLevel";
 
 const note = (id: string, date: Date) => ({ id, date: date.toString(), comment: null, symptoms: [] });
 

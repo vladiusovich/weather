@@ -1,6 +1,6 @@
-import { symptoms } from "../schema";
+import { diaryHistoryRecordsToSymptoms, symptoms } from "../schema";
 import { DbClient } from "./types/dbClient";
-import { desc } from "drizzle-orm";
+import { count, desc } from "drizzle-orm";
 import { SQLiteInsertValue } from "drizzle-orm/sqlite-core";
 
 export class SymptomRepository {
@@ -13,12 +13,23 @@ export class SymptomRepository {
         return this.db.select().from(symptoms);
     }
 
-    async getLatest(count: number) {
+    async getLatest(limit: number) {
         return this.db
             .select()
             .from(symptoms)
             .orderBy(desc(symptoms.id))
-            .limit(count);
+            .limit(limit);
+    }
+
+    /** How many diary notes mention each symptom */
+    async getUsageCounts() {
+        return this.db
+            .select({
+                symptomId: diaryHistoryRecordsToSymptoms.symptomId,
+                count: count(),
+            })
+            .from(diaryHistoryRecordsToSymptoms)
+            .groupBy(diaryHistoryRecordsToSymptoms.symptomId);
     }
 
     /** Insert a new record; returns the newly created model (requires SQLite >=3.35) */

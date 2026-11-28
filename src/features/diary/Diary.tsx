@@ -4,6 +4,7 @@ import useAppContext from "@hooks/useAppContext";
 import DiaryHistory from "./diaryHistory/DiaryHistory";
 import NewNoteButton from "./diaryHistory/actions/NewNoteButton";
 import UI from "src/shared/components/ui";
+import DiaryNoticeBanner from "./notice/DiaryNoticeBanner";
 import { useScreenBottomInset } from "src/shared/components/ui/layoutWrapper/LayoutWrapper";
 
 const Diary = () => {
@@ -22,6 +23,7 @@ const Diary = () => {
             <DiaryHistory bottomPadding={bottomInset} />
             {/* the empty state has its own call to action */}
             {hasNotes && <NewNoteButton />}
+            <DiaryNoticeBanner />
         </UI.ScreenWrapper>
     );
 };

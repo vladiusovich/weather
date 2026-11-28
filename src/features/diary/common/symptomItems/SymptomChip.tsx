@@ -2,7 +2,7 @@ import Format from "src/shared/components/format";
 import UI from "src/shared/components/ui";
 import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
 import React from "react";
-import { getPainLevel, painColors } from "../../utils/painLevel";
+import { getPainLevel, painColors } from "@utils/painLevel";
 
 interface SymptomProps {
     data: Symptom;
