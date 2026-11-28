@@ -149,20 +149,23 @@ export const ChartRoot: React.FC<ChartProps> = ({
         </Svg>
     );
 
+    // Until the width is known (before onLayout) the scales would get a negative range
+    const isMeasured = innerDimensions.innerW > 0;
+
     return (
         <GestureHandlerRootView style={{ minHeight: height }}>
             <View
                 onLayout={e => onLayout(e.nativeEvent.layout)}
                 style={{ minHeight: height, position: "relative" }}
             >
-                {enableGestures
+                {isMeasured && (enableGestures
                     ? (
                         <GestureDetector gesture={gesture}>
                             {chartContent}
                         </GestureDetector>
                     )
                     : chartContent
-                }
+                )}
             </View>
         </GestureHandlerRootView>
     );

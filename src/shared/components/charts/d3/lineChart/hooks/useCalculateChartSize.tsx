@@ -7,8 +7,8 @@ export const useCalculateChartSize = () => {
 
     return {
         onLayout: (layout: LayoutRectangle) => {
-            const { width, x } = layout;
-            setChartWidth(width - 2 * x);
+            // layout.width is already the content width: the parent's padding is not included
+            setChartWidth(layout.width);
             setIsReady(true);
         },
         chartWidth,
