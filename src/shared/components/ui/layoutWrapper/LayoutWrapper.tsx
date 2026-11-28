@@ -1,6 +1,18 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ScrollView as RNScrollView, StyleProp, ViewStyle } from "react-native";
+import { BottomTabBarHeightContext } from "@react-navigation/bottom-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { styled, View } from "tamagui";
+import { ScrollView as TamaguiScrollView, styled, View } from "tamagui";
+
+/**
+ * Base screen layout + bottom safe-area handling.
+ *
+ * Android runs edge-to-edge (Expo SDK 54+), so content is drawn under the system navigation bar,
+ * and tab screens are additionally overlapped by the floating custom tab bar (`AppTabs`).
+ * Every screen should be wrapped in `ScreenWrapper`: it reserves the right bottom space automatically.
+ *
+ * See docs/safe-area.md for the full picture and rules for new code.
+ */
 
 type BaseWrapperProps = {
     children: React.ReactNode;
@@ -8,7 +20,11 @@ type BaseWrapperProps = {
 
 interface OwnProps<T extends React.ElementType> {
     Component?: T;
-    fullVertical?: boolean;
+    /**
+     * Reserve bottom space for the floating tab bar (inside tabs) or the system navigation bar
+     * (Android edge-to-edge / iOS home indicator). Defaults to `true`.
+     */
+    bottomInset?: boolean;
 }
 
 export type ScreenWrapperProps<T extends React.ElementType = typeof View> =
@@ -20,21 +36,75 @@ const baseStyle = {
     rounded: 35,
 } as const;
 
+// Styled components are created once per wrapped component, not on every render
+// (re-creating them changes the component type and remounts the whole subtree).
+const styledCache = new Map<React.ElementType, React.ElementType>();
+const getStyled = (Component: React.ElementType): React.ElementType => {
+    let Styled = styledCache.get(Component);
+    if (!Styled) {
+        Styled = styled(Component as any, baseStyle) as React.ElementType;
+        styledCache.set(Component, Styled);
+    }
+    return Styled;
+};
+
+/** Gap between the last piece of content and the floating tab bar. */
+const TAB_BAR_CONTENT_GAP = 12;
+
+/**
+ * Bottom space a screen must reserve so content is not hidden:
+ * - inside bottom tabs: the floating tab bar height (it already includes the system nav bar inset);
+ * - elsewhere (stack screens): the system navigation bar inset.
+ *
+ * Detection relies on `BottomTabBarHeightContext`: it is `undefined` outside a tab navigator,
+ * and inside it holds the height reported by `AppTabs` via `onLayout`.
+ *
+ * Use it directly when content can't go through `ScreenWrapper`, e.g. a nested list:
+ * `contentContainerStyle={{ paddingBottom: useScreenBottomInset() }}` + `<ScreenWrapper bottomInset={false}>`.
+ *
+ * @param enabled pass `false` to get 0 (lets callers forward an optional prop without breaking hook rules)
+ */
+export const useScreenBottomInset = (enabled = true): number => {
+    const insets = useSafeAreaInsets();
+    const tabBarHeight = useContext(BottomTabBarHeightContext);
+
+    if (!enabled) return 0;
+    if (tabBarHeight !== undefined) return tabBarHeight + TAB_BAR_CONTENT_GAP;
+    return insets.bottom;
+};
+
+const isScrollComponent =(Component: React.ElementType) =>
+    Component === RNScrollView || Component === TamaguiScrollView;
+
 export const ScreenWrapper = <T extends React.ElementType = typeof View>({
     Component,
     children,
-    fullVertical = true,
+    bottomInset,
     ...rest
 }: ScreenWrapperProps<T>): React.ReactElement => {
-    const WrapperComponent = Component || View;
-    const insets = useSafeAreaInsets();
+    const WrapperComponent = (Component || View) as React.ElementType;
+    const Styled = getStyled(WrapperComponent);
+    const paddingBottom = useScreenBottomInset(bottomInset);
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    const styles = { ...baseStyle, pb: fullVertical ? undefined : insets.bottom };
+    if (isScrollComponent(WrapperComponent)) {
+        // Pad the scroll content (not the container) so content can scroll behind
+        // the translucent nav bar / floating tab bar, but the last item is still reachable.
+        // A caller's contentContainerStyle is merged on top and may override paddingBottom.
+        const { contentContainerStyle, ...scrollRest } = rest as {
+            contentContainerStyle?: StyleProp<ViewStyle>;
+        };
 
-    const Styled = React.useMemo(() => styled(WrapperComponent as any, styles), [WrapperComponent, styles]);
+        return (
+            <Styled
+                {...scrollRest}
+                contentContainerStyle={[{ paddingBottom }, contentContainerStyle]}
+            >
+                {children}
+            </Styled>
+        );
+    }
 
-    return <Styled {...(rest as any)}>{children}</Styled>;
+    return <Styled pb={paddingBottom} {...(rest as any)}>{children}</Styled>;
 };
 
 export default ScreenWrapper;

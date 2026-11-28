@@ -14,6 +14,10 @@
      npx expo start
     ```
 
+## Docs
+
+- [Safe area & bottom insets](docs/safe-area.md): how screens avoid the system navigation bar and the floating tab bar (Android edge-to-edge)
+
 ## Tamagui shorthands
 
 ```

@@ -15,7 +15,7 @@ const NewDiaryNote = (() => {
     useCallbackIf(newNoteFormStore.isSubmitted, () => router.replace("/diary/success"));
 
     return (
-        <UI.ScreenWrapper fullVertical={false}>
+        <UI.ScreenWrapper>
             <Form.Provider form={newNoteFormStore}>
                 <SymptomsManagerForm />
             </Form.Provider>

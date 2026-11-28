@@ -8,6 +8,7 @@ import useRefreshController from "@hooks/useRefreshController";
 import { View } from "tamagui";
 import NoData from "./common/noData/NoData";
 import UI from "src/shared/components/ui";
+import { useScreenBottomInset } from "src/shared/components/ui/layoutWrapper/LayoutWrapper";
 
 const Diary = () => {
     const { appStore } = useAppContext();
@@ -21,6 +22,7 @@ const Diary = () => {
     });
 
     const history = appStore.diary.history.data;
+    const bottomInset = useScreenBottomInset();
 
     if (history.length === 0) {
         return (
@@ -34,9 +36,11 @@ const Diary = () => {
     }
 
     return (
-        <UI.ScreenWrapper>
+        // the list pads itself so it can scroll under the floating tab bar
+        <UI.ScreenWrapper bottomInset={false}>
             <ScrollView
                 showsVerticalScrollIndicator={false}
+                contentContainerStyle={{ paddingBottom: bottomInset }}
                 refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
             >
                 <DiaryHistory />

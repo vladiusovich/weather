@@ -6,6 +6,7 @@ import useBackHandler from "@hooks/useBackHandler";
 import Form from "@shared/form/index";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useWindowDimensions } from "react-native";
+import { getTokenValue } from "tamagui";
 import { FormStore } from "@shared/form/formStore/FormStore";
 
 export type SheetProps<T extends Record<string, any>> = {
@@ -57,7 +58,7 @@ const SheetView = <T extends Record<string, any>>({
         return wrapped;
     };
 
-    const { left, right } = useSafeAreaInsets();
+    const { left, right, bottom } = useSafeAreaInsets();
     const { width } = useWindowDimensions();
     const mx = Math.max(5, left, right);
     // const my = Math.max(5, left, right);
@@ -83,6 +84,11 @@ const SheetView = <T extends Record<string, any>>({
 
             <Sheet.Frame
                 p="$5"
+                // Android edge-to-edge: the sheet is drawn under the system navigation bar,
+                // so reserve its inset to keep content (e.g. "Apply" button) visible.
+                // Sheets render in a portal above the tab bar, so only the system inset matters.
+                // See docs/safe-area.md.
+                pb={bottom + getTokenValue("$5", "space")}
                 bg={"$bottomSheetBg"}
                 backgroundBlendMode=""
                 opacity={1}
