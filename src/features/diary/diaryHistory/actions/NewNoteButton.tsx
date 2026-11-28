@@ -17,6 +17,7 @@ const NewNoteButton: React.FC = () => {
             r={insets.right + 20}
             square
             rounded={"$10"}
+            bg={"$accent1"}
             onPress={() => router.push("/diary/newDiary")}
         >
             <PlusSquare />

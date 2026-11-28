@@ -15,11 +15,13 @@ export interface DatepickerPropsType extends InputProps {
     value?: string;
     onValueChange?: (value: string) => void;
     disabled?: boolean;
+    snapPoints?: (number | string)[];
 }
 
 const Datepicker: React.FC<DatepickerPropsType> = ({
     value,
     onValueChange,
+    snapPoints = [50],
     ...props
 }) => {
     const { open, onOpen, onClose } = useModalController();
@@ -55,7 +57,7 @@ const Datepicker: React.FC<DatepickerPropsType> = ({
             <SheetView
                 open={open}
                 onClose={onClose}
-                snapPoints={[45]}
+                snapPoints={snapPoints}
             >
                 <YStack gap={"$3"} flex={1}>
                     <DateTimePicker

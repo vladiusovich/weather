@@ -10,7 +10,7 @@ import {
 // TODO: I do not understand how to customize this component
 const CustomListItemFrame = styled(ListItemFrame, {
     // size: "$6",
-    bg: "$background0",
+    bg: "$background02",
     // hoverTheme: true,
     // pressTheme: true,
 });
