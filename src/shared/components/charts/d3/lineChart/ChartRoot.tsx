@@ -111,8 +111,12 @@ export const ChartRoot: React.FC<ChartProps> = ({
         [kinds.x, transformedXDomain, innerDimensions.innerW]
     );
 
-    const yScales = useMemo(() => createYScales(transformedYDomains, innerDimensions.innerH, niceY),
-        [transformedYDomains, innerDimensions.innerH, niceY]
+    // nice() rounds the domain to "nice" bounds, so while panning/zooming the
+    // line would jump in steps instead of moving smoothly
+    const applyNiceY = niceY && !enableGestures;
+
+    const yScales = useMemo(() => createYScales(transformedYDomains, innerDimensions.innerH, applyNiceY),
+        [transformedYDomains, innerDimensions.innerH, applyNiceY]
     );
 
     const themeFinal = useMemo(() => ({ ...DEFAULT_THEME, ...theme }),
