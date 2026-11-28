@@ -135,7 +135,9 @@ export abstract class FormStore<T extends Record<string, any>> {
         const isValid = this.validateAll();
         if (!isValid) return;
 
-        this.isSubmitting = true;
+        runInAction(() => {
+            this.isSubmitting = true;
+        });
         try {
             await this.submit();
             runInAction(() => {
