@@ -12,10 +12,11 @@ const NewNoteButton: React.FC = () => {
     return (
         <UI.Button
             position="absolute"
-            size="$7"
+            size="$5"
             b={insets.bottom + 20}
-            r={15}
+            r={insets.right + 20}
             square
+            rounded={"$10"}
             onPress={() => router.push("/diary/newDiary")}
         >
             <PlusSquare />
