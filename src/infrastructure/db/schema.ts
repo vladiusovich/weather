@@ -25,7 +25,7 @@ export const diaryHistoryRecordsToSymptoms = sqliteTable(
         symptomId: text("symptom_id")
             .notNull()
             .references(() => symptoms.id),
-        strengtOfPain: int().notNull(),
+        strengthOfPain: int("strengtOfPain").notNull(),
     },
     (t) => [
         primaryKey({ columns: [t.diaryHistoryRecordId, t.symptomId] })

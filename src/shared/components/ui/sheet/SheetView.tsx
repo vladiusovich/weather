@@ -28,7 +28,7 @@ export type SheetProps<T extends Record<string, any>> = {
 
 const SheetView = <T extends Record<string, any>>({
     children,
-    snapPoints = [30],
+    snapPoints,
     open = false,
     onClose,
     useContexProvider = true,
@@ -69,7 +69,8 @@ const SheetView = <T extends Record<string, any>>({
             modal
             open={open}
             onOpenChange={onOpenChange}
-            snapPoints={snapPoints}
+            // "fit" sizes the sheet to its content and rejects snap points, so the default applies only to percent mode
+            snapPoints={sheetRest.snapPointsMode === "fit" ? undefined : (snapPoints ?? [30])}
             animation='100ms'
             {...sheetRest}
         >

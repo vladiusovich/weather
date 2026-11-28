@@ -4,23 +4,55 @@ import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
 import { observer } from "mobx-react-lite";
 import React from "react";
 import SymptomItems from "../../common/symptomItems/SymptomItems";
-import Comment from "./commet/Comment";
+import Comment from "./comment/Comment";
+import { getMaxPain, getPainLevel, painColors } from "../../utils/painLevel";
+
+const STRIPE_WIDTH = 4;
 
 interface HistoryItemProps {
     data: DiaryHistoryItem;
+    onPress?: (item: DiaryHistoryItem) => void;
+    onLongPress?: (item: DiaryHistoryItem) => void;
 }
 
 const HistoryItem: React.FC<HistoryItemProps> = ({
     data,
+    onPress,
+    onLongPress,
 }) => {
+    const level = getPainLevel(getMaxPain(data.symptoms));
+    const stripeColor = painColors[level].accent;
+
     return (
-        <UI.Paper>
-            <UI.YStack gap={"$3"}>
-                <UI.YStack gap={"$3"}>
-                    <SymptomItems data={data.symptoms} />
-                    <Comment data={data?.comment} />
-                </UI.YStack>
-                <Format.Date fontSize={"$1"} color={"$color12"} value={data.date} variant='datetime' />
+        <UI.Paper
+            overflow="hidden"
+            pl="$4"
+            pressStyle={{ opacity: 0.85, scale: 0.99 }}
+            animation="quick"
+            onPress={() => onPress?.(data)}
+            onLongPress={() => onLongPress?.(data)}
+            accessibilityRole="button"
+        >
+            {/* strongest pain of the note, readable at a glance while scrolling */}
+            <UI.View
+                position="absolute"
+                l={0}
+                t={0}
+                b={0}
+                width={STRIPE_WIDTH}
+                bg={stripeColor as any}
+            />
+
+            <UI.YStack gap="$2.5">
+                <Format.Date
+                    fontSize="$2"
+                    fontWeight="600"
+                    color="$color10"
+                    value={data.date}
+                    variant="time"
+                />
+                <SymptomItems data={data.symptoms} />
+                <Comment data={data.comment} />
             </UI.YStack>
         </UI.Paper>
     );

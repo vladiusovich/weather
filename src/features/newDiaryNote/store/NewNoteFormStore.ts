@@ -13,13 +13,26 @@ type NewNoteFormFields = {
 }
 
 class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
+    /** Id of the note being edited; undefined when creating a new one */
+    public readonly noteId?: string;
+
     constructor(
         store: AppStoreType,
         t: TFunction,
+        noteId?: string,
     ) {
         super(store, t);
 
-        this.values.date = new Date();
+        const note = noteId ? store.diary.history.getById(noteId) : undefined;
+        this.noteId = note?.id;
+
+        if (note) {
+            this.values.date = new Date(note.date);
+            this.values.symptoms = note.symptoms.map((s) => ({ ...s }));
+            this.values.comment = note.comment ?? "";
+        } else {
+            this.values.date = new Date();
+        }
 
         this.initValidation({
             date: ValidatorBuilder.create<Date>()
@@ -49,13 +62,24 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
         return this.values.symptoms ?? [];
     }
 
+    public get isEditing() {
+        return this.noteId !== undefined;
+    }
+
     async submit(): Promise<void> {
-        await this.store.diary.history.addNote({
-            id: generateUUID(),
+        const note = {
+            id: this.noteId ?? generateUUID(),
             date: this.values.date.toString(), // TODO
             comment: this.values?.comment ?? "",
             symptoms: this.values.symptoms,
-        });
+        };
+
+        if (this.noteId) {
+            await this.store.diary.history.updateNote(note);
+            return;
+        }
+
+        await this.store.diary.history.addNote(note);
     }
 
     public updateSymptom(s: Symptom) {
@@ -75,7 +99,7 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
 
         if (symptom) {
             const v = this.values.symptoms ?? [];
-            this.setValue("symptoms", [...v, { ...symptom, strengtOfPain: 5 }]);
+            this.setValue("symptoms", [...v, { ...symptom, strengthOfPain: 5 }]);
         }
     }
     public deleteSymptom(id: string) {

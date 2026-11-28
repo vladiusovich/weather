@@ -1,28 +1,30 @@
-import { observer } from "mobx-react-lite";
-import { Annoyed } from "@tamagui/lucide-icons";
+import { NotebookPen } from "@tamagui/lucide-icons";
 import { useTranslation } from "react-i18next";
+import { useRouter } from "expo-router";
 import UI from "src/shared/components/ui";
 
 const NoData: React.FC = () => {
     const { t } = useTranslation();
+    const router = useRouter();
 
     return (
-        <UI.YStack
-            flex={1}
-        >
-            <UI.YStack
-                justify='center'
-                items='center'
-                gap='$3'
-                flex={1}
-            >
-                <Annoyed size={60} />
-                <UI.Typo.Text>
-                    {t("common.noData.header")}
-                </UI.Typo.Text>
-            </UI.YStack>
+        <UI.YStack flex={1} justify="center" px="$4" py="$10">
+            <UI.FallbackMessage
+                icon={<NotebookPen size={56} color="$color10" />}
+                header={t("screens.diary.empty.header")}
+                description={
+                    <UI.Typo.Text text="center" color="$color10">
+                        {t("screens.diary.empty.description")}
+                    </UI.Typo.Text>
+                }
+                actions={[{
+                    children: t("screens.diary.empty.action"),
+                    onPress: () => router.push("/diary/newDiary"),
+                    mt: "$3",
+                }]}
+            />
         </UI.YStack>
     );
 };
 
-export default observer(NoData);
+export default NoData;

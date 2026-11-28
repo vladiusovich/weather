@@ -5,11 +5,14 @@ import { makeObservable, observable, runInAction } from "mobx";
 class DiaryHistoryStore {
     public data: DiaryHistoryItem[] = [];
     public isLoading: boolean = false;
+    /** True once the first fetch has finished: lets the UI tell "loading" from "empty" */
+    public isLoaded: boolean = false;
 
     constructor(protected diaryHistoryService: DiaryHistoryService) {
         makeObservable(this, {
             data: observable,
             isLoading: observable,
+            isLoaded: observable,
         });
     }
 
@@ -18,17 +21,45 @@ class DiaryHistoryStore {
             this.isLoading = true;
         });
 
-        const history = await this.diaryHistoryService.getHistory();
+        try {
+            const history = await this.diaryHistoryService.getHistory();
 
-        runInAction(() => {
-            this.data = history;
-            this.isLoading = false;
-        });
+            runInAction(() => {
+                this.data = history;
+            });
+        } finally {
+            runInAction(() => {
+                this.isLoading = false;
+                this.isLoaded = true;
+            });
+        }
+    }
+
+    public getById(id: string) {
+        return this.data.find((i) => i.id === id);
     }
 
     public async addNote(item: DiaryHistoryItem) {
         await this.diaryHistoryService.addNote(item);
         this.fetch();
+    }
+
+    public async updateNote(item: DiaryHistoryItem) {
+        await this.diaryHistoryService.updateNote(item);
+        this.fetch();
+    }
+
+    public async deleteNote(id: string) {
+        // remove right away so the list reacts instantly; the refetch restores it if the delete failed
+        runInAction(() => {
+            this.data = this.data.filter((i) => i.id !== id);
+        });
+
+        try {
+            await this.diaryHistoryService.deleteNote(id);
+        } finally {
+            this.fetch();
+        }
     }
 }
 

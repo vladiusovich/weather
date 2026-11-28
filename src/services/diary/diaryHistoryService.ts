@@ -13,7 +13,7 @@ class DiaryHistoryService {
             comment: record?.comment,
             symptoms: record.diaryHistoryRecordsToSymptoms.map((link) => ({
                 ...link.symptom,
-                strengtOfPain: link.strengtOfPain,
+                strengthOfPain: link.strengthOfPain,
             })),
         })) as DiaryHistoryItem[];
 
@@ -22,6 +22,14 @@ class DiaryHistoryService {
 
     public async addNote(item: DiaryHistoryItem) {
         await this.unitOfWork.diaryHistoryRepository.create(item);
+    }
+
+    public async updateNote(item: DiaryHistoryItem) {
+        await this.unitOfWork.diaryHistoryRepository.update(item);
+    }
+
+    public async deleteNote(id: string) {
+        await this.unitOfWork.diaryHistoryRepository.delete(id);
     }
 }
 

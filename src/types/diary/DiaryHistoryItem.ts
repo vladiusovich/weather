@@ -4,7 +4,7 @@ export interface Symptom {
     id: string;
     name: string;
     code?: string;
-    strengtOfPain: number;
+    strengthOfPain: number;
 };
 
 export interface DiaryHistoryItem extends DiaryHistoryRecordsEntity {

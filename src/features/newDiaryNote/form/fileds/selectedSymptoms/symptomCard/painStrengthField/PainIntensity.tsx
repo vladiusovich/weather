@@ -7,14 +7,14 @@ import NewNoteFormStore from "src/features/newDiaryNote/store/NewNoteFormStore";
 import { useFormContext } from "@shared/form/formStore/FormContext";
 
 const PainIntensity: React.FC<Symptom> = ({
-    strengtOfPain,
+    strengthOfPain,
     ...props
 }) => {
     const { t } = useTranslation();
     const form = useFormContext<NewNoteFormStore>();
 
     const onValueChange = (value: number[]) => {
-        form.updateSymptom({ ...props, strengtOfPain: value[0] });
+        form.updateSymptom({ ...props, strengthOfPain: value[0] });
     };
 
     return (
@@ -24,14 +24,14 @@ const PainIntensity: React.FC<Symptom> = ({
                     {t("screens.newDiaryNote.fields.painPower.title")}
                 </UI.Typo.Text>
                 <UI.Typo.Paragraph size='$5' fontWeight={900}>
-                    {strengtOfPain}
+                    {strengthOfPain}
                 </UI.Typo.Paragraph>
             </UI.XStack>
 
             <UI.Slider
                 size='$1'
                 orientation='horizontal'
-                value={[strengtOfPain]}
+                value={[strengthOfPain]}
                 min={0}
                 max={10}
                 step={1}

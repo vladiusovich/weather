@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { generateUUID } from "@utils/generateUUID";
 import { diaryHistoryRecords, diaryHistoryRecordsToSymptoms } from "../schema";
 import { DbClient } from "./types/dbClient";
@@ -33,17 +34,47 @@ export class DiaryHistoryRepository {
             comment: data.comment,
         });
 
-        if (data.symptoms.length > 0) {
-            const values = data.symptoms.map((symptom) => ({
-                diaryHistoryRecordId: id,
-                symptomId: symptom.id,
-                strengtOfPain: symptom.strengtOfPain,
-            }));
-
-            await this.db.insert(diaryHistoryRecordsToSymptoms).values(values);
-        }
+        await this.insertSymptomLinks(id, data);
 
         return id;
+    }
+
+    /** Replace a record's date, comment and symptom set */
+    async update(data: DiaryHistoryItem) {
+        await this.db.update(diaryHistoryRecords)
+            .set({
+                date: data.date,
+                comment: data.comment,
+            })
+            .where(eq(diaryHistoryRecords.id, data.id));
+
+        await this.deleteSymptomLinks(data.id);
+        await this.insertSymptomLinks(data.id, data);
+    }
+
+    /** Delete a record together with its symptom links */
+    async delete(id: string) {
+        await this.deleteSymptomLinks(id);
+        await this.db.delete(diaryHistoryRecords).where(eq(diaryHistoryRecords.id, id));
+    }
+
+    private async insertSymptomLinks(recordId: string, data: DiaryHistoryItem) {
+        if (data.symptoms.length === 0) {
+            return;
+        }
+
+        const values = data.symptoms.map((symptom) => ({
+            diaryHistoryRecordId: recordId,
+            symptomId: symptom.id,
+            strengthOfPain: symptom.strengthOfPain,
+        }));
+
+        await this.db.insert(diaryHistoryRecordsToSymptoms).values(values);
+    }
+
+    private async deleteSymptomLinks(recordId: string) {
+        await this.db.delete(diaryHistoryRecordsToSymptoms)
+            .where(eq(diaryHistoryRecordsToSymptoms.diaryHistoryRecordId, recordId));
     }
 };
 

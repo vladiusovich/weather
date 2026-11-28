@@ -161,7 +161,9 @@
                 "symptomName": {
                     "placeholder": "Example: \"Headache\""
                 }
-            }
+            },
+            "editHeader": "Edit note",
+            "save": "Save"
         },
         "healthStatistic": {
             "header": "Health statistic"
@@ -169,6 +171,28 @@
         "notFound": {
             "header": "Oops! Can't find the path",
             "submit": "Go back"
+        },
+        "diary": {
+            "today": "Today",
+            "yesterday": "Yesterday",
+            "noSymptoms": "No symptoms",
+            "addNote": "Add note",
+            "comment": {
+                "showMore": "Show more",
+                "showLess": "Show less"
+            },
+            "empty": {
+                "header": "Your diary is empty",
+                "description": "Log how you feel to see how the weather affects you",
+                "action": "Add note"
+            },
+            "menu": {
+                "title": "Note"
+            },
+            "delete": {
+                "title": "Delete note?",
+                "description": "This action cannot be undone"
+            }
         }
     },
     "common": {
@@ -195,6 +219,11 @@
                 "required": "The field is invalid"
             }
         },
-        "symptomCodes": {}
+        "symptomCodes": {},
+        "actions": {
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "edit": "Edit"
+        }
     }
 }

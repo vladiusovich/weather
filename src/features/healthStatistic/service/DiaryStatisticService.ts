@@ -13,7 +13,7 @@ class DiaryStatisticService {
             date: record.date,
             symptoms: record.diaryHistoryRecordsToSymptoms.map((rel) => ({
                 id: rel.symptom.id,
-                strengtOfPain: rel.strengtOfPain,
+                strengthOfPain: rel.strengthOfPain,
             })),
         })) as DiaryHealthItem[];
 
@@ -21,7 +21,7 @@ class DiaryStatisticService {
 
         const m = sorted.map(r => {
             const sum = r.symptoms.reduce((acc, i) => {
-                return acc + i.strengtOfPain;
+                return acc + i.strengthOfPain;
             }, 0);
 
             return {

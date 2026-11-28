@@ -14,7 +14,7 @@ export class DiaryStatisticRepository {
             with: {
                 diaryHistoryRecordsToSymptoms: {
                     columns: {
-                        strengtOfPain: true,
+                        strengthOfPain: true,
                     },
                     with: {
                         symptom: {

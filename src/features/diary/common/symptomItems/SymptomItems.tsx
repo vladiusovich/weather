@@ -1,8 +1,9 @@
 import UI from "src/shared/components/ui";
 import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
-import React from "react";
+import React, { useMemo } from "react";
 import SymptomChip from "./SymptomChip";
 import FeelingGood from "./FeelingGood";
+import { sortByPainDesc } from "../../utils/painLevel";
 
 interface SymptomItemsProps {
     data: Symptom[];
@@ -11,7 +12,9 @@ interface SymptomItemsProps {
 const SymptomItems: React.FC<SymptomItemsProps> = ({
     data,
 }) => {
-    if (data.length === 0) {
+    const sorted = useMemo(() => sortByPainDesc(data), [data]);
+
+    if (sorted.length === 0) {
         return <FeelingGood />;
     }
 
@@ -21,7 +24,7 @@ const SymptomItems: React.FC<SymptomItemsProps> = ({
             gap="$1.5"
             flexWrap="wrap"
         >
-            {data.map((i) => <SymptomChip key={i.id} data={i} />)}
+            {sorted.map((i) => <SymptomChip key={i.id} data={i} />)}
         </UI.XStack>
     );
 };

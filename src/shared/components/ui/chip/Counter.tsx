@@ -8,9 +8,10 @@ const CounterView = styled(View, {
     rounded: 24,
     variants: {
         size: {
-            sm: { width: 14, height: 14 },
-            md: { width: 16, height: 16 },
-            lg: { width: 20, height: 20 },
+            // minWidth + px: two-digit values ("10") must not overflow the badge
+            sm: { minWidth: 16, height: 16, px: 3 },
+            md: { minWidth: 18, height: 18, px: 4 },
+            lg: { minWidth: 22, height: 22, px: 5 },
         },
     },
     defaultVariants: { size: "sm" },
@@ -31,20 +32,25 @@ const CounterLabel = styled(Text, {
 
 
 interface CounterProps extends Pick<ChipProps, "size"> {
-    children?: string | React.ReactNode;
+    children?: string | number | React.ReactNode;
+    bg?: ChipProps["counterBg"];
+    color?: ChipProps["counterColor"];
 }
 
 const Counter: React.FC<CounterProps> = ({
     size = "md",
     children,
+    bg,
+    color,
 }) => {
-    if (!children) {
+    // 0 is a valid score, only skip when nothing was passed
+    if (children === undefined || children === null || children === "") {
         return null;
     }
 
     return (
-        <CounterView size={size}>
-            <CounterLabel size={size}>
+        <CounterView size={size} {...(bg ? { bg: bg as any } : {})}>
+            <CounterLabel size={size} {...(color ? { color: color as any } : {})}>
                 {children}
             </CounterLabel>
         </CounterView>
