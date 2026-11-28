@@ -1,5 +1,6 @@
 
 import { Pressable } from "react-native";
+import * as Haptics from "expo-haptics";
 import { useTheme, YStack } from "tamagui";
 
 interface TabButtonProps {
@@ -21,9 +22,15 @@ const TabButton: React.FC<TabButtonProps> = ({
 
     const IconComponent = options.tabBarIcon;
 
+    const handlePress = () => {
+        // light "tick"; ignore platforms without haptics (e.g. web)
+        Haptics.selectionAsync().catch(() => {});
+        onPress();
+    };
+
     return (
         <Pressable
-            onPress={onPress}
+            onPress={handlePress}
             onLongPress={onLongPress}
             style={{ flex: 1 }}
             hitSlop={25}
