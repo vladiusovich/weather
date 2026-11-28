@@ -1,7 +1,7 @@
 import { groupByDay } from "../utils/groupByDay";
 import { getMaxPain, getPainLevel, sortByPainDesc } from "@utils/painLevel";
 
-const note = (id: string, date: Date) => ({ id, date: date.toString(), comment: null, symptoms: [] });
+const note = (id: string, date: Date) => ({ id, date: date.toISOString(), comment: null, symptoms: [] });
 
 describe("groupByDay", () => {
     it("groups notes by local day and keeps the incoming order", () => {

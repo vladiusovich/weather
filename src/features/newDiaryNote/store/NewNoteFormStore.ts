@@ -92,7 +92,7 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
     async submit(): Promise<void> {
         const note = {
             id: this.noteId ?? generateUUID(),
-            date: new Date(this.values.date).toString(),
+            date: new Date(this.values.date).toISOString(),
             comment: this.values?.comment?.trim() ?? "",
             symptoms: this.values.feelingGood ? [] : this.values.symptoms,
         };
