@@ -1,39 +1,41 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
+import { useTranslation } from "react-i18next";
 import { RefreshControl, ScrollView } from "react-native";
 import { View } from "tamagui";
 import useAppContext from "@hooks/useAppContext";
 import UI from "@shared/components/ui";
+import AccessDenied from "@shared/components/accessDenied/AccessDenied";
 import CurrentWeatherStatus from "./components/commonWeatherStatus/CommonWeatherStatus";
 import HourlyForecast from "./components/hourlyForecast/HourlyForecast";
 import DailyForecast from "./components/dailyForecast/DailyForecast";
 import { useWeatherData } from "./hooks/useWeatherData";
-import { useLocationPermission } from "./hooks/useLocationPermission";
-import AccessDenied from "@shared/components/accessDenied/AccessDenied";
+import { useCurrentLocation } from "./hooks/useCurrentLocation";
 
 const Weather = () => {
+    const { t } = useTranslation();
     const { appStore } = useAppContext();
+    const location = useCurrentLocation();
+    const weather = useWeatherData(appStore.weather.weatherSettings.currentLocation);
 
-    const {
-        permissionStatus,
-        isPermissionLoading
-    } = useLocationPermission();
-
-    const {
-        isLoading,
-        refreshing,
-        handleRefresh,
-        error
-    } = useWeatherData({
-        currentLocation: appStore.weather.weatherSettings.currentLocation,
-        enabled: permissionStatus === "granted",
-    });
-
-    if (permissionStatus === "denied") {
+    if (location.status === "denied") {
         return <AccessDenied permission="geolocation" />;
     }
 
-    if (isPermissionLoading || isLoading) {
+    if (location.status === "error") {
+        return (
+            <UI.FallbackMessage
+                header={t("meteo.errors.location.header")}
+                description={t(`meteo.errors.location.${location.errorReason ?? "unknown"}`)}
+                actions={[{
+                    onPress: location.retry,
+                    children: t("meteo.errors.location.submit"),
+                }]}
+            />
+        );
+    }
+
+    if (location.status === "loading" || weather.isLoading) {
         return (
             <UI.ScreenWrapper Component={View}>
                 <UI.Loader isLoading size="large" />
@@ -41,15 +43,14 @@ const Weather = () => {
         );
     }
 
-    // TODO: resources and errors
-    if (error) {
+    if (weather.error) {
         return (
             <UI.FallbackMessage
-                header={"Hmm, something wrong..."}
-                description={"I can't to load the data. Please try again later"}
+                header={t("meteo.errors.data.header")}
+                description={t("meteo.errors.data.description")}
                 actions={[{
-                    onPress: handleRefresh,
-                    children: "Refresh",
+                    onPress: weather.handleRefresh,
+                    children: t("meteo.errors.data.submit"),
                 }]}
             />
         );
@@ -61,8 +62,8 @@ const Weather = () => {
             showsVerticalScrollIndicator={false}
             refreshControl={
                 <RefreshControl
-                    refreshing={refreshing}
-                    onRefresh={handleRefresh}
+                    refreshing={weather.refreshing}
+                    onRefresh={weather.handleRefresh}
                 />
             }
         >

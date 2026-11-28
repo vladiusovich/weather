@@ -1,5 +1,19 @@
 {
     "meteo": {
+        "errors": {
+            "location": {
+                "header": "Can't determine your location",
+                "servicesDisabled": "Location services are turned off. Turn them on in the device settings and try again.",
+                "timeout": "Couldn't find your position in time. Check the GPS signal and try again.",
+                "unknown": "Something went wrong while getting your position. Please try again.",
+                "submit": "Try again"
+            },
+            "data": {
+                "header": "Hmm, something went wrong...",
+                "description": "Can't load the data. Please try again later.",
+                "submit": "Refresh"
+            }
+        },
         "daily": {
             "nDayForecast": {
                 "title": "N-day forecast"

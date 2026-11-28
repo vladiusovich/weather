@@ -111,7 +111,7 @@ export function useModuleContext<T>(
     // Pre-bound Provider — value is baked in, just use <Provider>...</Provider>
     const Provider = useMemo<React.FC<{ children: React.ReactNode }>>(
         // eslint-disable-next-line react/function-component-definition
-        () => ({ children }) => <ctx.Provider value={store} > {children} </ctx.Provider>,
+        () => ({ children }) => <ctx.Provider value={store}>{children}</ctx.Provider>,
         [ctx, store],
     );
 
