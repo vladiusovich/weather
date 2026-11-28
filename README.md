@@ -17,6 +17,7 @@
 ## Docs
 
 - [Safe area & bottom insets](docs/safe-area.md): how screens avoid the system navigation bar and the floating tab bar (Android edge-to-edge)
+- [Test data seeding](docs/dev-seed.md): generate test diary notes from the JS console in dev builds (`devSeed.diary()`)
 
 ## Tamagui shorthands
 
