@@ -12,7 +12,7 @@ const Language = observer(() => {
         const currentLang = lang === currentLanguage();
 
         return {
-            title: lang,
+            title: lang.charAt(0).toUpperCase() + lang.slice(1),
             onPress: () => changeLanguage(lang),
             iconAfter: currentLang ? Check : null,
             // disabled: currentLang,
