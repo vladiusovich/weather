@@ -15,7 +15,8 @@ const PressableHeaderIcon: React.FC<PressableProps> = ({ children, ...props }) =
     );
 };
 
-const HeaderRight = () => (
+// Settings entry point: shown only on the main (tab) screens
+export const SettingsHeaderButton = () => (
     <PressableHeaderIcon onPress={() => router.push("/settings")}>
         <Settings size={24} />
     </PressableHeaderIcon>
@@ -26,7 +27,6 @@ const useHeaderOptions = () => {
     const theme = useTheme();
 
     return {
-        headerRight: HeaderRight,
         headerStyle: {
             backgroundColor: theme.background.val,
         },
