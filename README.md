@@ -59,7 +59,7 @@ A well-being diary with weather and geomagnetic context. Notes with symptoms and
 
 ```
 app/                      expo-router screens (thin: render a feature component)
-  (tabs)/                 bottom tabs: weather (index), diary, healthStatistic
+  (tabs)/                 bottom tabs: diary (index), healthStatistic, weather (hideable in settings)
   diary/ settings/ solarTransition/ dev/
 src/
   appInit/                app bootstrap and DI (see "App startup")

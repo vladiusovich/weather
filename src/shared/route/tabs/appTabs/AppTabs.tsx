@@ -75,6 +75,11 @@ export const AppTabs: React.FC<BottomTabBarProps> = ({
                             const { options } = descriptors[route.key];
                             const isFocused = state.index === index;
 
+                            // tabs hidden with `href: null` (expo-router maps it to display: none)
+                            if (StyleSheet.flatten(options.tabBarItemStyle)?.display === "none") {
+                                return null;
+                            }
+
                             const onPress = () => {
                                 const event = navigation.emit({
                                     type: "tabPress",

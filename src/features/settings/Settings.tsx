@@ -1,13 +1,16 @@
 import { observer } from "mobx-react-lite";
 import { useRouter } from "expo-router";
-import { ChevronRight, Languages, SunMoon } from "@tamagui/lucide-icons";
+import { ChevronRight, CloudSun, Languages, SunMoon } from "@tamagui/lucide-icons";
 import UI from "src/shared/components/ui";
-import { ScrollView } from "tamagui";
+import { ScrollView, Switch } from "tamagui";
 import { useTranslation } from "react-i18next";
+import useAppContext from "@hooks/useAppContext";
 
 const Settings = () => {
     const { t } = useTranslation();
     const router = useRouter();
+    const { appStore } = useAppContext();
+    const { settings } = appStore;
 
     return (
         <UI.ScreenWrapper Component={ScrollView}>
@@ -24,6 +27,20 @@ const Settings = () => {
                         title: "Theme",
                         iconAfter: ChevronRight,
                         onPress: () => router.push("/settings/theme"),
+                    },
+                    {
+                        icon: CloudSun,
+                        title: t("screens.settings.showWeatherFactors"),
+                        onPress: () => settings.setShowWeatherFactors(!settings.showWeatherFactors),
+                        iconAfter: (
+                            <Switch
+                                size="$3"
+                                checked={settings.showWeatherFactors}
+                                onCheckedChange={(value) => settings.setShowWeatherFactors(value)}
+                            >
+                                <Switch.Thumb animation="quick" />
+                            </Switch>
+                        ),
                     },
                 ]}
             />

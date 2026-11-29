@@ -14,13 +14,13 @@ Candidates: "Samochuvstvie" (Well-being), "Pulse", "How I Feel", "Recovery Log".
 
 Places to update: `app.json` (`name`, `slug`), `README.md`, i18n strings.
 
-### 2. Reorder tabs
+### 2. Reorder tabs ✅ done
 
 1. **Diary**: the default tab on launch
 2. **Dynamics**: the current health statistic screen
 3. **Weather**: can be hidden with a "Show weather factors" toggle in settings
 
-Today `index` (weather) opens first, see `app/(tabs)/_layout.tsx`.
+Done: the diary is `app/(tabs)/index.tsx`, weather moved to `weather.tsx`; the toggle lives in `AppSettingsStore` (AsyncStorage).
 
 ### 3. Statistics about dynamics, not weather
 

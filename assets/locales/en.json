@@ -107,7 +107,8 @@
     },
     "screens": {
         "settings": {
-            "title": "Settings"
+            "title": "Settings",
+            "showWeatherFactors": "Show weather factors"
         },
         "theme": {
             "title": "Theme"

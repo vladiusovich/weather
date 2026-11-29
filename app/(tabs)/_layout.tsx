@@ -1,7 +1,10 @@
 import { BookHeart, CloudSun, ChartBar } from "@tamagui/lucide-icons";
-import { Tabs } from "expo-router";
+import { Tabs, router, useSegments } from "expo-router";
+import { observer } from "mobx-react-lite";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import Router from "src/shared/route";
+import useAppContext from "@hooks/useAppContext";
 
 const tabBarIcon = (Icon: React.ElementType, strokeWidth = 1) => {
     const TabBarIcon = ({
@@ -24,18 +27,22 @@ const tabBarIcon = (Icon: React.ElementType, strokeWidth = 1) => {
 
 const TabsLayout = () => {
     const { t } = useTranslation();
+    const { appStore } = useAppContext();
+    const segments = useSegments();
+    const showWeather = appStore.settings.showWeatherFactors;
+    const isOnWeatherTab = (segments as string[]).includes("weather");
+
+    // weather got hidden while its tab was focused: fall back to the diary
+    useEffect(() => {
+        if (!showWeather && isOnWeatherTab) {
+            router.replace("/");
+        }
+    }, [showWeather, isOnWeatherTab]);
 
     return (
         <Router.AppTabsRouter>
             <Tabs.Screen
                 name='index'
-                options={{
-                    title: t("common.tabsScreen.weather"),
-                    tabBarIcon: tabBarIcon(CloudSun)
-                }}
-            />
-            <Tabs.Screen
-                name='diary'
                 options={{
                     title: t("common.tabsScreen.diary"),
                     tabBarIcon: tabBarIcon(BookHeart)
@@ -48,8 +55,17 @@ const TabsLayout = () => {
                     tabBarIcon: tabBarIcon(ChartBar)
                 }}
             />
+            <Tabs.Screen
+                name='weather'
+                options={{
+                    title: t("common.tabsScreen.weather"),
+                    tabBarIcon: tabBarIcon(CloudSun),
+                    // null hides the tab (expo-router turns it into tabBarItemStyle display: none)
+                    href: showWeather ? undefined : null,
+                }}
+            />
         </Router.AppTabsRouter >
     );
 };
 
-export default TabsLayout;
+export default observer(TabsLayout);

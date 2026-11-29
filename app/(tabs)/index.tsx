@@ -1,8 +1,7 @@
-import Weather from "src/features/weather/Weather";
-import React from "react";
+import Diary from "src/features/diary/Diary";
 
-const WeatherScreen = () => {
-    return (<Weather />);
+const DiaryScreen = () => {
+    return (<Diary />);
 };
 
-export default WeatherScreen;
+export default DiaryScreen;

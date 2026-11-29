@@ -107,7 +107,8 @@
     },
     "screens": {
         "settings": {
-            "title": "Настройки"
+            "title": "Настройки",
+            "showWeatherFactors": "Показывать погодные факторы"
         },
         "languages": {
             "title": "Язык"
