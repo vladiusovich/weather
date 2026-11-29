@@ -38,8 +38,12 @@ export const AppTabs: React.FC<BottomTabBarProps> = ({
 
     return (
         <XStack
-            position="fixed"
+            // "fixed" is web-only: React Native ignores it and the bar takes layout space,
+            // shrinking every tab screen by the bar height
+            position="absolute"
             b={bottomOffset}
+            l={0}
+            r={0}
             onLayout={handleLayout}
             bg={"transparent"}
             borderColor={"transparent"}
