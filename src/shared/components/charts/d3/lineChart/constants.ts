@@ -17,6 +17,9 @@ export const CHART_CONSTANTS = {
     DEFAULT_STROKE_WIDTH: 1,
     AXIS_STROKE_WIDTH: 1,
     GRID_STROKE_WIDTH: 1,
+
+    // Dots drawn by `showPoints`
+    POINT_RADIUS: 3,
 } as const;
 
 // Default padding for chart

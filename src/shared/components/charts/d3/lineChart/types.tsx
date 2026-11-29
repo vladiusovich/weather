@@ -52,6 +52,8 @@ export type DataSet = {
     color?: string;
     strokeWidth?: number;
     yAxisId?: string;
+    /** Draw a dot at every point, so single or sparse values are visible */
+    showPoints?: boolean;
 };
 
 // Improved type definitions for scales
@@ -106,6 +108,10 @@ export type SimpleLineChartProps = {
     height: number;
     dataSet: DataSet[];
     xKind?: ScaleKind;
+    /** Fixed X range; computed from the data when omitted */
+    xDomain?: [number | Date, number | Date];
+    /** Fixed Y ranges by axis id; axes not listed here are computed from the data */
+    yDomains?: Record<string, [number, number]>;
     padding?: Partial<Padding>;
     zoomPanConfig?: ZoomPanConfig;
     enableGestures?: boolean;

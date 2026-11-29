@@ -173,6 +173,35 @@
                 "header": "Hmm, something went wrong...",
                 "description": "Can't load the statistic.",
                 "submit": "Try again"
+            },
+            "periods": {
+                "week": "Week",
+                "month": "Month",
+                "all": "All time"
+            },
+            "trend": {
+                "week": "Last 7 days",
+                "month": "Last 30 days",
+                "better": "Getting better",
+                "worse": "Getting worse",
+                "stable": "No change",
+                "noData": "Not enough notes to compare",
+                "average": "Average pain {{value}}",
+                "vsPrevious": "{{delta}} vs previous period"
+            },
+            "overall": "Overall well-being",
+            "overallHint": "Average pain per day. Days you felt good count as 0.",
+            "bySymptom": "By symptom",
+            "kpOverlay": "Show Kp index",
+            "kpError": "Can't load the Kp index.",
+            "legend": {
+                "pain": "Pain",
+                "kp": "Kp"
+            },
+            "noPeriodData": "No notes in this period.",
+            "empty": {
+                "header": "No statistic yet",
+                "description": "Add a few diary notes, including the days you feel good, to see how your well-being changes."
             }
         },
         "notFound": {

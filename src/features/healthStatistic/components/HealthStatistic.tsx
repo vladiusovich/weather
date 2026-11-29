@@ -1,37 +1,35 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
+import { useFocusEffect } from "expo-router";
+import { ChartLine } from "@tamagui/lucide-icons";
+import { ScrollView, View } from "react-native";
 import UI from "src/shared/components/ui";
-import { View } from "react-native";
-import Charts from "src/shared/components/charts";
 import useAppContext from "@hooks/useAppContext";
 import HealthStatisticStore from "../store/HealthStatisticStore";
 import DiaryStatisticService from "../service/DiaryStatisticService";
+import TrendCard from "./TrendCard";
+import PeriodSelector from "./PeriodSelector";
+import OverallChart from "./OverallChart";
+import SymptomCard from "./SymptomCard";
 
 const HealthStatistic = (() => {
     const { t } = useTranslation();
-    const { unitOfWork } = useAppContext();
+    const { unitOfWork, services, appStore } = useAppContext();
 
     const [store] = useState(() => new HealthStatisticStore({
         diaryStatisticService: new DiaryStatisticService(unitOfWork),
+        geoMagneticService: services.geoMagneticService,
     }));
 
-    useEffect(() => {
+    // Reload on every visit: notes may have been added on the diary tab
+    useFocusEffect(useCallback(() => {
         store.fetch();
-    }, [store]);
-
-    const sets = useMemo(() => [
-        {
-            data: store.data.map(i => ({ x: new Date(i.date), y: i.averageSymptomsPain })),
-            color: "#76b537ff",
-        },
-    ], [store.data]);
+    }, [store]));
 
     if (store.error) {
         return (
-            <UI.ScreenWrapper
-                Component={View}
-            >
+            <UI.ScreenWrapper Component={View}>
                 <UI.FallbackMessage
                     header={t("screens.healthStatistic.errors.header")}
                     description={t("screens.healthStatistic.errors.description")}
@@ -45,18 +43,46 @@ const HealthStatistic = (() => {
         );
     }
 
+    if (!store.hasData) {
+        return (
+            <UI.ScreenWrapper Component={View}>
+                {store.isLoading
+                    ? <UI.Loader isLoading />
+                    : (
+                        <UI.FallbackMessage
+                            icon={<ChartLine size={56} color="$color10" />}
+                            header={t("screens.healthStatistic.empty.header")}
+                            description={
+                                <UI.Typo.Text text="center" color="$color10">
+                                    {t("screens.healthStatistic.empty.description")}
+                                </UI.Typo.Text>
+                            }
+                        />
+                    )}
+            </UI.ScreenWrapper>
+        );
+    }
+
     return (
         <UI.ScreenWrapper
-            Component={View}
+            Component={ScrollView}
+            contentContainerStyle={{ gap: 12 }}
         >
-            <UI.Paper>
-                <Charts.LineChart
-                    height={500}
-                    dataSet={sets}
-                    xKind='time'
-                    enableGestures={true}
-                />
-            </UI.Paper>
+            <UI.XStack gap="$3">
+                <TrendCard title={t("screens.healthStatistic.trend.week")} trend={store.weekTrend} />
+                <TrendCard title={t("screens.healthStatistic.trend.month")} trend={store.monthTrend} />
+            </UI.XStack>
+
+            <PeriodSelector value={store.period} onChange={p => store.setPeriod(p)} />
+
+            <OverallChart store={store} allowKpOverlay={appStore.settings.showWeatherFactors} />
+
+            {store.symptoms.length > 0 && (
+                <UI.Typo.H6 mt="$2">{t("screens.healthStatistic.bySymptom")}</UI.Typo.H6>
+            )}
+            {store.symptoms.map(s => (
+                <SymptomCard key={s.id} symptom={s} xDomain={store.xDomain} />
+            ))}
         </UI.ScreenWrapper>
     );
 });

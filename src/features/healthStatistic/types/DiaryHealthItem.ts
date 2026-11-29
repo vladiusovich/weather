@@ -6,6 +6,7 @@ export interface Symptom {
     strengthOfPain: number;
 };
 
+/** A diary note as the statistic sees it. A note without symptoms means "feeling good" */
 export interface DiaryHealthItem {
     id: string;
     date: string;

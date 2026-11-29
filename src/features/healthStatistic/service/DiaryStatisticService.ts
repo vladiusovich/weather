@@ -1,39 +1,27 @@
 import { UnitOfWork } from "@db/repositories/unitOfWork";
 import { sortByDate } from "@utils/array.helper";
 import { DiaryHealthItem } from "../types/DiaryHealthItem";
-import { DiaryHealthStatisticItem } from "../types/DiaryHealthStatisticItem";
 
 class DiaryStatisticService {
     constructor(private unitOfWork: UnitOfWork) { }
 
-    public async getDiaryData(): Promise<DiaryHealthStatisticItem[]> {
+    /**
+     * All notes, oldest first. Notes without symptoms ("feeling good") are kept:
+     * the statistic counts them as pain = 0, otherwise the charts show only bad days.
+     */
+    public async getDiaryData(): Promise<DiaryHealthItem[]> {
         const result = await this.unitOfWork.diaryStatisticRepository.getAll();
-        const historyItems = result.map((record) => ({
+        const historyItems: DiaryHealthItem[] = result.map((record) => ({
             id: record.id,
             date: record.date,
             symptoms: record.diaryHistoryRecordsToSymptoms.map((rel) => ({
                 id: rel.symptom.id,
+                name: rel.symptom.name,
                 strengthOfPain: rel.strengthOfPain,
             })),
-        })) as DiaryHealthItem[];
+        }));
 
-        const sorted = sortByDate(historyItems, "date", "asc");
-
-        const m = sorted
-            .filter(r => r.symptoms.length > 0)
-            .map(r => {
-                const sum = r.symptoms.reduce((acc, i) => {
-                    return acc + i.strengthOfPain;
-                }, 0);
-
-                return {
-                    id: r.id,
-                    date: r.date,
-                    averageSymptomsPain: sum / r.symptoms.length,
-                };
-            }) as DiaryHealthStatisticItem[];
-
-        return m;
+        return sortByDate(historyItems, "date", "asc");
     }
 }
 

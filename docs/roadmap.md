@@ -22,12 +22,15 @@ Places to update: `app.json` (`name`, `slug`), `README.md`, i18n strings.
 
 Done: the diary is `app/(tabs)/index.tsx`, weather moved to `weather.tsx`; the toggle lives in `AppSettingsStore` (AsyncStorage).
 
-### 3. Statistics about dynamics, not weather
+### 3. Statistics about dynamics, not weather ✅ done
 
 - A chart per symptom, not only the average pain per note
 - Weekly and monthly trends ("getting better or worse?")
-- Count "feeling good" notes (no symptoms) as pain = 0. Today they are filtered out in `DiaryStatisticService.getDiaryData()` (`filter(r => r.symptoms.length > 0)`), so the chart shows only bad days.
+- Count "feeling good" notes (no symptoms) as pain = 0
 - Weather/Kp overlay: an optional toggle, off by default
+
+Done: values are aggregated per local day (`src/features/healthStatistic/utils/statistic.utils.ts`). The trend compares the last 7/30 days with the 7/30 days before them, and a change under 0.5 counts as "no change". The Kp overlay loads daily max Kp from the GFZ archive only after it is turned on, and the toggle is shown only while weather factors are enabled.
+Not done: a pressure overlay. It needs a location and the Open-Meteo archive API, so it fits better with the weather snapshots in section 4.
 
 ### 4. Weather as one of several "factors"
 

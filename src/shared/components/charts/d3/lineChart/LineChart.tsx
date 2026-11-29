@@ -18,12 +18,16 @@ const LineChart: React.FC<SimpleLineChartProps> = ({
     height,
     dataSet,
     xKind = "linear",
+    xDomain: fixedXDomain,
+    yDomains: fixedYDomains,
     padding,
     zoomPanConfig,
     enableGestures,
 }) => {
     // Calculate X domain
     const xDomain = useMemo(() => {
+        if (fixedXDomain) return fixedXDomain;
+
         const allPoints = dataSet.flatMap(s => s.data);
         const xValues = extractXValues(allPoints, xKind);
         const [xMin, xMax] = safeExtent1D(xValues);
@@ -31,13 +35,13 @@ const LineChart: React.FC<SimpleLineChartProps> = ({
         return xKind === "time"
             ? [new Date(xMin), new Date(xMax)] as [Date, Date]
             : [xMin, xMax] as [number, number];
-    }, [dataSet, xKind]);
+    }, [dataSet, xKind, fixedXDomain]);
 
     // Calculate Y domains
     const yDomains = useMemo(() => {
         const groups = groupYValuesByAxis(dataSet);
-        return calculateYDomains(groups);
-    }, [dataSet]);
+        return { ...calculateYDomains(groups), ...fixedYDomains };
+    }, [dataSet, fixedYDomains]);
 
     const axisIds = useMemo(() => Object.keys(yDomains), [yDomains]);
 
