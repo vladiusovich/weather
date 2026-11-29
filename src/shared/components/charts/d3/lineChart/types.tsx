@@ -115,4 +115,6 @@ export type SimpleLineChartProps = {
     padding?: Partial<Padding>;
     zoomPanConfig?: ZoomPanConfig;
     enableGestures?: boolean;
+    /** Axis/grid/label colors; defaults are tuned for a dark background */
+    theme?: Partial<ChartTheme>;
 };

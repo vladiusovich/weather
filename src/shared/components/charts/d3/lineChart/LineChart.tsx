@@ -23,6 +23,7 @@ const LineChart: React.FC<SimpleLineChartProps> = ({
     padding,
     zoomPanConfig,
     enableGestures,
+    theme,
 }) => {
     // Calculate X domain
     const xDomain = useMemo(() => {
@@ -58,6 +59,7 @@ const LineChart: React.FC<SimpleLineChartProps> = ({
             yDomains={yDomains}
             enableGestures={enableGestures}
             zoomPanConfig={zoomPanConfig}
+            theme={theme}
         >
             <Grid yTicks={CHART_CONSTANTS.DEFAULT_TICKS} yAxisId={axisIds[0]} />
             <Lines dataSet={dataSet} />

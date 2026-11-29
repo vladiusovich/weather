@@ -6,6 +6,7 @@ import Format from "src/shared/components/format";
 import { SymptomStatistic } from "../types/DiaryHealthStatisticItem";
 import TrendCard from "./TrendCard";
 import { CHART_COLORS, PAIN_DOMAIN, toPoints } from "./chartConfig";
+import useChartTheme from "./useChartTheme";
 
 type Props = {
     symptom: SymptomStatistic;
@@ -16,6 +17,7 @@ const Y_DOMAINS = { y0: PAIN_DOMAIN };
 
 const SymptomCard: React.FC<Props> = ({ symptom, xDomain }) => {
     const { t } = useTranslation();
+    const chartTheme = useChartTheme();
 
     const sets = useMemo(() => [{
         id: symptom.id,
@@ -45,6 +47,7 @@ const SymptomCard: React.FC<Props> = ({ symptom, xDomain }) => {
                         xKind="time"
                         xDomain={xDomain}
                         yDomains={Y_DOMAINS}
+                        theme={chartTheme}
                     />
                 )}
         </UI.Paper>

@@ -54,7 +54,7 @@ export const AppTabs: React.FC<BottomTabBarProps> = ({
             <XStack
                 width={"100%"}
                 rounded={999}
-                style={{ boxShadow: "0 8px 24px rgba(0,0,0,0.25)" }}
+                style={{ boxShadow: isDark ? "0 8px 24px rgba(0,0,0,0.25)" : "0 6px 20px rgba(16,24,40,0.12)" }}
             >
                 <XStack
                     flex={1}

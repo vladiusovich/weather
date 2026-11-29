@@ -44,10 +44,19 @@ const Switch: React.FC<SwitchProps> = ({
             // same accent as the selected tab in the tab bar, faded in/out
             animation="quick"
             animateOnly={["backgroundColor"]}
-            {...(isOn ? { bg: "$accent7" } : {})}
+            bg={isOn ? "$accent7" : "$color7"}
             {...props}
         >
-            <TamaguiSwitch.Thumb animation="quick" />
+            {/* white thumb reads on any track color in both themes, like native iOS/Android switches */}
+            <TamaguiSwitch.Thumb
+                animation="quick"
+                bg="white"
+                shadowColor="black"
+                shadowOpacity={0.2}
+                shadowRadius={2}
+                shadowOffset={{ width: 0, height: 1 }}
+                elevation={2}
+            />
         </TamaguiSwitch>
     );
 

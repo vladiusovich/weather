@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { LayoutChangeEvent, View } from "react-native";
 import Svg, { Circle, ClipPath, Defs, G, Line, Path, Rect } from "react-native-svg";
-import { useTheme } from "tamagui";
+import { useTheme, useThemeName } from "tamagui";
 import { Dayjs } from "dayjs";
 import { dayFraction } from "../solar.helpers";
 
@@ -33,7 +33,18 @@ const SunArc: React.FC<Props> = ({ sunrise, sunset, now, height = 160 }) => {
 
     const onLayout = (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width);
 
+    const isDark = useThemeName().startsWith("dark");
     const color = theme.color?.val ?? "#888";
+
+    // dark: light-on-dark silhouette; light: warm daylight area over a pale gray night
+    const palette = isDark
+        ? { night: "#000", nightOpacity: 0.3, day: color, dayOpacity: 0.75, dim: color, dimOpacity: 0.35, horizon: color, horizonOpacity: 0.35 }
+        : {
+            night: theme.color5?.val ?? "#ddd", nightOpacity: 0.6,
+            day: SUN_COLOR, dayOpacity: 0.35,
+            dim: theme.color8?.val ?? "#999", dimOpacity: 0.3,
+            horizon: theme.color8?.val ?? "#999", horizonOpacity: 0.5,
+        };
 
     const riseH = dayFraction(sunrise) * 24;
     const setH = dayFraction(sunset) * 24;
@@ -76,14 +87,14 @@ const SunArc: React.FC<Props> = ({ sunrise, sunset, now, height = 160 }) => {
                     </Defs>
 
                     {/* night band under the horizon */}
-                    <Rect x={0} y={horizonY} width={width} height={height - horizonY} fill="#000" opacity={0.3} />
+                    <Rect x={0} y={horizonY} width={width} height={height - horizonY} fill={palette.night} opacity={palette.nightOpacity} />
 
                     {/* area under the curve: bright above the horizon, dim below */}
                     <G clipPath="url(#aboveHorizon)">
-                        <Path d={area} fill={color} opacity={0.75} />
+                        <Path d={area} fill={palette.day} opacity={palette.dayOpacity} />
                     </G>
                     <G clipPath="url(#belowHorizon)">
-                        <Path d={area} fill={color} opacity={0.35} />
+                        <Path d={area} fill={palette.dim} opacity={palette.dimOpacity} />
                     </G>
 
                     <Line
@@ -91,9 +102,9 @@ const SunArc: React.FC<Props> = ({ sunrise, sunset, now, height = 160 }) => {
                         x2={width}
                         y1={horizonY}
                         y2={horizonY}
-                        stroke={color}
-                        strokeOpacity={0.35}
-                        strokeWidth={4}
+                        stroke={palette.horizon}
+                        strokeOpacity={palette.horizonOpacity}
+                        strokeWidth={isDark ? 4 : 2}
                     />
 
                     {/* current sun position */}
@@ -103,7 +114,7 @@ const SunArc: React.FC<Props> = ({ sunrise, sunset, now, height = 160 }) => {
                             <Circle cx={sun.x} cy={sun.y} r={8} fill={SUN_COLOR} />
                         </>
                     ) : (
-                        <Circle cx={sun.x} cy={sun.y} r={6} fill={color} opacity={0.6} />
+                        <Circle cx={sun.x} cy={sun.y} r={6} fill={isDark ? color : palette.horizon} opacity={0.6} />
                     )}
                 </Svg>
             )}

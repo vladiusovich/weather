@@ -7,6 +7,7 @@ import { DataSet } from "src/shared/components/charts/d3/lineChart/types";
 import HealthStatisticStore from "../store/HealthStatisticStore";
 import { CHART_COLORS, KP_DOMAIN, PAIN_DOMAIN, toPoints } from "./chartConfig";
 import Legend from "./Legend";
+import useChartTheme from "./useChartTheme";
 
 type Props = {
     store: HealthStatisticStore;
@@ -16,6 +17,7 @@ type Props = {
 
 const OverallChart: React.FC<Props> = ({ store, allowKpOverlay }) => {
     const { t } = useTranslation();
+    const chartTheme = useChartTheme();
     const showKp = allowKpOverlay && store.showKpOverlay;
 
     const painSeries = store.visibleOverallSeries;
@@ -72,6 +74,7 @@ const OverallChart: React.FC<Props> = ({ store, allowKpOverlay }) => {
                         xKind="time"
                         xDomain={store.xDomain}
                         yDomains={yDomains}
+                        theme={chartTheme}
                     />
                 )}
 

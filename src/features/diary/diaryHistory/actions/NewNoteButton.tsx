@@ -30,7 +30,7 @@ const NewNoteButton: React.FC = () => {
             accessibilityRole="button"
             onPress={() => router.push("/diary/newDiary")}
         >
-            <Plus size={26} />
+            <Plus size={26} color="$accent12" />
         </UI.Button>
     );
 };
