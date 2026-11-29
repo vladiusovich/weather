@@ -12,7 +12,7 @@ The app started as "weather + geomagnetic activity + symptom diary" to look for 
 
 Candidates: "Samochuvstvie" (Well-being), "Pulse", "How I Feel", "Recovery Log".
 
-Places to update: `app.json` (`name`, `slug`), `README.md`, i18n strings.
+Places to update: `app.json` (`name`, `slug`), `README.md`, i18n strings. Keep the database file name `weatherSense.db` and the migrations folder as they are, or existing data is lost.
 
 ### 2. Reorder tabs ✅ done
 
@@ -72,27 +72,30 @@ In `src/features/weather/hooks/useWeatherData.ts`:
 ### Database schema
 
 `src/infrastructure/db/schema.ts`:
-- Typo in the column name: `strengtOfPain` should be `strengthOfPain`. Fix it now, while there is only one migration.
-- Foreign keys have no `onDelete: "cascade"`
+- Typo in the column name: the TS field is already `strengthOfPain`, but the SQL column is still `"strengtOfPain"`. Renaming it now needs a migration (there are two already: `0000`, `0001`).
+- Foreign keys have no `onDelete: "cascade"`; `diaryHistoryRepository` deletes the links by hand
 - No index on `diaryHistoryRecords.date`
 
 ### Cleanup
 
-- `src/features/uikit/typography copy/` looks like an accidental duplicate
-- Check for dependencies that look unused: `dom-to-image`, `react-native-redash`, `react-native-localize` (`expo-localization` is already there), and `mobx-react` alongside `mobx-react-lite`
-- `d3` is imported as a whole; `d3-scale` and `d3-shape` are probably enough
+- ~~`src/features/uikit/typography copy/` looks like an accidental duplicate~~ ✅ removed
+- `src/utils/fileSystemHelper.ts` is imported nowhere; it is the only user of `dom-to-image` (plus `declare module` in `src/types/types.d.ts`)
+- Dependencies that are not imported anywhere in `src`/`app`: `dom-to-image` (see above), `react-native-redash`, `react-native-localize` (`expo-localization` is already there), and `mobx-react` alongside `mobx-react-lite`
+- `d3` is imported as a whole (`import * as d3` in `src/shared/components/charts/d3/lineChart/`); `d3-scale` and `d3-shape` are probably enough
 - The `android` script in `package.json` hardcodes the `Pixel_6_API_30` device
 
 ### Tests
 
-There are only 4 test files. The easiest wins are almost pure logic:
+There are 12 test files now (stores, statistic utils, export, form, helpers). Still not covered:
 - `DiaryStatisticService`
 - `WeatherDataStore` computed fields (`daily`, `hourly`)
 
 ## Suggested order
 
-1. Rename the app and make the diary the default tab (small change, big shift in meaning)
-2. Rework statistics around symptom dynamics, including the "feeling good" fix
-3. Weather visibility toggle plus background weather snapshots
-4. Recovery features: reminders, export, custom symptoms, event markers
+1. ~~Make the diary the default tab~~ ✅; rename the app — still open
+2. ~~Rework statistics around symptom dynamics, including the "feeling good" fix~~ ✅
+3. ~~Weather visibility toggle~~ ✅; background weather snapshots — still open
+4. Recovery features: ~~export~~ ✅, ~~custom symptoms~~ ✅; reminders and event markers — still open
 5. Technical cleanup and tests along the way (schema typo first)
+
+Also done outside the plan: a theme setting (system / light / dark).
