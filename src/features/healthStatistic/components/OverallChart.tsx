@@ -20,6 +20,8 @@ const OverallChart: React.FC<Props> = ({ store, allowKpOverlay }) => {
 
     const painSeries = store.visibleOverallSeries;
     const kpSeries = store.visibleKp;
+    // Kp is drawn only when the overlay is on and its data has actually loaded
+    const hasKpData = showKp && !store.isKpLoading && kpSeries.length > 0;
 
     const sets = useMemo(() => {
         const result: DataSet[] = [{
@@ -30,7 +32,7 @@ const OverallChart: React.FC<Props> = ({ store, allowKpOverlay }) => {
             showPoints: true,
         }];
 
-        if (showKp && kpSeries.length > 0) {
+        if (hasKpData) {
             result.push({
                 id: "kp",
                 data: toPoints(kpSeries),
@@ -40,13 +42,13 @@ const OverallChart: React.FC<Props> = ({ store, allowKpOverlay }) => {
         }
 
         return result;
-    }, [painSeries, kpSeries, showKp]);
+    }, [painSeries, kpSeries, hasKpData]);
 
     // Fixed scales: pain 0–10 and Kp 0–9, so charts of different periods are comparable
-    const yDomains = useMemo((): Record<string, [number, number]> => (showKp && kpSeries.length > 0
+    const yDomains = useMemo((): Record<string, [number, number]> => (hasKpData
         ? { y0: PAIN_DOMAIN, kp: KP_DOMAIN }
         : { y0: PAIN_DOMAIN }
-    ), [showKp, kpSeries.length]);
+    ), [hasKpData]);
 
     return (
         <UI.Paper gap="$3">
@@ -73,27 +75,31 @@ const OverallChart: React.FC<Props> = ({ store, allowKpOverlay }) => {
                     />
                 )}
 
-            {showKp && (
-                <Legend
-                    items={[
-                        { label: t("screens.healthStatistic.legend.pain"), color: CHART_COLORS.pain },
-                        { label: t("screens.healthStatistic.legend.kp"), color: CHART_COLORS.kp },
-                    ]}
-                />
-            )}
+            <Legend
+                items={[
+                    { label: t("screens.healthStatistic.legend.pain"), color: CHART_COLORS.pain },
+                    ...(hasKpData ? [{ label: t("screens.healthStatistic.legend.kp"), color: CHART_COLORS.kp }] : []),
+                ]}
+            />
 
             {allowKpOverlay && (
                 <UI.YStack gap="$1">
                     <UI.XStack justify="space-between" items="center">
                         <UI.Typo.Text>{t("screens.healthStatistic.kpOverlay")}</UI.Typo.Text>
-                        <UI.XStack gap="$2" items="center">
-                            {store.isKpLoading && <UI.Loader isLoading size="small" />}
-                            <UI.Switch
-                                checked={store.showKpOverlay}
-                                onCheckedChange={v => store.setShowKpOverlay(v)}
-                                size="$2"
-                            />
-                        </UI.XStack>
+                        {store.isKpLoading
+                            ? (
+                                // Fixed box: Loader's own wrapper is flex={1} and would stretch across the row
+                                <UI.YStack width={20} height={20} items="center" justify="center">
+                                    <UI.Loader isLoading size="small" />
+                                </UI.YStack>
+                            )
+                            : (
+                                <UI.Switch
+                                    checked={store.showKpOverlay}
+                                    onCheckedChange={v => store.setShowKpOverlay(v)}
+                                    size="$2"
+                                />
+                            )}
                     </UI.XStack>
                     {showKp && !!store.kpError && (
                         <UI.Typo.Text fontSize="$2" color="$red10">
