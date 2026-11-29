@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 import { useRouter } from "expo-router";
-import { ChevronRight, CloudSun, Languages, ListChecks, SunMoon } from "@tamagui/lucide-icons";
+import { ChevronRight, CloudSun, FileDown, Languages, ListChecks, SunMoon } from "@tamagui/lucide-icons";
 import UI from "src/shared/components/ui";
 import { ScrollView, Switch } from "tamagui";
 import { useTranslation } from "react-i18next";
@@ -21,6 +21,12 @@ const Settings = () => {
                         title: t("screens.symptoms.title"),
                         iconAfter: ChevronRight,
                         onPress: () => router.push("/settings/symptoms"),
+                    },
+                    {
+                        icon: FileDown,
+                        title: t("screens.export.title"),
+                        iconAfter: ChevronRight,
+                        onPress: () => router.push("/export"),
                     },
                     {
                         icon: Languages,

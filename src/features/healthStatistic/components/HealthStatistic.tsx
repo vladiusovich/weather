@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { useFocusEffect } from "expo-router";
-import { ChartLine } from "@tamagui/lucide-icons";
+import { router, useFocusEffect } from "expo-router";
+import { ChartLine, FileDown } from "@tamagui/lucide-icons";
 import { ScrollView, View } from "react-native";
 import UI from "src/shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
@@ -83,6 +83,10 @@ const HealthStatistic = (() => {
             {store.symptoms.map(s => (
                 <SymptomCard key={s.id} symptom={s} xDomain={store.xDomain} />
             ))}
+
+            <UI.Button mt="$2" size="$5" icon={FileDown} onPress={() => router.push("/export")}>
+                {t("screens.healthStatistic.export")}
+            </UI.Button>
         </UI.ScreenWrapper>
     );
 });

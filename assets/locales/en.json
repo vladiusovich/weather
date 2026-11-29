@@ -202,7 +202,8 @@
             "empty": {
                 "header": "No statistic yet",
                 "description": "Add a few diary notes, including the days you feel good, to see how your well-being changes."
-            }
+            },
+            "export": "Export"
         },
         "notFound": {
             "header": "Oops! Can't find the path",
@@ -254,6 +255,69 @@
             "errors": {
                 "required": "Enter a name",
                 "duplicate": "A symptom with this name already exists"
+            }
+        },
+        "export": {
+            "title": "Export",
+            "notice": "You can save reports to your device and share them with your doctor.",
+            "period": "Period",
+            "periods": {
+                "month": "30 days",
+                "quarter": "3 months",
+                "halfYear": "6 months",
+                "all": "All time"
+            },
+            "format": "Format",
+            "formats": {
+                "pdf": {
+                    "title": "PDF report",
+                    "description": "Summary, pain chart, symptom table and every note"
+                },
+                "csv": {
+                    "title": "CSV table",
+                    "description": "Raw notes for Excel or Google Sheets"
+                }
+            },
+            "summary_one": "{{count}} note over {{days}} days",
+            "summary_other": "{{count}} notes over {{days}} days",
+            "empty": "No notes in this period",
+            "share": "Share",
+            "save": "Save",
+            "shareTitle": "Diary export",
+            "saved": "Saved: {{name}}",
+            "error": "Couldn't create the file. Please try again.",
+            "csv": {
+                "date": "Date",
+                "time": "Time",
+                "symptom": "Symptom",
+                "pain": "Pain (0–10)",
+                "comment": "Comment"
+            },
+            "report": {
+                "title": "Well-being diary",
+                "period": "Period: {{from}} — {{to}}",
+                "generated": "Generated {{date}}",
+                "scale": "Pain is rated from 1 (mild) to 10 (severe)",
+                "notes": "Notes",
+                "daysWithNotes": "Days with notes",
+                "goodDays": "Days without symptoms",
+                "averagePain": "Average daily pain",
+                "maxPain": "Strongest pain",
+                "chartTitle": "Pain by day",
+                "chartHint": "Average pain of the day's notes; a note without symptoms counts as 0.",
+                "symptomsTitle": "Symptoms",
+                "symptom": "Symptom",
+                "days": "Days",
+                "share": "Share of days",
+                "average": "Avg. pain",
+                "max": "Max",
+                "last": "Last noted",
+                "notesTitle": "All notes",
+                "date": "Date",
+                "symptoms": "Symptoms and pain",
+                "comment": "Comment",
+                "feelingGood": "Feeling good",
+                "empty": "No notes in this period."
             }
         }
     },

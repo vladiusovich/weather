@@ -42,9 +42,12 @@ Not done: a pressure overlay. It needs a location and the Open-Meteo archive API
 ### 5. Recovery-oriented features
 
 - Reminder to fill in the diary (`expo-notifications`)
-- Export to PDF / CSV to show a doctor
-- Custom user-defined symptoms
+- Export to PDF / CSV to show a doctor ✅ done
+- Custom user-defined symptoms ✅ done
 - Event markers ("started physical therapy", "changed medication") shown on charts, to see what followed them
+
+Export: Settings → "Export" (also a button under the statistic). A PDF report (summary, daily pain chart, per-symptom table, every note) is built from HTML with `expo-print`; CSV has one row per symptom of a note, with a BOM and `;` as the delimiter in Russian so Excel opens it. The file can be saved to a folder the user picks (`Directory.pickDirectoryAsync` from `expo-file-system`) or sent through the share sheet (`expo-sharing`). The builders are pure functions in `src/features/export/utils/`.
+Custom symptoms: Settings → "My symptoms" to add, rename, hide and delete. A symptom used in notes can only be hidden (`symptoms.isHidden`, migration `0001`), so the history never changes. Typing the name of a hidden symptom in the note form brings it back instead of creating a duplicate.
 
 ### 6. Optional: weather alerts
 
