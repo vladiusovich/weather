@@ -36,7 +36,7 @@ const Settings = () => {
                     },
                     {
                         icon: SunMoon,
-                        title: "Theme",
+                        title: t("screens.theme.title"),
                         iconAfter: ChevronRight,
                         onPress: () => router.push("/settings/theme"),
                     },

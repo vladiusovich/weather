@@ -111,7 +111,12 @@
             "showWeatherFactors": "Show weather factors"
         },
         "theme": {
-            "title": "Theme"
+            "title": "Theme",
+            "modes": {
+                "system": "System",
+                "light": "Light",
+                "dark": "Dark"
+            }
         },
         "languages": {
             "title": "Language"

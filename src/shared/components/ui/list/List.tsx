@@ -8,7 +8,7 @@ export interface ListProps {
 };
 
 const defaultProps = {
-    size: "$6",
+    size: "$5",
     bg: "$background04",
     // hoverTheme: true,
     // pressTheme: true,

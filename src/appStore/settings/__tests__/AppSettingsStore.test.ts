@@ -59,3 +59,50 @@ describe("AppSettingsStore", () => {
         expect(restarted.showWeatherFactors).toBe(false);
     });
 });
+
+describe("AppSettingsStore theme mode", () => {
+    const THEME_KEY = "settings.themeMode";
+
+    beforeEach(async () => {
+        await AsyncStorage.clear();
+    });
+
+    it("follows the system theme by default", async () => {
+        const store = new AppSettingsStore();
+
+        await store.load();
+
+        expect(store.themeMode).toBe("system");
+    });
+
+    it("loads a saved theme mode", async () => {
+        await AsyncStorage.setItem(THEME_KEY, "light");
+        const store = new AppSettingsStore();
+
+        await store.load();
+
+        expect(store.themeMode).toBe("light");
+    });
+
+    it("ignores an unknown saved value", async () => {
+        await AsyncStorage.setItem(THEME_KEY, "purple");
+        const store = new AppSettingsStore();
+
+        await store.load();
+
+        expect(store.themeMode).toBe("system");
+    });
+
+    it("updates the mode immediately and keeps it across restarts", async () => {
+        const store = new AppSettingsStore();
+
+        const pending = store.setThemeMode("dark");
+        expect(store.themeMode).toBe("dark");
+        await pending;
+
+        const restarted = new AppSettingsStore();
+        await restarted.load();
+
+        expect(restarted.themeMode).toBe("dark");
+    });
+});
