@@ -8,6 +8,13 @@
       "when": 1748035346050,
       "tag": "0000_absent_goblin_queen",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795976690222,
+      "tag": "0001_symptom_is_hidden",
+      "breakpoints": true
     }
   ]
 }

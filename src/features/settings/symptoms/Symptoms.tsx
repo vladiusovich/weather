@@ -1,0 +1,156 @@
+import React, { useEffect, useState } from "react";
+import { observer } from "mobx-react-lite";
+import { useTranslation } from "react-i18next";
+import { ScrollView } from "react-native";
+import { ChevronRight, EyeOff, Plus } from "@tamagui/lucide-icons";
+import UI, { ListItemProps } from "src/shared/components/ui";
+import useAppContext from "@hooks/useAppContext";
+import useSymptomTranslation from "src/shared/components/format/symptom/useSymptomTranslation";
+import { SymptomEntity } from "@db/schema";
+import SymptomActionsSheet from "./SymptomActionsSheet";
+import { SymptomNameError, sortSymptomsForManagement, validateSymptomName } from "@utils/symptoms.helper";
+
+/** Settings screen to add, rename, hide and delete symptoms */
+const Symptoms = () => {
+    const { t } = useTranslation();
+    const { appStore } = useAppContext();
+    const store = appStore.diary.symptoms;
+    const { getTranslate } = useSymptomTranslation();
+
+    const [newName, setNewName] = useState("");
+    const [addError, setAddError] = useState<SymptomNameError>();
+    const [adding, setAdding] = useState(false);
+    const [selected, setSelected] = useState<SymptomEntity | null>(null);
+
+    useEffect(() => {
+        store.fetch();
+    }, [store]);
+
+    const getLabel = (s: SymptomEntity) => getTranslate({ name: s.name });
+    const usageOf = (s: SymptomEntity) => store.usage[s.id] ?? 0;
+
+    // names shown in the diary come from the history store: reload it after a rename
+    const refreshHistory = () => {
+        appStore.diary.history.fetch();
+    };
+
+    const add = async () => {
+        const error = validateSymptomName(newName, store.all, getLabel);
+        if (error) {
+            setAddError(error);
+            return;
+        }
+
+        setAdding(true);
+        try {
+            await store.add({ name: newName.trim() });
+            setNewName("");
+        } catch (e) {
+            console.warn("Symptoms: failed to add a symptom", e);
+        } finally {
+            setAdding(false);
+        }
+    };
+
+    const rename = async (symptom: SymptomEntity, name: string) => {
+        // unchanged name: nothing to save
+        if (name.trim() === getLabel(symptom)) return undefined;
+
+        const error = validateSymptomName(name, store.all, getLabel, symptom.id);
+        if (error) return error;
+
+        await store.rename(symptom.id, name);
+        refreshHistory();
+        return undefined;
+    };
+
+    const toggleHidden = (symptom: SymptomEntity) => {
+        store.setHidden(symptom.id, !symptom.isHidden).catch((e) => {
+            console.warn("Symptoms: failed to change visibility", e);
+        });
+    };
+
+    const remove = (symptom: SymptomEntity) => {
+        store.delete(symptom.id).catch((e) => {
+            console.warn("Symptoms: failed to delete a symptom", e);
+        });
+    };
+
+    const items: ListItemProps[] = sortSymptomsForManagement(store.all, getLabel).map((s) => {
+        const usage = usageOf(s);
+
+        return {
+            id: s.id,
+            title: getLabel(s),
+            subTitle: usage > 0
+                ? t("screens.symptoms.usage", { count: usage })
+                : t("screens.symptoms.unused"),
+            icon: s.isHidden ? EyeOff : undefined,
+            opacity: s.isHidden ? 0.6 : 1,
+            iconAfter: ChevronRight,
+            onPress: () => setSelected(s),
+        };
+    });
+
+    const canAdd = newName.trim().length > 0 && !adding;
+
+    return (
+        <>
+            <UI.ScreenWrapper
+                Component={ScrollView}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={{ gap: 16 }}
+            >
+                <UI.YStack gap="$2">
+                    <UI.XStack gap="$2" items="center">
+                        <UI.YStack flex={1}>
+                            <UI.Input
+                                value={newName}
+                                placeholder={t("screens.symptoms.newPlaceholder")}
+                                onValueChange={(v) => {
+                                    setNewName(v);
+                                    setAddError(undefined);
+                                }}
+                                error={!!addError}
+                                onSubmitEditing={add}
+                                returnKeyType="done"
+                            />
+                        </UI.YStack>
+                        <UI.Button
+                            size="$4"
+                            icon={Plus}
+                            loading={adding}
+                            disabled={!canAdd}
+                            opacity={canAdd ? 1 : 0.5}
+                            onPress={add}
+                        >
+                            {t("screens.symptoms.add")}
+                        </UI.Button>
+                    </UI.XStack>
+                    {addError && (
+                        <UI.Typo.Text color="$red10" fontSize="$2">
+                            {t(`screens.symptoms.errors.${addError}`)}
+                        </UI.Typo.Text>
+                    )}
+                    <UI.Typo.Text color="$color10" fontSize="$2">
+                        {t("screens.symptoms.hint")}
+                    </UI.Typo.Text>
+                </UI.YStack>
+
+                <UI.List items={items} />
+            </UI.ScreenWrapper>
+
+            <SymptomActionsSheet
+                symptom={selected}
+                label={selected ? getLabel(selected) : ""}
+                usage={selected ? usageOf(selected) : 0}
+                onClose={() => setSelected(null)}
+                onRename={rename}
+                onToggleHidden={toggleHidden}
+                onDelete={remove}
+            />
+        </>
+    );
+};
+
+export default observer(Symptoms);

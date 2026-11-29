@@ -1,0 +1,1 @@
+ALTER TABLE `symptoms` ADD `isHidden` integer DEFAULT false NOT NULL;

@@ -72,6 +72,7 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
         return Object.keys(this.touched).length > 0;
     }
 
+    /** Every symptom, hidden ones included */
     public get allSymptoms() {
         return this.store.diary.symptoms.all;
     }
@@ -155,6 +156,14 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
         const created = await this.store.diary.symptoms.add({ name: trimmed });
         if (created) {
             this.addOrDeleteSymptom(created.id);
+        }
+    }
+
+    /** Brings a hidden symptom back to the list and selects it */
+    public async restoreSymptom(id: string) {
+        await this.store.diary.symptoms.setHidden(id, false);
+        if (!this.isSymptomAdded(id)) {
+            this.addOrDeleteSymptom(id);
         }
     }
 

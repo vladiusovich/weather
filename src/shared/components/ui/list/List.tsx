@@ -17,9 +17,9 @@ const defaultProps = {
 const List: React.FC<ListProps> = ({ items = [] }) => {
     return (
         <YGroup rounded={"$7"} gap={"$1"}>
-            {items.map((i) => {
+            {items.map((i, index) => {
                 return (
-                    <YGroup.Item>
+                    <YGroup.Item key={(i.id as string | undefined) ?? index}>
                         <ListItem {...defaultProps} {...i} />
                     </YGroup.Item>
                 );

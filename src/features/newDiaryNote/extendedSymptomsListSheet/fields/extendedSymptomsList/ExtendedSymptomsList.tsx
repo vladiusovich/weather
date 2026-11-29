@@ -7,13 +7,12 @@ import NewNoteFormStore from "../../../store/NewNoteFormStore";
 import Format from "src/shared/components/format";
 import useSymptomTranslation from "src/shared/components/format/symptom/useSymptomTranslation";
 import { useFormContext } from "@shared/form/formStore/FormContext";
+import { searchSymptoms } from "@utils/symptoms.helper";
 
 interface Props {
     searchingValue?: string;
     onSymptomAdded?: () => void;
 }
-
-const normalize = (s: string) => s.trim().toLocaleLowerCase();
 
 const ExtendedSymptomsList: React.FC<Props> = ({ searchingValue = "", onSymptomAdded }) => {
     const { t } = useTranslation();
@@ -21,28 +20,23 @@ const ExtendedSymptomsList: React.FC<Props> = ({ searchingValue = "", onSymptomA
     const { getTranslate } = useSymptomTranslation();
     const [adding, setAdding] = useState(false);
 
-    const query = normalize(searchingValue);
-    const symptoms = form.allSymptoms ?? [];
+    const query = searchingValue.trim();
     const selectedSymptoms = form.selectedSymptoms;
-
-    // match against what the user sees (translated) and the raw stored name
-    const withLabels = symptoms.map((s) => ({
-        s,
-        label: normalize(getTranslate({ name: s.name, code: (s as { code?: string }).code })),
-        raw: normalize(s.name),
-    }));
-
-    const filtered = query
-        ? withLabels.filter(({ label, raw }) => label.includes(query) || raw.includes(query))
-        : withLabels;
-
-    const exactMatch = withLabels.some(({ label, raw }) => label === query || raw === query);
-    const canAdd = query.length > 0 && !exactMatch;
+    const { filtered, hiddenMatch, canAdd } = searchSymptoms(
+        form.allSymptoms ?? [],
+        searchingValue,
+        (s) => getTranslate({ name: s.name, code: (s as { code?: string }).code }),
+        selectedSymptoms.map((s) => s.id),
+    );
 
     const onAdd = async () => {
         setAdding(true);
         try {
-            await form.addCustomSymptom(searchingValue);
+            if (hiddenMatch) {
+                await form.restoreSymptom(hiddenMatch.id);
+            } else {
+                await form.addCustomSymptom(searchingValue);
+            }
             onSymptomAdded?.();
         } finally {
             setAdding(false);
@@ -74,7 +68,7 @@ const ExtendedSymptomsList: React.FC<Props> = ({ searchingValue = "", onSymptomA
                 gap='$2'
                 flexWrap='wrap'
             >
-                {filtered.map(({ s }) => (
+                {filtered.map((s) => (
                     <UI.Chip
                         key={s.id}
                         id={s.id}

@@ -1,6 +1,6 @@
 import { diaryHistoryRecordsToSymptoms, symptoms } from "../schema";
 import { DbClient } from "./types/dbClient";
-import { count, desc } from "drizzle-orm";
+import { count, desc, eq } from "drizzle-orm";
 import { SQLiteInsertValue } from "drizzle-orm/sqlite-core";
 
 export class SymptomRepository {
@@ -39,6 +39,18 @@ export class SymptomRepository {
             .values(data)
             .returning();
         return item;
+    }
+
+    async update(id: string, data: Partial<Pick<typeof symptoms.$inferInsert, "name" | "isHidden">>) {
+        await this.db
+            .update(symptoms)
+            .set(data)
+            .where(eq(symptoms.id, id));
+    }
+
+    /** Callers must make sure no note links to it: links have no cascade */
+    async delete(id: string) {
+        await this.db.delete(symptoms).where(eq(symptoms.id, id));
     }
 
     async createRange(data: SQLiteInsertValue<typeof symptoms>[]) {

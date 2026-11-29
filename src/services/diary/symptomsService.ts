@@ -22,7 +22,23 @@ class SymptomsService {
         return Object.fromEntries(rows.map((r) => [r.symptomId, r.count]));
     }
 
-    // TODO: delete, update
+    public async rename(id: string, name: string) {
+        await this.unitOfWork.symptomRepository.update(id, { name: name.trim() });
+    }
+
+    public async setHidden(id: string, isHidden: boolean) {
+        await this.unitOfWork.symptomRepository.update(id, { isHidden });
+    }
+
+    /** Only a symptom no note mentions can be deleted, otherwise the history would lose it */
+    public async delete(id: string) {
+        const usage = await this.getUsage();
+        if ((usage[id] ?? 0) > 0) {
+            throw new Error("Symptom is used in diary notes and can't be deleted");
+        }
+
+        await this.unitOfWork.symptomRepository.delete(id);
+    }
 
     public async add(symptom: { name: string }) {
         return this.unitOfWork.symptomRepository.create({

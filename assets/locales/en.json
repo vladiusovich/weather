@@ -234,6 +234,27 @@
                 "updated": "Changes saved",
                 "deleted": "Note deleted"
             }
+        },
+        "symptoms": {
+            "title": "My symptoms",
+            "newPlaceholder": "New symptom",
+            "add": "Add",
+            "hint": "Hidden symptoms are not offered in new notes, but stay in the history and statistics.",
+            "usage_one": "{{count}} note",
+            "usage_other": "{{count}} notes",
+            "unused": "Not used yet",
+            "rename": "Rename",
+            "hide": "Hide from the list",
+            "show": "Show in the list",
+            "cantDelete": "Used in notes, so it can only be hidden: deleting would change your history.",
+            "delete": {
+                "title": "Delete «{{name}}»?",
+                "description": "This action can't be undone"
+            },
+            "errors": {
+                "required": "Enter a name",
+                "duplicate": "A symptom with this name already exists"
+            }
         }
     },
     "common": {
@@ -267,7 +288,8 @@
             "delete": "Delete",
             "edit": "Edit",
             "apply": "Apply",
-            "ok": "OK"
+            "ok": "OK",
+            "save": "Save"
         },
         "painLevel": {
             "none": "None",

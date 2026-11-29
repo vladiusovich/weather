@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 import { useRouter } from "expo-router";
-import { ChevronRight, CloudSun, Languages, SunMoon } from "@tamagui/lucide-icons";
+import { ChevronRight, CloudSun, Languages, ListChecks, SunMoon } from "@tamagui/lucide-icons";
 import UI from "src/shared/components/ui";
 import { ScrollView, Switch } from "tamagui";
 import { useTranslation } from "react-i18next";
@@ -16,6 +16,12 @@ const Settings = () => {
         <UI.ScreenWrapper Component={ScrollView}>
             <UI.List
                 items={[
+                    {
+                        icon: ListChecks,
+                        title: t("screens.symptoms.title"),
+                        iconAfter: ChevronRight,
+                        onPress: () => router.push("/settings/symptoms"),
+                    },
                     {
                         icon: Languages,
                         title: t("screens.languages.title"),

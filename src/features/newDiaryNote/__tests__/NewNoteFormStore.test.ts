@@ -3,6 +3,7 @@ import NewNoteFormStore from "../store/NewNoteFormStore";
 const symptoms = [
     { id: "s1", name: "Headache" },
     { id: "s2", name: "Joint pain" },
+    { id: "s3", name: "Knee", isHidden: true },
 ];
 
 const makeStore = (history: any[] = []) => {
@@ -16,6 +17,9 @@ const makeStore = (history: any[] = []) => {
                     const created = { id: "new", name };
                     store.diary.symptoms.all = [...store.diary.symptoms.all, created];
                     return created;
+                }),
+                setHidden: jest.fn(async (id: string, isHidden: boolean) => {
+                    store.diary.symptoms.all = store.diary.symptoms.all.map((s) => (s.id === id ? { ...s, isHidden } : s));
                 }),
             },
             history: {
@@ -85,5 +89,24 @@ describe("NewNoteFormStore", () => {
 
         await form.addCustomSymptom("  Migraine ");
         expect(form.selectedSymptoms.map((s) => s.name)).toEqual(["Migraine"]);
+    });
+
+    it("restores a hidden symptom and selects it", async () => {
+        const store = makeStore();
+        const form = new NewNoteFormStore(store as any, t);
+
+        await form.restoreSymptom("s3");
+
+        expect(store.diary.symptoms.setHidden).toHaveBeenCalledWith("s3", false);
+        expect(form.selectedSymptoms.map((s) => s.id)).toEqual(["s3"]);
+    });
+
+    it("restoring an already selected symptom doesn't unselect it", async () => {
+        const form = new NewNoteFormStore(makeStore() as any, t);
+        form.addOrDeleteSymptom("s3");
+
+        await form.restoreSymptom("s3");
+
+        expect(form.selectedSymptoms.map((s) => s.id)).toEqual(["s3"]);
     });
 });

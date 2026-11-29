@@ -4,6 +4,8 @@ import { int, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 export const symptoms = sqliteTable("symptoms", {
     id: text("id").primaryKey().notNull(),
     name: text().notNull(),
+    /** Hidden symptoms are not offered in the note form; notes that mention them keep them */
+    isHidden: int({ mode: "boolean" }).notNull().default(false),
 });
 
 export type SymptomEntity = typeof symptoms.$inferSelect;

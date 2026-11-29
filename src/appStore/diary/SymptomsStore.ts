@@ -13,13 +13,19 @@ class SymptomsStore {
         makeObservable(this, {
             all: observable,
             usage: observable,
+            visible: computed,
             popular: computed,
         });
     }
 
+    /** Symptoms offered in the note form: the hidden ones are left out */
+    public get visible() {
+        return this.all.filter((s) => !s.isHidden);
+    }
+
     /** Most used in the diary first; unused ones keep the list order and fill the rest */
     public get popular() {
-        return this.all
+        return this.visible
             .map((s, index) => ({ s, index, uses: this.usage[s.id] ?? 0 }))
             .sort((a, b) => b.uses - a.uses || a.index - b.index)
             .slice(0, POPULAR_COUNT)
@@ -43,6 +49,29 @@ class SymptomsStore {
         const created = await this.sympomsService.add(symptom);
         await this.fetch();
         return created;
+    }
+
+    public async rename(id: string, name: string) {
+        await this.sympomsService.rename(id, name);
+        await this.fetch();
+    }
+
+    public async setHidden(id: string, isHidden: boolean) {
+        // flip right away so the switch reacts instantly; the refetch restores it if saving failed
+        runInAction(() => {
+            this.all = this.all.map((s) => (s.id === id ? { ...s, isHidden } : s));
+        });
+
+        try {
+            await this.sympomsService.setHidden(id, isHidden);
+        } finally {
+            await this.fetch();
+        }
+    }
+
+    public async delete(id: string) {
+        await this.sympomsService.delete(id);
+        await this.fetch();
     }
 }
 
