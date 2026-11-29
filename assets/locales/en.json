@@ -207,6 +207,7 @@
         }
     },
     "common": {
+        "appName": "WeatherSense",
         "tabsScreen": {
             "weather": "Weather",
             "diary": "Diary",

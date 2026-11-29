@@ -204,6 +204,7 @@
         }
     },
     "common": {
+        "appName": "WeatherSense",
         "tabsScreen": {
             "weather": "Погода",
             "diary": "Дневник",
