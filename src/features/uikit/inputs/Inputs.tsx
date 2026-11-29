@@ -1,28 +1,38 @@
 import React, { useState } from "react";
 import { observer } from "mobx-react-lite";
 import UI from "src/shared/components/ui";
-import UiSection from "../UiSection";
+import UiSection, { UiVariant } from "../UiSection";
 import { Eye, User2 } from "@tamagui/lucide-icons";
 
 const Inputs: React.FC = () => {
-    const [val, setVal] = useState("");
+    const [search, setSearch] = useState("");
 
     return (
-        <UiSection header="Inputs">
-            <UI.YStack gap="$4">
-                <UI.Searchbar
-                    value={val}
-                    onValueChange={(text: string) => setVal(text)}
-                    placeholder="Searchbar"
-                />
-
-                <UI.Input />
-                <UI.Input iconLeft={User2} bg={"$green4"} />
-                <UI.Input iconRight={Eye} />
+        <UiSection header="Inputs" description="UI.Input, UI.Searchbar">
+            <UiVariant label="Default">
                 <UI.Input placeholder="Placeholder" />
-                <UI.Input placeholder="Placeholder" error />
-                <UI.Input />
-            </UI.YStack>
+            </UiVariant>
+
+            <UiVariant label="With icons">
+                <UI.Input iconLeft={User2} placeholder="Username" />
+                <UI.Input iconRight={Eye} placeholder="Password" secureTextEntry />
+            </UiVariant>
+
+            <UiVariant label="Error">
+                <UI.Input placeholder="Invalid value" error />
+            </UiVariant>
+
+            <UiVariant label="Disabled">
+                <UI.Input placeholder="Disabled" disabled opacity={0.5} />
+            </UiVariant>
+
+            <UiVariant label="Searchbar">
+                <UI.Searchbar
+                    value={search}
+                    onValueChange={setSearch}
+                    placeholder="Search"
+                />
+            </UiVariant>
         </UiSection>
     );
 };

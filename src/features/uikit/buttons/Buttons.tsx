@@ -1,48 +1,48 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import UI from "src/shared/components/ui";
-import UiSection from "../UiSection";
-import useModalController from "@hooks/useModalController";
+import UiSection, { UiVariant } from "../UiSection";
+import { Heart, Plus, Settings, Trash2 } from "@tamagui/lucide-icons";
+import { SizeTokens } from "tamagui";
+
+const sizes: SizeTokens[] = ["$2", "$3", "$4", "$5"];
 
 const Buttons: React.FC = () => {
-    const { open, onOpen, onClose } = useModalController();
-    const { open: openModal, onOpen: onOpenModal, onClose: onCloseModal } = useModalController();
-
     return (
-        <UiSection header="Buttons">
-            <UI.YStack gap="$2">
-                <UI.Button onPress={onOpen}>
-                    Sheet
-                </UI.Button>
+        <UiSection header="Buttons" description="UI.Button">
+            <UiVariant label="Variants" row>
+                <UI.Button>Default</UI.Button>
+                <UI.Button variant="outlined">Outlined</UI.Button>
+                <UI.Button chromeless>Chromeless</UI.Button>
+                <UI.Button themeInverse>Inverse</UI.Button>
+            </UiVariant>
 
-                <UI.Button onPress={onOpenModal}>
-                    Modal
-                </UI.Button>
+            <UiVariant label="Sizes" row>
+                {sizes.map((s) => (
+                    <UI.Button key={s} size={s}>{s}</UI.Button>
+                ))}
+            </UiVariant>
 
-                <UI.Button loading>
-                    Loading
-                </UI.Button>
+            <UiVariant label="With icon" row>
+                <UI.Button icon={Plus}>Add</UI.Button>
+                <UI.Button iconAfter={Settings}>Settings</UI.Button>
+            </UiVariant>
 
-                <UI.Button size={"$6"}>Normal Button</UI.Button>
-                <UI.Button size={"$5"} circular>A</UI.Button>
-            </UI.YStack>
+            <UiVariant label="Icon only" row>
+                <UI.Button circular icon={Heart} />
+                <UI.Button square icon={Plus} />
+                <UI.Button circular size="$5" icon={Trash2} />
+            </UiVariant>
 
-            <UI.SheetView
-                open={open}
-                onClose={onClose}
-            >
-                <UI.Typo.H5>Sheet view</UI.Typo.H5>
-            </UI.SheetView>
+            <UiVariant label="States" row>
+                <UI.Button loading>Loading</UI.Button>
+                <UI.Button loading loadingIconAligment="left">Loading left</UI.Button>
+                <UI.Button disabled opacity={0.5}>Disabled</UI.Button>
+            </UiVariant>
 
-            <UI.Modal
-                open={openModal}
-                title={"Modal"}
-                description="Some description"
-                onConfirm={onCloseModal}
-                onCancel={onCloseModal}
-            >
-                <UI.Typo.H5>Modal view test</UI.Typo.H5>
-            </UI.Modal>
+            <UiVariant label="Full width">
+                <UI.Button size="$5">Primary action</UI.Button>
+            </UiVariant>
         </UiSection>
     );
 };

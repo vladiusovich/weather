@@ -1,35 +1,24 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import UI from "src/shared/components/ui";
-import UiSection from "../UiSection";
+import UiSection, { UiVariant } from "../UiSection";
 import { ColorTokens } from "tamagui";
 
-const variants: ColorTokens[] = ["green", "tomato"];
-const sizies: ("small" | "large")[] = ["small", "large"];
+const colors: (ColorTokens | undefined)[] = [undefined, "$green9", "$red9"];
+const sizes: ("small" | "large")[] = ["small", "large"];
 
 const Loaders: React.FC = () => {
     return (
-        <UiSection header="Loaders">
-            <UI.YStack gap="$4">
-                {variants.map((color) => (
-                    <UI.YStack key={color} gap="$2">
-                        <UI.XStack gap="$4" flexWrap="wrap">
-                            {sizies.map((size) => (
-                                <UI.YStack
-                                    key={`${color}-${size}`}
-                                    gap="$1"
-                                >
-                                    <UI.Loader
-                                        isLoading
-                                        color={`${color}`}
-                                        size={size}
-                                    />
-                                </UI.YStack>
-                            ))}
-                        </UI.XStack>
-                    </UI.YStack>
-                ))}
-            </UI.YStack>
+        <UiSection header="Loader" description="UI.Loader">
+            {sizes.map((size) => (
+                <UiVariant key={size} label={size} row>
+                    {colors.map((color) => (
+                        <UI.View key={color ?? "default"} width={48} height={48}>
+                            <UI.Loader isLoading size={size} color={color} />
+                        </UI.View>
+                    ))}
+                </UiVariant>
+            ))}
         </UiSection>
     );
 };

@@ -1,48 +1,53 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import UI from "src/shared/components/ui";
-import UiSection from "../UiSection";
+import UiSection, { UiVariant } from "../UiSection";
 
-const backgroundVariants = ["background", "background0", "background02",
-    "background04", "background06", "background08"];
+const backgrounds = [
+    "background", "background0", "background02",
+    "background04", "background06", "background08",
+];
 
-const backgroundExtraVariants = ["accentBackground",
-    "backgroundFocus", "backgroundHover", "backgroundPress"];
+const stateBackgrounds = [
+    "accentBackground", "backgroundHover",
+    "backgroundPress", "backgroundFocus",
+];
 
-const RecursiveCard = ({ backgrounds, index = 0 }: { backgrounds: string[]; index?: number }) => {
-    const b = backgrounds[index];
+const scale = Array.from({ length: 12 }, (_, i) => `color${i + 1}`);
 
-    if (index >= backgrounds.length) return null;
-
-    return (
-        <UI.Paper
-            key={b}
-            bg={`$${b}` as never}
-            p={10}>
-            <UI.Typo.Text p={5}>{b}</UI.Typo.Text>
-            <RecursiveCard backgrounds={backgrounds} index={index + 1} />
-        </UI.Paper>
-    );
-};
+const Swatch: React.FC<{ token: string }> = ({ token }) => (
+    <UI.YStack width="31%" gap="$1">
+        <UI.View
+            height={48}
+            rounded="$4"
+            borderWidth={1}
+            borderColor="$borderColor"
+            bg={`$${token}` as never}
+        />
+        <UI.Typo.Text fontSize="$1" color="$color10" numberOfLines={1}>
+            {token}
+        </UI.Typo.Text>
+    </UI.YStack>
+);
 
 const Colors: React.FC = () => {
-    const ExtraBackgrounds = backgroundExtraVariants.map((b) => (
-        <UI.Paper
-            key={b}
-            bg={`$${b}` as never}
-            p={10}
-        >
-            <UI.Typo.Text>
-                {b}
-            </UI.Typo.Text>
-        </UI.Paper>));
-
     return (
-        <UiSection header="Colors">
-            <UI.YStack gap={10}>
-                <RecursiveCard backgrounds={backgroundVariants} />
-                {ExtraBackgrounds}
-            </UI.YStack>
+        <UiSection header="Colors" description="Theme tokens of the current theme">
+            <UiVariant label="Backgrounds" row>
+                {backgrounds.map((t) => <Swatch key={t} token={t} />)}
+            </UiVariant>
+
+            <UiVariant label="States" row>
+                {stateBackgrounds.map((t) => <Swatch key={t} token={t} />)}
+            </UiVariant>
+
+            <UiVariant label="Color scale ($color1 – $color12)">
+                <UI.XStack rounded="$4" overflow="hidden" height={32}>
+                    {scale.map((t) => (
+                        <UI.View key={t} flex={1} bg={`$${t}` as never} />
+                    ))}
+                </UI.XStack>
+            </UiVariant>
         </UiSection>
     );
 };

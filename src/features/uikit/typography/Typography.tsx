@@ -3,18 +3,27 @@ import { observer } from "mobx-react-lite";
 import UI from "src/shared/components/ui";
 import UiSection from "../UiSection";
 
-const typo = Object.keys(UI.Typo);
 type TypoKey = keyof typeof UI.Typo;
+const typo = Object.keys(UI.Typo) as TypoKey[];
 
 const Typography: React.FC = () => {
-    const components = (typo as TypoKey[]).map((t) => {
-        const C = UI.Typo[t];
-        return <C key={t}>{t}</C>;
-    });
-
     return (
-        <UiSection header="Typography" >
-            {components}
+        <UiSection header="Typography" description="UI.Typo.*">
+            <UI.YStack gap="$2">
+                {typo.map((t, i) => {
+                    // all Typo components share Text props; the union of their types is too wide for TS
+                    const C = UI.Typo[t] as typeof UI.Typo.Text;
+                    return (
+                        <React.Fragment key={t}>
+                            {i > 0 && <UI.Separator />}
+                            <UI.XStack items="center" justify="space-between" gap="$3">
+                                <C numberOfLines={1}>Weather</C>
+                                <UI.Typo.Text fontSize="$2" color="$color10">{t}</UI.Typo.Text>
+                            </UI.XStack>
+                        </React.Fragment>
+                    );
+                })}
+            </UI.YStack>
         </UiSection>
     );
 };

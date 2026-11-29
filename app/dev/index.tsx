@@ -6,7 +6,7 @@ const SettingsScreen = () => {
     return (
         <>
             <Stack.Screen options={{
-                title: "Dev mode",
+                title: "UI Kit",
                 headerRight: () => null,
             }} />
             <Uikit />

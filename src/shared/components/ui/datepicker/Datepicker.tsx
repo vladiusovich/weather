@@ -80,7 +80,9 @@ const Datepicker: React.FC<DatepickerPropsType> = ({
                     <DateTimePicker
                         mode="single"
                         hideWeekdays
-                        date={selected}
+                        // never null: the lib copies `date` into the shown month, and dayjs(null) is
+                        // invalid → RangeError in getMonthDays. undefined falls back to today
+                        date={selected ?? undefined}
                         onChange={({ date }) => setSelected(date)}
                         styles={defaultStyles}
                         timePicker={withTime}

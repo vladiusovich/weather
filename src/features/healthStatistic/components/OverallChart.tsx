@@ -1,7 +1,6 @@
 import React, { useMemo } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { Switch } from "tamagui";
 import UI from "src/shared/components/ui";
 import Charts from "src/shared/components/charts";
 import { DataSet } from "src/shared/components/charts/d3/lineChart/types";
@@ -89,13 +88,11 @@ const OverallChart: React.FC<Props> = ({ store, allowKpOverlay }) => {
                         <UI.Typo.Text>{t("screens.healthStatistic.kpOverlay")}</UI.Typo.Text>
                         <UI.XStack gap="$2" items="center">
                             {store.isKpLoading && <UI.Loader isLoading size="small" />}
-                            <Switch
-                                size="$3"
+                            <UI.Switch
                                 checked={store.showKpOverlay}
                                 onCheckedChange={v => store.setShowKpOverlay(v)}
-                            >
-                                <Switch.Thumb animation="quick" />
-                            </Switch>
+                                size="$2"
+                            />
                         </UI.XStack>
                     </UI.XStack>
                     {showKp && !!store.kpError && (

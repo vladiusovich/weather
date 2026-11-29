@@ -10,7 +10,6 @@ import Skeleton from "./skeleton/Skeleton";
 
 // TODO: refactor it
 import Typo from "./typo/Typo";
-import Table from "./table/Table";
 import Datepicker from "./datepicker/Datepicker";
 import ScreenWrapper from "./layoutWrapper/LayoutWrapper";
 import Paper from "./paper/Paper";
@@ -19,6 +18,8 @@ import Selector from "./selector/Selector";
 import Slider from "./slider/Slider";
 import TextArea from "./textArea/TextArea";
 import Chip from "./chip/Chip";
+import Checkbox from "./checkbox/Checkbox";
+import Switch from "./switch/Switch";
 import Input from "./input/Input";
 import Searchbar from "./searchbar/Searchbar";
 import { Separator, View } from "tamagui";
@@ -26,9 +27,10 @@ import List from "./list/List";
 import FallbackMessage from "./fallbackMessage/FallbackMessage";
 import ConfirmSheet from "./confirmSheet/ConfirmSheet";
 
-export * from "./table/Table";
 export * from "./selector/Selector";
 export * from "./input/Input";
+export * from "./checkbox/Checkbox";
+export * from "./switch/Switch";
 export * from "./searchbar/Searchbar";
 export * from "./datepicker/Datepicker";
 export * from "./list/List";
@@ -44,8 +46,9 @@ const UI = {
     XStack,
     YStack,
     ZStack,
-    Table,
     Chip,
+    Checkbox,
+    Switch,
 
     Card,
     Loader,

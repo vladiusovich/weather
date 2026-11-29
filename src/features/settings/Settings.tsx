@@ -1,8 +1,8 @@
 import { observer } from "mobx-react-lite";
 import { useRouter } from "expo-router";
-import { ChevronRight, CloudSun, FileDown, Languages, ListChecks, SunMoon } from "@tamagui/lucide-icons";
+import { ChevronRight, CloudSun, CodeSquare, FileDown, Languages, ListChecks, SunMoon } from "@tamagui/lucide-icons";
 import UI from "src/shared/components/ui";
-import { ScrollView, Switch } from "tamagui";
+import { ScrollView } from "tamagui";
 import { useTranslation } from "react-i18next";
 import useAppContext from "@hooks/useAppContext";
 
@@ -45,14 +45,18 @@ const Settings = () => {
                         title: t("screens.settings.showWeatherFactors"),
                         onPress: () => settings.setShowWeatherFactors(!settings.showWeatherFactors),
                         iconAfter: (
-                            <Switch
-                                size="$3"
+                            <UI.Switch
                                 checked={settings.showWeatherFactors}
                                 onCheckedChange={(value) => settings.setShowWeatherFactors(value)}
-                            >
-                                <Switch.Thumb animation="quick" />
-                            </Switch>
+                            />
                         ),
+                    },
+                    // TODO: show only in dev / debug builds
+                    {
+                        icon: CodeSquare,
+                        title: "UI Kit",
+                        iconAfter: ChevronRight,
+                        onPress: () => router.push("/dev"),
                     },
                 ]}
             />

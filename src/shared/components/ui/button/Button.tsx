@@ -72,7 +72,8 @@ const Button = (props: ButtonProps) => {
             disabled={loading}
             {...(loading
                 ? loadingIconAligment === "left"
-                    ? { left: loadingIcon, opacity: 0.5 }
+                    // `icon` is the left slot; `left` is a position style prop and crashes natively
+                    ? { icon: loadingIcon, opacity: 0.5 }
                     : { iconAfter: loadingIcon, opacity: 0.5 }
                 : {})}
             {...(square && shapeSize)}
