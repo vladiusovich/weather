@@ -10,6 +10,9 @@ type ConstructorArgsType = {
     openMeteoService: OpenMeteoService;
 };
 
+/** How many upcoming hours the hourly forecast shows */
+const HOURLY_FORECAST_LIMIT = 24;
+
 class WeatherDataStore {
     public data: MeteoData | null = null;
 
@@ -60,7 +63,7 @@ class WeatherDataStore {
 
         const now = getNow();
         const currentIndex = Math.max(0, time.findIndex(t => isSameHour(now, t)));
-        const actualTime = time.slice(currentIndex);
+        const actualTime = time.slice(currentIndex, currentIndex + HOURLY_FORECAST_LIMIT);
         return actualTime.map((t: string, offset: number) => {
             const index = currentIndex + offset;
             return {
