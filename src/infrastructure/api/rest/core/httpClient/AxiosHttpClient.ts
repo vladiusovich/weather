@@ -1,4 +1,4 @@
-import axios, { AxiosInstance } from "axios";
+import { AxiosInstance, create } from "axios";
 import {
     IHttpClient,
     IHttpClientOptions,
@@ -14,7 +14,7 @@ class AxiosHttpClient implements IHttpClient {
     private instance: AxiosInstance;
 
     constructor(options: IHttpClientOptions) {
-        this.instance = axios.create(options);
+        this.instance = create(options);
     }
 
     public async request<T>(config: IHttpClientRequest): Promise<IHttpClientResponse<T>> {

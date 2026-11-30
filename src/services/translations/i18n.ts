@@ -1,4 +1,6 @@
-import i18n, { TFunction } from "i18next";
+// Named exports of i18next are methods of the default instance, already bound to it.
+// `use` is aliased so it doesn't read as a React hook.
+import i18n, { TFunction, changeLanguage, t, use as registerPlugin } from "i18next";
 import { initReactI18next } from "react-i18next";
 import * as Localization from "expo-localization";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -39,14 +41,13 @@ let initialized = false;
 
 export const initResources = async (): Promise<TFunction> => {
     if (initialized) {
-        return Promise.resolve(i18n.t.bind(i18n));
+        return Promise.resolve(t);
     }
     initialized = true;
 
     const lng = await resolveInitialLanguage();
 
-    return i18n
-        .use(initReactI18next)
+    return registerPlugin(initReactI18next)
         .init({
             resources,
             lng,
@@ -69,10 +70,10 @@ export const setLanguage = async (lang: LangCode) => {
     if (!SUPPORTED_LANGS.includes(lang)) return;
 
     try {
-        await i18n.changeLanguage(lang);
+        await changeLanguage(lang);
         await AsyncStorage.setItem("appLang", lang);
     } catch {
-        await i18n.changeLanguage(DEFAULT_LANG);
+        await changeLanguage(DEFAULT_LANG);
         await AsyncStorage.setItem("appLang", DEFAULT_LANG);
     }
 };
