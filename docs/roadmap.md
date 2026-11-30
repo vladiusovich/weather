@@ -80,7 +80,7 @@ In `src/features/weather/hooks/useWeatherData.ts`:
 
 - ~~`src/features/uikit/typography copy/` looks like an accidental duplicate~~ ✅ removed
 - `src/utils/fileSystemHelper.ts` is imported nowhere; it is the only user of `dom-to-image` (plus `declare module` in `src/types/types.d.ts`)
-- Dependencies that are not imported anywhere in `src`/`app`: `dom-to-image` (see above), `react-native-redash`, `react-native-localize` (`expo-localization` is already there), and `mobx-react` alongside `mobx-react-lite`
+- `dom-to-image` is not imported anywhere except `fileSystemHelper.ts` (see above)
 - `d3` is imported as a whole (`import * as d3` in `src/shared/components/charts/d3/lineChart/`); `d3-scale` and `d3-shape` are probably enough
 - The `android` script in `package.json` hardcodes the `Pixel_6_API_30` device
 
