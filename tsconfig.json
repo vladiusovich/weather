@@ -19,7 +19,6 @@
             "@shared/*": ["./src/shared/*"],
             "@appInit/*": ["./src/appInit/*"],
             "*": ["./*"],
-            "@ui": ["./src/shared/components/ui/index.ts"],
         }
     },
     "include": [
