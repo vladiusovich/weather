@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { observer } from "mobx-react-lite";
-import { Calendar } from "@tamagui/lucide-icons";
+import { Calendar } from "@tamagui/lucide-icons-2";
 import useAppContext from "@hooks/useAppContext";
 import { isSameDay, getNow } from "@utils/datetime.helper";
 import ScrollableForecast from "../scrollableForecast/ScrollableForecast";

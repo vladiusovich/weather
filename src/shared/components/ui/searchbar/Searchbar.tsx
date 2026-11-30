@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { isWeb } from "tamagui";
 import type { GetRef } from "@tamagui/core";
-import { Search, X } from "@tamagui/lucide-icons";
+import { Search, X } from "@tamagui/lucide-icons-2";
 import Input, { InputProps } from "../input/Input";
 import { Pressable } from "react-native";
 

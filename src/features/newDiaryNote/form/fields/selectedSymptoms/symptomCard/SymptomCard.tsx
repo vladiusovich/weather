@@ -1,7 +1,7 @@
 import { observer } from "mobx-react-lite";
 import React from "react";
 import UI from "src/shared/components/ui";
-import { X } from "@tamagui/lucide-icons";
+import { X } from "@tamagui/lucide-icons-2";
 import { useTranslation } from "react-i18next";
 import PainIntensity from "./painStrengthField/PainIntensity";
 import NewNoteFormStore from "../../../../store/NewNoteFormStore";

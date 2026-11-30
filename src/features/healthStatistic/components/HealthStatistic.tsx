@@ -2,7 +2,7 @@ import React, { useCallback, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import { router, useFocusEffect } from "expo-router";
-import { ChartLine, FileDown } from "@tamagui/lucide-icons";
+import { ChartLine, FileDown } from "@tamagui/lucide-icons-2";
 import { ScrollView, View } from "react-native";
 import UI from "src/shared/components/ui";
 import useAppContext from "@hooks/useAppContext";

@@ -1,43 +1,9 @@
-import {
-    ListItemFrame,
-    ListItemText,
-    ListItemTitle,
-    ListItemSubtitle,
-    styled,
-    useListItem,
-} from "tamagui";
+import { ListItem, styled } from "tamagui";
 
-// TODO: I do not understand how to customize this component
-const CustomListItemFrame = styled(ListItemFrame, {
-    // size: "$6",
+// Tamagui v2 dropped useListItem and the separate ListItemFrame/Title/Subtitle/Text exports,
+// so the parts can no longer be swapped one by one: style the whole item instead.
+// For the parts use ListItem.Frame / ListItem.Title / ListItem.Subtitle / ListItem.Text.
+// TODO: not used yet
+export const StyledListItem = styled(ListItem, {
     bg: "$background02",
-    // hoverTheme: true,
-    // pressTheme: true,
-});
-
-const CustomListItemTitle = styled(ListItemTitle, {
-    // size: "$6",
-    // fontSize: "$3"
-});
-
-const CustomListItemSubtitle = styled(ListItemSubtitle, {
-    // fontSize: "$3",
-    // size: "$6",
-});
-
-const CustomListItemText = styled(ListItemText, {
-    // size: "$6",
-    // fontSize: "$3"
-    // color: "red",
-});
-
-// TODO
-export const StyledListItem = CustomListItemFrame.styleable((propsIn, ref) => {
-    const { props } = useListItem(propsIn, {
-        Title: CustomListItemTitle,
-        Text: CustomListItemText,
-        Subtitle: CustomListItemSubtitle,
-    });
-
-    return <CustomListItemFrame {...props} ref={ref} />;
 });

@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { ScrollView } from "react-native";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { CalendarDays } from "@tamagui/lucide-icons";
+import { CalendarDays } from "@tamagui/lucide-icons-2";
 import UI from "src/shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import TodaySolarCard from "./components/TodaySolarCard";

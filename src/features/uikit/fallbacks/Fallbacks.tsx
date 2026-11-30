@@ -2,7 +2,7 @@ import React from "react";
 import { observer } from "mobx-react-lite";
 import UI from "src/shared/components/ui";
 import UiSection, { UiVariant } from "../UiSection";
-import { CloudOff, Inbox } from "@tamagui/lucide-icons";
+import { CloudOff, Inbox } from "@tamagui/lucide-icons-2";
 
 const Fallbacks: React.FC = () => {
     return (

@@ -71,11 +71,11 @@ const SheetView = <T extends Record<string, any>>({
             onOpenChange={onOpenChange}
             // "fit" sizes the sheet to its content and rejects snap points, so the default applies only to percent mode
             snapPoints={sheetRest.snapPointsMode === "fit" ? undefined : (snapPoints ?? [30])}
-            animation='100ms'
+            transition='100ms'
             {...sheetRest}
         >
             <Sheet.Overlay
-                animation='100ms'
+                transition='100ms'
                 bg="$shadow2"
                 enterStyle={{ opacity: 0 }}
                 exitStyle={{ opacity: 0 }}

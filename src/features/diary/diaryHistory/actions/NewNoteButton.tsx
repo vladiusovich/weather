@@ -1,5 +1,5 @@
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Plus } from "@tamagui/lucide-icons";
+import { Plus } from "@tamagui/lucide-icons-2";
 import { useTranslation } from "react-i18next";
 import UI from "src/shared/components/ui";
 import React from "react";

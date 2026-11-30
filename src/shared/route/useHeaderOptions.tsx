@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import React from "react";
 import { Pressable, PressableProps } from "react-native";
-import { Settings } from "@tamagui/lucide-icons";
+import { Settings } from "@tamagui/lucide-icons-2";
 import { useTheme } from "tamagui";
 
 const PressableHeaderIcon: React.FC<PressableProps> = ({ children, ...props }) => {
@@ -28,9 +28,9 @@ const useHeaderOptions = () => {
 
     return {
         headerStyle: {
-            backgroundColor: theme.background.val,
+            backgroundColor: theme.background?.val,
         },
-        headerTintColor: theme.color.val,
+        headerTintColor: theme.color?.val,
         headerShadowVisible: false,
     };
 };

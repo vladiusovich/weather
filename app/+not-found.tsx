@@ -1,7 +1,7 @@
 import { Stack, useRouter } from "expo-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { AlertCircle } from "@tamagui/lucide-icons";
+import { AlertCircle } from "@tamagui/lucide-icons-2";
 import UI from "src/shared/components/ui";
 
 const NotFoundScreen = () => {

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Animated, Easing, StyleSheet, LayoutChangeEvent } from "react-native";
-import { Stack } from "tamagui";
+import { View } from "tamagui";
 import { LinearGradient } from "tamagui/linear-gradient";
 
 const Skeleton: React.FC<{ height?: number }> = ({ height = 80 }) => {
@@ -30,7 +30,7 @@ const Skeleton: React.FC<{ height?: number }> = ({ height = 80 }) => {
     });
 
     return (
-        <Stack
+        <View
             onLayout={onLayout}
             width="100%"
             height={height}
@@ -58,7 +58,7 @@ const Skeleton: React.FC<{ height?: number }> = ({ height = 80 }) => {
                     />
                 </Animated.View>
             )}
-        </Stack>
+        </View>
     );
 };
 

@@ -1,6 +1,6 @@
 import UI from "src/shared/components/ui";
 import React from "react";
-import { Smile } from "@tamagui/lucide-icons";
+import { Smile } from "@tamagui/lucide-icons-2";
 import { useTranslation } from "react-i18next";
 
 const FeelingGood: React.FC = () => {

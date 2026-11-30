@@ -3,7 +3,7 @@ import { ScrollView } from "tamagui";
 import UI, { ListItemProps } from "src/shared/components/ui";
 import { currentLanguage, SUPPORTED_LANGS } from "@services/translations/i18n";
 import useChangeLanguage from "@hooks/useChangeLanguage";
-import { Check } from "@tamagui/lucide-icons";
+import { Check } from "@tamagui/lucide-icons-2";
 
 const Language = observer(() => {
     const { changeLanguage, isLoading } = useChangeLanguage();

@@ -1,5 +1,5 @@
 import React from "react";
-import { Umbrella } from "@tamagui/lucide-icons";
+import { Umbrella } from "@tamagui/lucide-icons-2";
 import UI from "src/shared/components/ui";
 import Format from "src/shared/components/format";
 

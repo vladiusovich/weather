@@ -25,7 +25,7 @@ const AppTabsRouter: React.FC<AppTabsRouterProps> = ({
                     paddingRight: 16,
                 },
                 sceneStyle: {
-                    backgroundColor: theme.background.val,
+                    backgroundColor: theme.background?.val,
                 }
             }}
         >

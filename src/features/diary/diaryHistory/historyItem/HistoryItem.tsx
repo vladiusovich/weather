@@ -28,7 +28,7 @@ const HistoryItem: React.FC<HistoryItemProps> = ({
             overflow="hidden"
             pl="$4"
             pressStyle={{ opacity: 0.85, scale: 0.99 }}
-            animation="quick"
+            transition="quick"
             onPress={() => onPress?.(data)}
             onLongPress={() => onLongPress?.(data)}
             accessibilityRole="button"

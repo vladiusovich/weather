@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { observer } from "mobx-react-lite";
 import { useRouter } from "expo-router";
 import { Dayjs } from "dayjs";
-import { Moon, Sun } from "@tamagui/lucide-icons";
+import { Moon, Sun } from "@tamagui/lucide-icons-2";
 import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
 import UI from "src/shared/components/ui";

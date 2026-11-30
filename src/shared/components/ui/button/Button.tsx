@@ -1,5 +1,5 @@
 import { SizeTokens, TokensParsed } from "@tamagui/web";
-import { FunctionComponent } from "react";
+import { FunctionComponent, JSX } from "react";
 import { Button as UiButton, ButtonProps as UiButtonProps, getTokens, Spinner } from "tamagui";
 
 type InputComponentIconProps = { color?: any; size?: any }

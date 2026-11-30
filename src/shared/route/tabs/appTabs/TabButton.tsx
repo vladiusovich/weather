@@ -42,7 +42,7 @@ const TabButton: React.FC<TabButtonProps> = ({
             >
                 {IconComponent && (
                     <IconComponent
-                        color={isFocused ? theme.accent7 : theme.gray11?.val ?? theme.color.val}
+                        color={isFocused ? theme.accent7 : theme.gray11?.val ?? theme.color?.val}
                     />
                 )}
             </YStack>

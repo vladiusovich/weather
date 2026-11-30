@@ -3,7 +3,7 @@ import { observer } from "mobx-react-lite";
 import UI from "src/shared/components/ui";
 import UiSection, { UiVariant } from "../UiSection";
 import { ChipVariantType, SizeVariantType } from "src/shared/components/ui/chip/Chip";
-import { Sun } from "@tamagui/lucide-icons";
+import { Sun } from "@tamagui/lucide-icons-2";
 
 const variants: ChipVariantType[] = ["solid", "outline"];
 const sizes: SizeVariantType[] = ["sm", "md", "lg"];

@@ -44,7 +44,7 @@ const Modal = ({
                     key="overlay"
                     bg="$shadow6"
                     animateOnly={["transform", "opacity"]}
-                    animation={[
+                    transition={[
                         "quicker",
                         {
                             opacity: {
@@ -61,7 +61,7 @@ const Modal = ({
                         bordered
                         elevate
                         minW={300}
-                        animation={[
+                        transition={[
                             "quicker",
                             {
                                 opacity: {

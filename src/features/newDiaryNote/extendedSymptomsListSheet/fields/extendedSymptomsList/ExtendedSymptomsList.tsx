@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 import React, { useState } from "react";
-import { Plus } from "@tamagui/lucide-icons";
+import { Plus } from "@tamagui/lucide-icons-2";
 import UI from "src/shared/components/ui";
 import { useTranslation } from "react-i18next";
 import NewNoteFormStore from "../../../store/NewNoteFormStore";

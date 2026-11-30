@@ -3,7 +3,7 @@ import { YStack } from "tamagui";
 import DateTimePicker, { DateType, useDefaultStyles } from "react-native-ui-datepicker";
 import useModalController from "@hooks/useModalController";
 import Input, { InputProps } from "../input/Input";
-import { CalendarDays } from "@tamagui/lucide-icons";
+import { CalendarDays } from "@tamagui/lucide-icons-2";
 import SheetView from "../sheet/SheetView";
 import { NativeSyntheticEvent, NativeTouchEvent, Pressable } from "react-native";
 import Button from "../button/Button";
@@ -65,7 +65,7 @@ const Datepicker: React.FC<DatepickerPropsType> = ({
                 <Input
                     value={inputReadOnlyValue}
                     iconRight={CalendarDays}
-                    editable={false}
+                    readOnly
                     pointerEvents="none"
                     {...props}
                 />

@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import Format from "src/shared/components/format";
-import { Droplet } from "@tamagui/lucide-icons";
+import { Droplet } from "@tamagui/lucide-icons-2";
 import StatTile from "../statTile/StatTile";
 
 type Props = { value?: number };

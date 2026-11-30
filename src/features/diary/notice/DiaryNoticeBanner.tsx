@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { CheckCircle2 } from "@tamagui/lucide-icons";
+import { CheckCircle2 } from "@tamagui/lucide-icons-2";
 import useAppContext from "@hooks/useAppContext";
 import UI from "src/shared/components/ui";
 
@@ -39,7 +39,7 @@ const DiaryNoticeBanner: React.FC = () => {
             bg="$green3"
             borderWidth={1}
             borderColor="$green6"
-            animation="quick"
+            transition="quick"
             enterStyle={{ opacity: 0, y: -8 }}
             pointerEvents="none"
             accessibilityLiveRegion="polite"

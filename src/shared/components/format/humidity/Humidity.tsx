@@ -3,7 +3,7 @@ import UI from "src/shared/components/ui";
 import { TextStyle } from "tamagui";
 import {
     Droplet,
-} from "@tamagui/lucide-icons";
+} from "@tamagui/lucide-icons-2";
 
 type HumidityProps = {
     value?: number;

@@ -22,7 +22,7 @@ const Stack: React.FC<StackProps> = ({
                 animation: "none",
                 title: t("common.appName"),
                 contentStyle: {
-                    backgroundColor: theme.background.val,
+                    backgroundColor: theme.background?.val,
                 },
             }}
         >

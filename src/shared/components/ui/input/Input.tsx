@@ -1,9 +1,9 @@
-import React, { FunctionComponent, useState } from "react";
+import React, { FunctionComponent, JSX, useState } from "react";
 
 import {
     composeEventHandlers,
     getFontSize,
-    InputProps as TamaInputProps,
+    GetProps,
     useGetThemedIcon,
 } from "tamagui";
 import { IconContainer } from "./IconContainer";
@@ -14,7 +14,7 @@ type Variant = "outlined";
 type InputComponentIconProps = { color?: any; size?: any };
 type IconProp = JSX.Element | FunctionComponent<InputComponentIconProps> | null;
 
-export interface InputProps extends Exclude<TamaInputProps, "onChangeText"> {
+export interface InputProps extends Exclude<GetProps<typeof StyledInput>, "onChangeText"> {
     variant?: Variant
     onValueChange?: (text: string) => void;
     iconLeft?: IconProp

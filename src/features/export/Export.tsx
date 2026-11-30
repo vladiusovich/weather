@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView } from "react-native";
-import { CheckCircle2, Circle, Download, FileSpreadsheet, FileText, Info, Share2 } from "@tamagui/lucide-icons";
+import { CheckCircle2, Circle, Download, FileSpreadsheet, FileText, Info, Share2 } from "@tamagui/lucide-icons-2";
 import UI from "src/shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import useSymptomTranslation from "src/shared/components/format/symptom/useSymptomTranslation";

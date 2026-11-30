@@ -1,7 +1,7 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import UI from "src/shared/components/ui";
-import { ChevronRight, Cloud, Moon, Star, Sun } from "@tamagui/lucide-icons";
+import { ChevronRight, Cloud, Moon, Star, Sun } from "@tamagui/lucide-icons-2";
 import UiSection from "../UiSection";
 
 const List: React.FC = () => {

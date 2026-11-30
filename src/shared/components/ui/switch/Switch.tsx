@@ -42,14 +42,16 @@ const Switch: React.FC<SwitchProps> = ({
             checked={isOn}
             onCheckedChange={onChange}
             // same accent as the selected tab in the tab bar, faded in/out
-            animation="quick"
+            transition="quick"
             animateOnly={["backgroundColor"]}
-            bg={isOn ? "$accent7" : "$color7"}
+            bg="$color7"
+            // v2: when checked the frame forces bg="$backgroundActive" over props, activeStyle replaces it
+            activeStyle={{ backgroundColor: "$accent7" }}
             {...props}
         >
             {/* white thumb reads on any track color in both themes, like native iOS/Android switches */}
             <TamaguiSwitch.Thumb
-                animation="quick"
+                transition="quick"
                 bg="white"
                 shadowColor="black"
                 shadowOpacity={0.2}

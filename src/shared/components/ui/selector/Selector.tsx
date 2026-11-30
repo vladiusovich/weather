@@ -1,5 +1,5 @@
 import React from "react";
-import { Check, ChevronDown, ChevronUp } from "@tamagui/lucide-icons";
+import { Check, ChevronDown, ChevronUp } from "@tamagui/lucide-icons-2";
 import type { SelectProps } from "tamagui";
 import {
     Adapt,
@@ -44,9 +44,9 @@ const Selector: React.FC<SelectorProps> = ({
             {/* Use Adapt to render a Sheet for touch platforms */}
             {/* TODO: snapPointsMode  */}
             <Adapt platform="touch">
-                <Sheet modal animation='quickest' snapPointsMode="percent" snapPoints={[50]}>
+                <Sheet modal transition='quickest' snapPointsMode="percent" snapPoints={[50]}>
                     <Sheet.Overlay
-                        animation='quickest'
+                        transition='quickest'
                         bg="$shadowColor"
                         enterStyle={{ opacity: 0 }}
                         exitStyle={{ opacity: 0 }}
@@ -82,10 +82,12 @@ const Selector: React.FC<SelectorProps> = ({
                 <Select.Viewport
                 >
                     <Select.Group>
-                        <Select.Label
-                            title={label}
-                            bg={"$background"}
-                        />
+                        {/* v2: Select.Label is plain text now (was a ListItem with a title prop) */}
+                        {label && (
+                            <Select.Label bg={"$background"} p={"$4"}>
+                                {label}
+                            </Select.Label>
+                        )}
                         {options.map((item, i) => (
                             <Select.Item
                                 index={i}

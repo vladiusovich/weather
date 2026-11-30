@@ -1,5 +1,4 @@
 import React from "react";
-import { ChevronRight } from "@tamagui/lucide-icons";
 import UI from "src/shared/components/ui";
 
 type Props = {

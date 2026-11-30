@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pencil, Trash2 } from "@tamagui/lucide-icons";
+import { Pencil, Trash2 } from "@tamagui/lucide-icons-2";
 import UI from "src/shared/components/ui";
 import Format from "src/shared/components/format";
 import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";

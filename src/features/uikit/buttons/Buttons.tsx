@@ -2,7 +2,7 @@ import React from "react";
 import { observer } from "mobx-react-lite";
 import UI from "src/shared/components/ui";
 import UiSection, { UiVariant } from "../UiSection";
-import { Heart, Plus, Settings, Trash2 } from "@tamagui/lucide-icons";
+import { Heart, Plus, Settings, Trash2 } from "@tamagui/lucide-icons-2";
 import { SizeTokens } from "tamagui";
 
 const sizes: SizeTokens[] = ["$2", "$3", "$4", "$5"];
@@ -14,7 +14,7 @@ const Buttons: React.FC = () => {
                 <UI.Button>Default</UI.Button>
                 <UI.Button variant="outlined">Outlined</UI.Button>
                 <UI.Button chromeless>Chromeless</UI.Button>
-                <UI.Button themeInverse>Inverse</UI.Button>
+                <UI.Button theme="accent">Accent</UI.Button>
             </UiVariant>
 
             <UiVariant label="Sizes" row>

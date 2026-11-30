@@ -7,20 +7,27 @@ const Cards: React.FC = () => {
     return (
         <UiSection header="Card" description="UI.Card, UI.Paper">
             <UiVariant label="Card · bordered">
-                <UI.Card bordered>
-                    <UI.Card.Header padded>
+                <UI.Card borderWidth={1} borderColor="$borderColor">
+                    <UI.Card.Header p="$4">
                         <UI.Typo.H6>Header</UI.Typo.H6>
                         <UI.Typo.Text color="$color11">Now available</UI.Typo.Text>
                     </UI.Card.Header>
-                    <UI.Card.Footer padded>
+                    <UI.Card.Footer p="$4">
                         <UI.Button flex={1}>Submit</UI.Button>
                     </UI.Card.Footer>
                 </UI.Card>
             </UiVariant>
 
             <UiVariant label="Card · elevated">
-                <UI.Card elevate size="$4">
-                    <UI.Card.Header padded>
+                <UI.Card
+                    size="$4"
+                    elevation={4}
+                    shadowColor="$shadowColor"
+                    shadowOpacity={0.2}
+                    shadowRadius={8}
+                    shadowOffset={{ width: 0, height: 2 }}
+                >
+                    <UI.Card.Header p="$4">
                         <UI.Typo.H6>Elevated</UI.Typo.H6>
                         <UI.Typo.Text color="$color11">With shadow</UI.Typo.Text>
                     </UI.Card.Header>

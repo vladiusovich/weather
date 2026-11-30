@@ -38,6 +38,7 @@ const SunArc: React.FC<Props> = ({ sunrise, sunset, now, height = 160 }) => {
 
     // dark: light-on-dark silhouette; light: warm daylight area over a pale gray night
     const palette = isDark
+        // eslint-disable-next-line max-len
         ? { night: "#000", nightOpacity: 0.3, day: color, dayOpacity: 0.75, dim: color, dimOpacity: 0.35, horizon: color, horizonOpacity: 0.35 }
         : {
             night: theme.color5?.val ?? "#ddd", nightOpacity: 0.6,

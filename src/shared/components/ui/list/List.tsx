@@ -16,7 +16,8 @@ const defaultProps = {
 
 const List: React.FC<ListProps> = ({ items = [] }) => {
     return (
-        <YGroup rounded={"$7"} gap={"$1"}>
+        // v2: Group no longer passes its radius to the first/last item, so clip the items instead
+        <YGroup rounded={"$7"} gap={"$1"} overflow="hidden">
             {items.map((i, index) => {
                 return (
                     <YGroup.Item key={(i.id as string | undefined) ?? index}>

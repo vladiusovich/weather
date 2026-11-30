@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 import { useRouter } from "expo-router";
-import { ChevronRight, CloudSun, CodeSquare, FileDown, Languages, ListChecks, SunMoon } from "@tamagui/lucide-icons";
+import { ChevronRight, CloudSun, CodeSquare, FileDown, Languages, ListChecks, SunMoon } from "@tamagui/lucide-icons-2";
 import UI from "src/shared/components/ui";
 import { ScrollView } from "tamagui";
 import { useTranslation } from "react-i18next";

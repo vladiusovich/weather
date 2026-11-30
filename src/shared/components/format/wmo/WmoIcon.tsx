@@ -8,7 +8,7 @@ import {
     CloudRain,
     CloudSnow,
     CloudLightning
-} from "@tamagui/lucide-icons";
+} from "@tamagui/lucide-icons-2";
 
 const iconMapper: Record<number, typeof Sun> = {
     0: Sun,                      // Clear sky
