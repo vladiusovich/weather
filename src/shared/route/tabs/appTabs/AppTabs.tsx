@@ -1,4 +1,4 @@
-import React, { RefObject, useContext } from "react";
+import React, { ComponentRef, RefObject, useContext } from "react";
 import { LayoutChangeEvent, StyleSheet, View } from "react-native";
 import { BottomTabBarHeightCallbackContext, BottomTabBarProps } from "expo-router/js-tabs";
 import { useTheme, useThemeName, XStack } from "tamagui";
@@ -20,13 +20,14 @@ import TabButton from "./TabButton";
  */
 export type AppTabsProps = BottomTabBarProps & {
     /** The view to blur behind the bar on Android (a BlurTargetView around the focused screen). */
-    blurTarget?: RefObject<View | null>;
+    blurTarget?: RefObject<ComponentRef<typeof View> | null>;
 };
 
 const AppTabs: React.FC<AppTabsProps> = ({
     state,
     descriptors,
-    navigation,
+    emitter,
+    navigateToTab,
     blurTarget,
 }) => {
     const theme = useTheme();
@@ -92,19 +93,19 @@ const AppTabs: React.FC<AppTabsProps> = ({
                             }
 
                             const onPress = () => {
-                                const event = navigation.emit({
+                                const event = emitter.emit({
                                     type: "tabPress",
                                     target: route.key,
                                     canPreventDefault: true,
                                 });
 
                                 if (!isFocused && !event.defaultPrevented) {
-                                    navigation.navigate(route.name);
+                                    navigateToTab(route.key);
                                 }
                             };
 
                             const onLongPress = () => {
-                                navigation.emit({
+                                emitter.emit({
                                     type: "tabLongPress",
                                     target: route.key,
                                 });

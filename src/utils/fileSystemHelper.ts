@@ -1,9 +1,10 @@
 import domtoimage from "dom-to-image";
+import { ComponentRef, RefObject } from "react";
 import { Platform, View } from "react-native";
-import * as MediaLibrary from "expo-media-library";
+import { Asset } from "expo-media-library";
 import { captureRef } from "react-native-view-shot";
 
-const saveFileWeb = async (view: View | null) => {
+const saveFileWeb = async (view: ComponentRef<typeof View> | null) => {
     try {
         const dataUrl = await domtoimage.toJpeg(view, {
             quality: 0.95,
@@ -20,21 +21,21 @@ const saveFileWeb = async (view: View | null) => {
     }
 };
 
-const saveFileNative = async (imageRef: React.RefObject<View>) => {
+const saveFileNative = async (imageRef: RefObject<ComponentRef<typeof View> | null>) => {
     try {
         const localUri = await captureRef(imageRef, {
             height: 440,
             quality: 1,
         });
 
-        await MediaLibrary.saveToLibraryAsync(localUri);
+        await Asset.create(localUri);
     } catch (e) {
         console.error(e);
     }
 };
 
 // TODO: Implement saveFileAsync function
-const saveFileAsync = async (imageRef: React.RefObject<View>) => {
+const saveFileAsync = async (imageRef: RefObject<ComponentRef<typeof View> | null>) => {
     if (Platform.OS === "web") {
         saveFileWeb(imageRef?.current);
     } else {

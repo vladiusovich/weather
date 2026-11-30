@@ -1,5 +1,5 @@
 import { Tabs } from "expo-router";
-import React, { createRef, RefObject, useCallback, useRef } from "react";
+import React, { ComponentRef, createRef, RefObject, useCallback, useRef } from "react";
 import { View } from "react-native";
 import { BlurTargetView } from "expo-blur";
 import AppTabs from "./appTabs/AppTabs";
@@ -18,9 +18,9 @@ const AppTabsRouter: React.FC<AppTabsRouterProps> = ({
 
     // Android blur (expo-blur) only blurs what is inside a BlurTargetView, and the BlurView must not be
     // inside that target. Every tab screen gets its own target; the tab bar blurs the focused one.
-    const blurTargets = useRef<Record<string, RefObject<View | null>>>({});
+    const blurTargets = useRef<Record<string, RefObject<ComponentRef<typeof View> | null>>>({});
     const getBlurTarget = useCallback((routeKey: string) => {
-        blurTargets.current[routeKey] ??= createRef<View>();
+        blurTargets.current[routeKey] ??= createRef<ComponentRef<typeof View>>();
         return blurTargets.current[routeKey];
     }, []);
 

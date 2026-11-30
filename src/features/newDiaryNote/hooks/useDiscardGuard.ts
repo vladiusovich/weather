@@ -1,42 +1,33 @@
-import { useEffect, useRef, useState } from "react";
-import { useNavigation } from "expo-router";
-import type { NavigationAction } from "expo-router/react-navigation";
+import { useRef, useState } from "react";
+import { usePreventRemove } from "expo-router";
 
 /**
  * Stops leaving the screen (header back, Android back, swipe) while `shouldBlock` is true
  * and lets the caller ask the user first.
  */
 const useDiscardGuard = (shouldBlock: boolean) => {
-    const navigation = useNavigation();
     const [open, setOpen] = useState(false);
-    const pendingAction = useRef<NavigationAction | null>(null);
-    // set right before re-dispatching the blocked action, so the listener lets it through
-    const leaving = useRef(false);
+    // set right before repeating the blocked action, so prevention stays off while leaving
+    const [leaving, setLeaving] = useState(false);
+    const repeatBlocked = useRef<(() => void) | null>(null);
 
-    useEffect(() => {
-        const unsubscribe = navigation.addListener("beforeRemove", (e) => {
-            if (!shouldBlock || leaving.current) return;
-
-            e.preventDefault();
-            pendingAction.current = e.data.action;
-            setOpen(true);
-        });
-
-        return unsubscribe;
-    }, [navigation, shouldBlock]);
+    usePreventRemove(shouldBlock && !leaving, ({ repeat }) => {
+        repeatBlocked.current = repeat;
+        setOpen(true);
+    });
 
     const discard = () => {
-        const action = pendingAction.current;
-        pendingAction.current = null;
+        const repeat = repeatBlocked.current;
+        repeatBlocked.current = null;
         setOpen(false);
-        if (action) {
-            leaving.current = true;
-            navigation.dispatch(action);
+        if (repeat) {
+            setLeaving(true);
+            repeat();
         }
     };
 
     const stay = () => {
-        pendingAction.current = null;
+        repeatBlocked.current = null;
         setOpen(false);
     };
 

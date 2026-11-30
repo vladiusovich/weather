@@ -1,7 +1,7 @@
-import UI from "src/shared/components/ui";
 import React, { useState } from "react";
-import { NativeSyntheticEvent, TextLayoutEventData } from "react-native";
+import { TextLayoutEvent } from "react-native";
 import { useTranslation } from "react-i18next";
+import UI from "src/shared/components/ui";
 
 const COLLAPSED_LINES = 3;
 
@@ -22,7 +22,7 @@ const Comment: React.FC<CommentProps> = ({
     }
 
     // measured once on the unclamped first layout: tells whether a "show more" toggle is needed
-    const onTextLayout = (e: NativeSyntheticEvent<TextLayoutEventData>) => {
+    const onTextLayout = (e: TextLayoutEvent) => {
         if (!canExpand && e.nativeEvent.lines.length > COLLAPSED_LINES) {
             setCanExpand(true);
         }

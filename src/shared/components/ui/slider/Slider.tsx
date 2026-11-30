@@ -1,9 +1,9 @@
 import React from "react";
-import { ComposedGesture, GestureDetector, GestureType } from "react-native-gesture-handler";
+import { GestureDetector, GestureType, LegacyComposedGesture } from "react-native-gesture-handler";
 import { ColorTokens, Slider as SliderComponent, SliderProps } from "tamagui";
 
 export interface ExSliderProps extends SliderProps {
-    gesture?: ComposedGesture | GestureType;
+    gesture?: LegacyComposedGesture | GestureType;
     /** Color of the filled part of the track */
     activeColor?: ColorTokens | string;
 };

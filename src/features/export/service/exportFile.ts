@@ -37,7 +37,7 @@ export const createExportFile = async ({ format, content, fileName }: ExportCont
 
     const file = cacheFile(fileName);
     file.create();
-    file.write(content);
+    await file.write(content);
     return file;
 };
 
@@ -71,7 +71,7 @@ export const saveExportFile = async (file: File, format: ExportFormat): Promise<
 
     // on Android the folder is a content URI: the file has to be created through it
     const target = directory.createFile(file.name, FILE_TYPES[format].mimeType);
-    target.write(await file.bytes());
+    await target.write(await file.bytes());
     return true;
 };
 
