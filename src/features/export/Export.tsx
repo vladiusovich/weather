@@ -50,7 +50,7 @@ const Export = () => {
     );
 
     const translator: ReportTranslator = {
-        t: (key, options) => t(key, options),
+        t: (key, options) => t(key, options ?? {}),
         symptomName: (s) => getTranslate({ name: s.name }),
     };
 

@@ -54,12 +54,12 @@
     "expo-status-bar": "~57.0.1",
     "expo-system-ui": "~57.0.4",
     "expo-web-browser": "~57.0.3",
-    "i18next": "^24.2.2",
+    "i18next": "^27.2.10",
     "mobx": "^6.13.6",
     "mobx-react-lite": "^4.1.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "react-i18next": "^15.4.1",
+    "react-i18next": "^18.0.3",
     "react-native": "0.86.3",
     "react-native-gesture-handler": "~2.32.0",
     "react-native-keyboard-controller": "1.21.9",
@@ -84,14 +84,7 @@
     "eslint-config-expo": "~57.0.2",
     "jest": "~29.7.0",
     "jest-expo": "~57.0.6",
-    "typescript": "~5.9.2"
+    "typescript": "~6.0.3"
   },
-  "private": true,
-  "expo": {
-    "install": {
-      "exclude": [
-        "typescript"
-      ]
-    }
-  }
+  "private": true
 }
