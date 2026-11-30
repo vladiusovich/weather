@@ -18,9 +18,8 @@ class AxiosHttpClient implements IHttpClient {
     }
 
     public async request<T>(config: IHttpClientRequest): Promise<IHttpClientResponse<T>> {
-        const response = await this.instance.request<T>(config);
-        return response;;
-    };
+        return this.instance.request<T>(config);
+    }
 }
 
 export default AxiosHttpClient;
