@@ -10,7 +10,7 @@ const useAppTheme = (): "light" | "dark" => {
     const systemScheme = useColorScheme();
 
     useEffect(() => {
-        Appearance.setColorScheme(themeMode === "system" ? null : themeMode);
+        Appearance.setColorScheme(themeMode === "system" ? "unspecified" : themeMode);
     }, [themeMode]);
 
     if (themeMode !== "system") return themeMode;
