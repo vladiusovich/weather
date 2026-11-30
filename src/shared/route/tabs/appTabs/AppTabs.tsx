@@ -1,5 +1,5 @@
-import React, { useContext } from "react";
-import { LayoutChangeEvent, StyleSheet } from "react-native";
+import React, { RefObject, useContext } from "react";
+import { LayoutChangeEvent, StyleSheet, View } from "react-native";
 import { BottomTabBarHeightCallbackContext, BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import { useTheme, useThemeName, XStack } from "tamagui";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -18,10 +18,16 @@ import TabButton from "./TabButton";
  *
  * See docs/safe-area.md.
  */
-export const AppTabs: React.FC<BottomTabBarProps> = ({
+export type AppTabsProps = BottomTabBarProps & {
+    /** The view to blur behind the bar on Android (a BlurTargetView around the focused screen). */
+    blurTarget?: RefObject<View | null>;
+};
+
+export const AppTabs: React.FC<AppTabsProps> = ({
     state,
     descriptors,
     navigation,
+    blurTarget,
 }) => {
     const theme = useTheme();
     const isDark = useThemeName().startsWith("dark");
@@ -64,10 +70,11 @@ export const AppTabs: React.FC<BottomTabBarProps> = ({
                     borderColor={isDark ? "rgba(255,255,255,0.12)" : theme.borderColor}
                 >
                     <BlurView
-                        intensity={60}
+                        intensity={70}
                         tint={isDark ? "dark" : "light"}
-                        // required for real blur on Android
-                        experimentalBlurMethod="dimezisBlurView"
+                        // real blur on Android: needs a blurTarget (the focused screen, see AppTabsRouter)
+                        blurMethod="dimezisBlurView"
+                        blurTarget={blurTarget}
                         style={StyleSheet.absoluteFill}
                     />
                     <XStack
