@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export const useModalController = () => {
+const useModalController = () => {
     const [open, setOpen] = useState(false);
 
     const onOpen = () => {

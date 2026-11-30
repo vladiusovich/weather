@@ -76,7 +76,7 @@ export const useScreenBottomInset = (enabled = true): number => {
 const isScrollComponent =(Component: React.ElementType) =>
     Component === RNScrollView || Component === TamaguiScrollView;
 
-export const ScreenWrapper = <T extends React.ElementType = typeof View>({
+const ScreenWrapper = <T extends React.ElementType = typeof View>({
     Component,
     children,
     bottomInset,

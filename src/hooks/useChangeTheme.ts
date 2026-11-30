@@ -12,7 +12,7 @@ const nextFrame = () => new Promise<void>((resolve) => {
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-export const useChangeTheme = () => {
+const useChangeTheme = () => {
     const { appStore } = useAppContext();
     const { settings } = appStore;
     const [isLoading, setIsLoading] = useState(false);

@@ -11,7 +11,7 @@ export interface FormProviderProps<T extends Record<string, any>> {
     form: FormStore<T>;
 }
 
-export const Provider: React.FC<FormProviderProps<any>> = ({
+const Provider: React.FC<FormProviderProps<any>> = ({
     children,
     form,
 }) => {

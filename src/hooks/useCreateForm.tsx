@@ -7,7 +7,7 @@ import { TFunction } from "i18next";
 type Constructor<T, Args extends unknown[] = any[]> =
     new (store: AppStoreType, t: TFunction, ...args: Args) => T;
 
-export const useCreateForm = <T, Args extends unknown[]>(
+const useCreateForm = <T, Args extends unknown[]>(
     FormClass: Constructor<T, Args>,
     ...args: Args
 ): T => {

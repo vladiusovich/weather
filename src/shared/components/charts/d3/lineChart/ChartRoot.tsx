@@ -15,7 +15,7 @@ import { useChartTransform } from "./hooks/useChartTransform";
 import { GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
 import { useChartGestures } from "./hooks/useChartGestures";
 
-export const ChartRoot: React.FC<ChartProps> = ({
+const ChartRoot: React.FC<ChartProps> = ({
     dimensions,
     dataDomain,
     kinds = { x: "linear" },

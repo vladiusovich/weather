@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export const useRefreshController = (
+const useRefreshController = (
     refreshCallback: () => Promise<void>
 ) => {
     const [refreshing, setRefreshing] = useState(false);

@@ -3,7 +3,7 @@ import { CHART_CONSTANTS } from "../constants";
 import YAxis from "./YAxis";
 import useChart from "../context/useChart";
 
-export const YAxisList: React.FC<{ axisIds: string[] }> = ({
+const YAxisList: React.FC<{ axisIds: string[] }> = ({
     axisIds,
 }) => {
     const { yAxisOffsets } = useChart();

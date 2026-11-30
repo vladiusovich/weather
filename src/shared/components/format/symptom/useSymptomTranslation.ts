@@ -6,7 +6,7 @@ type SymptomSearchData = {
     code?: string;
 };
 
-export const useSymptomTranslation = () => {
+const useSymptomTranslation = () => {
     const { t, i18n } = useTranslation();
 
     const getTranslate = ({ name, code }: SymptomSearchData) => {

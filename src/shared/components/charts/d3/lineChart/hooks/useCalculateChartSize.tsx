@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { LayoutRectangle } from "react-native";
 
-export const useCalculateChartSize = () => {
+const useCalculateChartSize = () => {
     const [chartWidth, setChartWidth] = useState(0);
     const [isReady, setIsReady] = useState(false);
 

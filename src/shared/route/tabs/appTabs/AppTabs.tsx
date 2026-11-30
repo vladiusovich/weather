@@ -23,7 +23,7 @@ export type AppTabsProps = BottomTabBarProps & {
     blurTarget?: RefObject<View | null>;
 };
 
-export const AppTabs: React.FC<AppTabsProps> = ({
+const AppTabs: React.FC<AppTabsProps> = ({
     state,
     descriptors,
     navigation,

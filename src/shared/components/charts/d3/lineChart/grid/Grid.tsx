@@ -4,7 +4,7 @@ import { Line as SvgLine } from "react-native-svg";
 import { GridProps } from "../types";
 import { CHART_CONSTANTS } from "../constants";
 
-export const Grid: React.FC<GridProps> = ({
+const Grid: React.FC<GridProps> = ({
     yTicks = CHART_CONSTANTS.DEFAULT_TICKS,
     yAxisId
 }) => {

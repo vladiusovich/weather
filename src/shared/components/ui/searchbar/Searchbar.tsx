@@ -12,7 +12,7 @@ type SearchbarProps = Omit<InputProps, "onChange" | "value" | "onChangeText"> & 
     clearAriaLabel?: string;
 }
 
-export const Searchbar: React.FC<SearchbarProps> = ({
+const Searchbar: React.FC<SearchbarProps> = ({
     value,
     onValueChange,
     iconLeft: LeftIcon = Search,

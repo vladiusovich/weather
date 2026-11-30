@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { LangCode, setLanguage, currentLanguage } from "@services/translations/i18n";
 
-export const useChangeLanguage = () => {
+const useChangeLanguage = () => {
     const [isLoading, setIsLoading] = useState(false);
 
     const changeLanguage = async (lang: LangCode) => {

@@ -6,7 +6,7 @@ import { YAxisProps } from "../types";
 import { getDefaultYFormatter } from "../utils";
 import { CHART_CONSTANTS } from "../constants";
 
-export const YAxis: React.FC<YAxisProps> = ({
+const YAxis: React.FC<YAxisProps> = ({
     axisId,
     ticks = CHART_CONSTANTS.DEFAULT_TICKS,
     format,

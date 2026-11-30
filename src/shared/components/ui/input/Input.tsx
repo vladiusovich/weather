@@ -23,7 +23,7 @@ export interface InputProps extends Exclude<GetProps<typeof StyledInput>, "onCha
     error?: boolean
 }
 
-export const Input: React.FC<InputProps> = ({
+const Input: React.FC<InputProps> = ({
     onFocus,
     onBlur,
     onValueChange,

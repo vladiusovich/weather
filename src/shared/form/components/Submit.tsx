@@ -8,7 +8,7 @@ import { observer } from "mobx-react-lite";
 
 type SubmitButtonProps = ButtonProps;
 
-export const Submit = observer(<
+const Submit = observer(<
     T extends Record<string, any>>(props: SubmitButtonProps) => {
     const form = useFormContext<T>();
 

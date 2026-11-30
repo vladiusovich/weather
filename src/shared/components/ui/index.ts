@@ -31,7 +31,6 @@ export * from "./selector/Selector";
 export * from "./input/Input";
 export * from "./checkbox/Checkbox";
 export * from "./switch/Switch";
-export * from "./searchbar/Searchbar";
 export * from "./datepicker/Datepicker";
 export * from "./list/List";
 export * from "./fallbackMessage/FallbackMessage";

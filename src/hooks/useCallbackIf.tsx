@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export const useCallbackIf = (
+const useCallbackIf = (
     state: boolean,
     callback: () => void
 ) => {
