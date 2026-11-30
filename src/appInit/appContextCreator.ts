@@ -2,7 +2,7 @@ import { SeedService } from "../services/seedService";
 import { DbContextType, initDb, runMigrations } from "@db/index";
 import { initResources } from "@services/translations/i18n";
 import initAppServices from "./appServices.init";
-import AppStoreType from "src/appStore/AppStoreType";
+import AppStoreType from "@store/AppStoreType";
 import { AppServicesRootType } from "../services/AppServicesRootType";
 import initAppStore from "./appStore.init";
 import { AppApiLayer } from "@api/rest/AppApiLayer";

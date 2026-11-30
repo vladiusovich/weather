@@ -1,7 +1,7 @@
 import React from "react";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 
 interface DayHeaderProps {
     /** Local day, "YYYY-MM-DD" */

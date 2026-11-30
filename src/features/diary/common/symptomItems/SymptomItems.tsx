@@ -1,4 +1,4 @@
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
 import React, { useMemo } from "react";
 import SymptomChip from "./SymptomChip";

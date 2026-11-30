@@ -1,7 +1,7 @@
 import { NotebookPen } from "@tamagui/lucide-icons-2";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 
 const NoData: React.FC = () => {
     const { t } = useTranslation();

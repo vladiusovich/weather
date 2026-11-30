@@ -1,8 +1,8 @@
 import { observer } from "mobx-react-lite";
 import React from "react";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import Form from "@shared/form/index";
-import type { DatepickerPropsType } from "src/shared/components/ui/datepicker/Datepicker";
+import type { DatepickerPropsType } from "@shared/components/ui/datepicker/Datepicker";
 
 type DateTimeInputProps = Omit<DatepickerPropsType, "value" | "onValueChange"> & {
     value?: Date;

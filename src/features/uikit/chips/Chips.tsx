@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { observer } from "mobx-react-lite";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import UiSection, { UiVariant } from "../UiSection";
-import { ChipVariantType, SizeVariantType } from "src/shared/components/ui/chip/Chip";
+import { ChipVariantType, SizeVariantType } from "@shared/components/ui/chip/Chip";
 import { Sun } from "@tamagui/lucide-icons-2";
 
 const variants: ChipVariantType[] = ["solid", "outline"];

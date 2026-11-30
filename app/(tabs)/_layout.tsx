@@ -4,7 +4,7 @@ import { Tabs, router, useSegments } from "expo-router";
 import { observer } from "mobx-react-lite";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import Router from "src/shared/route";
+import Router from "@shared/route";
 import useAppContext from "@hooks/useAppContext";
 
 const tabBarIcon = (Icon: React.ElementType, strokeWidth = 1) => {

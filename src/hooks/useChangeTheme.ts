@@ -1,6 +1,6 @@
 import { useState } from "react";
 import useAppContext from "@hooks/useAppContext";
-import { ThemeMode } from "src/appStore/settings/AppSettingsStore";
+import { ThemeMode } from "@store/settings/AppSettingsStore";
 
 // Keeps the loader on screen long enough not to flicker on fast devices
 const MIN_LOADER_MS = 200;

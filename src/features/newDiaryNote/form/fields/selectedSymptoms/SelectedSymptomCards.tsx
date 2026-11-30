@@ -5,7 +5,7 @@ import SymptomCard from "./symptomCard/SymptomCard";
 import NewNoteFormStore from "../../../store/NewNoteFormStore";
 import { useTranslation } from "react-i18next";
 import EmptySymptomsList from "./emptyList/EmptySymptomsList";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 
 const SelectedSymptomCards: React.FC = () => {
     const { t } = useTranslation();

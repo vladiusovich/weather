@@ -1,7 +1,7 @@
 import React from "react";
 import { Umbrella } from "@tamagui/lucide-icons-2";
-import UI from "src/shared/components/ui";
-import Format from "src/shared/components/format";
+import UI from "@shared/components/ui";
+import Format from "@shared/components/format";
 
 /**
  * All props are primitives, so React.memo can skip re-rendering

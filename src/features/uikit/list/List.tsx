@@ -1,6 +1,6 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { ChevronRight, Cloud, Moon, Star, Sun } from "@tamagui/lucide-icons-2";
 import UiSection from "../UiSection";
 

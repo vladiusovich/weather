@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Eye, EyeOff, Pencil, Trash2 } from "@tamagui/lucide-icons-2";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { SymptomEntity } from "@db/schema";
 import { SymptomNameError } from "@utils/symptoms.helper";
 

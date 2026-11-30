@@ -1,6 +1,6 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { ScrollView } from "tamagui";
 import { UiGroup } from "./UiSection";
 import Typography from "./typography/Typography";

@@ -1,4 +1,4 @@
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { observer } from "mobx-react-lite";
 import useAppContext from "@hooks/useAppContext";
 

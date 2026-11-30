@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { getDayOfWeek, TIME_FORMAT } from "@utils/datetime.helper";
 import { dayFraction, formatDelta, formatDuration, SolarDay } from "../solar.helpers";
 

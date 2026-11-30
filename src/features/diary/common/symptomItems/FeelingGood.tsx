@@ -1,4 +1,4 @@
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import React from "react";
 import { Smile } from "@tamagui/lucide-icons-2";
 import { useTranslation } from "react-i18next";

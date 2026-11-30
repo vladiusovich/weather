@@ -3,7 +3,7 @@ import React from "react";
 import { KeyboardAwareScrollView, KeyboardStickyView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getTokenValue } from "tamagui";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import CommentField from "./fields/commentField/CommentField";
 import useModalController from "@hooks/useModalController";
 import { useTranslation } from "react-i18next";

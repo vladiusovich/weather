@@ -1,4 +1,4 @@
-import Button, { ButtonProps } from "src/shared/components/ui/button/Button";
+import Button, { ButtonProps } from "@shared/components/ui/button/Button";
 import { useFormContext } from "@shared/form/formStore/FormContext";
 import { observer } from "mobx-react-lite";
 

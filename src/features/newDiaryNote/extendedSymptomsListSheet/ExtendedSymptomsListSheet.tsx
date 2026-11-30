@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { useFormContext } from "@shared/form/formStore/FormContext";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";

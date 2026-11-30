@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTheme } from "tamagui";
-import { ChartTheme } from "src/shared/components/charts/d3/lineChart/types";
+import { ChartTheme } from "@shared/components/charts/d3/lineChart/types";
 
 /** Maps the current app theme onto chart colors, so axes and grid read on light and dark backgrounds */
 const useChartTheme = (): Partial<ChartTheme> => {

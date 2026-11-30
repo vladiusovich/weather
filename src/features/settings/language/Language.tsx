@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 import { ScrollView } from "tamagui";
-import UI, { ListItemProps } from "src/shared/components/ui";
+import UI, { ListItemProps } from "@shared/components/ui";
 import { currentLanguage, SUPPORTED_LANGS } from "@services/translations/i18n";
 import useChangeLanguage from "@hooks/useChangeLanguage";
 import { Check } from "@tamagui/lucide-icons-2";

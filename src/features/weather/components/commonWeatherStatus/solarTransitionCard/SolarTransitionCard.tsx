@@ -5,9 +5,9 @@ import { Dayjs } from "dayjs";
 import { Moon, Sun } from "@tamagui/lucide-icons-2";
 import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { TIME_FORMAT } from "@utils/datetime.helper";
-import { toSolarDays } from "src/features/solarTransition/solar.helpers";
+import { toSolarDays } from "@features/solarTransition/solar.helpers";
 import StatTile from "../statTile/StatTile";
 
 type RowProps = {

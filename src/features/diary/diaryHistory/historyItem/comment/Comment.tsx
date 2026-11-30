@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { TextLayoutEvent } from "react-native";
 import { useTranslation } from "react-i18next";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 
 const COLLAPSED_LINES = 3;
 

@@ -1,4 +1,4 @@
-import Export from "src/features/export/Export";
+import Export from "@features/export/Export";
 import { Stack } from "expo-router";
 import { useTranslation } from "react-i18next";
 

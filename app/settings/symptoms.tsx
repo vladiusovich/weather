@@ -1,4 +1,4 @@
-import Symptoms from "src/features/settings/symptoms/Symptoms";
+import Symptoms from "@features/settings/symptoms/Symptoms";
 import { Stack } from "expo-router";
 import { useTranslation } from "react-i18next";
 

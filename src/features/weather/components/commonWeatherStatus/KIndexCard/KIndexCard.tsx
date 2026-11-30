@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import Format from "src/shared/components/format";
+import Format from "@shared/components/format";
 import { Magnet } from "@tamagui/lucide-icons-2";
 import StatTile from "../statTile/StatTile";
 

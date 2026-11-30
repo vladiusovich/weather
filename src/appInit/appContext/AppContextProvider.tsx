@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 import AppContext from "./AppStoreContext";
-import { AppContextCreator } from "src/appInit/appContextCreator";
+import { AppContextCreator } from "@appInit/appContextCreator";
 import { SplashScreen } from "expo-router";
 import { AppContextType } from "../types/AppContextType";
 

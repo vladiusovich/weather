@@ -3,7 +3,7 @@ import { observer } from "mobx-react-lite";
 import { RefreshControl, SectionList, SectionListRenderItem } from "react-native";
 import useAppContext from "@hooks/useAppContext";
 import useRefreshController from "@hooks/useRefreshController";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
 import HistoryItem from "./historyItem/HistoryItem";
 import DayHeader from "./dayHeader/DayHeader";

@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import SolarTransitionCard from "./solarTransitionCard/SolarTransitionCard";
 import HumidityCard from "./humidityCard/HumidityCard";

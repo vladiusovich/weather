@@ -1,8 +1,8 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import UI from "src/shared/components/ui";
-import Charts from "src/shared/components/charts";
-import Format from "src/shared/components/format";
+import UI from "@shared/components/ui";
+import Charts from "@shared/components/charts";
+import Format from "@shared/components/format";
 import { SymptomStatistic } from "../types/DiaryHealthStatisticItem";
 import TrendCard from "./TrendCard";
 import { CHART_COLORS, PAIN_DOMAIN, toPoints } from "./chartConfig";

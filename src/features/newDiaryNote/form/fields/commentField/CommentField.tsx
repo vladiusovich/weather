@@ -1,10 +1,10 @@
 import { observer } from "mobx-react-lite";
 import React from "react";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import Form from "@shared/form/index";
 import { useTranslation } from "react-i18next";
 import { useFormContext } from "@shared/form/formStore/FormContext";
-import NewNoteFormStore, { COMMENT_MAX_LENGTH } from "src/features/newDiaryNote/store/NewNoteFormStore";
+import NewNoteFormStore, { COMMENT_MAX_LENGTH } from "@features/newDiaryNote/store/NewNoteFormStore";
 
 const CommentField: React.FC = () => {
     const { t } = useTranslation();

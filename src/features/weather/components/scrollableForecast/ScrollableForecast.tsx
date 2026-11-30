@@ -1,5 +1,5 @@
 import React from "react";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 
 interface ScrollableForecastProps {
     header: string | React.ReactNode;

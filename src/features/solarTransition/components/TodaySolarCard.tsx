@@ -2,7 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { Dayjs } from "dayjs";
 import { ArrowDown, ArrowUp, Sunrise, Sunset } from "@tamagui/lucide-icons-2";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { TIME_FORMAT } from "@utils/datetime.helper";
 import SunArc from "./SunArc";
 import { formatDelta, formatDuration, SolarDay } from "../solar.helpers";

@@ -1,4 +1,4 @@
-import AppStoreType from "src/appStore/AppStoreType";
+import AppStoreType from "@store/AppStoreType";
 import { TFunction } from "i18next";
 import { FormStore, FormStoreOptions } from "./FormStore";
 

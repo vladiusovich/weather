@@ -2,10 +2,10 @@ import { observer } from "mobx-react-lite";
 import { ScrollView } from "tamagui";
 import { useTranslation } from "react-i18next";
 import { Check, Moon, Smartphone, Sun } from "@tamagui/lucide-icons-2";
-import UI, { ListItemProps } from "src/shared/components/ui";
+import UI, { ListItemProps } from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import useChangeTheme from "@hooks/useChangeTheme";
-import { THEME_MODES, ThemeMode } from "src/appStore/settings/AppSettingsStore";
+import { THEME_MODES, ThemeMode } from "@store/settings/AppSettingsStore";
 
 const ICONS: Record<ThemeMode, ListItemProps["icon"]> = {
     system: Smartphone,

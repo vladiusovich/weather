@@ -1,11 +1,11 @@
 import { observer } from "mobx-react-lite";
 import React from "react";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { X } from "@tamagui/lucide-icons-2";
 import { useTranslation } from "react-i18next";
 import PainIntensity from "./painStrengthField/PainIntensity";
 import NewNoteFormStore from "../../../../store/NewNoteFormStore";
-import Format from "src/shared/components/format";
+import Format from "@shared/components/format";
 import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
 import { useFormContext } from "@shared/form/formStore/FormContext";
 

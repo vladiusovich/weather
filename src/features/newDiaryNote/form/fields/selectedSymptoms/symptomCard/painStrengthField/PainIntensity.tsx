@@ -1,10 +1,10 @@
 import { observer } from "mobx-react-lite";
 import React from "react";
 import * as Haptics from "expo-haptics";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { useTranslation } from "react-i18next";
 import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
-import NewNoteFormStore from "src/features/newDiaryNote/store/NewNoteFormStore";
+import NewNoteFormStore from "@features/newDiaryNote/store/NewNoteFormStore";
 import { useFormContext } from "@shared/form/formStore/FormContext";
 import { getPainLabelKey, getPainLevel, painColors } from "@utils/painLevel";
 

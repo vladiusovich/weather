@@ -1,7 +1,7 @@
 import { useState } from "react";
 import useAppContext from "./useAppContext";
 import { useTranslation } from "react-i18next";
-import AppStoreType from "src/appStore/AppStoreType";
+import AppStoreType from "@store/AppStoreType";
 import { TFunction } from "i18next";
 
 type Constructor<T, Args extends unknown[] = any[]> =

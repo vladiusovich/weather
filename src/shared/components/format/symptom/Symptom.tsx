@@ -1,6 +1,6 @@
 import React from "react";
 import useSymptomTranslation from "./useSymptomTranslation";
-import Typo from "src/shared/components/ui/typo/Typo";
+import Typo from "@shared/components/ui/typo/Typo";
 
 type BaseSymptomProps = {
     name: string;

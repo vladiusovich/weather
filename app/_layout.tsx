@@ -8,8 +8,8 @@ import { TamaguiProvider, Theme } from "tamagui";
 import config from "../tamagui.config";
 import BackgroundUpdateProvider from "@theme/BackgroundUpdateProvider";
 import useAppTheme from "@theme/useAppTheme";
-import Router from "src/shared/route";
-import AppContextProvider from "src/appInit/appContext/AppContextProvider";
+import Router from "@shared/route";
+import AppContextProvider from "@appInit/appContext/AppContextProvider";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 
 SplashScreen.preventAutoHideAsync();

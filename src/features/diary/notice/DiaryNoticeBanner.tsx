@@ -3,7 +3,7 @@ import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import { CheckCircle2 } from "@tamagui/lucide-icons-2";
 import useAppContext from "@hooks/useAppContext";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 
 const VISIBLE_MS = 2500;
 

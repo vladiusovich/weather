@@ -1,5 +1,5 @@
 import React from "react";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { TextStyle } from "tamagui";
 import {
     Droplet,

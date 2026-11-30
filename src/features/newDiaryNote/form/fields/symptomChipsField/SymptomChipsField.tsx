@@ -1,12 +1,12 @@
 import { observer } from "mobx-react-lite";
 import React from "react";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { useTranslation } from "react-i18next";
 import { History, Plus, Smile } from "@tamagui/lucide-icons-2";
 import { useFormContext } from "@shared/form/formStore/FormContext";
-import Format from "src/shared/components/format";
-import NewNoteFormStore from "src/features/newDiaryNote/store/NewNoteFormStore";
-import Chip from "src/shared/components/ui/chip/Chip";
+import Format from "@shared/components/format";
+import NewNoteFormStore from "@features/newDiaryNote/store/NewNoteFormStore";
+import Chip from "@shared/components/ui/chip/Chip";
 
 interface Props {
     onPressOpen: () => void;

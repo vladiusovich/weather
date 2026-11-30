@@ -1,5 +1,5 @@
-import Format from "src/shared/components/format";
-import UI from "src/shared/components/ui";
+import Format from "@shared/components/format";
+import UI from "@shared/components/ui";
 import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
 import { observer } from "mobx-react-lite";
 import React from "react";

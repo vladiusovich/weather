@@ -1,5 +1,5 @@
 import React from "react";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 
 type Props = {
     icon?: React.ReactNode;

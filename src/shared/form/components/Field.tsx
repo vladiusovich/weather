@@ -1,5 +1,5 @@
-import YStack from "src/shared/components/ui/stack/YStack";
-import Typo from "src/shared/components/ui/typo/Typo";
+import YStack from "@shared/components/ui/stack/YStack";
+import Typo from "@shared/components/ui/typo/Typo";
 import { useFormContext } from "@shared/form/formStore/FormContext";
 import { observer } from "mobx-react-lite";
 

@@ -1,10 +1,10 @@
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Plus } from "@tamagui/lucide-icons-2";
 import { useTranslation } from "react-i18next";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import React from "react";
 import { useRouter } from "expo-router";
-import { useScreenBottomInset } from "src/shared/components/ui/layoutWrapper/LayoutWrapper";
+import { useScreenBottomInset } from "@shared/components/ui/layoutWrapper/LayoutWrapper";
 
 /** Size token of the button ($5 ≈ 52px) — lists reserve this much extra space so the last card isn't covered */
 export const NEW_NOTE_BUTTON_SPACE = 52 + 20;

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { router, useFocusEffect } from "expo-router";
 import { ChartLine, FileDown } from "@tamagui/lucide-icons-2";
 import { ScrollView, View } from "react-native";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import HealthStatisticStore from "../store/HealthStatisticStore";
 import DiaryStatisticService from "../service/DiaryStatisticService";

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import React from "react";
 import { openAppPermissionSettings, SystemPermissionType } from "@utils/permissions";
 

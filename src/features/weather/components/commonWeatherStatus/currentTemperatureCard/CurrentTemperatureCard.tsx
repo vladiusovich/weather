@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import UI from "src/shared/components/ui";
-import Format from "src/shared/components/format";
+import UI from "@shared/components/ui";
+import Format from "@shared/components/format";
 
 type Props = {
     temperature?: number;

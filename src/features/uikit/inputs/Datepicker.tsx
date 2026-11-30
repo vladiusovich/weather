@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { observer } from "mobx-react-lite";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import UiSection, { UiVariant } from "../UiSection";
 
 const Datepicker: React.FC = () => {

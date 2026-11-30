@@ -1,5 +1,5 @@
 import React from "react";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { DateVariantType, getDatetimeFormatter } from "@utils/datetime.helper";
 import { TextStyle } from "tamagui";
 import { useTranslation } from "react-i18next";

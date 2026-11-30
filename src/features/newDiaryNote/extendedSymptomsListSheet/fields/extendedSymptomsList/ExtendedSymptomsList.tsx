@@ -1,11 +1,11 @@
 import { observer } from "mobx-react-lite";
 import React, { useState } from "react";
 import { Plus } from "@tamagui/lucide-icons-2";
-import UI from "src/shared/components/ui";
+import UI from "@shared/components/ui";
 import { useTranslation } from "react-i18next";
 import NewNoteFormStore from "../../../store/NewNoteFormStore";
-import Format from "src/shared/components/format";
-import useSymptomTranslation from "src/shared/components/format/symptom/useSymptomTranslation";
+import Format from "@shared/components/format";
+import useSymptomTranslation from "@shared/components/format/symptom/useSymptomTranslation";
 import { useFormContext } from "@shared/form/formStore/FormContext";
 import { searchSymptoms } from "@utils/symptoms.helper";
 

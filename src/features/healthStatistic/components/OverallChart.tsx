@@ -1,9 +1,9 @@
 import React, { useMemo } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import UI from "src/shared/components/ui";
-import Charts from "src/shared/components/charts";
-import { DataSet } from "src/shared/components/charts/d3/lineChart/types";
+import UI from "@shared/components/ui";
+import Charts from "@shared/components/charts";
+import { DataSet } from "@shared/components/charts/d3/lineChart/types";
 import HealthStatisticStore from "../store/HealthStatisticStore";
 import { CHART_COLORS, KP_DOMAIN, PAIN_DOMAIN, toPoints } from "./chartConfig";
 import Legend from "./Legend";
