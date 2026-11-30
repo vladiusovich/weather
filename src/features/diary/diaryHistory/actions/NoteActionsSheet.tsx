@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pencil, Trash2 } from "@tamagui/lucide-icons-2";
 import UI from "src/shared/components/ui";
@@ -27,11 +27,13 @@ const NoteActionsSheet: React.FC<NoteActionsSheetProps> = ({
 }) => {
     const { t } = useTranslation();
     const [step, setStep] = useState<Step>("menu");
+    const [prevNote, setPrevNote] = useState(note);
 
-    // every opening starts from the menu
-    useEffect(() => {
+    // every opening starts from the menu (state reset during render, not in an effect)
+    if (note !== prevNote) {
+        setPrevNote(note);
         if (note) setStep("menu");
-    }, [note]);
+    }
 
     const run = (action: (n: DiaryHistoryItem) => void) => () => {
         if (!note) return;

@@ -83,6 +83,8 @@ export const ScreenWrapper = <T extends React.ElementType = typeof View>({
     ...rest
 }: ScreenWrapperProps<T>): React.ReactElement => {
     const WrapperComponent = (Component || View) as React.ElementType;
+    // getStyled caches by Component, so the type is stable across renders;
+    // the static-components rule can't see through the cache
     const Styled = getStyled(WrapperComponent);
     const paddingBottom = useScreenBottomInset(bottomInset);
 
@@ -95,6 +97,7 @@ export const ScreenWrapper = <T extends React.ElementType = typeof View>({
         };
 
         return (
+            // eslint-disable-next-line react-hooks/static-components -- cached in getStyled
             <Styled
                 {...scrollRest}
                 contentContainerStyle={[{ paddingBottom }, contentContainerStyle]}
@@ -104,6 +107,7 @@ export const ScreenWrapper = <T extends React.ElementType = typeof View>({
         );
     }
 
+    // eslint-disable-next-line react-hooks/static-components -- cached in getStyled
     return <Styled pb={paddingBottom} {...(rest as any)}>{children}</Styled>;
 };
 

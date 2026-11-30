@@ -1,5 +1,5 @@
 /* eslint-disable react/display-name */
-import { createContext, useContext, useMemo, useEffect, useRef } from "react";
+import { createContext, useContext, useMemo, useEffect, useState } from "react";
 
 // ──────────────────────────────────────────────
 // Types
@@ -84,20 +84,17 @@ export function useModuleContext<T>(
     ...rest: unknown[]
 ): ModuleContextResult<T> {
     const ctx = resolveContext<T>(Store);
-    const argsRef = useRef(rest);
 
-    const store = useMemo(() => {
-        const args = argsRef.current;
-
+    // Created once from the first render's args (lazy state initializer)
+    const [store] = useState<T>(() => {
         // If the first (and only) extra arg is a function — treat as factory
-        if (args.length === 1 && typeof args[0] === "function") {
-            return (args[0] as Factory<T>)();
+        if (rest.length === 1 && typeof rest[0] === "function") {
+            return (rest[0] as Factory<T>)();
         }
 
         // Otherwise — spread args into constructor
-        return new Store(...(args as ConstructorParameters<Constructor<T>>));
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [Store]);
+        return new Store(...(rest as ConstructorParameters<Constructor<T>>));
+    });
 
     // Auto-dispose on unmount
     useEffect(() => {

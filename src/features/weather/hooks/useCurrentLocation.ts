@@ -8,6 +8,12 @@ const LOCATION_TIMEOUT_MS = 10_000;
 export type LocationStatus = "loading" | "ready" | "denied" | "error";
 export type LocationErrorReason = "servicesDisabled" | "timeout" | "unknown";
 
+type LocationResult = {
+    key: string;
+    status: Exclude<LocationStatus, "loading">;
+    errorReason: LocationErrorReason | null;
+};
+
 class LocationError extends Error {
     constructor(public reason: LocationErrorReason) {
         super(reason);
@@ -42,41 +48,42 @@ const getCoords = async (): Promise<LocationCoords> => {
 export const useCurrentLocation = () => {
     const { weatherSettings } = useAppContext().appStore.weather;
     const [permission, requestPermission] = Location.useForegroundPermissions();
-    const [status, setStatus] = useState<LocationStatus>("loading");
-    const [errorReason, setErrorReason] = useState<LocationErrorReason | null>(null);
+    const [result, setResult] = useState<LocationResult | null>(null);
     const [attempt, setAttempt] = useState(0);
 
     const permissionStatus = permission?.status;
+    // Identifies the current request: a result for another key is stale (still loading)
+    const requestKey = `${permissionStatus}:${attempt}`;
 
     useEffect(() => {
-        // The expo hook hasn't loaded the permission yet
-        if (!permissionStatus) return;
+        // The expo hook hasn't loaded the permission yet; "denied" is derived below
+        if (!permissionStatus || permissionStatus === "denied") return;
 
         let cancelled = false;
+
+        const finish = (status: LocationResult["status"], errorReason: LocationErrorReason | null = null) => {
+            if (!cancelled) setResult({ key: requestKey, status, errorReason });
+        };
 
         const fail = (error: unknown) => {
             if (cancelled) return;
             console.error("Failed to get location:", error);
-            setErrorReason(error instanceof LocationError ? error.reason : "unknown");
-            setStatus("error");
+            finish("error", error instanceof LocationError ? error.reason : "unknown");
         };
 
         if (permissionStatus === "undetermined") {
             // On success `permissionStatus` changes and the effect reruns
             requestPermission()
-                .then((result) => {
-                    if (!cancelled && result.status === "undetermined") setStatus("denied");
+                .then((response) => {
+                    if (response.status === "undetermined") finish("denied");
                 })
                 .catch(fail);
-        } else if (permissionStatus === "denied") {
-            setStatus("denied");
         } else {
-            setStatus("loading");
             getCoords()
                 .then((coords) => {
                     if (cancelled) return;
                     weatherSettings.saveLocation(coords);
-                    setStatus("ready");
+                    finish("ready");
                 })
                 .catch(fail);
         }
@@ -84,9 +91,14 @@ export const useCurrentLocation = () => {
         return () => {
             cancelled = true;
         };
-    }, [permissionStatus, attempt, requestPermission, weatherSettings]);
+    }, [permissionStatus, requestKey, requestPermission, weatherSettings]);
 
     const retry = useCallback(() => setAttempt((n) => n + 1), []);
 
-    return { status, errorReason, retry };
+    const current = result?.key === requestKey ? result : null;
+    const status: LocationStatus = permissionStatus === "denied"
+        ? "denied"
+        : current?.status ?? "loading";
+
+    return { status, errorReason: current?.errorReason ?? null, retry };
 };

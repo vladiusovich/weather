@@ -5,31 +5,40 @@ import { LocationCoords } from "@appTypes/LocationCoords";
 
 export const useWeatherData = (location: LocationCoords | null) => {
     const { weatherData, geoMagneticStore } = useAppContext().appStore.weather;
-    const [isFetching, setIsFetching] = useState(true);
+    // Location the last initial fetch finished for; a different one means a fetch is in flight
+    const [fetchedFor, setFetchedFor] = useState<LocationCoords | null>(null);
     const [error, setError] = useState<string | null>(null);
 
-    const fetchWeather = useCallback(async () => {
-        if (!location) return;
-
-        setError(null);
-
+    // Fetches weather + geomagnetic data; resolves to the error to show (null on success)
+    const loadWeather = useCallback(async (coords: LocationCoords) => {
         const results = await Promise.allSettled([
-            weatherData.fetch(location),
+            weatherData.fetch(coords),
             geoMagneticStore.fetch(),
         ]);
 
         if (results.every((result) => result.status === "rejected")) {
             console.error("Weather fetch error:", results);
-            setError("Cant get data");
+            return "Cant get data";
         }
-    }, [location, weatherData, geoMagneticStore]);
+        return null;
+    }, [weatherData, geoMagneticStore]);
+
+    // Pull-to-refresh
+    const fetchWeather = useCallback(async () => {
+        if (!location) return;
+        setError(await loadWeather(location));
+    }, [location, loadWeather]);
 
     useEffect(() => {
         if (!location) return;
 
-        setIsFetching(true);
-        fetchWeather().finally(() => setIsFetching(false));
-    }, [location, fetchWeather]);
+        loadWeather(location).then((loadError) => {
+            setError(loadError);
+            setFetchedFor(location);
+        });
+    }, [location, loadWeather]);
+
+    const isFetching = !location || fetchedFor !== location;
 
     const { refreshing, handleRefresh } = useRefreshController(fetchWeather);
 

@@ -1,11 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Animated, Easing, StyleSheet, LayoutChangeEvent } from "react-native";
 import { View } from "tamagui";
 import { LinearGradient } from "tamagui/linear-gradient";
 
 const Skeleton: React.FC<{ height?: number }> = ({ height = 80 }) => {
     const [w, setW] = useState(0);
-    const anim = useRef(new Animated.Value(0)).current;
+    const [anim] = useState(() => new Animated.Value(0));
 
     useEffect(() => {
         const loop = Animated.loop(

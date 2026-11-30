@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Eye, EyeOff, Pencil, Trash2 } from "@tamagui/lucide-icons-2";
 import UI from "src/shared/components/ui";
@@ -36,14 +36,16 @@ const SymptomActionsSheet: React.FC<SymptomActionsSheetProps> = ({
     const [name, setName] = useState("");
     const [error, setError] = useState<SymptomNameError>();
     const [saving, setSaving] = useState(false);
+    const [prevSymptom, setPrevSymptom] = useState(symptom);
 
-    // every opening starts from the menu
-    useEffect(() => {
+    // every opening starts from the menu (state reset during render, not in an effect)
+    if (symptom !== prevSymptom) {
+        setPrevSymptom(symptom);
         if (symptom) {
             setStep("menu");
             setError(undefined);
         }
-    }, [symptom]);
+    }
 
     const run = (action: (s: SymptomEntity) => void) => () => {
         if (!symptom) return;

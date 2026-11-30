@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import { Gesture } from "react-native-gesture-handler";
 import { runOnJS, useSharedValue } from "react-native-reanimated";
 import { ZoomPanState } from "../types";
@@ -12,6 +12,36 @@ type UseChartGesturesProps = {
 };
 
 type PendingUpdate = Partial<ZoomPanState>;
+
+/**
+ * Gesture events arrive faster than React can render. Collects them and
+ * commits at most one merged update per frame.
+ */
+const createFrameBatcher = (commit: (update: PendingUpdate) => void) => {
+    let pending: PendingUpdate | null = null;
+    let frame: number | null = null;
+
+    const flush = () => {
+        frame = null;
+        const update = pending;
+        pending = null;
+        if (update) commit(update);
+    };
+
+    return {
+        schedule: (update: PendingUpdate) => {
+            pending = { ...pending, ...update };
+            if (frame === null) {
+                frame = requestAnimationFrame(flush);
+            }
+        },
+        cancel: () => {
+            if (frame !== null) cancelAnimationFrame(frame);
+            frame = null;
+            pending = null;
+        },
+    };
+};
 
 export const useChartGestures = ({
     zoomPanState,
@@ -32,61 +62,44 @@ export const useChartGestures = ({
 
     // Keep the mirror in sync when state changes outside of gestures (zoom buttons, reset)
     useEffect(() => {
-        currentTranslateX.value = zoomPanState.translateX;
-        currentTranslateY.value = zoomPanState.translateY;
-        currentScale.value = zoomPanState.scale;
+        currentTranslateX.set(zoomPanState.translateX);
+        currentTranslateY.set(zoomPanState.translateY);
+        currentScale.set(zoomPanState.scale);
     }, [zoomPanState, currentTranslateX, currentTranslateY, currentScale]);
 
-    // Gesture events arrive faster than React can render. Collect them and
-    // commit at most one state update per frame.
-    const pendingRef = useRef<PendingUpdate | null>(null);
-    const frameRef = useRef<number | null>(null);
+    const batcher = useMemo(
+        () => createFrameBatcher(update => setZoomPanState(prev => ({ ...prev, ...update }))),
+        [setZoomPanState],
+    );
 
-    const flush = useCallback(() => {
-        frameRef.current = null;
-        const pending = pendingRef.current;
-        pendingRef.current = null;
-        if (pending) {
-            setZoomPanState(prev => ({ ...prev, ...pending }));
-        }
-    }, [setZoomPanState]);
+    useEffect(() => () => batcher.cancel(), [batcher]);
 
-    const scheduleUpdate = useCallback((update: PendingUpdate) => {
-        pendingRef.current = { ...pendingRef.current, ...update };
-        if (frameRef.current === null) {
-            frameRef.current = requestAnimationFrame(flush);
-        }
-    }, [flush]);
-
-    useEffect(() => () => {
-        if (frameRef.current !== null) {
-            cancelAnimationFrame(frameRef.current);
-        }
-    }, []);
+    // Plain function reference: the worklets below pass it to runOnJS
+    const scheduleUpdate = batcher.schedule;
 
     return useMemo(() => {
         const panGesture = Gesture.Pan()
             .enabled(enabled)
             .onStart(() => {
-                startTranslateX.value = currentTranslateX.value;
-                startTranslateY.value = currentTranslateY.value;
+                startTranslateX.set(currentTranslateX.get());
+                startTranslateY.set(currentTranslateY.get());
             })
             .onUpdate((event) => {
-                const translateX = startTranslateX.value + event.translationX;
-                const translateY = startTranslateY.value + event.translationY;
-                currentTranslateX.value = translateX;
-                currentTranslateY.value = translateY;
+                const translateX = startTranslateX.get() + event.translationX;
+                const translateY = startTranslateY.get() + event.translationY;
+                currentTranslateX.set(translateX);
+                currentTranslateY.set(translateY);
                 runOnJS(scheduleUpdate)({ translateX, translateY });
             });
 
         const pinchGesture = Gesture.Pinch()
             .enabled(enabled)
             .onStart(() => {
-                startScale.value = currentScale.value;
+                startScale.set(currentScale.get());
             })
             .onUpdate((event) => {
-                const scale = Math.max(minScale, Math.min(maxScale, startScale.value * event.scale));
-                currentScale.value = scale;
+                const scale = Math.max(minScale, Math.min(maxScale, startScale.get() * event.scale));
+                currentScale.set(scale);
                 runOnJS(scheduleUpdate)({ scale });
             });
 
