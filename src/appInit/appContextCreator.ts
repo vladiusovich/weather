@@ -61,7 +61,6 @@ export class AppContextCreator {
         await runMigrations(this.dbContext.db);
     }
 
-    // eslint-disable-next-line class-methods-use-this
     private async seedData() {
         await new SeedService(this.dbContext).run();
     }

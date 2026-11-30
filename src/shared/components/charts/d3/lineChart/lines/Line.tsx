@@ -1,10 +1,9 @@
 import React, { useMemo } from "react";
 import { Circle, G, Path } from "react-native-svg";
 import * as d3 from "d3";
-import { DataSet } from "../types";
+import { DataSet, Point } from "../types";
 import { CHART_CONSTANTS } from "../constants";
 import useChart from "../context/useChart";
-import { Point } from "../types";
 import { isTimeScale } from "../utils";
 
 export const Line: React.FC<DataSet> = ({

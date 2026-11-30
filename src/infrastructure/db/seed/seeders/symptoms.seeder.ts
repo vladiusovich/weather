@@ -21,7 +21,6 @@ export class SymptomsSeed implements BaseSeederType {
 
     constructor(private ctx: DbContextType) { }
 
-    // eslint-disable-next-line class-methods-use-this
     async run({ force = false }: SeederOptionsType): Promise<void> {
         const repo = this.ctx.unitOfWork.symptomRepository;
         const existing = await repo.getAll();

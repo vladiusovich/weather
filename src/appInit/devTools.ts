@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import { DbContextType } from "@db/index";
 import { DiaryNotesSeed, DiaryNotesSeedOptions } from "@db/seed/seeders/diaryNotes.seeder";
 import AppStoreType from "@store/AppStoreType";
@@ -35,7 +34,6 @@ export interface DevSeedApi {
 }
 
 declare global {
-    // eslint-disable-next-line no-var
     var devSeed: DevSeedApi | undefined;
 }
 
