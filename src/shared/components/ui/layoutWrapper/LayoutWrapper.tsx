@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import { ScrollView as RNScrollView, StyleProp, ViewStyle } from "react-native";
-import { BottomTabBarHeightContext } from "@react-navigation/bottom-tabs";
+import { BottomTabBarHeightContext } from "expo-router/js-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ScrollView as TamaguiScrollView, styled, View } from "tamagui";
 

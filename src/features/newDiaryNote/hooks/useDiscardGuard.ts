@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigation } from "expo-router";
-import type { NavigationAction } from "@react-navigation/native";
+import type { NavigationAction } from "expo-router/react-navigation";
 
 /**
  * Stops leaving the screen (header back, Android back, swipe) while `shouldBlock` is true

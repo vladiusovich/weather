@@ -1,4 +1,5 @@
 import { BookHeart, CloudSun, ChartBar } from "@tamagui/lucide-icons-2";
+import type { ColorValue } from "react-native";
 import { Tabs, router, useSegments } from "expo-router";
 import { observer } from "mobx-react-lite";
 import { useEffect } from "react";
@@ -12,7 +13,7 @@ const tabBarIcon = (Icon: React.ElementType, strokeWidth = 1) => {
         size,
     }: {
         focused: boolean;
-        color: string;
+        color: ColorValue;
         size: number;
     }) => (
         <Icon

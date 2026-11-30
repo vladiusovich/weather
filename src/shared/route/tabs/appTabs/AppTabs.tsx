@@ -1,6 +1,6 @@
 import React, { RefObject, useContext } from "react";
 import { LayoutChangeEvent, StyleSheet, View } from "react-native";
-import { BottomTabBarHeightCallbackContext, BottomTabBarProps } from "@react-navigation/bottom-tabs";
+import { BottomTabBarHeightCallbackContext, BottomTabBarProps } from "expo-router/js-tabs";
 import { useTheme, useThemeName, XStack } from "tamagui";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BlurView } from "expo-blur";
