@@ -57,7 +57,6 @@ const PainIntensity: React.FC<Symptom> = ({
 
             <UI.Slider
                 size='$2'
-                orientation='horizontal'
                 value={[value]}
                 min={MIN_PAIN}
                 max={MAX_PAIN}
