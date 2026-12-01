@@ -11,6 +11,7 @@ import useAppTheme from "@theme/useAppTheme";
 import Router from "@shared/route";
 import AppContextProvider from "@appInit/appContext/AppContextProvider";
 import { KeyboardProvider } from "react-native-keyboard-controller";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -34,12 +35,15 @@ const ThemedApp = observer(() => {
 });
 
 const RootLayout = () => (
-    // one source of keyboard height/animation for both platforms (see react-native-keyboard-controller)
-    <KeyboardProvider>
-        <AppContextProvider>
-            <ThemedApp />
-        </AppContextProvider>
-    </KeyboardProvider>
+    // RNGH gestures (slider, charts) must coordinate with native scroll views across the whole app
+    <GestureHandlerRootView style={{ flex: 1 }}>
+        {/* one source of keyboard height/animation for both platforms (see react-native-keyboard-controller) */}
+        <KeyboardProvider>
+            <AppContextProvider>
+                <ThemedApp />
+            </AppContextProvider>
+        </KeyboardProvider>
+    </GestureHandlerRootView>
 );
 
 export default RootLayout;
