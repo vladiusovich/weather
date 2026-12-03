@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 import { useRouter } from "expo-router";
-import { ChevronRight, CloudSun, CodeSquare, FileDown, Languages, ListChecks, SunMoon } from "@tamagui/lucide-icons-2";
+import { ArchiveRestore, ChevronRight, CloudSun, CodeSquare, FileDown, Languages, ListChecks, SunMoon } from "@tamagui/lucide-icons-2";
 import UI from "@shared/components/ui";
 import { ScrollView } from "tamagui";
 import { useTranslation } from "react-i18next";
@@ -27,6 +27,12 @@ const Settings = () => {
                         title: t("screens.export.title"),
                         iconAfter: ChevronRight,
                         onPress: () => router.push("/export"),
+                    },
+                    {
+                        icon: ArchiveRestore,
+                        title: t("screens.backup.title"),
+                        iconAfter: ChevronRight,
+                        onPress: () => router.push("/backup"),
                     },
                     {
                         icon: Languages,

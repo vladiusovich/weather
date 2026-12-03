@@ -324,6 +324,49 @@
                 "feelingGood": "Feeling good",
                 "empty": "No notes in this period."
             }
+        },
+        "backup": {
+            "title": "Backup",
+            "notice": "A backup holds all your notes and symptoms. Use it to move the diary to a new phone or to restore it.",
+            "shareTitle": "Diary backup",
+            "export": {
+                "title": "Create a backup",
+                "summary_one": "{{count}} note will be saved",
+                "summary_other": "{{count}} notes will be saved",
+                "empty": "The diary is empty",
+                "save": "Save",
+                "share": "Share",
+                "saved": "Saved: {{name}}",
+                "error": "Couldn't create the backup. Please try again."
+            },
+            "import": {
+                "title": "Restore from a backup",
+                "description": "Notes from the file are added to the diary. Notes that are already here stay as they are.",
+                "choose": "Choose file",
+                "cancel": "Cancel",
+                "confirm": "Import",
+                "preview": {
+                    "total_one": "The file has {{count}} note",
+                    "total_other": "The file has {{count}} notes",
+                    "added_one": "{{count}} new note will be added",
+                    "added_other": "{{count}} new notes will be added",
+                    "skipped_one": "{{count}} note is already in the diary and will be skipped",
+                    "skipped_other": "{{count}} notes are already in the diary and will be skipped",
+                    "symptoms_one": "{{count}} new symptom will be added",
+                    "symptoms_other": "{{count}} new symptoms will be added",
+                    "nothingNew": "Everything from this file is already in the diary."
+                },
+                "done_one": "Imported {{count}} note",
+                "done_other": "Imported {{count}} notes",
+                "nothingImported": "Nothing new to import",
+                "errors": {
+                    "invalidFile": "This file can't be read. Choose a diary backup (.json).",
+                    "notBackup": "This file is not a diary backup.",
+                    "newerVersion": "This backup was made by a newer version of the app. Update the app and try again.",
+                    "corrupted": "The backup is damaged and can't be imported.",
+                    "unknown": "Couldn't import the backup. Please try again."
+                }
+            }
         }
     },
     "common": {

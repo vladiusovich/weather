@@ -51,7 +51,7 @@ export const shareExportFile = async (file: File, format: ExportFormat, dialogTi
 };
 
 /** The pickers reject with a "cancelled" error when the user closes them */
-const isPickerCancelled = (e: unknown) => {
+export const isPickerCancelled = (e: unknown) => {
     const { code, message } = (e ?? {}) as { code?: string; message?: string };
     return /cancel/i.test(`${code ?? ""} ${message ?? ""}`);
 };
