@@ -4,7 +4,7 @@ import { Pressable, PressableProps } from "react-native";
 import { Settings } from "@tamagui/lucide-icons-2";
 import { useTheme } from "tamagui";
 
-const PressableHeaderIcon: React.FC<PressableProps> = ({ children, ...props }) => {
+export const PressableHeaderIcon: React.FC<PressableProps> = ({ children, ...props }) => {
     return (
         <Pressable
             hitSlop={8}
@@ -18,7 +18,7 @@ const PressableHeaderIcon: React.FC<PressableProps> = ({ children, ...props }) =
 // Settings entry point: shown only on the main (tab) screens
 export const SettingsHeaderButton = () => (
     <PressableHeaderIcon onPress={() => router.push("/settings")}>
-        <Settings size={24} />
+        <Settings size="$1.5" />
     </PressableHeaderIcon>
 );
 
