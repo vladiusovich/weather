@@ -5,6 +5,7 @@ import DiaryBackupService from "../services/diary/backup/diaryBackupService";
 import Constants from "expo-constants";
 import { DbContextType } from "@db/index";
 import GeoMagneticService from "../services/geoMagnetic/geoMagneticService";
+import SpaceWeatherService from "../services/spaceWeather/spaceWeatherService";
 import { AppServicesRootType } from "../services/AppServicesRootType";
 import { AppApiLayer } from "@api/rest/AppApiLayer";
 
@@ -15,6 +16,7 @@ const initAppServices = async (dbContext: DbContextType, api: AppApiLayer): Prom
         diaryBackupService: new DiaryBackupService(dbContext.unitOfWork, Constants.expoConfig?.version),
         openMeteoService: new OpenMeteoService(api.meteo),
         geoMagneticService: new GeoMagneticService(api.geoMagneticApi),
+        spaceWeatherService: new SpaceWeatherService(api.noaaSpaceWeather),
     };
 
     return services;
