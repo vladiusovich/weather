@@ -170,7 +170,7 @@ No API keys are needed.
 
 Why two Kp sources, how time zones and scales work: [docs/geomagnetic.md](docs/geomagnetic.md). How pressure changes are rated: [docs/pressure.md](docs/pressure.md). Note: `cacheTimeInSeconds` in the API clients has no effect yet, `AxiosHttpClient` does not implement caching.
 
-Location comes from `expo-location` (foreground permission), see `src/features/weather/hooks/useCurrentLocation.ts`.
+Location comes from `expo-location` (foreground permission), see `src/features/weather/hooks/useCurrentLocation.ts`. The weather screen shows the nearest place (city, or the closest area plus country) from `Location.reverseGeocodeAsync`: the system geocoder, no API key and no extra package. It is resolved after the coordinates and doesn't block the weather; until it resolves, or if the geocoder finds nothing (for example, Android without Google Play Services or offline), coordinates are shown. The place can't be chosen manually yet.
 
 ## Tests
 

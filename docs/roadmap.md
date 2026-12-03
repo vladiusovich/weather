@@ -101,6 +101,12 @@ In-app part done: the geomagnetic screen shows the NOAA 3-day Kp forecast, curre
 
 Weather data lives only in memory. Persisting the last response (AsyncStorage or SQLite) gives instant start and offline mode.
 
+### 9. Choosing the place manually
+
+Done: the weather screen shows the detected place via the system reverse geocoder (`Location.reverseGeocodeAsync`), with coordinates as a fallback.
+
+Next: let the user pick a city instead of the GPS position. Use the Open-Meteo Geocoding API (`geocoding-api.open-meteo.com/v1/search`, free, no key, same provider as the forecast) for search with suggestions; the native `Location.geocodeAsync` returns only coordinates, so it can't drive a suggestion list. Avoid a map picker: `react-native-maps` and `expo-maps` need a Google Maps key on Android. Changes the data model: `weatherSettings` needs a location source (device / chosen city) and persistence.
+
 ## Technical improvements
 
 ### Error handling
