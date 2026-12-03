@@ -5,9 +5,9 @@ import UI from "@shared/components/ui";
 import Charts from "@shared/components/charts";
 import { DataSet } from "@shared/components/charts/d3/lineChart/types";
 import HealthStatisticStore from "../store/HealthStatisticStore";
-import { CHART_COLORS, KP_DOMAIN, PAIN_DOMAIN, toPoints } from "./chartConfig";
+import { KP_DOMAIN, PAIN_DOMAIN, toPoints } from "./chartConfig";
 import Legend from "./Legend";
-import useChartTheme from "./useChartTheme";
+import useChartTheme, { useChartColors } from "./useChartTheme";
 
 type Props = {
     healthStatisticStore: HealthStatisticStore;
@@ -18,6 +18,7 @@ type Props = {
 const OverallChart: React.FC<Props> = ({ healthStatisticStore, allowKpOverlay }) => {
     const { t } = useTranslation();
     const chartTheme = useChartTheme();
+    const chartColors = useChartColors();
     const showKp = allowKpOverlay && healthStatisticStore.showKpOverlay;
 
     const painSeries = healthStatisticStore.visibleOverallSeries;
@@ -29,7 +30,7 @@ const OverallChart: React.FC<Props> = ({ healthStatisticStore, allowKpOverlay })
         const result: DataSet[] = [{
             id: "pain",
             data: toPoints(painSeries),
-            color: CHART_COLORS.pain,
+            color: chartColors.pain,
             strokeWidth: 2,
             showPoints: true,
         }];
@@ -38,13 +39,13 @@ const OverallChart: React.FC<Props> = ({ healthStatisticStore, allowKpOverlay })
             result.push({
                 id: "kp",
                 data: toPoints(kpSeries),
-                color: CHART_COLORS.kp,
+                color: chartColors.kp,
                 yAxisId: "kp",
             });
         }
 
         return result;
-    }, [painSeries, kpSeries, hasKpData]);
+    }, [painSeries, kpSeries, hasKpData, chartColors]);
 
     // Fixed scales: pain 0–10 and Kp 0–9, so charts of different periods are comparable
     const yDomains = useMemo((): Record<string, [number, number]> => (hasKpData
@@ -80,8 +81,8 @@ const OverallChart: React.FC<Props> = ({ healthStatisticStore, allowKpOverlay })
 
             <Legend
                 items={[
-                    { label: t("screens.healthStatistic.legend.pain"), color: CHART_COLORS.pain },
-                    ...(hasKpData ? [{ label: t("screens.healthStatistic.legend.kp"), color: CHART_COLORS.kp }] : []),
+                    { label: t("screens.healthStatistic.legend.pain"), color: chartColors.pain },
+                    ...(hasKpData ? [{ label: t("screens.healthStatistic.legend.kp"), color: chartColors.kp }] : []),
                 ]}
             />
 

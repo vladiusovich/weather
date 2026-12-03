@@ -62,6 +62,42 @@ const darkShadows = {
     shadow6: "rgba(0,0,0,0.7)",
 };
 
+// Geomagnetic activity levels (Kp/Ap scale), green -> red -> purple.
+// Also used as text color, so light mode takes darker shades to stay readable on white,
+// dark mode takes lighter ones to stay readable on near-black.
+const kpLight = {
+    kpQuiet: "#2E7D32",
+    kpUnsettled: "#7C8B00",
+    kpActive: "#B26A00",
+    kpG1: "#E65100",
+    kpG2: "#D84315",
+    kpG3: "#C62828",
+    kpG4: "#8E0000",
+    kpG5: "#6A1B9A",
+};
+
+const kpDark = {
+    kpQuiet: "#66BB6A",
+    kpUnsettled: "#D4E157",
+    kpActive: "#FFCA28",
+    kpG1: "#FFA726",
+    kpG2: "#FF7043",
+    kpG3: "#EF5350",
+    kpG4: "#FF1744",
+    kpG5: "#CE93D8",
+};
+
+// Statistic chart series: pain and the Kp overlay
+const chartLight = {
+    chartPain: "#5B9A28",
+    chartKp: "#7C5CD6",
+};
+
+const chartDark = {
+    chartPain: "#8CC152",
+    chartKp: "#A78BFA",
+};
+
 // we're adding some example sub-themes for you to show how they are done, "success" "warning", "error":
 
 const builtThemes = createThemes({
@@ -79,6 +115,8 @@ const builtThemes = createThemes({
                 ...Colors.red,
                 ...Colors.yellow,
                 ...lightShadows,
+                ...kpLight,
+                ...chartLight,
                 shadowColor: lightShadows.shadow1,
                 bottomSheetBg: lightSurfaces.background04,
                 ...lightSurfaces,
@@ -88,6 +126,8 @@ const builtThemes = createThemes({
                 ...Colors.redDark,
                 ...Colors.yellowDark,
                 ...darkShadows,
+                ...kpDark,
+                ...chartDark,
                 shadowColor: darkShadows.shadow1,
                 bottomSheetBg: darkPalette[2],
                 background: darkPalette[0],

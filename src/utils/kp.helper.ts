@@ -3,16 +3,17 @@ export type KpLevel = "quiet" | "unsettled" | "active" | "g1" | "g2" | "g3" | "g
 
 export const KP_LEVELS: readonly KpLevel[] = ["quiet", "unsettled", "active", "g1", "g2", "g3", "g4", "g5"];
 
-export const KP_LEVEL_COLORS: Record<KpLevel, `#${string}`> = {
-    quiet: "#4CAF50",
-    unsettled: "#C0CA33",
-    active: "#FFB300",
-    g1: "#FB8C00",
-    g2: "#F4511E",
-    g3: "#E53935",
-    g4: "#B71C1C",
-    g5: "#8E24AA",
-};
+/** Theme tokens (see themes.ts): separate shades for light and dark mode */
+export const KP_LEVEL_COLORS = {
+    quiet: "$kpQuiet",
+    unsettled: "$kpUnsettled",
+    active: "$kpActive",
+    g1: "$kpG1",
+    g2: "$kpG2",
+    g3: "$kpG3",
+    g4: "$kpG4",
+    g5: "$kpG5",
+} as const satisfies Record<KpLevel, `$kp${string}`>;
 
 /** Kp range for each level, as shown in the legend */
 export const KP_LEVEL_RANGES: Record<KpLevel, string> = {

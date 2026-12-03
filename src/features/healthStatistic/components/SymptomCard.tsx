@@ -5,8 +5,8 @@ import Charts from "@shared/components/charts";
 import Format from "@shared/components/format";
 import { SymptomStatistic } from "../types/DiaryHealthStatisticItem";
 import TrendCard from "./TrendCard";
-import { CHART_COLORS, PAIN_DOMAIN, toPoints } from "./chartConfig";
-import useChartTheme from "./useChartTheme";
+import { PAIN_DOMAIN, toPoints } from "./chartConfig";
+import useChartTheme, { useChartColors } from "./useChartTheme";
 
 type Props = {
     symptom: SymptomStatistic;
@@ -18,14 +18,15 @@ const Y_DOMAINS = { y0: PAIN_DOMAIN };
 const SymptomCard: React.FC<Props> = ({ symptom, xDomain }) => {
     const { t } = useTranslation();
     const chartTheme = useChartTheme();
+    const chartColors = useChartColors();
 
     const sets = useMemo(() => [{
         id: symptom.id,
         data: toPoints(symptom.series),
-        color: CHART_COLORS.pain,
+        color: chartColors.pain,
         strokeWidth: 2,
         showPoints: true,
-    }], [symptom.id, symptom.series]);
+    }], [symptom.id, symptom.series, chartColors.pain]);
 
     return (
         <UI.Paper gap="$2">

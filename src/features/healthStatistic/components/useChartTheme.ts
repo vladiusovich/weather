@@ -13,3 +13,17 @@ const useChartTheme = (): Partial<ChartTheme> => {
 };
 
 export default useChartTheme;
+
+export interface ChartColors {
+    pain: string;
+    kp: string;
+}
+
+/** Series colors from the theme tokens $chartPain and $chartKp; SVG needs raw values, not tokens */
+export const useChartColors = (): ChartColors => {
+    const theme = useTheme();
+    const pain = theme.chartPain?.val as string;
+    const kp = theme.chartKp?.val as string;
+
+    return useMemo(() => ({ pain, kp }), [pain, kp]);
+};
