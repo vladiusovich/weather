@@ -39,7 +39,9 @@ Not done: a pressure overlay. It needs a location and the Open-Meteo archive API
   - New table such as `weatherSnapshots` linked to `diaryHistoryRecords`, or just the note's location plus the Open-Meteo archive API
   - Backfill old notes from the Open-Meteo archive API
   - Kp does **not** need a snapshot: it is global and the GFZ archive has every date, so the statistics fetch it on demand
-- Next weather factors for weather-sensitive users, in order of usefulness: pressure change over 3h/24h and sharp jumps in the forecast; day-to-day temperature swings; a combined "unfavourable day" index for today and tomorrow. Then the same "storm vs calm" comparison for pressure drops.
+- Next weather factors for weather-sensitive users, in order of usefulness: ~~pressure change over 3h/24h and sharp jumps in the forecast~~ ✅; day-to-day temperature swings; a combined "unfavourable day" index for today and tomorrow. Then the same "storm vs calm" comparison for pressure drops.
+  - Pressure done: a card on the weather screen and a "Pressure" screen rate today's and tomorrow's largest 24-hour and 3-hour changes as calm / moderate / strong (see [pressure.md](pressure.md)).
+  - Personal thresholds: the default thresholds are general guidelines. Plan: first a sensitivity setting (low / normal / high), then thresholds learned from the user's own diary (pain on days grouped by pressure change, like the storm analysis). Needs past pressure per note day and some "felt fine" notes.
 - Generalize to a "diary + factors" model. Other factors are likely more relevant for recovery: **sleep, medications/procedures, physical activity**.
 
 ### 5. Recovery-oriented features
@@ -122,4 +124,4 @@ There are 12 test files now (stores, statistic utils, export, form, helpers). St
 4. Recovery features: ~~export~~ ✅, ~~custom symptoms~~ ✅; reminders and event markers — still open
 5. Technical cleanup and tests along the way (schema typo first)
 
-Also done outside the plan: a theme setting (system / light / dark); the geomagnetic activity screen (Kp now and forecast, storms, Ap, NOAA bulletins).
+Also done outside the plan: a theme setting (system / light / dark); the geomagnetic activity screen (Kp now and forecast, storms, Ap, NOAA bulletins); the pressure card and screen.

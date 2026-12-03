@@ -7,3 +7,9 @@ With our user-friendly JSON API, accessing weather data has never been easier. W
 Experience the precision and convenience of Open-Meteo's Forecast API, providing comprehensive weather information worldwide. Stay informed and make informed decisions with our reliable weather forecasts.
 
 - [API](https://open-meteo.com/en/docs)
+
+## How the app calls it
+
+- Variables are listed in `src/services/weather/openMeteo.constants.ts`; the store adds the location and `timezone: "GMT"`, so all times come in UTC without a suffix (`2026-12-02T20:00`).
+- `past_hours=48` and `forecast_hours=72` set the hourly range for the pressure changes (see [docs/pressure.md](../../../../../docs/pressure.md)). They don't touch `daily`, which stays "today + 6 days". Don't use `past_days`: it shifts `daily` too.
+- Free for non-commercial use, with daily request limits.
