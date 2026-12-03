@@ -14,43 +14,43 @@ describe("AppSettingsStore", () => {
     });
 
     it("shows weather factors by default when nothing is saved", async () => {
-        const store = new AppSettingsStore();
+        const appSettingsStore = new AppSettingsStore();
 
-        await store.load();
+        await appSettingsStore.load();
 
-        expect(store.showWeatherFactors).toBe(true);
+        expect(appSettingsStore.showWeatherFactors).toBe(true);
     });
 
     it("loads a saved 'hidden' value", async () => {
         await AsyncStorage.setItem(KEY, "0");
-        const store = new AppSettingsStore();
+        const appSettingsStore = new AppSettingsStore();
 
-        await store.load();
+        await appSettingsStore.load();
 
-        expect(store.showWeatherFactors).toBe(false);
+        expect(appSettingsStore.showWeatherFactors).toBe(false);
     });
 
     it("loads a saved 'shown' value", async () => {
         await AsyncStorage.setItem(KEY, "1");
-        const store = new AppSettingsStore();
+        const appSettingsStore = new AppSettingsStore();
 
-        await store.load();
+        await appSettingsStore.load();
 
-        expect(store.showWeatherFactors).toBe(true);
+        expect(appSettingsStore.showWeatherFactors).toBe(true);
     });
 
     it("updates the value immediately and persists it", async () => {
-        const store = new AppSettingsStore();
+        const appSettingsStore = new AppSettingsStore();
 
-        const pending = store.setShowWeatherFactors(false);
+        const pending = appSettingsStore.setShowWeatherFactors(false);
         // the UI must react before the write finishes
-        expect(store.showWeatherFactors).toBe(false);
+        expect(appSettingsStore.showWeatherFactors).toBe(false);
         await pending;
 
         expect(await AsyncStorage.getItem(KEY)).toBe("0");
     });
 
-    it("keeps the value across store instances (app restart)", async () => {
+    it("keeps the value across appSettingsStore instances (app restart)", async () => {
         await new AppSettingsStore().setShowWeatherFactors(false);
 
         const restarted = new AppSettingsStore();
@@ -68,36 +68,36 @@ describe("AppSettingsStore theme mode", () => {
     });
 
     it("follows the system theme by default", async () => {
-        const store = new AppSettingsStore();
+        const appSettingsStore = new AppSettingsStore();
 
-        await store.load();
+        await appSettingsStore.load();
 
-        expect(store.themeMode).toBe("system");
+        expect(appSettingsStore.themeMode).toBe("system");
     });
 
     it("loads a saved theme mode", async () => {
         await AsyncStorage.setItem(THEME_KEY, "light");
-        const store = new AppSettingsStore();
+        const appSettingsStore = new AppSettingsStore();
 
-        await store.load();
+        await appSettingsStore.load();
 
-        expect(store.themeMode).toBe("light");
+        expect(appSettingsStore.themeMode).toBe("light");
     });
 
     it("ignores an unknown saved value", async () => {
         await AsyncStorage.setItem(THEME_KEY, "purple");
-        const store = new AppSettingsStore();
+        const appSettingsStore = new AppSettingsStore();
 
-        await store.load();
+        await appSettingsStore.load();
 
-        expect(store.themeMode).toBe("system");
+        expect(appSettingsStore.themeMode).toBe("system");
     });
 
     it("updates the mode immediately and keeps it across restarts", async () => {
-        const store = new AppSettingsStore();
+        const appSettingsStore = new AppSettingsStore();
 
-        const pending = store.setThemeMode("dark");
-        expect(store.themeMode).toBe("dark");
+        const pending = appSettingsStore.setThemeMode("dark");
+        expect(appSettingsStore.themeMode).toBe("dark");
         await pending;
 
         const restarted = new AppSettingsStore();

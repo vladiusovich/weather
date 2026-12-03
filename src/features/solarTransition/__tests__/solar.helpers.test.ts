@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
-import { formatDelta, formatDuration, toSolarDays } from "../solar.helpers";
+import { formatDelta, formatDuration, toSolarDays } from "../utils/solar.helpers";
 
 dayjs.extend(utc);
 

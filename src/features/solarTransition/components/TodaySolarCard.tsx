@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp, Sunrise, Sunset } from "@tamagui/lucide-icons-2";
 import UI from "@shared/components/ui";
 import { TIME_FORMAT } from "@utils/datetime.helper";
 import SunArc from "./SunArc";
-import { formatDelta, formatDuration, SolarDay } from "../solar.helpers";
+import { formatDelta, formatDuration, SolarDay } from "../utils/solar.helpers";
 
 type Props = {
     today: SolarDay;

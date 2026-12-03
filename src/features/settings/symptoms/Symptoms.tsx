@@ -14,7 +14,7 @@ import { SymptomNameError, sortSymptomsForManagement, validateSymptomName } from
 const Symptoms = () => {
     const { t } = useTranslation();
     const { appStore } = useAppContext();
-    const store = appStore.diary.symptoms;
+    const symptomsStore = appStore.diary.symptoms;
     const { getTranslate } = useSymptomTranslation();
 
     const [newName, setNewName] = useState("");
@@ -23,11 +23,11 @@ const Symptoms = () => {
     const [selected, setSelected] = useState<SymptomEntity | null>(null);
 
     useEffect(() => {
-        store.fetch();
-    }, [store]);
+        symptomsStore.fetch();
+    }, [symptomsStore]);
 
     const getLabel = (s: SymptomEntity) => getTranslate({ name: s.name });
-    const usageOf = (s: SymptomEntity) => store.usage[s.id] ?? 0;
+    const usageOf = (s: SymptomEntity) => symptomsStore.usage[s.id] ?? 0;
 
     // names shown in the diary come from the history store: reload it after a rename
     const refreshHistory = () => {
@@ -35,7 +35,7 @@ const Symptoms = () => {
     };
 
     const add = async () => {
-        const error = validateSymptomName(newName, store.all, getLabel);
+        const error = validateSymptomName(newName, symptomsStore.all, getLabel);
         if (error) {
             setAddError(error);
             return;
@@ -43,7 +43,7 @@ const Symptoms = () => {
 
         setAdding(true);
         try {
-            await store.add({ name: newName.trim() });
+            await symptomsStore.add({ name: newName.trim() });
             setNewName("");
         } catch (e) {
             console.warn("Symptoms: failed to add a symptom", e);
@@ -56,27 +56,27 @@ const Symptoms = () => {
         // unchanged name: nothing to save
         if (name.trim() === getLabel(symptom)) return undefined;
 
-        const error = validateSymptomName(name, store.all, getLabel, symptom.id);
+        const error = validateSymptomName(name, symptomsStore.all, getLabel, symptom.id);
         if (error) return error;
 
-        await store.rename(symptom.id, name);
+        await symptomsStore.rename(symptom.id, name);
         refreshHistory();
         return undefined;
     };
 
     const toggleHidden = (symptom: SymptomEntity) => {
-        store.setHidden(symptom.id, !symptom.isHidden).catch((e) => {
+        symptomsStore.setHidden(symptom.id, !symptom.isHidden).catch((e) => {
             console.warn("Symptoms: failed to change visibility", e);
         });
     };
 
     const remove = (symptom: SymptomEntity) => {
-        store.delete(symptom.id).catch((e) => {
+        symptomsStore.delete(symptom.id).catch((e) => {
             console.warn("Symptoms: failed to delete a symptom", e);
         });
     };
 
-    const items: ListItemProps[] = sortSymptomsForManagement(store.all, getLabel).map((s) => {
+    const items: ListItemProps[] = sortSymptomsForManagement(symptomsStore.all, getLabel).map((s) => {
         const usage = usageOf(s);
 
         return {

@@ -13,7 +13,7 @@ const SymptomCard: React.FC<Symptom> = ({
     ...props
 }) => {
     const { t } = useTranslation();
-    const form = useFormContext<NewNoteFormStore>();
+    const newNoteFormStore = useFormContext<NewNoteFormStore>();
 
     return (
         <UI.Paper p="$3" bg="$background02">
@@ -29,7 +29,7 @@ const SymptomCard: React.FC<Symptom> = ({
                         chromeless
                         icon={<X size={18} color="$color10" />}
                         hitSlop={6}
-                        onPress={() => form.deleteSymptom(props.id)}
+                        onPress={() => newNoteFormStore.deleteSymptom(props.id)}
                         accessibilityLabel={t("screens.newDiaryNote.removeSymptom")}
                     />
                 </UI.XStack>

@@ -9,14 +9,14 @@ import UI from "@shared/components/ui";
 
 const SelectedSymptomCards: React.FC = () => {
     const { t } = useTranslation();
-    const form = useFormContext<NewNoteFormStore>();
+    const newNoteFormStore = useFormContext<NewNoteFormStore>();
 
     // a "feeling good" note has nothing to score
-    if (form.values.feelingGood) {
+    if (newNoteFormStore.values.feelingGood) {
         return null;
     }
 
-    const symptoms = form.selectedSymptoms;
+    const symptoms = newNoteFormStore.selectedSymptoms;
 
     return (
         <UI.YStack gap='$2'>

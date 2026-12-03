@@ -7,9 +7,9 @@ import NewNoteFormStore from "../../../../store/NewNoteFormStore";
 
 const EmptySymptomsList: React.FC = () => {
     const { t } = useTranslation();
-    const form = useFormContext<NewNoteFormStore>();
+    const newNoteFormStore = useFormContext<NewNoteFormStore>();
 
-    const error = form.errors.symptoms;
+    const error = newNoteFormStore.errors.symptoms;
 
     return (
         <UI.View

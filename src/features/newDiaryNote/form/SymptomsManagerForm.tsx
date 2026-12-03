@@ -21,7 +21,7 @@ const KEYBOARD_GAP = 8;
 const SymptomsManagerForm: React.FC = () => {
     const { t } = useTranslation();
     const { open, onOpen, onClose } = useModalController();
-    const form = useFormContext<NewNoteFormStore>();
+    const newNoteFormStore = useFormContext<NewNoteFormStore>();
     const insets = useSafeAreaInsets();
 
     const submitHeight = getTokenValue("$5", "size");
@@ -53,8 +53,8 @@ const SymptomsManagerForm: React.FC = () => {
               (system nav bar), and that area is covered by the keyboard too — so travel that much less.
             */}
             <KeyboardStickyView offset={{ closed: 0, opened: insets.bottom - KEYBOARD_GAP }}>
-                <Form.Submit size={"$5"} mt={"$2"} loading={form.isSubmitting}>
-                    {form.isEditing ? t("screens.newDiaryNote.save") : t("screens.newDiaryNote.submit")}
+                <Form.Submit size={"$5"} mt={"$2"} loading={newNoteFormStore.isSubmitting}>
+                    {newNoteFormStore.isEditing ? t("screens.newDiaryNote.save") : t("screens.newDiaryNote.submit")}
                 </Form.Submit>
             </KeyboardStickyView>
         </UI.YStack>

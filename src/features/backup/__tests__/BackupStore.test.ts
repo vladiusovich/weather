@@ -35,7 +35,7 @@ const makeStore = (notes: unknown[] = [{ id: "n1" }], isLoaded = true) => {
         importBackup: jest.fn(async () => summary),
     };
 
-    return { store: new BackupStore(appStore as any, service as any), appStore, service };
+    return { backupStore: new BackupStore(appStore as any, service as any), appStore, service };
 };
 
 beforeEach(() => {
@@ -45,17 +45,17 @@ beforeEach(() => {
 
 describe("diary state", () => {
     it("counts notes and tells an empty diary only once it is loaded", () => {
-        expect(makeStore([{}, {}]).store.notesCount).toBe(2);
-        expect(makeStore([], true).store.isDiaryEmpty).toBe(true);
-        expect(makeStore([], false).store.isDiaryEmpty).toBe(false);
+        expect(makeStore([{}, {}]).backupStore.notesCount).toBe(2);
+        expect(makeStore([], true).backupStore.isDiaryEmpty).toBe(true);
+        expect(makeStore([], false).backupStore.isDiaryEmpty).toBe(false);
     });
 
     it("loads the diary only when it isn't loaded yet", () => {
         const loaded = makeStore([], true);
         const notLoaded = makeStore([], false);
 
-        loaded.store.loadDiary();
-        notLoaded.store.loadDiary();
+        loaded.backupStore.loadDiary();
+        notLoaded.backupStore.loadDiary();
 
         expect(loaded.appStore.diary.history.fetch).not.toHaveBeenCalled();
         expect(notLoaded.appStore.diary.history.fetch).toHaveBeenCalled();
@@ -64,30 +64,30 @@ describe("diary state", () => {
 
 describe("export", () => {
     it("saves the file and reports its name", async () => {
-        const { store } = makeStore();
+        const { backupStore } = makeStore();
 
-        const running = store.export("save", "Title");
-        expect(store.exporting).toBe("save");
+        const running = backupStore.export("save", "Title");
+        expect(backupStore.exporting).toBe("save");
         await running;
 
         expect(mocked.createBackupFile).toHaveBeenCalledWith("{}", "weathersense-diary-2026-12-03.json");
-        expect(store.exportResult).toEqual({ kind: "saved", fileName: "weathersense-diary-2026-12-03.json" });
-        expect(store.exporting).toBeNull();
+        expect(backupStore.exportResult).toEqual({ kind: "saved", fileName: "weathersense-diary-2026-12-03.json" });
+        expect(backupStore.exporting).toBeNull();
     });
 
     it("reports nothing when the folder picker was closed", async () => {
         mocked.saveBackupFile.mockResolvedValueOnce(false);
-        const { store } = makeStore();
+        const { backupStore } = makeStore();
 
-        await store.export("save", "Title");
+        await backupStore.export("save", "Title");
 
-        expect(store.exportResult).toBeNull();
+        expect(backupStore.exportResult).toBeNull();
     });
 
     it("shares with the given title", async () => {
-        const { store } = makeStore();
+        const { backupStore } = makeStore();
 
-        await store.export("share", "Diary backup");
+        await backupStore.export("share", "Diary backup");
 
         expect(mocked.shareBackupFile).toHaveBeenCalledWith({ uri: "file:///cache/backup.json" }, "Diary backup");
         expect(mocked.saveBackupFile).not.toHaveBeenCalled();
@@ -95,9 +95,9 @@ describe("export", () => {
 
     it("downloads on the web", async () => {
         mocked.isWebBackup.mockReturnValueOnce(true);
-        const { store } = makeStore();
+        const { backupStore } = makeStore();
 
-        await store.export("share", "Title");
+        await backupStore.export("share", "Title");
 
         expect(mocked.downloadBackupOnWeb).toHaveBeenCalledWith("{}", "weathersense-diary-2026-12-03.json");
         expect(mocked.createBackupFile).not.toHaveBeenCalled();
@@ -105,89 +105,89 @@ describe("export", () => {
 
     it("reports a failure", async () => {
         mocked.createBackupFile.mockRejectedValueOnce(new Error("disk full"));
-        const { store } = makeStore();
+        const { backupStore } = makeStore();
 
-        await store.export("save", "Title");
+        await backupStore.export("save", "Title");
 
-        expect(store.exportResult).toEqual({ kind: "error" });
-        expect(store.exporting).toBeNull();
+        expect(backupStore.exportResult).toEqual({ kind: "error" });
+        expect(backupStore.exporting).toBeNull();
     });
 });
 
 describe("import", () => {
     it("shows a preview of the picked file", async () => {
         mocked.pickBackupFile.mockResolvedValueOnce("{...}");
-        const { store, service } = makeStore();
+        const { backupStore, service } = makeStore();
 
-        const running = store.chooseFile();
-        expect(store.importState.kind).toBe("reading");
+        const running = backupStore.chooseFile();
+        expect(backupStore.importState.kind).toBe("reading");
         await running;
 
         expect(service.parse).toHaveBeenCalledWith("{...}");
-        expect(store.importState).toEqual({ kind: "preview", backup, summary });
+        expect(backupStore.importState).toEqual({ kind: "preview", backup, summary });
     });
 
     it("goes back to idle when the picker was closed", async () => {
         mocked.pickBackupFile.mockResolvedValueOnce(null);
-        const { store } = makeStore();
+        const { backupStore } = makeStore();
 
-        await store.chooseFile();
+        await backupStore.chooseFile();
 
-        expect(store.importState).toEqual({ kind: "idle" });
+        expect(backupStore.importState).toEqual({ kind: "idle" });
     });
 
     it("shows why a file can't be imported", async () => {
         mocked.pickBackupFile.mockResolvedValueOnce("{...}");
-        const { store, service } = makeStore();
+        const { backupStore, service } = makeStore();
         service.parse.mockImplementationOnce(() => {
             throw new BackupError("newerVersion", "v2");
         });
 
-        await store.chooseFile();
+        await backupStore.chooseFile();
 
-        expect(store.importState).toEqual({ kind: "error", code: "newerVersion" });
+        expect(backupStore.importState).toEqual({ kind: "error", code: "newerVersion" });
     });
 
     it("imports after confirmation and reloads the diary", async () => {
         mocked.pickBackupFile.mockResolvedValueOnce("{...}");
-        const { store, service, appStore } = makeStore();
-        await store.chooseFile();
+        const { backupStore, service, appStore } = makeStore();
+        await backupStore.chooseFile();
 
-        const running = store.confirmImport();
-        expect(store.importState.kind).toBe("importing");
+        const running = backupStore.confirmImport();
+        expect(backupStore.importState.kind).toBe("importing");
         await running;
 
         expect(service.importBackup).toHaveBeenCalledWith(backup);
-        expect(store.importState).toEqual({ kind: "done", summary });
+        expect(backupStore.importState).toEqual({ kind: "done", summary });
         expect(appStore.diary.history.fetch).toHaveBeenCalled();
         expect(appStore.diary.symptoms.fetch).toHaveBeenCalled();
     });
 
     it("keeps the success when only the reload fails", async () => {
         mocked.pickBackupFile.mockResolvedValueOnce("{...}");
-        const { store, appStore } = makeStore();
+        const { backupStore, appStore } = makeStore();
         appStore.diary.history.fetch.mockRejectedValueOnce(new Error("db"));
-        await store.chooseFile();
+        await backupStore.chooseFile();
 
-        await store.confirmImport();
+        await backupStore.confirmImport();
 
-        expect(store.importState).toEqual({ kind: "done", summary });
+        expect(backupStore.importState).toEqual({ kind: "done", summary });
     });
 
     it("lets the spinner reach the screen before the blocking import starts", async () => {
         mocked.pickBackupFile.mockResolvedValueOnce("{...}");
-        const { store, service } = makeStore();
+        const { backupStore, service } = makeStore();
         const calls: string[] = [];
         (waitForPaint as jest.Mock).mockImplementationOnce(async () => {
-            calls.push(`paint while ${store.importState.kind}`);
+            calls.push(`paint while ${backupStore.importState.kind}`);
         });
         service.importBackup.mockImplementationOnce(async () => {
             calls.push("import");
             return summary;
         });
-        await store.chooseFile();
+        await backupStore.chooseFile();
 
-        await store.confirmImport();
+        await backupStore.confirmImport();
 
         expect(calls).toEqual(["paint while importing", "import"]);
     });
@@ -197,14 +197,14 @@ describe("import", () => {
             mocked.pickBackupFile.mockResolvedValueOnce("{...}");
             const ctx = makeStore();
             setup?.(ctx);
-            await ctx.store.chooseFile();
-            const running = ctx.store.confirmImport();
+            await ctx.backupStore.chooseFile();
+            const running = ctx.backupStore.confirmImport();
             return { ...ctx, running };
         };
 
         it("is shown when the user left the screen during the import", async () => {
-            const { store, appStore, running } = await importFile();
-            store.setScreenOpen(false);
+            const { backupStore, appStore, running } = await importFile();
+            backupStore.setScreenOpen(false);
             await running;
 
             expect(appStore.diary.history.notify).toHaveBeenCalledWith("imported", 2);
@@ -218,20 +218,20 @@ describe("import", () => {
         });
 
         it("is not shown when nothing was added", async () => {
-            const { store, appStore, running } = await importFile(({ service }) => {
+            const { backupStore, appStore, running } = await importFile(({ service }) => {
                 service.importBackup.mockResolvedValueOnce({ ...summary, addedNotes: 0, skippedNotes: 3 });
             });
-            store.setScreenOpen(false);
+            backupStore.setScreenOpen(false);
             await running;
 
             expect(appStore.diary.history.notify).not.toHaveBeenCalled();
         });
 
         it("is not shown when the import failed", async () => {
-            const { store, appStore, running } = await importFile(({ service }) => {
+            const { backupStore, appStore, running } = await importFile(({ service }) => {
                 service.importBackup.mockRejectedValueOnce(new Error("constraint failed"));
             });
-            store.setScreenOpen(false);
+            backupStore.setScreenOpen(false);
             await running;
 
             expect(appStore.diary.history.notify).not.toHaveBeenCalled();
@@ -240,24 +240,24 @@ describe("import", () => {
 
     it("reports a failed import", async () => {
         mocked.pickBackupFile.mockResolvedValueOnce("{...}");
-        const { store, service } = makeStore();
+        const { backupStore, service } = makeStore();
         service.importBackup.mockRejectedValueOnce(new Error("constraint failed"));
-        await store.chooseFile();
+        await backupStore.chooseFile();
 
-        await store.confirmImport();
+        await backupStore.confirmImport();
 
-        expect(store.importState).toEqual({ kind: "error", code: "unknown" });
+        expect(backupStore.importState).toEqual({ kind: "error", code: "unknown" });
     });
 
     it("does nothing on confirm without a preview, and cancel returns to idle", async () => {
         mocked.pickBackupFile.mockResolvedValueOnce("{...}");
-        const { store, service } = makeStore();
+        const { backupStore, service } = makeStore();
 
-        await store.confirmImport();
+        await backupStore.confirmImport();
         expect(service.importBackup).not.toHaveBeenCalled();
 
-        await store.chooseFile();
-        store.cancelImport();
-        expect(store.importState).toEqual({ kind: "idle" });
+        await backupStore.chooseFile();
+        backupStore.cancelImport();
+        expect(backupStore.importState).toEqual({ kind: "idle" });
     });
 });

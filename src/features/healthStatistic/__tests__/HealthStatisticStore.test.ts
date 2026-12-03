@@ -27,43 +27,43 @@ const createStore = (geoFetch = jest.fn()) => {
         diaryStatisticRepository: { getAll: jest.fn().mockResolvedValue(records) },
     } as unknown as UnitOfWork;
 
-    const store = new HealthStatisticStore({
+    const healthStatisticStore = new HealthStatisticStore({
         diaryStatisticService: new DiaryStatisticService(unitOfWork),
         geoMagneticService: { fetch: geoFetch } as unknown as GeoMagneticService,
     });
 
-    return { store, geoFetch };
+    return { healthStatisticStore, geoFetch };
 };
 
 describe("DiaryStatisticService", () => {
     it("keeps 'feeling good' notes and sorts by date", async () => {
-        const { store } = createStore();
-        await store.fetch();
+        const { healthStatisticStore } = createStore();
+        await healthStatisticStore.fetch();
 
-        expect(store.notes.map(n => n.id)).toEqual(["1", "2", "3"]);
-        expect(store.notes[0].symptoms).toEqual([{ id: "h", name: "Headache", strengthOfPain: 8 }]);
+        expect(healthStatisticStore.notes.map(n => n.id)).toEqual(["1", "2", "3"]);
+        expect(healthStatisticStore.notes[0].symptoms).toEqual([{ id: "h", name: "Headache", strengthOfPain: 8 }]);
     });
 });
 
 describe("HealthStatisticStore", () => {
     it("shows the recovery as a weekly 'better' trend", async () => {
-        const { store } = createStore();
-        await store.fetch();
+        const { healthStatisticStore } = createStore();
+        await healthStatisticStore.fetch();
 
-        expect(store.overallSeries.map(i => i.value)).toEqual([8, 0, 0]);
-        expect(store.weekTrend.direction).toBe("better");
+        expect(healthStatisticStore.overallSeries.map(i => i.value)).toEqual([8, 0, 0]);
+        expect(healthStatisticStore.weekTrend.direction).toBe("better");
     });
 
     it("filters the charts by the selected period", async () => {
-        const { store } = createStore();
-        await store.fetch();
+        const { healthStatisticStore } = createStore();
+        await healthStatisticStore.fetch();
 
-        store.setPeriod("week");
-        expect(store.visibleOverallSeries).toHaveLength(2);
-        expect(store.symptoms[0].series.map(i => i.value)).toEqual([0, 0]);
+        healthStatisticStore.setPeriod("week");
+        expect(healthStatisticStore.visibleOverallSeries).toHaveLength(2);
+        expect(healthStatisticStore.symptoms[0].series.map(i => i.value)).toEqual([0, 0]);
 
-        store.setPeriod("month");
-        expect(store.visibleOverallSeries).toHaveLength(3);
+        healthStatisticStore.setPeriod("month");
+        expect(healthStatisticStore.visibleOverallSeries).toHaveLength(3);
     });
 
     it("does not load Kp until the overlay is turned on", async () => {
@@ -72,29 +72,29 @@ describe("HealthStatisticStore", () => {
             Kp: [3, 5.3],
             meta: { source: "", license: "" },
         });
-        const { store } = createStore(geoFetch);
-        await store.fetch();
+        const { healthStatisticStore } = createStore(geoFetch);
+        await healthStatisticStore.fetch();
 
-        expect(store.showKpOverlay).toBe(false);
+        expect(healthStatisticStore.showKpOverlay).toBe(false);
         expect(geoFetch).not.toHaveBeenCalled();
 
-        store.setShowKpOverlay(true);
+        healthStatisticStore.setShowKpOverlay(true);
         await flush();
 
         expect(geoFetch).toHaveBeenCalledTimes(1);
         expect(geoFetch.mock.calls[0][0]).toMatchObject({ index: "Kp" });
-        expect(store.visibleKp.map(i => i.value)).toEqual([3, 5.3]);
+        expect(healthStatisticStore.visibleKp.map(i => i.value)).toEqual([3, 5.3]);
     });
 
     it("does not refetch Kp for a range it already has", async () => {
         const geoFetch = jest.fn().mockResolvedValue({ datetime: [], Kp: [], meta: { source: "", license: "" } });
-        const { store } = createStore(geoFetch);
-        await store.fetch();
+        const { healthStatisticStore } = createStore(geoFetch);
+        await healthStatisticStore.fetch();
 
-        store.setShowKpOverlay(true);
-        store.fetchKp(); // a second call while the first request is in flight
+        healthStatisticStore.setShowKpOverlay(true);
+        healthStatisticStore.fetchKp(); // a second call while the first request is in flight
         await flush();
-        store.setPeriod("week");
+        healthStatisticStore.setPeriod("week");
         await flush();
 
         expect(geoFetch).toHaveBeenCalledTimes(1);
@@ -102,27 +102,27 @@ describe("HealthStatisticStore", () => {
 
     it("keeps the error of a failed Kp request", async () => {
         jest.spyOn(console, "warn").mockImplementation(() => { });
-        const { store } = createStore(jest.fn().mockRejectedValue(new Error("offline")));
-        await store.fetch();
+        const { healthStatisticStore } = createStore(jest.fn().mockRejectedValue(new Error("offline")));
+        await healthStatisticStore.fetch();
 
-        store.setShowKpOverlay(true);
+        healthStatisticStore.setShowKpOverlay(true);
         await flush();
 
-        expect(store.kpError).toBeInstanceOf(Error);
-        expect(store.isKpLoading).toBe(false);
+        expect(healthStatisticStore.kpError).toBeInstanceOf(Error);
+        expect(healthStatisticStore.isKpLoading).toBe(false);
     });
 
     it("loads Kp for the whole diary when the storm analysis is on", async () => {
         const geoFetch = jest.fn().mockResolvedValue({ datetime: [], Kp: [], meta: { source: "", license: "" } });
-        const { store } = createStore(geoFetch);
+        const { healthStatisticStore } = createStore(geoFetch);
 
         // the week starts later than the diary, so the diary decides the range
-        store.setPeriod("week");
+        healthStatisticStore.setPeriod("week");
         // turned on before the notes arrive: waits for them instead of fetching a wrong range
-        store.setShowStormImpact(true);
+        healthStatisticStore.setShowStormImpact(true);
         expect(geoFetch).not.toHaveBeenCalled();
 
-        await store.fetch();
+        await healthStatisticStore.fetch();
         await flush();
 
         expect(geoFetch).toHaveBeenCalledTimes(1);
@@ -137,13 +137,13 @@ describe("HealthStatisticStore", () => {
             Kp: [6, 1, 2],
             meta: { source: "", license: "" },
         });
-        const { store } = createStore(geoFetch);
-        await store.fetch();
+        const { healthStatisticStore } = createStore(geoFetch);
+        await healthStatisticStore.fetch();
 
-        store.setShowStormImpact(true);
+        healthStatisticStore.setShowStormImpact(true);
         await flush();
 
-        const impact = store.stormImpact;
+        const impact = healthStatisticStore.stormImpact;
         expect(impact.lags[0]).toMatchObject({ average: 8, days: 1 });
         expect(impact.calm).toMatchObject({ average: 0, days: 2 });
         expect(impact.stormDays).toBe(1);

@@ -24,163 +24,163 @@ const makeService = (notes: TestNote[] = [note("a"), note("b")]) => {
     return service;
 };
 
-const ids = (store: DiaryHistoryStore) => store.data.map((n) => n.id);
+const ids = (diaryHistoryStore: DiaryHistoryStore) => diaryHistoryStore.data.map((n) => n.id);
 
 describe("DiaryHistoryStore", () => {
     describe("fetch", () => {
         it("loads the history and marks it as loaded", async () => {
-            const store = new DiaryHistoryStore(makeService() as any);
-            expect(store.isLoaded).toBe(false);
+            const diaryHistoryStore = new DiaryHistoryStore(makeService() as any);
+            expect(diaryHistoryStore.isLoaded).toBe(false);
 
-            const pending = store.fetch();
-            expect(store.isLoading).toBe(true);
+            const pending = diaryHistoryStore.fetch();
+            expect(diaryHistoryStore.isLoading).toBe(true);
 
             await pending;
-            expect(ids(store)).toEqual(["a", "b"]);
-            expect(store.isLoading).toBe(false);
-            expect(store.isLoaded).toBe(true);
+            expect(ids(diaryHistoryStore)).toEqual(["a", "b"]);
+            expect(diaryHistoryStore.isLoading).toBe(false);
+            expect(diaryHistoryStore.isLoaded).toBe(true);
         });
 
         it("stops loading and keeps the old data when the request fails", async () => {
             const service = makeService();
-            const store = new DiaryHistoryStore(service as any);
-            await store.fetch();
+            const diaryHistoryStore = new DiaryHistoryStore(service as any);
+            await diaryHistoryStore.fetch();
 
             service.getHistory.mockRejectedValueOnce(new Error("db is locked"));
-            await expect(store.fetch()).rejects.toThrow("db is locked");
+            await expect(diaryHistoryStore.fetch()).rejects.toThrow("db is locked");
 
-            expect(ids(store)).toEqual(["a", "b"]);
-            expect(store.isLoading).toBe(false);
-            expect(store.isLoaded).toBe(true);
+            expect(ids(diaryHistoryStore)).toEqual(["a", "b"]);
+            expect(diaryHistoryStore.isLoading).toBe(false);
+            expect(diaryHistoryStore.isLoaded).toBe(true);
         });
 
         it("marks the first load as finished even when it fails, so the UI leaves the skeleton", async () => {
             const service = makeService();
             service.getHistory.mockRejectedValueOnce(new Error("db is locked"));
-            const store = new DiaryHistoryStore(service as any);
+            const diaryHistoryStore = new DiaryHistoryStore(service as any);
 
-            await expect(store.fetch()).rejects.toThrow();
+            await expect(diaryHistoryStore.fetch()).rejects.toThrow();
 
-            expect(store.data).toEqual([]);
-            expect(store.isLoaded).toBe(true);
+            expect(diaryHistoryStore.data).toEqual([]);
+            expect(diaryHistoryStore.isLoaded).toBe(true);
         });
     });
 
     describe("addNote / updateNote", () => {
         it("saves a new note and reloads the list", async () => {
             const service = makeService();
-            const store = new DiaryHistoryStore(service as any);
-            await store.fetch();
+            const diaryHistoryStore = new DiaryHistoryStore(service as any);
+            await diaryHistoryStore.fetch();
 
-            await store.addNote(note("c") as any);
+            await diaryHistoryStore.addNote(note("c") as any);
             await flushPromises();
 
             expect(service.addNote).toHaveBeenCalledWith(expect.objectContaining({ id: "c" }));
-            expect(ids(store)).toEqual(["a", "b", "c"]);
+            expect(ids(diaryHistoryStore)).toEqual(["a", "b", "c"]);
         });
 
         it("saves an edited note and reloads the list", async () => {
             const service = makeService();
-            const store = new DiaryHistoryStore(service as any);
-            await store.fetch();
+            const diaryHistoryStore = new DiaryHistoryStore(service as any);
+            await diaryHistoryStore.fetch();
 
-            await store.updateNote({ ...note("a"), comment: "edited" } as any);
+            await diaryHistoryStore.updateNote({ ...note("a"), comment: "edited" } as any);
             await flushPromises();
 
             expect(service.updateNote).toHaveBeenCalledTimes(1);
-            expect(store.getById("a")?.comment).toBe("edited");
+            expect(diaryHistoryStore.getById("a")?.comment).toBe("edited");
         });
 
         it("does not reload the list when saving fails", async () => {
             const service = makeService();
             service.addNote.mockRejectedValueOnce(new Error("constraint failed"));
-            const store = new DiaryHistoryStore(service as any);
-            await store.fetch();
+            const diaryHistoryStore = new DiaryHistoryStore(service as any);
+            await diaryHistoryStore.fetch();
             service.getHistory.mockClear();
 
-            await expect(store.addNote(note("c") as any)).rejects.toThrow("constraint failed");
+            await expect(diaryHistoryStore.addNote(note("c") as any)).rejects.toThrow("constraint failed");
 
             expect(service.getHistory).not.toHaveBeenCalled();
-            expect(ids(store)).toEqual(["a", "b"]);
+            expect(ids(diaryHistoryStore)).toEqual(["a", "b"]);
         });
     });
 
     describe("deleteNote", () => {
         it("removes the note from the list before the delete finishes", async () => {
-            const store = new DiaryHistoryStore(makeService() as any);
-            await store.fetch();
+            const diaryHistoryStore = new DiaryHistoryStore(makeService() as any);
+            await diaryHistoryStore.fetch();
 
-            const pending = store.deleteNote("a");
-            expect(ids(store)).toEqual(["b"]);
+            const pending = diaryHistoryStore.deleteNote("a");
+            expect(ids(diaryHistoryStore)).toEqual(["b"]);
 
             await pending;
             await flushPromises();
-            expect(ids(store)).toEqual(["b"]);
+            expect(ids(diaryHistoryStore)).toEqual(["b"]);
         });
 
         it("shows the 'deleted' notice after a successful delete", async () => {
-            const store = new DiaryHistoryStore(makeService() as any);
-            await store.fetch();
+            const diaryHistoryStore = new DiaryHistoryStore(makeService() as any);
+            await diaryHistoryStore.fetch();
 
-            await store.deleteNote("a");
+            await diaryHistoryStore.deleteNote("a");
 
-            expect(store.notice?.kind).toBe("deleted");
+            expect(diaryHistoryStore.notice?.kind).toBe("deleted");
         });
 
         it("brings the note back and shows no notice when the delete fails", async () => {
             const service = makeService();
             service.deleteNote.mockRejectedValueOnce(new Error("db is locked"));
-            const store = new DiaryHistoryStore(service as any);
-            await store.fetch();
+            const diaryHistoryStore = new DiaryHistoryStore(service as any);
+            await diaryHistoryStore.fetch();
 
-            await expect(store.deleteNote("a")).rejects.toThrow("db is locked");
+            await expect(diaryHistoryStore.deleteNote("a")).rejects.toThrow("db is locked");
             await flushPromises();
 
-            expect(ids(store)).toEqual(["a", "b"]);
-            expect(store.notice).toBeNull();
+            expect(ids(diaryHistoryStore)).toEqual(["a", "b"]);
+            expect(diaryHistoryStore.notice).toBeNull();
         });
     });
 
     describe("notice", () => {
         it("gives every notice a new id, so the same kind twice in a row is shown again", () => {
             const now = jest.spyOn(Date, "now");
-            const store = new DiaryHistoryStore(makeService() as any);
+            const diaryHistoryStore = new DiaryHistoryStore(makeService() as any);
 
             now.mockReturnValueOnce(1);
-            store.notify("created");
-            const first = store.notice;
+            diaryHistoryStore.notify("created");
+            const first = diaryHistoryStore.notice;
 
             now.mockReturnValueOnce(2);
-            store.notify("created");
+            diaryHistoryStore.notify("created");
 
-            expect(store.notice).not.toBe(first);
-            expect(store.notice?.id).not.toBe(first?.id);
+            expect(diaryHistoryStore.notice).not.toBe(first);
+            expect(diaryHistoryStore.notice?.id).not.toBe(first?.id);
             now.mockRestore();
         });
 
         it("carries a count for notices about several notes", () => {
-            const store = new DiaryHistoryStore(makeService() as any);
+            const diaryHistoryStore = new DiaryHistoryStore(makeService() as any);
 
-            store.notify("imported", 12);
+            diaryHistoryStore.notify("imported", 12);
 
-            expect(store.notice).toMatchObject({ kind: "imported", count: 12 });
+            expect(diaryHistoryStore.notice).toMatchObject({ kind: "imported", count: 12 });
         });
 
         it("clears the notice", () => {
-            const store = new DiaryHistoryStore(makeService() as any);
-            store.notify("updated");
+            const diaryHistoryStore = new DiaryHistoryStore(makeService() as any);
+            diaryHistoryStore.notify("updated");
 
-            store.clearNotice();
+            diaryHistoryStore.clearNotice();
 
-            expect(store.notice).toBeNull();
+            expect(diaryHistoryStore.notice).toBeNull();
         });
     });
 
     it("finds a note by id", async () => {
-        const store = new DiaryHistoryStore(makeService() as any);
-        await store.fetch();
+        const diaryHistoryStore = new DiaryHistoryStore(makeService() as any);
+        await diaryHistoryStore.fetch();
 
-        expect(store.getById("b")?.id).toBe("b");
-        expect(store.getById("missing")).toBeUndefined();
+        expect(diaryHistoryStore.getById("b")?.id).toBe("b");
+        expect(diaryHistoryStore.getById("missing")).toBeUndefined();
     });
 });

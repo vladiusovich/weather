@@ -3,7 +3,7 @@ import { LayoutChangeEvent, View } from "react-native";
 import Svg, { Circle, ClipPath, Defs, G, Line, Path, Rect } from "react-native-svg";
 import { useTheme, useThemeName } from "tamagui";
 import { Dayjs } from "dayjs";
-import { dayFraction } from "../solar.helpers";
+import { dayFraction } from "../utils/solar.helpers";
 
 type Props = {
     sunrise: Dayjs;

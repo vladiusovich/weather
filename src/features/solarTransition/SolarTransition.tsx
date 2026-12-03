@@ -7,7 +7,7 @@ import UI from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import TodaySolarCard from "./components/TodaySolarCard";
 import SolarDayRow from "./components/SolarDayRow";
-import { toSolarDays } from "./solar.helpers";
+import { toSolarDays } from "./utils/solar.helpers";
 import { useNow } from "@hooks/useNow";
 
 const SolarTransition = () => {

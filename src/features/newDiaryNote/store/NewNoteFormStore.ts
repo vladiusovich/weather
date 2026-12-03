@@ -23,18 +23,18 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
     public readonly noteId?: string;
 
     constructor(
-        store: AppStoreType,
+        appStore: AppStoreType,
         t: TFunction,
         noteId?: string,
     ) {
-        super(store, t);
+        super(appStore, t);
 
         makeObservable(this, {
             isDirty: computed,
             lastNote: computed,
         });
 
-        const note = noteId ? store.diary.history.getById(noteId) : undefined;
+        const note = noteId ? appStore.diary.history.getById(noteId) : undefined;
         this.noteId = note?.id;
 
         if (note) {
@@ -60,7 +60,7 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
                 : this.t("screens.newDiaryNote.errors.noSymptoms"),
         });
 
-        this.store.diary.symptoms.fetch();
+        this.appStore.diary.symptoms.fetch();
     }
 
     public get isEditing() {
@@ -74,11 +74,11 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
 
     /** Every symptom, hidden ones included */
     public get allSymptoms() {
-        return this.store.diary.symptoms.all;
+        return this.appStore.diary.symptoms.all;
     }
 
     public get popularSymptoms() {
-        return this.store.diary.symptoms.popular;
+        return this.appStore.diary.symptoms.popular;
     }
 
     public get selectedSymptoms() {
@@ -87,7 +87,7 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
 
     /** Most recent note with symptoms, offered as "repeat last note" */
     public get lastNote() {
-        return this.store.diary.history.data.find((n) => n.id !== this.noteId && n.symptoms.length > 0);
+        return this.appStore.diary.history.data.find((n) => n.id !== this.noteId && n.symptoms.length > 0);
     }
 
     async submit(): Promise<void> {
@@ -99,11 +99,11 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
         };
 
         if (this.noteId) {
-            await this.store.diary.history.updateNote(note);
+            await this.appStore.diary.history.updateNote(note);
             return;
         }
 
-        await this.store.diary.history.addNote(note);
+        await this.appStore.diary.history.addNote(note);
     }
 
     public setFeelingGood(state: boolean) {
@@ -153,7 +153,7 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
         const trimmed = name.trim();
         if (!trimmed) return;
 
-        const created = await this.store.diary.symptoms.add({ name: trimmed });
+        const created = await this.appStore.diary.symptoms.add({ name: trimmed });
         if (created) {
             this.addOrDeleteSymptom(created.id);
         }
@@ -161,7 +161,7 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
 
     /** Brings a hidden symptom back to the list and selects it */
     public async restoreSymptom(id: string) {
-        await this.store.diary.symptoms.setHidden(id, false);
+        await this.appStore.diary.symptoms.setHidden(id, false);
         if (!this.isSymptomAdded(id)) {
             this.addOrDeleteSymptom(id);
         }
@@ -180,7 +180,7 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
     }
 
     private findSymptom(id: string) {
-        return this.store.diary.symptoms.all.find(s => s.id === id);
+        return this.appStore.diary.symptoms.all.find(s => s.id === id);
     }
 }
 

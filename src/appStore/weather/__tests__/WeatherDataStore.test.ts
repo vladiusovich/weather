@@ -30,11 +30,11 @@ const makeStore = (data: Partial<MeteoData> | null) => {
     const openMeteoService = {
         fetch: jest.fn(async () => (data ? { latitude: 52.5, longitude: 13.4, ...data } : null)),
     };
-    const store = new WeatherDataStore({
+    const weatherDataStore = new WeatherDataStore({
         weatherSettings: new WeatherSettingsStore(),
         openMeteoService: openMeteoService as any,
     });
-    return { store, openMeteoService };
+    return { weatherDataStore, openMeteoService };
 };
 
 describe("WeatherDataStore", () => {
@@ -48,37 +48,37 @@ describe("WeatherDataStore", () => {
 
     describe("fetch", () => {
         it("asks for the weather at the given location in GMT", async () => {
-            const { store, openMeteoService } = makeStore({});
+            const { weatherDataStore, openMeteoService } = makeStore({});
 
-            await store.fetch({ latitude: 52.5, longitude: 13.4 });
+            await weatherDataStore.fetch({ latitude: 52.5, longitude: 13.4 });
 
             expect(openMeteoService.fetch).toHaveBeenCalledWith({
                 latitude: 52.5,
                 longitude: 13.4,
                 timezone: "GMT",
             });
-            expect(store.data?.latitude).toBe(52.5);
+            expect(weatherDataStore.data?.latitude).toBe(52.5);
         });
 
         it("stays empty when the service returns nothing", async () => {
-            const { store } = makeStore(null);
+            const { weatherDataStore } = makeStore(null);
 
-            await store.fetch({ latitude: 0, longitude: 0 });
+            await weatherDataStore.fetch({ latitude: 0, longitude: 0 });
 
-            expect(store.data).toBeNull();
-            expect(store.current).toBeUndefined();
-            expect(store.daily).toEqual([]);
-            expect(store.hourly).toEqual([]);
+            expect(weatherDataStore.data).toBeNull();
+            expect(weatherDataStore.current).toBeUndefined();
+            expect(weatherDataStore.daily).toEqual([]);
+            expect(weatherDataStore.hourly).toEqual([]);
         });
     });
 
     describe("hourly", () => {
         it("starts at the current hour and shows the next 24 hours", async () => {
             const time = hoursFrom("2026-12-01T00:00", 48);
-            const { store } = makeStore({ hourly: makeHourly(time) });
-            await store.fetch({ latitude: 0, longitude: 0 });
+            const { weatherDataStore } = makeStore({ hourly: makeHourly(time) });
+            await weatherDataStore.fetch({ latitude: 0, longitude: 0 });
 
-            const hourly = store.hourly;
+            const hourly = weatherDataStore.hourly;
 
             expect(hourly).toHaveLength(24);
             expect(hourly[0].time).toBe("2026-12-01T10:00");
@@ -87,11 +87,11 @@ describe("WeatherDataStore", () => {
 
         it("takes every value from the same hour", async () => {
             const time = hoursFrom("2026-12-01T00:00", 48);
-            const { store } = makeStore({ hourly: makeHourly(time) });
-            await store.fetch({ latitude: 0, longitude: 0 });
+            const { weatherDataStore } = makeStore({ hourly: makeHourly(time) });
+            await weatherDataStore.fetch({ latitude: 0, longitude: 0 });
 
             // 10:00 is index 10 in the series
-            expect(store.hourly[0]).toEqual({
+            expect(weatherDataStore.hourly[0]).toEqual({
                 time: "2026-12-01T10:00",
                 temperature2m: 10,
                 relativeHumidity2m: 110,
@@ -105,36 +105,36 @@ describe("WeatherDataStore", () => {
 
         it("shows fewer hours when the forecast ends sooner", async () => {
             const time = hoursFrom("2026-12-01T00:00", 15);
-            const { store } = makeStore({ hourly: makeHourly(time) });
-            await store.fetch({ latitude: 0, longitude: 0 });
+            const { weatherDataStore } = makeStore({ hourly: makeHourly(time) });
+            await weatherDataStore.fetch({ latitude: 0, longitude: 0 });
 
-            expect(store.hourly.map((h) => h.time)).toEqual(time.slice(10));
+            expect(weatherDataStore.hourly.map((h) => h.time)).toEqual(time.slice(10));
         });
 
         it("moves on when the clock passes into the next hour", async () => {
             const time = hoursFrom("2026-12-01T00:00", 48);
-            const { store } = makeStore({ hourly: makeHourly(time) });
-            await store.fetch({ latitude: 0, longitude: 0 });
+            const { weatherDataStore } = makeStore({ hourly: makeHourly(time) });
+            await weatherDataStore.fetch({ latitude: 0, longitude: 0 });
 
             jest.setSystemTime(new Date("2026-12-01T11:00:00Z"));
 
-            expect(store.hourly[0].time).toBe("2026-12-01T11:00");
+            expect(weatherDataStore.hourly[0].time).toBe("2026-12-01T11:00");
         });
 
         it("falls back to the start of the data when the current hour is not in it", async () => {
             // a stale forecast from yesterday
             const time = hoursFrom("2026-11-29T00:00", 30);
-            const { store } = makeStore({ hourly: makeHourly(time) });
-            await store.fetch({ latitude: 0, longitude: 0 });
+            const { weatherDataStore } = makeStore({ hourly: makeHourly(time) });
+            await weatherDataStore.fetch({ latitude: 0, longitude: 0 });
 
-            expect(store.hourly[0].time).toBe("2026-11-29T00:00");
-            expect(store.hourly).toHaveLength(24);
+            expect(weatherDataStore.hourly[0].time).toBe("2026-11-29T00:00");
+            expect(weatherDataStore.hourly).toHaveLength(24);
         });
     });
 
     describe("daily", () => {
         it("joins the daily series into one item per day", async () => {
-            const { store } = makeStore({
+            const { weatherDataStore } = makeStore({
                 daily: {
                     time: ["2026-12-01", "2026-12-02"],
                     temperature2mMax: [5, 7],
@@ -146,9 +146,9 @@ describe("WeatherDataStore", () => {
                     daylightDuration: [31_500, 31_320],
                 },
             });
-            await store.fetch({ latitude: 0, longitude: 0 });
+            await weatherDataStore.fetch({ latitude: 0, longitude: 0 });
 
-            expect(store.daily).toEqual([
+            expect(weatherDataStore.daily).toEqual([
                 {
                     time: "2026-12-01",
                     temperature2mMax: 5,
@@ -173,7 +173,7 @@ describe("WeatherDataStore", () => {
         });
 
         it("shows 00:00 daylight when the duration is missing", async () => {
-            const { store } = makeStore({
+            const { weatherDataStore } = makeStore({
                 daily: {
                     time: ["2026-12-01"],
                     temperature2mMax: [5],
@@ -185,17 +185,17 @@ describe("WeatherDataStore", () => {
                     daylightDuration: [],
                 },
             });
-            await store.fetch({ latitude: 0, longitude: 0 });
+            await weatherDataStore.fetch({ latitude: 0, longitude: 0 });
 
-            expect(store.daily[0].daylightDuration).toBe("00:00");
+            expect(weatherDataStore.daily[0].daylightDuration).toBe("00:00");
         });
     });
 
     it("exposes the current weather as is", async () => {
         const current = { temperature2m: 4.2, weatherCode: 3 };
-        const { store } = makeStore({ current });
-        await store.fetch({ latitude: 0, longitude: 0 });
+        const { weatherDataStore } = makeStore({ current });
+        await weatherDataStore.fetch({ latitude: 0, longitude: 0 });
 
-        expect(store.current).toEqual(current);
+        expect(weatherDataStore.current).toEqual(current);
     });
 });

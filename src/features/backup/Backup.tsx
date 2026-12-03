@@ -13,13 +13,13 @@ import ImportSection from "./importSection/ImportSection";
 const Backup = () => {
     const { t } = useTranslation();
     const { appStore, services } = useAppContext();
-    const [store] = useState(() => new BackupStore(appStore, services.diaryBackupService));
+    const [backupStore] = useState(() => new BackupStore(appStore, services.diaryBackupService));
 
     useEffect(() => {
-        store.setScreenOpen(true);
-        store.loadDiary();
-        return () => store.setScreenOpen(false);
-    }, [store]);
+        backupStore.setScreenOpen(true);
+        backupStore.loadDiary();
+        return () => backupStore.setScreenOpen(false);
+    }, [backupStore]);
 
     return (
         <UI.ScreenWrapper Component={ScrollView} contentContainerStyle={{ gap: 20 }}>
@@ -28,8 +28,8 @@ const Backup = () => {
                 <UI.Typo.Text flex={1} color="$color11">{t("screens.backup.notice")}</UI.Typo.Text>
             </UI.Paper>
 
-            <ExportSection store={store} />
-            <ImportSection store={store} />
+            <ExportSection backupStore={backupStore} />
+            <ImportSection backupStore={backupStore} />
         </UI.ScreenWrapper>
     );
 };

@@ -10,20 +10,20 @@ import Legend from "./Legend";
 import useChartTheme from "./useChartTheme";
 
 type Props = {
-    store: HealthStatisticStore;
+    healthStatisticStore: HealthStatisticStore;
     /** The Kp toggle is offered only when weather factors are enabled in settings */
     allowKpOverlay: boolean;
 };
 
-const OverallChart: React.FC<Props> = ({ store, allowKpOverlay }) => {
+const OverallChart: React.FC<Props> = ({ healthStatisticStore, allowKpOverlay }) => {
     const { t } = useTranslation();
     const chartTheme = useChartTheme();
-    const showKp = allowKpOverlay && store.showKpOverlay;
+    const showKp = allowKpOverlay && healthStatisticStore.showKpOverlay;
 
-    const painSeries = store.visibleOverallSeries;
-    const kpSeries = store.visibleKp;
+    const painSeries = healthStatisticStore.visibleOverallSeries;
+    const kpSeries = healthStatisticStore.visibleKp;
     // Kp is drawn only when the overlay is on and its data has actually loaded
-    const hasKpData = showKp && !store.isKpLoading && kpSeries.length > 0;
+    const hasKpData = showKp && !healthStatisticStore.isKpLoading && kpSeries.length > 0;
 
     const sets = useMemo(() => {
         const result: DataSet[] = [{
@@ -72,7 +72,7 @@ const OverallChart: React.FC<Props> = ({ store, allowKpOverlay }) => {
                         height={220}
                         dataSet={sets}
                         xKind="time"
-                        xDomain={store.xDomain}
+                        xDomain={healthStatisticStore.xDomain}
                         yDomains={yDomains}
                         theme={chartTheme}
                     />
@@ -89,7 +89,7 @@ const OverallChart: React.FC<Props> = ({ store, allowKpOverlay }) => {
                 <UI.YStack gap="$1">
                     <UI.XStack justify="space-between" items="center">
                         <UI.Typo.Text>{t("screens.healthStatistic.kpOverlay")}</UI.Typo.Text>
-                        {store.isKpLoading
+                        {healthStatisticStore.isKpLoading
                             ? (
                                 // Fixed box: Loader's own wrapper is flex={1} and would stretch across the row
                                 <UI.YStack width={20} height={20} items="center" justify="center">
@@ -98,13 +98,13 @@ const OverallChart: React.FC<Props> = ({ store, allowKpOverlay }) => {
                             )
                             : (
                                 <UI.Switch
-                                    checked={store.showKpOverlay}
-                                    onCheckedChange={v => store.setShowKpOverlay(v)}
+                                    checked={healthStatisticStore.showKpOverlay}
+                                    onCheckedChange={v => healthStatisticStore.setShowKpOverlay(v)}
                                     size="$2"
                                 />
                             )}
                     </UI.XStack>
-                    {showKp && !!store.kpError && (
+                    {showKp && !!healthStatisticStore.kpError && (
                         <UI.Typo.Text fontSize="$2" color="$red10">
                             {t("screens.healthStatistic.kpError")}
                         </UI.Typo.Text>

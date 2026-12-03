@@ -7,15 +7,15 @@ import { isWebBackup } from "../service/backupFile";
 import StatusMessage from "../statusMessage/StatusMessage";
 
 interface ExportSectionProps {
-    store: BackupStore;
+    backupStore: BackupStore;
 }
 
 /** Creates a backup file: saves it to a folder or shares it (on the web, downloads it) */
-const ExportSection = ({ store }: ExportSectionProps) => {
+const ExportSection = ({ backupStore }: ExportSectionProps) => {
     const { t } = useTranslation();
-    const { exporting, exportResult, isDiaryEmpty } = store;
+    const { exporting, exportResult, isDiaryEmpty } = backupStore;
 
-    const run = (action: ExportAction) => store.export(action, t("screens.backup.shareTitle"));
+    const run = (action: ExportAction) => backupStore.export(action, t("screens.backup.shareTitle"));
 
     const buttonProps = {
         flex: 1,
@@ -30,7 +30,7 @@ const ExportSection = ({ store }: ExportSectionProps) => {
             <UI.Typo.Text color="$color10">
                 {isDiaryEmpty
                     ? t("screens.backup.export.empty")
-                    : t("screens.backup.export.summary", { count: store.notesCount })}
+                    : t("screens.backup.export.summary", { count: backupStore.notesCount })}
             </UI.Typo.Text>
 
             <UI.XStack gap="$2">

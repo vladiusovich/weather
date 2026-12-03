@@ -7,7 +7,7 @@ import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
 import UI from "@shared/components/ui";
 import { TIME_FORMAT } from "@utils/datetime.helper";
-import { toSolarDays } from "@features/solarTransition/solar.helpers";
+import { toSolarDays } from "@features/solarTransition/utils/solar.helpers";
 import StatTile from "../statTile/StatTile";
 
 type RowProps = {

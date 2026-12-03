@@ -18,22 +18,22 @@ const HealthStatistic = (() => {
     const { t } = useTranslation();
     const { unitOfWork, services, appStore } = useAppContext();
 
-    const [store] = useState(() => new HealthStatisticStore({
+    const [healthStatisticStore] = useState(() => new HealthStatisticStore({
         diaryStatisticService: new DiaryStatisticService(unitOfWork),
         geoMagneticService: services.geoMagneticService,
     }));
 
     const showWeatherFactors = appStore.settings.showWeatherFactors;
     useEffect(() => {
-        store.setShowStormImpact(showWeatherFactors);
-    }, [store, showWeatherFactors]);
+        healthStatisticStore.setShowStormImpact(showWeatherFactors);
+    }, [healthStatisticStore, showWeatherFactors]);
 
     // Reload on every visit: notes may have been added on the diary tab
     useFocusEffect(useCallback(() => {
-        store.fetch();
-    }, [store]));
+        healthStatisticStore.fetch();
+    }, [healthStatisticStore]));
 
-    if (store.error) {
+    if (healthStatisticStore.error) {
         return (
             <UI.ScreenWrapper Component={View}>
                 <UI.FallbackMessage
@@ -41,7 +41,7 @@ const HealthStatistic = (() => {
                     description={t("screens.healthStatistic.errors.description")}
                     actions={[{
                         children: t("screens.healthStatistic.errors.submit"),
-                        onPress: () => store.fetch(),
+                        onPress: () => healthStatisticStore.fetch(),
                         mt: "$3",
                     }]}
                 />
@@ -49,10 +49,10 @@ const HealthStatistic = (() => {
         );
     }
 
-    if (!store.hasData) {
+    if (!healthStatisticStore.hasData) {
         return (
             <UI.ScreenWrapper Component={View}>
-                {store.isLoading
+                {healthStatisticStore.isLoading
                     ? <UI.Loader isLoading />
                     : (
                         <UI.FallbackMessage
@@ -75,21 +75,21 @@ const HealthStatistic = (() => {
             contentContainerStyle={{ gap: 12 }}
         >
             <UI.XStack gap="$3">
-                <TrendCard title={t("screens.healthStatistic.trend.week")} trend={store.weekTrend} />
-                <TrendCard title={t("screens.healthStatistic.trend.month")} trend={store.monthTrend} />
+                <TrendCard title={t("screens.healthStatistic.trend.week")} trend={healthStatisticStore.weekTrend} />
+                <TrendCard title={t("screens.healthStatistic.trend.month")} trend={healthStatisticStore.monthTrend} />
             </UI.XStack>
 
-            <PeriodSelector value={store.period} onChange={p => store.setPeriod(p)} />
+            <PeriodSelector value={healthStatisticStore.period} onChange={p => healthStatisticStore.setPeriod(p)} />
 
-            <OverallChart store={store} allowKpOverlay={showWeatherFactors} />
+            <OverallChart healthStatisticStore={healthStatisticStore} allowKpOverlay={showWeatherFactors} />
 
-            {showWeatherFactors && <StormImpactCard healthStatisticStore={store} />}
+            {showWeatherFactors && <StormImpactCard healthStatisticStore={healthStatisticStore} />}
 
-            {store.symptoms.length > 0 && (
+            {healthStatisticStore.symptoms.length > 0 && (
                 <UI.Typo.H6 mt="$2">{t("screens.healthStatistic.bySymptom")}</UI.Typo.H6>
             )}
-            {store.symptoms.map(s => (
-                <SymptomCard key={s.id} symptom={s} xDomain={store.xDomain} />
+            {healthStatisticStore.symptoms.map(s => (
+                <SymptomCard key={s.id} symptom={s} xDomain={healthStatisticStore.xDomain} />
             ))}
 
             <UI.Button mt="$2" size="$5" icon={FileDown} onPress={() => router.push("/export")}>

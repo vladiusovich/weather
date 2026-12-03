@@ -16,14 +16,14 @@ interface Props {
 
 const ExtendedSymptomsList: React.FC<Props> = ({ searchingValue = "", onSymptomAdded }) => {
     const { t } = useTranslation();
-    const form = useFormContext<NewNoteFormStore>();
+    const newNoteFormStore = useFormContext<NewNoteFormStore>();
     const { getTranslate } = useSymptomTranslation();
     const [adding, setAdding] = useState(false);
 
     const query = searchingValue.trim();
-    const selectedSymptoms = form.selectedSymptoms;
+    const selectedSymptoms = newNoteFormStore.selectedSymptoms;
     const { filtered, hiddenMatch, canAdd } = searchSymptoms(
-        form.allSymptoms ?? [],
+        newNoteFormStore.allSymptoms ?? [],
         searchingValue,
         (s) => getTranslate({ name: s.name, code: (s as { code?: string }).code }),
         selectedSymptoms.map((s) => s.id),
@@ -33,9 +33,9 @@ const ExtendedSymptomsList: React.FC<Props> = ({ searchingValue = "", onSymptomA
         setAdding(true);
         try {
             if (hiddenMatch) {
-                await form.restoreSymptom(hiddenMatch.id);
+                await newNoteFormStore.restoreSymptom(hiddenMatch.id);
             } else {
-                await form.addCustomSymptom(searchingValue);
+                await newNoteFormStore.addCustomSymptom(searchingValue);
             }
             onSymptomAdded?.();
         } finally {
@@ -73,7 +73,7 @@ const ExtendedSymptomsList: React.FC<Props> = ({ searchingValue = "", onSymptomA
                         key={s.id}
                         id={s.id}
                         label={<Format.Symptom {...s} />}
-                        onPress={(id) => form.addOrDeleteSymptom(id)}
+                        onPress={(id) => newNoteFormStore.addOrDeleteSymptom(id)}
                         size="md"
                         variant="outline"
                         selected={selectedSymptoms.some(i => i.id === s.id)}

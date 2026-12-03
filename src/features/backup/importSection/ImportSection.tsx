@@ -7,13 +7,13 @@ import StatusMessage from "../statusMessage/StatusMessage";
 import ImportPreview from "./ImportPreview";
 
 interface ImportSectionProps {
-    store: BackupStore;
+    backupStore: BackupStore;
 }
 
 /** Restores the diary from a backup file: pick → preview → import */
-const ImportSection = ({ store }: ImportSectionProps) => {
+const ImportSection = ({ backupStore }: ImportSectionProps) => {
     const { t } = useTranslation();
-    const state = store.importState;
+    const state = backupStore.importState;
 
     return (
         <UI.YStack gap="$2">
@@ -24,8 +24,8 @@ const ImportSection = ({ store }: ImportSectionProps) => {
                 <ImportPreview
                     summary={state.summary}
                     importing={state.kind === "importing"}
-                    onConfirm={() => store.confirmImport()}
-                    onCancel={() => store.cancelImport()}
+                    onConfirm={() => backupStore.confirmImport()}
+                    onCancel={() => backupStore.cancelImport()}
                 />
             ) : (
                 <UI.Button
@@ -33,7 +33,7 @@ const ImportSection = ({ store }: ImportSectionProps) => {
                     icon={FolderOpen}
                     loading={state.kind === "reading"}
                     disabled={state.kind === "reading"}
-                    onPress={() => store.chooseFile()}
+                    onPress={() => backupStore.chooseFile()}
                 >
                     {t("screens.backup.import.choose")}
                 </UI.Button>

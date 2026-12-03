@@ -14,10 +14,13 @@ interface Props {
 
 const SymptomChipsField: React.FC<Props> = ({ onPressOpen }) => {
     const { t } = useTranslation();
-    const form = useFormContext<NewNoteFormStore>();
+    const newNoteFormStore = useFormContext<NewNoteFormStore>();
 
-    const feelingGood = form.values.feelingGood;
-    const showRepeat = !form.isEditing && !!form.lastNote && form.selectedSymptoms.length === 0 && !feelingGood;
+    const feelingGood = newNoteFormStore.values.feelingGood;
+    const showRepeat = !newNoteFormStore.isEditing
+        && !!newNoteFormStore.lastNote
+        && newNoteFormStore.selectedSymptoms.length === 0
+        && !feelingGood;
 
     return (
         <UI.YStack gap={"$3"}>
@@ -38,7 +41,7 @@ const SymptomChipsField: React.FC<Props> = ({ onPressOpen }) => {
                     chromeless
                     icon={History}
                     px="$2"
-                    onPress={() => form.repeatLastNote()}
+                    onPress={() => newNoteFormStore.repeatLastNote()}
                 >
                     {t("screens.newDiaryNote.symptomsSection.buttons.repeatLast")}
                 </UI.Button>
@@ -53,20 +56,20 @@ const SymptomChipsField: React.FC<Props> = ({ onPressOpen }) => {
                     id="feelingGood"
                     icon={<Smile size={16} color={feelingGood ? "$green10" : "$color10"} />}
                     label={t("screens.newDiaryNote.symptomsSection.feelingGood")}
-                    onPress={() => form.setFeelingGood(!feelingGood)}
+                    onPress={() => newNoteFormStore.setFeelingGood(!feelingGood)}
                     size="md"
                     variant="outline"
                     selected={feelingGood}
                 />
-                {form.popularSymptoms.map((i) => (
+                {newNoteFormStore.popularSymptoms.map((i) => (
                     <Chip
                         key={i.id}
                         id={i.id}
                         label={<Format.Symptom {...i} />}
-                        onPress={(id) => form.addOrDeleteSymptom(id)}
+                        onPress={(id) => newNoteFormStore.addOrDeleteSymptom(id)}
                         size="md"
                         variant="outline"
-                        selected={form.selectedSymptoms.some(s => s.id === i.id)}
+                        selected={newNoteFormStore.selectedSymptoms.some(s => s.id === i.id)}
                     />
                 ))}
                 <Chip

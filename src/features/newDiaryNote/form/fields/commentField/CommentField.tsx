@@ -8,8 +8,8 @@ import NewNoteFormStore, { COMMENT_MAX_LENGTH } from "@features/newDiaryNote/sto
 
 const CommentField: React.FC = () => {
     const { t } = useTranslation();
-    const form = useFormContext<NewNoteFormStore>();
-    const length = form.values.comment?.length ?? 0;
+    const newNoteFormStore = useFormContext<NewNoteFormStore>();
+    const length = newNoteFormStore.values.comment?.length ?? 0;
 
     return (
         <UI.YStack gap='$1.5'>

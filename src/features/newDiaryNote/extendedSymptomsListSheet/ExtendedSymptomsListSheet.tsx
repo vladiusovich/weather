@@ -17,7 +17,7 @@ const ExtendedSymptomsListSheet: React.FC<Props> = ({
     onClose,
 }) => {
     const { t } = useTranslation();
-    const form = useFormContext<NewNoteFormStore>();
+    const newNoteFormStore = useFormContext<NewNoteFormStore>();
     const [searchingValue, setSearchingValue] = useState("");
 
     const close = () => {
@@ -31,7 +31,7 @@ const ExtendedSymptomsListSheet: React.FC<Props> = ({
             onClose={close}
             snapPoints={[70, 85]}
         >
-            <Form.Provider form={form}>
+            <Form.Provider form={newNoteFormStore}>
                 <UI.YStack gap={"$3"} flex={1}>
                     <UI.Typo.H6>
                         {t("screens.newDiaryNote.extendedSymptomsList.header")}

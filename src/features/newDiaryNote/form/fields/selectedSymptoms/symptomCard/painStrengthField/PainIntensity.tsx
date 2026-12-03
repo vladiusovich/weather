@@ -16,7 +16,7 @@ const PainIntensity: React.FC<Symptom> = ({
     ...props
 }) => {
     const { t } = useTranslation();
-    const form = useFormContext<NewNoteFormStore>();
+    const newNoteFormStore = useFormContext<NewNoteFormStore>();
 
     // older notes may hold 0: show it as the minimum of the scale
     const value = Math.min(MAX_PAIN, Math.max(MIN_PAIN, strengthOfPain));
@@ -25,7 +25,7 @@ const PainIntensity: React.FC<Symptom> = ({
     const onValueChange = (next: number[]) => {
         if (next[0] === strengthOfPain) return;
         Haptics.selectionAsync().catch(() => { });
-        form.updateSymptom({ ...props, strengthOfPain: next[0] });
+        newNoteFormStore.updateSymptom({ ...props, strengthOfPain: next[0] });
     };
 
     return (
