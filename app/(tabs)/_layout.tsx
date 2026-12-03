@@ -6,6 +6,9 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import Router from "@shared/route";
 import useAppContext from "@hooks/useAppContext";
+import UI from "@shared/components/ui";
+import { SettingsHeaderButton } from "@shared/route/useHeaderOptions";
+import DiaryFilterButton from "@features/diary/filter/DiaryFilterButton";
 
 const tabBarIcon = (Icon: React.ElementType, strokeWidth = 1) => {
     const TabBarIcon = ({
@@ -25,6 +28,13 @@ const tabBarIcon = (Icon: React.ElementType, strokeWidth = 1) => {
 
     return TabBarIcon;
 };
+
+const DiaryHeaderRight = () => (
+    <UI.XStack items="center" gap="$5">
+        <DiaryFilterButton />
+        <SettingsHeaderButton />
+    </UI.XStack>
+);
 
 const TabsLayout = () => {
     const { t } = useTranslation();
@@ -46,7 +56,8 @@ const TabsLayout = () => {
                 name='index'
                 options={{
                     title: t("common.tabsScreen.diary"),
-                    tabBarIcon: tabBarIcon(BookHeart)
+                    tabBarIcon: tabBarIcon(BookHeart),
+                    headerRight: DiaryHeaderRight,
                 }}
             />
             <Tabs.Screen

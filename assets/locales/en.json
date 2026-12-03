@@ -376,6 +376,40 @@
                 "deleted": "Note deleted",
                 "imported_one": "Imported {{count}} note",
                 "imported_other": "Imported {{count}} notes"
+            },
+            "filter": {
+                "title": "Filter",
+                "searchPlaceholder": "Search symptoms and comments",
+                "period": "Period",
+                "periods": {
+                    "all": "All time",
+                    "week": "Week",
+                    "month": "Month",
+                    "quarter": "3 months",
+                    "custom": "Custom"
+                },
+                "symptoms": "Symptoms",
+                "symptomsHint": "Shows notes with at least one of the selected",
+                "reset": "Reset",
+                "shown": "Showing {{shown}} of {{total}}",
+                "noMatches": {
+                    "header": "Nothing found",
+                    "description": "No notes match the filter"
+                },
+                "searchHint": "Looks in symptom names and comments",
+                "customPeriod": "Custom period",
+                "done": "Done",
+                "allSymptoms": "All symptoms",
+                "searchSymptom": "Find a symptom",
+                "noSymptomsFound": "No such symptoms in the diary",
+                "more_one": "{{count}} more",
+                "more_other": "{{count}} more",
+                "from": "From",
+                "to": "To",
+                "anyDay": "Any day",
+                "clearDay": "Clear the date",
+                "since": "From {{date}}",
+                "until": "Until {{date}}"
             }
         },
         "symptoms": {

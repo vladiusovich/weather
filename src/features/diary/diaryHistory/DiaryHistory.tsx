@@ -12,21 +12,23 @@ import NoData from "../common/noData/NoData";
 import useNoteActions from "./actions/useNoteActions";
 import NoteActionsSheet from "./actions/NoteActionsSheet";
 import { DiaryDaySection, groupByDay } from "../utils/groupByDay";
+import NoMatches from "../filter/NoMatches";
 
 const ItemSeparator = () => <UI.View height="$0.75" />;
 const keyExtractor = (item: DiaryHistoryItem) => item.id;
 
 interface DiaryHistoryProps {
+    /** Notes to show, already filtered */
+    notes: DiaryHistoryItem[];
     /** Space to keep free under the last card (tab bar + floating button) */
     bottomPadding: number;
 }
 
-const DiaryHistory: React.FC<DiaryHistoryProps> = ({ bottomPadding }) => {
+const DiaryHistory: React.FC<DiaryHistoryProps> = ({ notes, bottomPadding }) => {
     const { appStore } = useAppContext();
     const historyStore = appStore.diary.history;
-    const history = historyStore.data;
 
-    const sections = useMemo(() => groupByDay(history), [history]);
+    const sections = useMemo(() => groupByDay(notes), [notes]);
     const { edit, remove, menuNote, openMenu, closeMenu } = useNoteActions();
 
     const { refreshing, handleRefresh } = useRefreshController(() => historyStore.fetch());
@@ -44,6 +46,8 @@ const DiaryHistory: React.FC<DiaryHistoryProps> = ({ bottomPadding }) => {
     const contentContainerStyle = useMemo(() => ({ paddingBottom: bottomPadding, flexGrow: 1 }), [bottomPadding]);
 
     const isFirstLoad = !historyStore.isLoaded;
+    // the diary has notes, the filter hides them all
+    const isFilteredOut = historyStore.data.length > 0 && appStore.diary.diaryFilterStore.isActive;
 
     return (
         <>
@@ -55,7 +59,7 @@ const DiaryHistory: React.FC<DiaryHistoryProps> = ({ bottomPadding }) => {
                 stickySectionHeadersEnabled
                 ItemSeparatorComponent={ItemSeparator}
                 // pull-to-refresh also works on the empty state
-                ListEmptyComponent={isFirstLoad ? <DiaryHistorySkeleton /> : <NoData />}
+                ListEmptyComponent={isFirstLoad ? <DiaryHistorySkeleton /> : isFilteredOut ? <NoMatches /> : <NoData />}
                 showsVerticalScrollIndicator={false}
                 // cards are heavy (Tamagui + chips): render fewer per batch so each batch stays short
                 initialNumToRender={6}

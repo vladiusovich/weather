@@ -378,6 +378,42 @@
                 "imported_few": "Импортированы {{count}} записи",
                 "imported_many": "Импортировано {{count}} записей",
                 "imported_other": "Импортировано {{count}} записи"
+            },
+            "filter": {
+                "title": "Фильтр",
+                "searchPlaceholder": "Поиск по симптомам и комментариям",
+                "period": "Период",
+                "periods": {
+                    "all": "Всё время",
+                    "week": "Неделя",
+                    "month": "Месяц",
+                    "quarter": "3 месяца",
+                    "custom": "Свой период"
+                },
+                "symptoms": "Симптомы",
+                "symptomsHint": "Показываются записи хотя бы с одним из выбранных",
+                "reset": "Сбросить",
+                "shown": "Показано {{shown}} из {{total}}",
+                "noMatches": {
+                    "header": "Ничего не найдено",
+                    "description": "Под фильтр не подходит ни одна запись"
+                },
+                "searchHint": "Ищет в названиях симптомов и в комментариях",
+                "customPeriod": "Свой период",
+                "done": "Готово",
+                "allSymptoms": "Все симптомы",
+                "searchSymptom": "Найти симптом",
+                "noSymptomsFound": "Таких симптомов в дневнике нет",
+                "more_one": "Ещё {{count}}",
+                "more_few": "Ещё {{count}}",
+                "more_many": "Ещё {{count}}",
+                "more_other": "Ещё {{count}}",
+                "from": "С",
+                "to": "По",
+                "anyDay": "Не выбрано",
+                "clearDay": "Очистить дату",
+                "since": "С {{date}}",
+                "until": "По {{date}}"
             }
         },
         "symptoms": {
