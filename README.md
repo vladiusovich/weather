@@ -53,6 +53,7 @@ A well-being diary with weather and geomagnetic context. Notes with symptoms and
 | `npm run web` | Web build (secondary target, not maintained) |
 | `npm test` | Jest tests |
 | `npm run lint` / `npm run lint:fix` | ESLint (`eslint-config-expo`) |
+| `npm run check:tamagui-icons` | Is Tamagui 3 unblocked? Checks for a stable 3.x of `@tamagui/lucide-icons-2` (see [roadmap](docs/roadmap.md#dependency-updates)) |
 | `npx tsc --noEmit` | Type check |
 
 ## Project structure

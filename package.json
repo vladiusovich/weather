@@ -10,7 +10,8 @@
     "web": "expo start --web",
     "test": "jest",
     "lint": "expo lint",
-    "lint:fix": "expo lint -- --ext .ts,.tsx,.js,.jsx . --fix"
+    "lint:fix": "expo lint -- --ext .ts,.tsx,.js,.jsx . --fix",
+    "check:tamagui-icons": "node ./scripts/check-tamagui-icons.mjs"
   },
   "jest": {
     "preset": "jest-expo"

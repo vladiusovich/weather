@@ -78,6 +78,21 @@ API clients pass `cacheTimeInSeconds`, but `AxiosHttpClient` ignores it (TODO in
 
 `WeatherDataStore.fetch()` sends `timezone: "GMT"`, so daily aggregates (min/max, precipitation probability) are computed over GMT days, not local ones. Use `timezone: "auto"`.
 
+### Dependency updates
+
+Checked on 2026-12-04. Done: drizzle-orm 0.45.4 (security fix), Expo SDK 58 patch versions, in-range updates. Planned, each as a separate task with its own commit:
+
+| Package | Now → latest | When | Notes |
+| --- | --- | --- | --- |
+| `tamagui` + all `@tamagui/*` | 2.7.7 → 3.x | **Blocked** until `@tamagui/lucide-icons-2` has a stable 3.x | The icons pin `@tamagui/core` to their own version, so every `@tamagui/*` package must move together with them. On 2026-12-04 the icons had only `3.0.0-beta`. Check with `npm run check:tamagui-icons`. The whole UI and `themes.ts` depend on Tamagui: plan a full visual check of both themes. |
+| `mobx` / `mobx-react-lite` | 6 → 7 / 4 → 5 | Next library update | Read both migration guides first. Re-check the MobX rules from the README (field initializers, `makeObservable`, `runInAction`) and run all store tests. |
+| `typescript` | 6 → 7 | When Expo supports it | Expo SDK 58 expects `~6.0.3`. |
+| `eslint` | 9 → 10 | When `eslint-config-expo` supports it | |
+| Native and Expo-managed packages (`react`, `react-native-*`, `async-storage` 3, `@babel/core` 8) | | With the next Expo SDK | Versions are chosen by the SDK: `npx expo install --fix`, never `npm update` on them. |
+| `drizzle-orm` | 0.45 → 1.0 | After 1.0 is stable | Breaking for us: relational queries v1 removed for SQLite, SQLite migrators renamed (`migrateSync` / `migrateAsync`), errors wrapped in `DrizzleQueryError`, expo-sqlite `get` returns `undefined` when nothing is found. Needs a migration check on a device. |
+
+Dependabot: 3 moderate alerts are left in dev tooling only (esbuild via `drizzle-kit` → `@esbuild-kit`, minimatch via `@expo/fingerprint` and jest, glob via jest); they don't reach the app and go away with upstream updates. Never run `npm audit fix --force`: it suggests downgrading `expo` to 52 and `drizzle-kit` to 0.18.
+
 ### Database schema
 
 `src/infrastructure/db/schema.ts`:
