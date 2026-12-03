@@ -1,6 +1,6 @@
 # WeatherSense app
 
-A well-being diary with weather and geomagnetic context. Notes with symptoms and pain intensity are stored locally; weather (Open-Meteo) and the Kp index (NOAA SWPC, GFZ Potsdam) are fetched for the current location. The weather screen also rates pressure changes for today and tomorrow.
+A well-being diary with weather and geomagnetic context. Notes with symptoms and pain intensity are stored locally; weather (Open-Meteo) and the Kp index (NOAA SWPC, GFZ Potsdam) are fetched for the current location. The weather screen also rates pressure changes and day-to-day temperature swings for today and tomorrow.
 
 ## Stack
 
@@ -61,7 +61,7 @@ A well-being diary with weather and geomagnetic context. Notes with symptoms and
 ```
 app/                      expo-router screens (thin: render a feature component)
   (tabs)/                 bottom tabs: diary (index), healthStatistic, weather (hideable in settings)
-  diary/ settings/ solarTransition/ geoMagnetic/ pressure/ dev/
+  diary/ settings/ solarTransition/ geoMagnetic/ pressure/ temperature/ dev/
 src/
   appInit/                app bootstrap and DI (see "App startup")
   appStore/               global MobX stores (weather, diary)
@@ -164,11 +164,11 @@ Never edit migrations that are already applied: add a new one. To start from an 
 
 No API keys are needed.
 
-- [Open-Meteo](https://open-meteo.com/en/docs): forecast (current / hourly / daily); hourly data runs 48 hours back and 72 hours ahead for the pressure changes. Notes: `src/infrastructure/api/rest/openMeteo/README.md`
+- [Open-Meteo](https://open-meteo.com/en/docs): forecast (current / hourly / daily); hourly data runs 48 hours back and 72 hours ahead for the pressure changes and temperature swings. Notes: `src/infrastructure/api/rest/openMeteo/README.md`
 - [NOAA SWPC](https://services.swpc.noaa.gov/): real-time Kp with the 3-day forecast and storm bulletins, for the Kp tile and the geomagnetic screen. Notes: `src/infrastructure/api/rest/noaaSpaceWeather/README.md`
 - [GFZ Kp index](https://kp.gfz-potsdam.de/en/data): definitive Kp archive, for the statistics (Kp overlay, storm analysis). Notes: `src/infrastructure/api/rest/gfzGeoMagnetic/README.md`
 
-Why two Kp sources, how time zones and scales work: [docs/geomagnetic.md](docs/geomagnetic.md). How pressure changes are rated: [docs/pressure.md](docs/pressure.md). Note: `cacheTimeInSeconds` in the API clients has no effect yet, `AxiosHttpClient` does not implement caching.
+Why two Kp sources, how time zones and scales work: [docs/geomagnetic.md](docs/geomagnetic.md). How pressure changes are rated: [docs/pressure.md](docs/pressure.md); temperature swings: [docs/temperature.md](docs/temperature.md). Note: `cacheTimeInSeconds` in the API clients has no effect yet, `AxiosHttpClient` does not implement caching.
 
 Location comes from `expo-location` (foreground permission), see `src/features/weather/hooks/useCurrentLocation.ts`. The weather screen shows the nearest place (city, or the closest area plus country) from `Location.reverseGeocodeAsync`: the system geocoder, no API key and no extra package. It is resolved after the coordinates and doesn't block the weather; until it resolves, or if the geocoder finds nothing (for example, Android without Google Play Services or offline), coordinates are shown. The place can't be chosen manually yet.
 

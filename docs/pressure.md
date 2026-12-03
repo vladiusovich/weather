@@ -91,10 +91,10 @@ All calculations and thresholds are in hPa. Display units depend on the app lang
 
 ## Colors
 
-Levels reuse the Kp tokens (`PRESSURE_LEVEL_COLORS` in `components/PressureDayRow.tsx`):
+Levels reuse the Kp tokens (`FACTOR_LEVEL_COLORS` in `components/levelColors.ts`, shared by all weather factors):
 calm `$kpQuiet`, moderate `$kpActive`, strong `$kpG3`. The chart line is `$chartPressure` in
-`themes.ts` (light and dark shades); the chart reads it through `useTheme()`, because SVG doesn't
-understand tokens. Axis colors come from `useChartTheme()` of the statistics.
+`themes.ts` (light and dark shades); the chart (`components/HourlyChart.tsx`, shared with the
+temperature screen) reads it through `useTheme()`, because SVG doesn't understand tokens. Axis colors come from `useChartTheme()` of the statistics.
 
 ## Wording
 
@@ -105,5 +105,5 @@ not a medical assessment. No promises about symptoms.
 
 - Only today and tomorrow are rated; the chart shows the whole series, 48 hours back and 72 hours ahead.
 - Pressure is not compared with the diary yet: that needs the note's location (see above).
-- Temperature swings and the combined "unfavourable day" index are the next weather factors.
+- Temperature swings are done (see [temperature.md](temperature.md)); the combined "unfavourable day" index is next.
 - No HTTP cache yet, so every weather load fetches the extra 120 hourly values again.
