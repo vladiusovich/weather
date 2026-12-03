@@ -41,7 +41,8 @@ const Chip = ({
         <StyledChip
             variant={variant}
             size={size}
-            onPress={() => onPress?.(id)}
+            // without a handler the chip stays a plain view: no press responder per chip in long lists
+            onPress={onPress ? () => onPress(id) : undefined}
             selected={selected}
             accessibilityLabel={accessibilityLabel}
         >

@@ -14,6 +14,7 @@ import NoteActionsSheet from "./actions/NoteActionsSheet";
 import { DiaryDaySection, groupByDay } from "../utils/groupByDay";
 
 const ItemSeparator = () => <UI.View height="$0.75" />;
+const keyExtractor = (item: DiaryHistoryItem) => item.id;
 
 interface DiaryHistoryProps {
     /** Space to keep free under the last card (tab bar + floating button) */
@@ -40,13 +41,15 @@ const DiaryHistory: React.FC<DiaryHistoryProps> = ({ bottomPadding }) => {
         [],
     );
 
+    const contentContainerStyle = useMemo(() => ({ paddingBottom: bottomPadding, flexGrow: 1 }), [bottomPadding]);
+
     const isFirstLoad = !historyStore.isLoaded;
 
     return (
         <>
             <SectionList
                 sections={isFirstLoad ? [] : sections}
-                keyExtractor={(item) => item.id}
+                keyExtractor={keyExtractor}
                 renderItem={renderItem}
                 renderSectionHeader={renderSectionHeader}
                 stickySectionHeadersEnabled
@@ -54,7 +57,12 @@ const DiaryHistory: React.FC<DiaryHistoryProps> = ({ bottomPadding }) => {
                 // pull-to-refresh also works on the empty state
                 ListEmptyComponent={isFirstLoad ? <DiaryHistorySkeleton /> : <NoData />}
                 showsVerticalScrollIndicator={false}
-                contentContainerStyle={{ paddingBottom: bottomPadding, flexGrow: 1 }}
+                // cards are heavy (Tamagui + chips): render fewer per batch so each batch stays short
+                initialNumToRender={6}
+                maxToRenderPerBatch={4}
+                updateCellsBatchingPeriod={80}
+                windowSize={7}
+                contentContainerStyle={contentContainerStyle}
                 refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
             />
             <NoteActionsSheet

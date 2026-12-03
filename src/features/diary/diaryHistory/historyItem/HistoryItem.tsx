@@ -1,7 +1,6 @@
 import Format from "@shared/components/format";
 import UI from "@shared/components/ui";
 import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
-import { observer } from "mobx-react-lite";
 import React from "react";
 import SymptomItems from "../../common/symptomItems/SymptomItems";
 import Comment from "./comment/Comment";
@@ -58,4 +57,5 @@ const HistoryItem: React.FC<HistoryItemProps> = ({
     );
 };
 
-export default observer(HistoryItem);
+// plain data + stable callbacks: re-renders only when its own note changes
+export default React.memo(HistoryItem);

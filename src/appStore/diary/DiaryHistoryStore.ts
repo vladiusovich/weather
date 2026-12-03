@@ -1,5 +1,6 @@
 import DiaryHistoryService from "@services/diary/diaryHistoryService";
 import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
+import { reuseUnchanged } from "@utils/array.helper";
 import { makeObservable, observable, runInAction } from "mobx";
 
 export type DiaryNoticeKind = "created" | "updated" | "deleted" | "imported";
@@ -22,7 +23,8 @@ class DiaryHistoryStore {
 
     constructor(protected diaryHistoryService: DiaryHistoryService) {
         makeObservable(this, {
-            data: observable,
+            // plain read-only rows: a deep observable would proxy every note and symptom on each fetch
+            data: observable.ref,
             isLoading: observable,
             isLoaded: observable,
             notice: observable,
@@ -38,7 +40,8 @@ class DiaryHistoryStore {
             const history = await this.diaryHistoryService.getHistory();
 
             runInAction(() => {
-                this.data = history;
+                // unchanged notes keep their objects, so memoized list rows skip re-rendering
+                this.data = reuseUnchanged(this.data, history, "id");
             });
         } finally {
             runInAction(() => {

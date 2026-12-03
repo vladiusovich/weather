@@ -8,15 +8,28 @@ interface DayHeaderProps {
     dayKey: string;
 }
 
-const formatDay = (day: dayjs.Dayjs, language: string): string => {
-    const withYear = day.year() !== dayjs().year();
-    try {
-        return new Intl.DateTimeFormat(language, {
+// creating an Intl formatter is costly, and every sticky header needs one: reuse them
+const formatters = new Map<string, Intl.DateTimeFormat>();
+
+const getFormatter = (language: string, withYear: boolean) => {
+    const cacheKey = `${language}|${withYear}`;
+    let formatter = formatters.get(cacheKey);
+    if (!formatter) {
+        formatter = new Intl.DateTimeFormat(language, {
             weekday: "short",
             day: "numeric",
             month: "long",
             ...(withYear ? { year: "numeric" } : {}),
-        }).format(day.toDate());
+        });
+        formatters.set(cacheKey, formatter);
+    }
+    return formatter;
+};
+
+const formatDay = (day: dayjs.Dayjs, language: string): string => {
+    const withYear = day.year() !== dayjs().year();
+    try {
+        return getFormatter(language, withYear).format(day.toDate());
     } catch {
         // engines without full Intl support
         return day.format(withYear ? "DD.MM.YYYY" : "DD.MM");
@@ -53,4 +66,4 @@ const DayHeader: React.FC<DayHeaderProps> = ({ dayKey }) => {
     );
 };
 
-export default DayHeader;
+export default React.memo(DayHeader);
