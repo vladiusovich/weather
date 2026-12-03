@@ -9,6 +9,7 @@ import AccessDenied from "@shared/components/accessDenied/AccessDenied";
 import CurrentWeatherStatus from "./components/commonWeatherStatus/CommonWeatherStatus";
 import HourlyForecast from "./components/hourlyForecast/HourlyForecast";
 import DailyForecast from "./components/dailyForecast/DailyForecast";
+import PressureCard from "@features/weatherFactors/components/PressureCard";
 import { useWeatherData } from "./hooks/useWeatherData";
 import { useCurrentLocation } from "./hooks/useCurrentLocation";
 
@@ -69,6 +70,7 @@ const Weather = () => {
         >
             <UI.YStack gap="$3">
                 <CurrentWeatherStatus />
+                <PressureCard />
                 <HourlyForecast />
                 <DailyForecast />
             </UI.YStack>

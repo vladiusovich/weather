@@ -33,6 +33,9 @@ const requestConfiguration: Settings = {
         "pressure_msl",
         "surface_pressure",
     ],
+    // pressure changes need yesterday (24h comparisons for today) and all of tomorrow
+    past_hours: 48,
+    forecast_hours: 72,
 } as const;
 
 export const openMeteo = {

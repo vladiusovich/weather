@@ -1,3 +1,3 @@
-import { WeatherPeriodsRequest } from "@appTypes/weather/MeteoRequest";
+import { HourlyRangeRequest, WeatherPeriodsRequest } from "@appTypes/weather/MeteoRequest";
 
-export type Settings = WeatherPeriodsRequest;
+export type Settings = WeatherPeriodsRequest & HourlyRangeRequest;

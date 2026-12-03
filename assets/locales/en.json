@@ -162,6 +162,42 @@
                 "hint": "Effects of storms on wellbeing are usually looked for on the storm day and 1–2 days after it. Your diary statistics can show how it is for you."
             },
             "legendAp": "Ap is the daily activity on a linear scale: below 8 quiet, 8–15 unsettled, 16–29 active, 30 and above a storm. \"≈\" means the day is not over yet or is a forecast."
+        },
+        "pressure": {
+            "title": "Pressure",
+            "unit": {
+                "hPa": "hPa",
+                "mmHg": "mm Hg"
+            },
+            "levels": {
+                "calm": "Calm",
+                "moderate": "Moderate change",
+                "strong": "Strong change"
+            },
+            "today": "Today",
+            "tomorrow": "Tomorrow",
+            "now": "Now",
+            "noData": "no data",
+            "window": {
+                "24h": "in 24 h",
+                "3h": "in 3 h"
+            },
+            "change24h": "Change in 24 hours",
+            "change3h": "Sharpest 3-hour jump",
+            "until": "by {{time}}",
+            "range": "{{from}}–{{to}}",
+            "last3h": "Last 3 hours: {{delta}}",
+            "chart": "Hourly pressure",
+            "chartHint": "48 hours back and 72 hours ahead, local time. The vertical line is now.",
+            "empty": "No pressure data",
+            "about": {
+                "title": "How a change is rated",
+                "text": "Weather-sensitive people tend to react not to the pressure level but to how fast it changes, whether it falls or rises. For each day the largest change in 24 hours and in 3 hours is taken.",
+                "levels24h": "In 24 hours: moderate from {{moderate}}, strong from {{strong}} {{unit}}",
+                "levels3h": "In 3 hours: moderate from {{moderate}}, strong from {{strong}} {{unit}}",
+                "disclaimer": "These are general guidelines, not a medical assessment. People react differently."
+            },
+            "source": "Data: Open-Meteo, sea-level pressure."
         }
     },
     "screens": {

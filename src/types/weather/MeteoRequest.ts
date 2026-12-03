@@ -34,7 +34,14 @@ export type WeatherPeriodsRequest = Partial<{
     [key in WeatherPeriod]: WeatherVariable[] | null;
 }>;
 
+/** Hourly range around now; `daily` is not affected (unlike `past_days`/`forecast_days`) */
+export type HourlyRangeRequest = {
+    past_hours?: number;
+    forecast_hours?: number;
+};
+
 export type MeteoRequest = {
     timezone?: string;
 } & WeatherPeriodsRequest &
+    HourlyRangeRequest &
     LocationCoords;
