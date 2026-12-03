@@ -81,7 +81,7 @@ const AppTabs: React.FC<AppTabsProps> = ({
                     <XStack
                         flex={1}
                         justify={"center"}
-                        paddingBlock={25}
+                        paddingBlock={14}
                     >
                         {state.routes.map((route, index) => {
                             const { options } = descriptors[route.key];
