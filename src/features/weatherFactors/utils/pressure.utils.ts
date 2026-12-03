@@ -1,15 +1,14 @@
 import { Dayjs } from "dayjs";
+import { findCurrentPoint } from "./hourly.utils";
+import { compareLevels, FactorLevel, getFactorLevel, LevelThresholds, worseLevel } from "./levels.utils";
+
+export type { LevelThresholds } from "./levels.utils";
 
 /** How strong a pressure change is for a weather-sensitive person */
-export type PressureLevel = "calm" | "moderate" | "strong";
-
-export const PRESSURE_LEVELS: readonly PressureLevel[] = ["calm", "moderate", "strong"];
+export type PressureLevel = FactorLevel;
 
 /** Hourly pressure value: `time` is epoch ms, `pressure` is hPa (sea level) */
 export type PressurePoint = { time: number; pressure: number };
-
-/** Change (hPa, either sign) from which a level starts */
-export type LevelThresholds = { moderate: number; strong: number };
 
 export type PressureThresholds = {
     /** Change over 24 hours: a general shift of the weather */
@@ -57,18 +56,8 @@ export const toPressurePoints = (time: string[], pressure: (number | null | unde
         .filter((p): p is PressurePoint => Number.isFinite(p.time) && typeof p.pressure === "number" && Number.isFinite(p.pressure))
         .sort((a, b) => a.time - b.time);
 
-export const getPressureLevel = (delta: number, thresholds: LevelThresholds): PressureLevel => {
-    const abs = Math.abs(delta);
-    if (abs >= thresholds.strong) return "strong";
-    if (abs >= thresholds.moderate) return "moderate";
-    return "calm";
-};
-
-const worseLevel = (a: PressureLevel | null, b: PressureLevel | null): PressureLevel | null => {
-    if (a === null) return b;
-    if (b === null) return a;
-    return PRESSURE_LEVELS.indexOf(a) >= PRESSURE_LEVELS.indexOf(b) ? a : b;
-};
+/** Thresholds are in hPa */
+export const getPressureLevel = getFactorLevel;
 
 /**
  * The largest change (by absolute value) over `windowHours` among the changes that end in [start, end).
@@ -129,7 +118,7 @@ export type ChangeWindow = "24h" | "3h";
  */
 export const getMainChange = (day: DayPressure): { window: ChangeWindow; change: PressureChange } | null => {
     const { change24h, change3h } = day;
-    if (change3h && (!change24h || PRESSURE_LEVELS.indexOf(change3h.level) > PRESSURE_LEVELS.indexOf(change24h.level))) {
+    if (change3h && (!change24h || compareLevels(change3h.level, change24h.level) > 0)) {
         return { window: "3h", change: change3h };
     }
     return change24h ? { window: "24h", change: change24h } : null;
@@ -146,11 +135,5 @@ export const calcPressureOutlook = (
 });
 
 /** The point of the current hour (the last one not later than `now`) */
-export const findCurrentPressure = (points: PressurePoint[], now: number): PressurePoint | undefined => {
-    let current: PressurePoint | undefined;
-    for (const p of points) {
-        if (p.time > now) break;
-        current = p;
-    }
-    return current;
-};
+export const findCurrentPressure = (points: PressurePoint[], now: number): PressurePoint | undefined =>
+    findCurrentPoint(points, now);

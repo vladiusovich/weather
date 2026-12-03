@@ -1,15 +1,9 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import UI from "@shared/components/ui";
-import { DayPressure, getMainChange, PressureLevel } from "../utils/pressure.utils";
+import { DayPressure, getMainChange } from "../utils/pressure.utils";
 import { formatPressureDelta, PressureUnit } from "../utils/pressureUnits";
-
-/** Theme tokens shared with the Kp scale: green, amber, red */
-export const PRESSURE_LEVEL_COLORS = {
-    calm: "$kpQuiet",
-    moderate: "$kpActive",
-    strong: "$kpG3",
-} as const satisfies Record<PressureLevel, string>;
+import { FACTOR_LEVEL_COLORS } from "./levelColors";
 
 type Props = {
     label: string;
@@ -30,7 +24,7 @@ const PressureDayRow: React.FC<Props> = ({ label, day, unit }) => {
 
             {day.level ? (
                 <>
-                    <UI.View width={8} height={8} rounded={4} bg={PRESSURE_LEVEL_COLORS[day.level]} />
+                    <UI.View width={8} height={8} rounded={4} bg={FACTOR_LEVEL_COLORS[day.level]} />
                     <UI.Typo.Text flex={1} fontSize="$3" fontWeight="600" numberOfLines={1}>
                         {t(`meteo.pressure.levels.${day.level}`)}
                     </UI.Typo.Text>

@@ -87,17 +87,19 @@ const kpDark = {
     kpG5: "#CE93D8",
 };
 
-// Chart series: pain and the Kp overlay (statistics), hourly pressure
+// Chart series: pain and the Kp overlay (statistics), hourly pressure and temperature
 const chartLight = {
     chartPain: "#5B9A28",
     chartKp: "#7C5CD6",
     chartPressure: "#1E6FD9",
+    chartTemperature: "#E0662B",
 };
 
 const chartDark = {
     chartPain: "#8CC152",
     chartKp: "#A78BFA",
     chartPressure: "#64B5F6",
+    chartTemperature: "#FFB74D",
 };
 
 // we're adding some example sub-themes for you to show how they are done, "success" "warning", "error":

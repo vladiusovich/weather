@@ -5,7 +5,7 @@ import UI from "@shared/components/ui";
 import { TIME_FORMAT } from "@utils/datetime.helper";
 import { DayPressure, PressureChange } from "../utils/pressure.utils";
 import { formatPressureDelta, PressureUnit } from "../utils/pressureUnits";
-import { PRESSURE_LEVEL_COLORS } from "./PressureDayRow";
+import { FACTOR_LEVEL_COLORS } from "./levelColors";
 
 type Props = {
     title: string;
@@ -26,7 +26,7 @@ const ChangeRow: React.FC<{ label: string; detail: string; change: PressureChang
                 {change && <UI.Typo.Text fontSize="$1" opacity={0.6}>{detail}</UI.Typo.Text>}
             </UI.YStack>
             {change ? (
-                <UI.Typo.Text fontSize="$4" fontWeight="600" color={PRESSURE_LEVEL_COLORS[change.level]}>
+                <UI.Typo.Text fontSize="$4" fontWeight="600" color={FACTOR_LEVEL_COLORS[change.level]}>
                     {formatPressureDelta(change.delta, unit)} {unitLabel}
                 </UI.Typo.Text>
             ) : (
@@ -52,7 +52,7 @@ const PressureDayCard: React.FC<Props> = ({ title, day, unit }) => {
             <UI.XStack gap="$2" items="center" justify="space-between">
                 <UI.Typo.Text fontSize="$4" fontWeight="600">{title}</UI.Typo.Text>
                 {day.level && (
-                    <UI.Typo.Text fontSize="$3" fontWeight="600" color={PRESSURE_LEVEL_COLORS[day.level]}>
+                    <UI.Typo.Text fontSize="$3" fontWeight="600" color={FACTOR_LEVEL_COLORS[day.level]}>
                         {t(`meteo.pressure.levels.${day.level}`)}
                     </UI.Typo.Text>
                 )}

@@ -198,6 +198,33 @@
                 "disclaimer": "These are general guidelines, not a medical assessment. People react differently."
             },
             "source": "Data: Open-Meteo, sea-level pressure."
+        },
+        "temperature": {
+            "title": "Temperature swings",
+            "levels": {
+                "calm": "Calm",
+                "moderate": {
+                    "warming": "Noticeable warming",
+                    "cooling": "Noticeable cooling"
+                },
+                "strong": {
+                    "warming": "Sharp warming",
+                    "cooling": "Sharp cold snap"
+                }
+            },
+            "vsPreviousDay": "vs day before",
+            "dayMean": "Day mean",
+            "yesterdayMean": "Yesterday's mean",
+            "todayMean": "Today's mean",
+            "change": "Change of the mean",
+            "chart": "Hourly temperature",
+            "empty": "No temperature data",
+            "about": {
+                "title": "How a swing is rated",
+                "text": "Weather-sensitive people tend to react to sudden weather changes: a sharp cold snap or warming. For each day the mean temperature is compared with the previous day's mean.",
+                "levels": "Noticeable from {{moderate}}°, sharp from {{strong}}°"
+            },
+            "source": "Data: Open-Meteo, air temperature at 2 m."
         }
     },
     "screens": {
