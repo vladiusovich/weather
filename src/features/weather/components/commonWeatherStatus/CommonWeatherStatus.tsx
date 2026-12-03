@@ -5,9 +5,11 @@ import SolarTransitionCard from "./solarTransitionCard/SolarTransitionCard";
 import HumidityCard from "./humidityCard/HumidityCard";
 import KIndexCard from "./KIndexCard/KIndexCard";
 import CurrentTemperatureCard from "./currentTemperatureCard/CurrentTemperatureCard";
+import LocationStatus from "../locationStatus/LocationStatus";
 
 /**
  * Layout:
+ *  📍 Berlin, Germany               detected place
  * ┌──────────────────────────────┐
  * │ 12°                     ☁    │  hero card, full width
  * │ Cloudy                       │
@@ -25,6 +27,7 @@ const CurrentWeatherStatus: React.FC = () => {
 
     return (
         <UI.YStack gap="$2">
+            <LocationStatus />
             <CurrentTemperatureCard
                 temperature={current.temperature2m}
                 apparentTemperature={current.apparentTemperature}

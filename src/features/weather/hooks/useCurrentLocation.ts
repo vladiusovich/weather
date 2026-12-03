@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import * as Location from "expo-location";
 import useAppContext from "@hooks/useAppContext";
 import { LocationCoords } from "@appTypes/LocationCoords";
+import { formatLocationName } from "../utils/locationName.utils";
 
 const LOCATION_TIMEOUT_MS = 10_000;
 
@@ -45,6 +46,12 @@ const getCoords = async (): Promise<LocationCoords> => {
     return position.coords;
 };
 
+/** Nearest place name via the system geocoder (no API key); null when it finds nothing */
+const getLocationName = async (coords: LocationCoords): Promise<string | null> => {
+    const [address] = await Location.reverseGeocodeAsync(coords);
+    return formatLocationName(address);
+};
+
 export const useCurrentLocation = () => {
     const { weatherSettings } = useAppContext().appStore.weather;
     const [permission, requestPermission] = Location.useForegroundPermissions();
@@ -82,8 +89,14 @@ export const useCurrentLocation = () => {
             getCoords()
                 .then((coords) => {
                     if (cancelled) return;
-                    weatherSettings.saveLocation(coords);
+                    const location = { latitude: coords.latitude, longitude: coords.longitude };
+                    weatherSettings.saveLocation(location);
                     finish("ready");
+
+                    // Doesn't block the weather: until it resolves (or if it fails) coordinates are shown
+                    getLocationName(location)
+                        .then((name) => weatherSettings.saveLocationName(location, name))
+                        .catch((error) => console.warn("Failed to resolve location name:", error));
                 })
                 .catch(fail);
         }
