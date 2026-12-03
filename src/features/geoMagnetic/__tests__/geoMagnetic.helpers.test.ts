@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 import { GeoMagneticAlert, KpForecastPoint } from "@services/spaceWeather/types/KpForecast";
 import { kpToStormLevel } from "@services/spaceWeather/utils/spaceWeather.parsers";
 import {
-    findCurrentPoint, findPeak, getActiveStormAlert, getSlotLabels, getSlotShift, groupByDay,
+    findCurrentPoint, findPeak, findStorms, getActiveStormAlert, getSlotLabels, getSlotShift, getStormSummary, groupByDay,
     toSlotIndex,
 } from "../utils/geoMagnetic.helpers";
 
@@ -78,6 +78,71 @@ describe("groupByDay", () => {
         expect(yesterday.slots.map(s => s?.kp ?? null)).toEqual([1, null, null, null, null, null, null, 4]);
         expect(today.slots[3]?.kp).toBe(2);
         expect(tomorrow.slots[5]?.status).toBe("predicted");
+    });
+
+    it("computes the daily Ap as the mean ap of the slots", () => {
+        const fullDay = series(slotAt("2026-12-03", 0), [1, 1, 2, 2, 3, 3, 4, 4]);
+        const [today] = groupByDay(fullDay, now, 0);
+
+        // ap: 4, 4, 7, 7, 15, 15, 27, 27 -> mean 13.25
+        expect(today.ap).toBe(13);
+        expect(today.apIsFinal).toBe(true);
+    });
+
+    it("marks Ap as approximate for incomplete or forecast days", () => {
+        const [yesterday, , tomorrow] = groupByDay(points, now);
+
+        expect(yesterday.apIsFinal).toBe(false);
+        expect(tomorrow.apIsFinal).toBe(false);
+    });
+});
+
+describe("findStorms", () => {
+    it("joins consecutive G1+ slots into one storm", () => {
+        const points = series("2026-12-03T00:00:00Z", [2, 5, 6.33, 4.67, 3, 5]);
+        points[5].status = "predicted";
+
+        expect(findStorms(points)).toEqual([
+            {
+                start: "2026-12-03T03:00:00.000Z",
+                end: "2026-12-03T12:00:00.000Z",
+                maxKp: 6.33,
+                maxLevel: 2,
+                hasForecast: false,
+            },
+            {
+                start: "2026-12-03T15:00:00.000Z",
+                end: "2026-12-03T18:00:00.000Z",
+                maxKp: 5,
+                maxLevel: 1,
+                hasForecast: true,
+            },
+        ]);
+    });
+
+    it("splits a storm at a gap in the data", () => {
+        const points = [point("2026-12-03T00:00:00Z", 5), point("2026-12-03T06:00:00Z", 5)];
+        expect(findStorms(points)).toHaveLength(2);
+    });
+});
+
+describe("getStormSummary", () => {
+    const storms = findStorms(series("2026-12-01T00:00:00Z", [5, 1, 1, 1, 1, 1, 1, 1, 1, 6, 6, 1, 1, 1, 5]));
+    // storms: 12-01 00-03, 12-02 03-09, 12-02 18-21
+
+    it("finds the current, the upcoming and the last storm", () => {
+        const summary = getStormSummary(storms, Date.parse("2026-12-02T05:00:00Z"));
+
+        expect(summary.last?.start).toBe("2026-12-01T00:00:00.000Z");
+        expect(summary.current?.start).toBe("2026-12-02T03:00:00.000Z");
+        expect(summary.upcoming?.start).toBe("2026-12-02T18:00:00.000Z");
+    });
+
+    it("has no current storm between storms", () => {
+        const summary = getStormSummary(storms, Date.parse("2026-12-02T12:00:00Z"));
+
+        expect(summary.current).toBeUndefined();
+        expect(summary.last?.end).toBe("2026-12-02T09:00:00.000Z");
     });
 });
 

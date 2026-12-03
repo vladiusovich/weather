@@ -1,5 +1,6 @@
 import dayjs, { Dayjs } from "dayjs";
-import { GeoMagneticAlert, KpForecastPoint } from "@services/spaceWeather/types/KpForecast";
+import { GeoMagneticAlert, GeoStormLevel, KpForecastPoint } from "@services/spaceWeather/types/KpForecast";
+import { kpToAp } from "@utils/kp.helper";
 
 /** Kp is given per 3-hour slot */
 export const SLOT_MS = 3 * 60 * 60 * 1000;
@@ -66,6 +67,10 @@ export interface KpDay {
     /** 8 local 3-hour slots in the order of `getSlotLabels`; null where there is no data */
     slots: (KpForecastPoint | null)[];
     maxKp: number;
+    /** Mean ap of the day's slots, i.e. the daily Ap over local time */
+    ap: number;
+    /** false when slots are missing or some are a forecast: Ap is approximate */
+    apIsFinal: boolean;
     isToday: boolean;
 }
 
@@ -90,6 +95,8 @@ export const groupByDay = (points: KpForecastPoint[], now: Dayjs, daysBack = 1):
                 date: local.startOf("day"),
                 slots: Array<KpForecastPoint | null>(SLOTS_PER_DAY).fill(null),
                 maxKp: 0,
+                ap: 0,
+                apIsFinal: false,
                 isToday: key === todayKey,
             };
             days.set(key, day);
@@ -99,6 +106,12 @@ export const groupByDay = (points: KpForecastPoint[], now: Dayjs, daysBack = 1):
         const slot = toSlotIndex(local.hour() * 60 + local.minute(), local.utcOffset());
         day.slots[slot] = point;
         day.maxKp = Math.max(day.maxKp, point.kp);
+    }
+
+    for (const day of days.values()) {
+        const filled = day.slots.filter((s): s is KpForecastPoint => s !== null);
+        day.ap = Math.round(filled.reduce((sum, s) => sum + kpToAp(s.kp), 0) / filled.length);
+        day.apIsFinal = filled.length === SLOTS_PER_DAY && filled.every(s => s.status !== "predicted");
     }
 
     return [...days.values()].sort((a, b) => a.key.localeCompare(b.key));
@@ -124,4 +137,71 @@ export const getActiveStormAlert = (alerts: GeoMagneticAlert[], now: number): Ge
     }
 
     return undefined;
+};
+
+/** A run of consecutive storm slots (G1+) */
+export interface StormEpisode {
+    /** ISO UTC start of the first slot */
+    start: string;
+    /** ISO UTC end of the last slot */
+    end: string;
+    maxKp: number;
+    maxLevel: GeoStormLevel;
+    /** Some of its slots are a forecast */
+    hasForecast: boolean;
+}
+
+/** Splits points into storms: consecutive 3-hour slots with a G1+ level */
+export const findStorms = (points: KpForecastPoint[]): StormEpisode[] => {
+    const storms: StormEpisode[] = [];
+    let current: StormEpisode | null = null;
+
+    for (const point of points) {
+        if (point.stormLevel === 0) {
+            current = null;
+            continue;
+        }
+
+        const start = timeOf(point);
+        // a gap in the data also ends the storm
+        if (current && Date.parse(current.end) !== start) {
+            current = null;
+        }
+
+        if (!current) {
+            current = { start: point.time, end: point.time, maxKp: 0, maxLevel: 0, hasForecast: false };
+            storms.push(current);
+        }
+
+        current.end = new Date(start + SLOT_MS).toISOString();
+        current.maxKp = Math.max(current.maxKp, point.kp);
+        current.maxLevel = Math.max(current.maxLevel, point.stormLevel) as GeoStormLevel;
+        current.hasForecast ||= point.status === "predicted";
+    }
+
+    return storms;
+};
+
+export interface StormSummary {
+    /** The storm going on right now */
+    current?: StormEpisode;
+    /** The nearest storm that has not started yet */
+    upcoming?: StormEpisode;
+    /** The most recent storm that is already over */
+    last?: StormEpisode;
+}
+
+export const getStormSummary = (storms: StormEpisode[], now: number): StormSummary => {
+    const summary: StormSummary = {};
+
+    for (const storm of storms) {
+        const start = Date.parse(storm.start);
+        const end = Date.parse(storm.end);
+
+        if (end <= now) summary.last = storm;
+        else if (start <= now) summary.current = storm;
+        else if (!summary.upcoming) summary.upcoming = storm;
+    }
+
+    return summary;
 };

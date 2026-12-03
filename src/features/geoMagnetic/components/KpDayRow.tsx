@@ -2,7 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import UI from "@shared/components/ui";
 import { KpForecastPoint } from "@services/spaceWeather/types/KpForecast";
-import { formatKp, getKpLevel, KP_LEVEL_COLORS } from "@utils/kp.helper";
+import { formatKp, getApLevel, getKpLevel, KP_LEVEL_COLORS } from "@utils/kp.helper";
 import { getDayOfWeek } from "@utils/datetime.helper";
 import { KpDay } from "../utils/geoMagnetic.helpers";
 
@@ -14,7 +14,7 @@ type Props = {
 
 export const CHART_HEIGHT = 48;
 export const LABEL_WIDTH = 44;
-export const MAX_WIDTH = 32;
+export const MAX_WIDTH = 40;
 const BAR_GAP = 3;
 const MAX_KP = 9;
 /** Storm threshold line: Kp 5− (4.67) already counts as G1 */
@@ -41,7 +41,7 @@ const Bar: React.FC<{ point: KpForecastPoint | null; isCurrent: boolean }> = ({ 
 
 /**
  * Пн  ▁▂▁▃▅▃▂▁  4−
- * 02.12
+ * 02.12        Ap 22
  */
 const KpDayRow: React.FC<Props> = ({ day, current }) => {
     const { t } = useTranslation();
@@ -80,15 +80,15 @@ const KpDayRow: React.FC<Props> = ({ day, current }) => {
                 </UI.XStack>
             </UI.View>
 
-            <UI.Typo.Text
-                width={MAX_WIDTH}
-                text="right"
-                fontSize="$4"
-                fontWeight="600"
-                color={KP_LEVEL_COLORS[getKpLevel(day.maxKp)]}
-            >
-                {formatKp(day.maxKp)}
-            </UI.Typo.Text>
+            <UI.YStack width={MAX_WIDTH} items="flex-end">
+                <UI.Typo.Text fontSize="$4" fontWeight="600" color={KP_LEVEL_COLORS[getKpLevel(day.maxKp)]}>
+                    {formatKp(day.maxKp)}
+                </UI.Typo.Text>
+                {/* "≈" while the day is incomplete or partly a forecast */}
+                <UI.Typo.Text fontSize="$1" color={KP_LEVEL_COLORS[getApLevel(day.ap)]}>
+                    {day.apIsFinal ? "" : "≈"}Ap {day.ap}
+                </UI.Typo.Text>
+            </UI.YStack>
         </UI.XStack>
     );
 };

@@ -12,8 +12,9 @@ import CurrentKpCard from "./components/CurrentKpCard";
 import StormAlertBanner from "./components/StormAlertBanner";
 import KpDayRow, { LABEL_WIDTH, MAX_WIDTH } from "./components/KpDayRow";
 import KpLegend from "./components/KpLegend";
+import StormCard from "./components/StormCard";
 import {
-    findCurrentPoint, findPeak, getActiveStormAlert, getSlotLabels, groupByDay,
+    findCurrentPoint, findPeak, findStorms, getActiveStormAlert, getStormSummary, getSlotLabels, groupByDay,
 } from "./utils/geoMagnetic.helpers";
 
 /** Kp now, storm bulletins, Kp by 3-hour slots from yesterday to the end of the forecast */
@@ -41,6 +42,8 @@ const GeoMagnetic = () => {
     const current = findCurrentPoint(kp, nowMs);
     const peak = findPeak(kp, nowMs, Infinity);
     const alert = getActiveStormAlert(alerts, nowMs);
+    const storms = useMemo(() => findStorms(kp), [kp]);
+    const stormSummary = getStormSummary(storms, nowMs);
 
     if (!spaceWeatherStore.hasData) {
         if (spaceWeatherStore.isLoading) {
@@ -69,6 +72,7 @@ const GeoMagnetic = () => {
             <UI.YStack gap="$3" py="$3">
                 <StormAlertBanner alert={alert} />
                 <CurrentKpCard current={current} peak={peak} />
+                <StormCard summary={stormSummary} now={nowMs} />
 
                 <UI.Paper px="$2" gap="$1">
                     <UI.XStack gap="$2" items="center" px="$2" pb="$1">

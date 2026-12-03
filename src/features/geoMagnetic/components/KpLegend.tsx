@@ -26,6 +26,7 @@ const KpLegend: React.FC = () => {
             </UI.YStack>
 
             <UI.Typo.Text fontSize="$2" opacity={0.7}>{t("meteo.geo.legend.about")}</UI.Typo.Text>
+            <UI.Typo.Text fontSize="$2" opacity={0.7}>{t("meteo.geo.legendAp")}</UI.Typo.Text>
         </UI.Paper>
     );
 };

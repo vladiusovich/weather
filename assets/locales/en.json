@@ -145,7 +145,23 @@
                 "title": "Kp scale",
                 "about": "Kp is the planetary index of Earth's magnetic field disturbance from 0 to 9, given for 3-hour intervals. A storm starts at Kp 5. 3+ or 4− mean thirds: 3⅓ and 3⅔."
             },
-            "source": "Data: NOAA SWPC. Estimates and forecast may be revised."
+            "source": "Data: NOAA SWPC. Estimates and forecast may be revised.",
+            "storm": {
+                "title": "Geomagnetic storms",
+                "current": "Storm in progress since {{start}}",
+                "lasts": "{{duration}} so far",
+                "lastsForecast": "{{duration}} so far, forecast until {{end}}",
+                "upcoming": "Storm expected: {{start}}",
+                "approxDuration": "about {{duration}}",
+                "last": "Last storm: {{start}}",
+                "ended": "{{duration}}, ended {{end}}",
+                "max": "peak {{level}}",
+                "none": "No storms in the last week and none expected in the next 3 days",
+                "hours": "{{h}} h",
+                "days": "{{d}} d {{h}} h",
+                "hint": "Effects of storms on wellbeing are usually looked for on the storm day and 1–2 days after it. Your diary statistics can show how it is for you."
+            },
+            "legendAp": "Ap is the daily activity on a linear scale: below 8 quiet, 8–15 unsettled, 16–29 active, 30 and above a storm. \"≈\" means the day is not over yet or is a forecast."
         }
     },
     "screens": {
