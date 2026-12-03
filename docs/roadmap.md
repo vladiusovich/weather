@@ -57,7 +57,7 @@ Custom symptoms: Settings → "My symptoms" to add, rename, hide and delete. A s
 
 ### 6. Condition-specific note fields (big change, Trello #88)
 
-**Priority: high.** It changes the core data model, so the diary form, statistics, export and the database all follow from it. Better done before more features are built on the current "symptom + intensity + comment" note.
+**Priority: postponed (2026-12-04).** Too large for now; the user decided to keep it as a plan for the future. It still changes the core data model (diary form, statistics, export, database), so when it comes back, do it before building more on the current "symptom + intensity + comment" note.
 
 Context: today a diary note is a symptom + intensity (a scale) + a short comment. That is not enough for a real diary: different conditions have their own important parameters (blood sugar for diabetes, the type of migraine, and so on).
 
@@ -84,10 +84,26 @@ Technical draft:
 
 Affected: the note form (`src/features/diary`), statistics (per-symptom charts use intensity only), export (PDF/CSV columns become dynamic), the "My symptoms" settings screen, the storm and pressure comparisons.
 
+Decided (2026-12-04):
+
+- Removing or changing a field **archives** it: it disappears from the form for new notes, old values stay and are shown in the history and export; a field key is never reused. Same idea as hidden symptoms.
+- Intensity is **per symptom/condition**: a flag "has intensity" and its own scale (1–10, 1–5). Existing symptoms keep 1–10. Notes without intensity don't take part in pain charts.
+- Several notes a day (blood sugar) need nothing new: a note already has a date and time, and a day can have many notes.
+
+Draft plan, in steps:
+
+1. Data model, form and two built-in templates:
+   - migration `0002`: a table of field definitions linked to a symptom; field values stored in the note ↔ symptom row (JSON); intensity settings on the symptom; fix the `"strengtOfPain"` column name;
+   - backup format v2 (v1 files stay importable, see [backup.md](backup.md));
+   - the note form renders the fields of the chosen condition and checks required ones; the history shows filled values ("Sugar 7.8 mmol/L · after a meal");
+   - templates: **Diabetes**: blood sugar (number, mmol/L or mg/dL), when measured (fasting / after a meal / before sleep), insulin (units); no intensity. **Migraine**: type (with aura / without aura / tension / cluster), intensity 1–10, duration (hours), location (left / right / both sides / forehead / back of the head).
+2. A settings screen to add the user's own fields to a symptom.
+3. Statistics and export for the new fields (e.g. a blood sugar chart).
+
+Before step 1 ships: test the migration on a phone with real data, after a backup.
+
 Open questions:
 
-- Old notes when the user deletes or changes a field: soft delete or versioned definitions.
-- How many notes per condition a day: one, or several with a time (several for blood sugar for sure).
 - How numeric fields take part in correlations with weather and geomagnetic activity (a chart for any numeric field?).
 - Should the template catalog be extendable from a server, or local only for now.
 
@@ -165,7 +181,7 @@ There are 12 test files now (stores, statistic utils, export, form, helpers). St
 2. ~~Rework statistics around symptom dynamics, including the "feeling good" fix~~ ✅
 3. ~~Weather visibility toggle~~ ✅; background weather snapshots — still open
 4. Recovery features: ~~export~~ ✅, ~~custom symptoms~~ ✅; reminders and event markers — still open
-5. **Condition-specific note fields** (section 6, Trello #88): changes the data model, so do it before building more on the current note
+5. Condition-specific note fields (section 6, Trello #88): postponed, the plan is kept in section 6
 6. Technical cleanup and tests along the way (schema typo first)
 
 Also done outside the plan: a theme setting (system / light / dark); the geomagnetic activity screen (Kp now and forecast, storms, Ap, NOAA bulletins); the pressure and temperature swing cards and screens.
