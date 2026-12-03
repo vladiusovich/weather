@@ -26,3 +26,22 @@ export interface SymptomStatistic {
     series: DailyValue[];
     weekTrend: Trend;
 };
+
+export interface ImpactGroup {
+    /** Average pain of the group's days, null when there are none */
+    average: number | null;
+    days: number;
+    /** average minus the calm-day average; positive means more pain */
+    delta: number | null;
+};
+
+export interface StormImpact {
+    /** Index = days after the storm day: 0 (the storm day itself), 1, 2 */
+    lags: ImpactGroup[];
+    /** Days with notes and no storm on that day or the 2 days before */
+    calm: ImpactGroup;
+    /** Storm days in the loaded Kp range */
+    stormDays: number;
+    /** Enough storm and calm days with notes to show a comparison */
+    enoughData: boolean;
+};

@@ -7,6 +7,7 @@ import { DiaryHealthItem } from "../types/DiaryHealthItem";
 import {
     DailyValue,
     StatisticPeriod,
+    StormImpact,
     SymptomStatistic,
     Trend,
 } from "../types/DiaryHealthStatisticItem";
@@ -14,6 +15,7 @@ import {
     aggregateDailyMax,
     buildOverallSeries,
     buildSymptomSeries,
+    calcStormImpact,
     calcTrend,
     filterFromDay,
     getPeriodStartDay,
@@ -42,6 +44,8 @@ class HealthStatisticStore {
     public now: Date = new Date();
 
     public showKpOverlay: boolean = false;
+    /** The "wellbeing and storms" card needs Kp for the whole diary, not only the visible period */
+    public showStormImpact: boolean = false;
     public kp: DailyValue[] = [];
     public isKpLoading: boolean = false;
     public kpError: unknown = null;
@@ -83,6 +87,24 @@ class HealthStatisticStore {
         return filterFromDay(this.overallSeries, this.startDay);
     }
 
+    /** First day Kp is needed from: the visible period, or the whole diary for the storm analysis */
+    public get kpFromDay(): string {
+        const firstNoteDay = this.overallSeries[0]?.day;
+        if (!this.showStormImpact || !firstNoteDay) return this.startDay;
+
+        // 2 more days: a note can follow a storm that was before the first note
+        const analysisStart = dayjs(firstNoteDay).subtract(2, "day").format("YYYY-MM-DD");
+        return analysisStart < this.startDay ? analysisStart : this.startDay;
+    }
+
+    public get stormImpact(): StormImpact {
+        return calcStormImpact(this.overallSeries, this.kp);
+    }
+
+    private get needsKp(): boolean {
+        return this.showKpOverlay || this.showStormImpact;
+    }
+
     public get visibleKp(): DailyValue[] {
         return filterFromDay(this.kp, this.startDay);
     }
@@ -110,7 +132,7 @@ class HealthStatisticStore {
     public setPeriod(period: StatisticPeriod) {
         this.period = period;
 
-        if (this.showKpOverlay) {
+        if (this.needsKp) {
             this.fetchKp();
         }
     }
@@ -119,6 +141,15 @@ class HealthStatisticStore {
         this.showKpOverlay = value;
 
         if (value) {
+            this.fetchKp();
+        }
+    }
+
+    public setShowStormImpact(value: boolean) {
+        this.showStormImpact = value;
+
+        // without notes the range is unknown yet; fetch() will load Kp once they arrive
+        if (value && this.hasData) {
             this.fetchKp();
         }
     }
@@ -137,7 +168,7 @@ class HealthStatisticStore {
                 this.now = new Date();
             });
 
-            if (this.showKpOverlay) {
+            if (this.needsKp) {
                 this.fetchKp();
             }
         } catch (e) {
@@ -153,9 +184,9 @@ class HealthStatisticStore {
         }
     }
 
-    /** Loads Kp for the visible range from the GFZ archive */
+    /** Loads Kp from `kpFromDay` till now from the GFZ archive */
     async fetchKp() {
-        const fromDay = this.startDay;
+        const fromDay = this.kpFromDay;
         if (this.kpLoadedFromDay !== null && this.kpLoadedFromDay <= fromDay && !this.kpError) {
             return;
         }

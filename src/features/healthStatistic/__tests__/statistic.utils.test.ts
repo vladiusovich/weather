@@ -3,6 +3,7 @@ import {
     aggregateDailyMax,
     buildOverallSeries,
     buildSymptomSeries,
+    calcStormImpact,
     calcTrend,
     filterFromDay,
     getNoteScore,
@@ -169,5 +170,53 @@ describe("aggregateDailyMax", () => {
         const t3 = at("2026-03-02", 12);
 
         expect(aggregateDailyMax([t1, t2, t3], [2.3, 4.7, -1])).toEqual(series({ "2026-03-01": 4.7 }));
+    });
+});
+
+describe("calcStormImpact", () => {
+    // Kp for 10 days: storms on the 3rd and the 7th
+    const kp = series({
+        "2026-03-01": 2, "2026-03-02": 3, "2026-03-03": 4.67, "2026-03-04": 3, "2026-03-05": 2,
+        "2026-03-06": 1, "2026-03-07": 6, "2026-03-08": 2, "2026-03-09": 2, "2026-03-10": 1,
+    });
+
+    it("splits days into storm, 1 and 2 days after, and calm", () => {
+        const pain = series({
+            "2026-03-01": 1, "2026-03-02": 2, // calm
+            "2026-03-03": 6, "2026-03-07": 8, // storm days
+            "2026-03-04": 4, "2026-03-08": 6, // a day after
+            "2026-03-05": 3, // 2 days after
+            "2026-03-10": 3, // calm
+        });
+
+        const impact = calcStormImpact(pain, kp);
+
+        expect(impact.lags.map(g => [g.average, g.days])).toEqual([[7, 2], [5, 2], [3, 1]]);
+        expect(impact.calm).toEqual({ average: 2, days: 3, delta: 0 });
+        expect(impact.lags[0].delta).toBe(5);
+        expect(impact.stormDays).toBe(2);
+        expect(impact.enoughData).toBe(false); // only 2 storm days with notes
+    });
+
+    it("skips days without Kp and reports enough data once there are 3 + 3 days", () => {
+        const moreKp = [...kp, ...series({ "2026-03-11": 5, "2026-03-15": 1, "2026-03-16": 1 })];
+        const pain = series({
+            "2026-03-01": 1, "2026-03-02": 1, "2026-03-15": 1, // calm
+            "2026-03-03": 5, "2026-03-07": 5, "2026-03-11": 5, // storm days
+            "2026-03-20": 9, // no Kp: ignored
+        });
+
+        const impact = calcStormImpact(pain, moreKp);
+
+        expect(impact.lags[0]).toEqual({ average: 5, days: 3, delta: 4 });
+        expect(impact.calm.days).toBe(3);
+        expect(impact.enoughData).toBe(true);
+    });
+
+    it("returns empty groups without data", () => {
+        const impact = calcStormImpact([], []);
+
+        expect(impact.lags.every(g => g.average === null && g.days === 0)).toBe(true);
+        expect(impact.enoughData).toBe(false);
     });
 });

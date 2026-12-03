@@ -267,7 +267,20 @@
                 "header": "No statistic yet",
                 "description": "Add a few diary notes, including the days you feel good, to see how your well-being changes."
             },
-            "export": "Export"
+            "export": "Export",
+            "stormImpact": {
+                "title": "Wellbeing and geomagnetic storms",
+                "hint": "Over the whole diary. A storm day is a day with Kp 5− or higher. Average pain, \"feeling good\" days count as 0.",
+                "lag0": "On the storm day",
+                "lag1": "A day after",
+                "lag2": "2 days after",
+                "calm": "Calm days",
+                "days": "days: {{count}}",
+                "stormDays": "Storm days in this time: {{count}}",
+                "notEnough": "Not enough data to compare yet: at least {{min}} storm days and {{min}} calm days with notes are needed. Now: {{storm}} and {{calm}}.",
+                "loading": "Loading the Kp index…",
+                "note": "These are coincidences in time, not proof of a cause."
+            }
         },
         "notFound": {
             "header": "Oops! Can't find the path",

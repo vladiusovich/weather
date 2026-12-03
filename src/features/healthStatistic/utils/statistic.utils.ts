@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import { DiaryHealthItem } from "../types/DiaryHealthItem";
-import { DailyValue, StatisticPeriod, Trend } from "../types/DiaryHealthStatisticItem";
+import { DailyValue, ImpactGroup, StatisticPeriod, StormImpact, Trend } from "../types/DiaryHealthStatisticItem";
 
 const DAY_FORMAT = "YYYY-MM-DD";
 
@@ -164,4 +164,56 @@ export const aggregateDailyMax = (datetime: string[], values: number[]): DailyVa
     });
 
     return toSortedSeries(result);
+};
+
+/** Daily max Kp from which a day is a storm day: "5−" (4.67) already counts as G1 */
+export const STORM_DAY_KP = 4.6;
+/** Days after a storm day that are checked: the day itself, the next one and the one after */
+export const STORM_LAGS = [0, 1, 2] as const;
+/** Fewer storm or calm days than this give no comparison */
+export const MIN_IMPACT_DAYS = 3;
+
+/**
+ * Average pain on storm days, 1 and 2 days after them, and on calm days.
+ * Only days with notes and with a known Kp count; a day can be in several lag groups
+ * (a storm day right after another one). `kp` is the daily max Kp.
+ */
+export const calcStormImpact = (series: DailyValue[], kp: DailyValue[]): StormImpact => {
+    const kpByDay = new Map(kp.map(i => [i.day, i.value]));
+    const isStormDay = (day: string) => (kpByDay.get(day) ?? 0) >= STORM_DAY_KP;
+
+    const lagValues: number[][] = STORM_LAGS.map(() => []);
+    const calmValues: number[] = [];
+
+    series.forEach(({ day, value }) => {
+        // no Kp for the day: it can be neither a storm nor a calm day
+        if (!kpByDay.has(day)) return;
+
+        let afterStorm = false;
+        STORM_LAGS.forEach((lag) => {
+            if (isStormDay(dayjs(day).subtract(lag, "day").format(DAY_FORMAT))) {
+                lagValues[lag].push(value);
+                afterStorm = true;
+            }
+        });
+
+        if (!afterStorm) calmValues.push(value);
+    });
+
+    const calmAverage = average(calmValues);
+    const toGroup = (values: number[]): ImpactGroup => {
+        const avg = average(values);
+        return {
+            average: avg,
+            days: values.length,
+            delta: avg !== null && calmAverage !== null ? avg - calmAverage : null,
+        };
+    };
+
+    return {
+        lags: lagValues.map(toGroup),
+        calm: toGroup(calmValues),
+        stormDays: kp.filter(i => i.value >= STORM_DAY_KP).length,
+        enoughData: lagValues[0].length >= MIN_IMPACT_DAYS && calmValues.length >= MIN_IMPACT_DAYS,
+    };
 };

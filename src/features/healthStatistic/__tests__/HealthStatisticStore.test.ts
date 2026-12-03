@@ -111,4 +111,41 @@ describe("HealthStatisticStore", () => {
         expect(store.kpError).toBeInstanceOf(Error);
         expect(store.isKpLoading).toBe(false);
     });
+
+    it("loads Kp for the whole diary when the storm analysis is on", async () => {
+        const geoFetch = jest.fn().mockResolvedValue({ datetime: [], Kp: [], meta: { source: "", license: "" } });
+        const { store } = createStore(geoFetch);
+
+        // the week starts later than the diary, so the diary decides the range
+        store.setPeriod("week");
+        // turned on before the notes arrive: waits for them instead of fetching a wrong range
+        store.setShowStormImpact(true);
+        expect(geoFetch).not.toHaveBeenCalled();
+
+        await store.fetch();
+        await flush();
+
+        expect(geoFetch).toHaveBeenCalledTimes(1);
+        // the first note is 10 days ago, plus 2 days for storms right before it
+        const expectedStart = dayjs().subtract(12, "day").startOf("day").utc().format("YYYY-MM-DDTHH:mm:ss[Z]");
+        expect(geoFetch.mock.calls[0][0].start).toBe(expectedStart);
+    });
+
+    it("compares pain on storm days with calm days", async () => {
+        const geoFetch = jest.fn().mockResolvedValue({
+            datetime: [daysAgo(10), daysAgo(1), daysAgo(0)],
+            Kp: [6, 1, 2],
+            meta: { source: "", license: "" },
+        });
+        const { store } = createStore(geoFetch);
+        await store.fetch();
+
+        store.setShowStormImpact(true);
+        await flush();
+
+        const impact = store.stormImpact;
+        expect(impact.lags[0]).toMatchObject({ average: 8, days: 1 });
+        expect(impact.calm).toMatchObject({ average: 0, days: 2 });
+        expect(impact.stormDays).toBe(1);
+    });
 });

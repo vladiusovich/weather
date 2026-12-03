@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import { router, useFocusEffect } from "expo-router";
@@ -12,6 +12,7 @@ import TrendCard from "./TrendCard";
 import PeriodSelector from "./PeriodSelector";
 import OverallChart from "./OverallChart";
 import SymptomCard from "./SymptomCard";
+import StormImpactCard from "./StormImpactCard";
 
 const HealthStatistic = (() => {
     const { t } = useTranslation();
@@ -21,6 +22,11 @@ const HealthStatistic = (() => {
         diaryStatisticService: new DiaryStatisticService(unitOfWork),
         geoMagneticService: services.geoMagneticService,
     }));
+
+    const showWeatherFactors = appStore.settings.showWeatherFactors;
+    useEffect(() => {
+        store.setShowStormImpact(showWeatherFactors);
+    }, [store, showWeatherFactors]);
 
     // Reload on every visit: notes may have been added on the diary tab
     useFocusEffect(useCallback(() => {
@@ -75,7 +81,9 @@ const HealthStatistic = (() => {
 
             <PeriodSelector value={store.period} onChange={p => store.setPeriod(p)} />
 
-            <OverallChart store={store} allowKpOverlay={appStore.settings.showWeatherFactors} />
+            <OverallChart store={store} allowKpOverlay={showWeatherFactors} />
+
+            {showWeatherFactors && <StormImpactCard healthStatisticStore={store} />}
 
             {store.symptoms.length > 0 && (
                 <UI.Typo.H6 mt="$2">{t("screens.healthStatistic.bySymptom")}</UI.Typo.H6>
