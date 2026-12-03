@@ -238,7 +238,11 @@
             "notice": {
                 "created": "Запись сохранена",
                 "updated": "Изменения сохранены",
-                "deleted": "Запись удалена"
+                "deleted": "Запись удалена",
+                "imported_one": "Импортирована {{count}} запись",
+                "imported_few": "Импортированы {{count}} записи",
+                "imported_many": "Импортировано {{count}} записей",
+                "imported_other": "Импортировано {{count}} записи"
             }
         },
         "symptoms": {

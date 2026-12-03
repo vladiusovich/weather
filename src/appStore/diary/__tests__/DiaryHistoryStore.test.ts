@@ -158,6 +158,14 @@ describe("DiaryHistoryStore", () => {
             now.mockRestore();
         });
 
+        it("carries a count for notices about several notes", () => {
+            const store = new DiaryHistoryStore(makeService() as any);
+
+            store.notify("imported", 12);
+
+            expect(store.notice).toMatchObject({ kind: "imported", count: 12 });
+        });
+
         it("clears the notice", () => {
             const store = new DiaryHistoryStore(makeService() as any);
             store.notify("updated");

@@ -1,6 +1,9 @@
 import BackupStore from "../store/BackupStore";
 import { BackupError } from "@services/diary/backup/format/backupError";
 import * as files from "../service/backupFile";
+import { waitForPaint } from "@utils/promise.helper";
+
+jest.mock("@utils/promise.helper", () => ({ waitForPaint: jest.fn(async () => {}) }));
 
 jest.mock("../service/backupFile", () => ({
     buildBackupFileName: jest.fn(() => "weathersense-diary-2026-12-03.json"),
@@ -20,7 +23,7 @@ const backup = { format: "weathersense-diary", formatVersion: 1, exportedAt: "",
 const makeStore = (notes: unknown[] = [{ id: "n1" }], isLoaded = true) => {
     const appStore = {
         diary: {
-            history: { data: notes, isLoaded, fetch: jest.fn(async () => {}) },
+            history: { data: notes, isLoaded, fetch: jest.fn(async () => {}), notify: jest.fn() },
             symptoms: { fetch: jest.fn(async () => {}) },
         },
     };
@@ -169,6 +172,70 @@ describe("import", () => {
         await store.confirmImport();
 
         expect(store.importState).toEqual({ kind: "done", summary });
+    });
+
+    it("lets the spinner reach the screen before the blocking import starts", async () => {
+        mocked.pickBackupFile.mockResolvedValueOnce("{...}");
+        const { store, service } = makeStore();
+        const calls: string[] = [];
+        (waitForPaint as jest.Mock).mockImplementationOnce(async () => {
+            calls.push(`paint while ${store.importState.kind}`);
+        });
+        service.importBackup.mockImplementationOnce(async () => {
+            calls.push("import");
+            return summary;
+        });
+        await store.chooseFile();
+
+        await store.confirmImport();
+
+        expect(calls).toEqual(["paint while importing", "import"]);
+    });
+
+    describe("result notice in the diary", () => {
+        const importFile = async (setup?: (ctx: ReturnType<typeof makeStore>) => void) => {
+            mocked.pickBackupFile.mockResolvedValueOnce("{...}");
+            const ctx = makeStore();
+            setup?.(ctx);
+            await ctx.store.chooseFile();
+            const running = ctx.store.confirmImport();
+            return { ...ctx, running };
+        };
+
+        it("is shown when the user left the screen during the import", async () => {
+            const { store, appStore, running } = await importFile();
+            store.setScreenOpen(false);
+            await running;
+
+            expect(appStore.diary.history.notify).toHaveBeenCalledWith("imported", 2);
+        });
+
+        it("is not shown while the screen is open: it shows the result itself", async () => {
+            const { appStore, running } = await importFile();
+            await running;
+
+            expect(appStore.diary.history.notify).not.toHaveBeenCalled();
+        });
+
+        it("is not shown when nothing was added", async () => {
+            const { store, appStore, running } = await importFile(({ service }) => {
+                service.importBackup.mockResolvedValueOnce({ ...summary, addedNotes: 0, skippedNotes: 3 });
+            });
+            store.setScreenOpen(false);
+            await running;
+
+            expect(appStore.diary.history.notify).not.toHaveBeenCalled();
+        });
+
+        it("is not shown when the import failed", async () => {
+            const { store, appStore, running } = await importFile(({ service }) => {
+                service.importBackup.mockRejectedValueOnce(new Error("constraint failed"));
+            });
+            store.setScreenOpen(false);
+            await running;
+
+            expect(appStore.diary.history.notify).not.toHaveBeenCalled();
+        });
     });
 
     it("reports a failed import", async () => {

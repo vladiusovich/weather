@@ -16,7 +16,9 @@ const Backup = () => {
     const [store] = useState(() => new BackupStore(appStore, services.diaryBackupService));
 
     useEffect(() => {
+        store.setScreenOpen(true);
         store.loadDiary();
+        return () => store.setScreenOpen(false);
     }, [store]);
 
     return (

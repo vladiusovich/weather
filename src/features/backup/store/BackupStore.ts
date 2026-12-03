@@ -4,6 +4,7 @@ import DiaryBackupService from "@services/diary/backup/diaryBackupService";
 import { BackupError, BackupErrorCode } from "@services/diary/backup/format/backupError";
 import { CurrentBackup } from "@services/diary/backup/format/types";
 import { ImportSummary } from "@services/diary/backup/importPlan";
+import { waitForPaint } from "@utils/promise.helper";
 import {
     buildBackupFileName, createBackupFile, downloadBackupOnWeb, isWebBackup, pickBackupFile, saveBackupFile, shareBackupFile,
 } from "../service/backupFile";
@@ -27,6 +28,8 @@ class BackupStore {
     public exporting: ExportAction | null = null;
     public exportResult: ExportResult = null;
     public importState: ImportState = { kind: "idle" };
+    /** False once the user has left the screen: the import result then goes to the diary notice */
+    private isScreenOpen = true;
 
     constructor(
         private appStore: AppStoreType,
@@ -52,6 +55,10 @@ class BackupStore {
     /** Only once loaded: an unknown count must not block the buttons as "empty" */
     public get isDiaryEmpty() {
         return this.history.isLoaded && this.notesCount === 0;
+    }
+
+    public setScreenOpen(isOpen: boolean) {
+        this.isScreenOpen = isOpen;
     }
 
     public loadDiary() {
@@ -127,13 +134,20 @@ class BackupStore {
 
         this.setImportState({ ...state, kind: "importing" });
 
+        let summary: ImportSummary;
         try {
-            const summary = await this.backupService.importBackup(state.backup);
+            // the import blocks the JS thread (a sync transaction): show the spinner first
+            await waitForPaint();
+            summary = await this.backupService.importBackup(state.backup);
             this.setImportState({ kind: "done", summary });
         } catch (e) {
             console.warn("Backup: failed to import", e);
             this.setImportState({ kind: "error", code: "unknown" });
             return;
+        }
+
+        if (!this.isScreenOpen && summary.addedNotes > 0) {
+            this.history.notify("imported", summary.addedNotes);
         }
 
         // the diary screens show the imported notes and symptoms; the import itself already succeeded

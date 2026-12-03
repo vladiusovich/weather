@@ -1,26 +1,31 @@
 import React, { useEffect } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
+import { useIsFocused } from "expo-router";
 import { CheckCircle2 } from "@tamagui/lucide-icons-2";
 import useAppContext from "@hooks/useAppContext";
 import UI from "@shared/components/ui";
 
 const VISIBLE_MS = 2500;
 
-/** Small pill at the top of the diary confirming the last change, hides by itself */
+/**
+ * Small pill at the top of the diary confirming the last change, hides by itself.
+ * Waits until the diary is on screen: a change made elsewhere (e.g. an import) is shown when the user comes back.
+ */
 const DiaryNoticeBanner: React.FC = () => {
     const { t } = useTranslation();
     const { appStore } = useAppContext();
     const history = appStore.diary.history;
     const notice = history.notice;
+    const isFocused = useIsFocused();
 
     useEffect(() => {
-        if (!notice) return;
+        if (!notice || !isFocused) return;
         const timer = setTimeout(() => history.clearNotice(), VISIBLE_MS);
         return () => clearTimeout(timer);
-    }, [notice, history]);
+    }, [notice, history, isFocused]);
 
-    if (!notice) {
+    if (!notice || !isFocused) {
         return null;
     }
 
@@ -46,7 +51,7 @@ const DiaryNoticeBanner: React.FC = () => {
         >
             <CheckCircle2 size={16} color="$green10" />
             <UI.Typo.Text fontSize="$3" color="$green11">
-                {t(`screens.diary.notice.${notice.kind}`)}
+                {t(`screens.diary.notice.${notice.kind}`, { count: notice.count })}
             </UI.Typo.Text>
         </UI.XStack>
     );

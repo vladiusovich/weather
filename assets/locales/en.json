@@ -238,7 +238,9 @@
             "notice": {
                 "created": "Note saved",
                 "updated": "Changes saved",
-                "deleted": "Note deleted"
+                "deleted": "Note deleted",
+                "imported_one": "Imported {{count}} note",
+                "imported_other": "Imported {{count}} notes"
             }
         },
         "symptoms": {

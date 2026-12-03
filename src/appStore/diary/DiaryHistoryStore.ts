@@ -2,12 +2,14 @@ import DiaryHistoryService from "@services/diary/diaryHistoryService";
 import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
 import { makeObservable, observable, runInAction } from "mobx";
 
-export type DiaryNoticeKind = "created" | "updated" | "deleted";
+export type DiaryNoticeKind = "created" | "updated" | "deleted" | "imported";
 
 export interface DiaryNotice {
     /** Changes on every notify, so the same kind twice in a row still shows */
     id: number;
     kind: DiaryNoticeKind;
+    /** For notices about several notes, e.g. how many were imported */
+    count?: number;
 }
 
 class DiaryHistoryStore {
@@ -46,9 +48,9 @@ class DiaryHistoryStore {
         }
     }
 
-    public notify(kind: DiaryNoticeKind) {
+    public notify(kind: DiaryNoticeKind, count?: number) {
         runInAction(() => {
-            this.notice = { id: Date.now(), kind };
+            this.notice = { id: Date.now(), kind, count };
         });
     }
 
