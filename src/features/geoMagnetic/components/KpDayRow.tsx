@@ -1,0 +1,96 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
+import UI from "@shared/components/ui";
+import { KpForecastPoint } from "@services/spaceWeather/types/KpForecast";
+import { formatKp, getKpLevel, KP_LEVEL_COLORS } from "@utils/kp.helper";
+import { getDayOfWeek } from "@utils/datetime.helper";
+import { KpDay } from "../utils/geoMagnetic.helpers";
+
+type Props = {
+    day: KpDay;
+    /** The slot to outline as "now" */
+    current?: KpForecastPoint;
+};
+
+export const CHART_HEIGHT = 48;
+export const LABEL_WIDTH = 44;
+export const MAX_WIDTH = 32;
+const BAR_GAP = 3;
+const MAX_KP = 9;
+/** Storm threshold line: Kp 5− (4.67) already counts as G1 */
+const STORM_KP = 14 / 3;
+
+const Bar: React.FC<{ point: KpForecastPoint | null; isCurrent: boolean }> = ({ point, isCurrent }) => {
+    if (!point) {
+        return <UI.View flex={1} />;
+    }
+
+    return (
+        <UI.View
+            flex={1}
+            height={Math.max(3, (point.kp / MAX_KP) * CHART_HEIGHT)}
+            rounded={3}
+            bg={KP_LEVEL_COLORS[getKpLevel(point.kp)]}
+            // forecast is translucent, measured data is solid
+            opacity={point.status === "predicted" ? 0.45 : 1}
+            borderWidth={isCurrent ? 1.5 : 0}
+            borderColor="$color"
+        />
+    );
+};
+
+/**
+ * Пн  ▁▂▁▃▅▃▂▁  4−
+ * 02.12
+ */
+const KpDayRow: React.FC<Props> = ({ day, current }) => {
+    const { t } = useTranslation();
+    const dow = getDayOfWeek(day.key);
+
+    return (
+        <UI.XStack
+            gap="$3"
+            items="center"
+            px="$3"
+            py="$2"
+            rounded={16}
+            bg={day.isToday ? "$background08" : "transparent"}
+        >
+            <UI.YStack width={LABEL_WIDTH}>
+                <UI.Typo.Text fontSize="$4" fontWeight="600">
+                    {dow ? t(`meteo.daysOfWeekShort.${dow}`) : ""}
+                </UI.Typo.Text>
+                <UI.Typo.Text fontSize="$1" opacity={0.6}>{day.date.format("DD.MM")}</UI.Typo.Text>
+            </UI.YStack>
+
+            <UI.View flex={1} height={CHART_HEIGHT} justify="flex-end">
+                <UI.View
+                    position="absolute"
+                    l={0}
+                    r={0}
+                    b={(STORM_KP / MAX_KP) * CHART_HEIGHT}
+                    height={1}
+                    bg={KP_LEVEL_COLORS.g1}
+                    opacity={0.35}
+                />
+                <UI.XStack gap={BAR_GAP} items="flex-end" height={CHART_HEIGHT}>
+                    {day.slots.map((point, i) => (
+                        <Bar key={i} point={point} isCurrent={!!point && point.time === current?.time} />
+                    ))}
+                </UI.XStack>
+            </UI.View>
+
+            <UI.Typo.Text
+                width={MAX_WIDTH}
+                text="right"
+                fontSize="$4"
+                fontWeight="600"
+                color={KP_LEVEL_COLORS[getKpLevel(day.maxKp)]}
+            >
+                {formatKp(day.maxKp)}
+            </UI.Typo.Text>
+        </UI.XStack>
+    );
+};
+
+export default React.memo(KpDayRow);

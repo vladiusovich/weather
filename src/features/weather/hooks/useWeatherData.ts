@@ -4,24 +4,26 @@ import useRefreshController from "@hooks/useRefreshController";
 import { LocationCoords } from "@appTypes/LocationCoords";
 
 export const useWeatherData = (location: LocationCoords | null) => {
-    const { weatherData, geoMagneticStore } = useAppContext().appStore.weather;
+    const { appStore } = useAppContext();
+    const { weatherData, spaceWeatherStore } = appStore.weather;
     // Location the last initial fetch finished for; a different one means a fetch is in flight
     const [fetchedFor, setFetchedFor] = useState<LocationCoords | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     // Fetches weather + geomagnetic data; resolves to the error to show (null on success)
     const loadWeather = useCallback(async (coords: LocationCoords) => {
-        const results = await Promise.allSettled([
+        const [weatherResult] = await Promise.allSettled([
             weatherData.fetch(coords),
-            geoMagneticStore.fetch(),
+            // never rejects and keeps its own error, so it does not count towards the screen error
+            spaceWeatherStore.fetch(),
         ]);
 
-        if (results.every((result) => result.status === "rejected")) {
-            console.error("Weather fetch error:", results);
+        if (weatherResult.status === "rejected") {
+            console.error("Weather fetch error:", weatherResult.reason);
             return "Cant get data";
         }
         return null;
-    }, [weatherData, geoMagneticStore]);
+    }, [weatherData, spaceWeatherStore]);
 
     // Pull-to-refresh
     const fetchWeather = useCallback(async () => {

@@ -22,7 +22,6 @@ const CurrentWeatherStatus: React.FC = () => {
     const { appStore } = useAppContext();
     const current = appStore.weather.weatherData?.current ?? {};
     const today = appStore.weather.weatherData?.daily[0];
-    const currentKpIndex = appStore.weather.geoMagneticStore.currentKpIndex;
 
     return (
         <UI.YStack gap="$2">
@@ -35,7 +34,7 @@ const CurrentWeatherStatus: React.FC = () => {
             />
             <UI.XStack gap="$2" items="stretch">
                 <HumidityCard value={current.relativeHumidity2m} />
-                <KIndexCard value={currentKpIndex} />
+                <KIndexCard />
                 <SolarTransitionCard />
             </UI.XStack>
         </UI.YStack>

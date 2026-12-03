@@ -103,6 +103,49 @@
             "deltaMinutes": "{{sign}}{{m}} min",
             "deltaSeconds": "{{sign}}{{s}} s",
             "noChange": "no change"
+        },
+        "geo": {
+            "title": "Geomagnetic activity",
+            "now": "Now",
+            "empty": "No geomagnetic data",
+            "status": {
+                "observed": "observed",
+                "estimated": "estimate",
+                "predicted": "forecast"
+            },
+            "levels": {
+                "quiet": "Quiet",
+                "unsettled": "Unsettled",
+                "active": "Active",
+                "g1": "Minor storm G1",
+                "g2": "Moderate storm G2",
+                "g3": "Strong storm G3",
+                "g4": "Severe storm G4",
+                "g5": "Extreme storm G5"
+            },
+            "gScale": {
+                "1": "G1 (minor)",
+                "2": "G2 (moderate)",
+                "3": "G3 (strong)",
+                "4": "G4 (severe)",
+                "5": "G5 (extreme)"
+            },
+            "peak": "Forecast peak:",
+            "noWorsening": "No worsening expected in the forecast",
+            "stormContinues": "The storm may continue",
+            "byDays": "By day",
+            "chartHint": "Every 3 hours, local time. Translucent bars are the forecast, the line is the storm threshold.",
+            "alert": {
+                "watch": "Geomagnetic storm {{level}} expected",
+                "warning": "Geomagnetic storm {{level}} possible in the next hours",
+                "alert": "Geomagnetic storm {{level}} in progress",
+                "issued": "NOAA, {{date}}"
+            },
+            "legend": {
+                "title": "Kp scale",
+                "about": "Kp is the planetary index of Earth's magnetic field disturbance from 0 to 9, given for 3-hour intervals. A storm starts at Kp 5. 3+ or 4− mean thirds: 3⅓ and 3⅔."
+            },
+            "source": "Data: NOAA SWPC. Estimates and forecast may be revised."
         }
     },
     "screens": {
