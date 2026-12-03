@@ -51,9 +51,11 @@ Not done: a pressure overlay. It needs a location and the Open-Meteo archive API
 - Export to PDF / CSV to show a doctor ✅ done
 - Custom user-defined symptoms ✅ done
 - Event markers ("started physical therapy", "changed medication") shown on charts, to see what followed them
+- Diary filter ✅ done
 
 Export: Settings → "Export" (also a button under the statistic). A PDF report (summary, daily pain chart, per-symptom table, every note) is built from HTML with `expo-print`; CSV has one row per symptom of a note, with a BOM and `;` as the delimiter in Russian so Excel opens it. The file can be saved to a folder the user picks (`Directory.pickDirectoryAsync` from `expo-file-system`) or sent through the share sheet (`expo-sharing`). The builders are pure functions in `src/features/export/utils/`.
 Custom symptoms: Settings → "My symptoms" to add, rename, hide and delete. A symptom used in notes can only be hidden (`symptoms.isHidden`, migration `0001`), so the history never changes. Typing the name of a hidden symptom in the note form brings it back instead of creating a duplicate.
+Diary filter: the funnel button in the diary header opens a sheet with a search, a period and symptoms. The search looks in symptom names (stored and translated), comments and the "No symptoms" label, not in dates. The period is a preset (all time / 7 / 30 / 90 days, today included) or a custom "from … to …" period: each day is picked in its own calendar, and either may stay empty ("since a day" / "until a day"). Symptoms: a note matches if it has any selected one; "No symptoms" picks the "feeling good" notes. The sheet shows the 5 most frequent symptoms (plus any selected ones) and "N more", which opens the full list with a search. The list is built from the notes, so hidden symptoms used in old notes can be picked too. The calendar and the full list are steps of the same sheet, not stacked sheets. Changes apply on "Apply"; while a filter is on, a bar above the list shows "N of M" and a reset button. The filter lives in memory only (`DiaryFilterStore`), every launch shows all notes. Matching is a pure function in `src/features/diary/utils/filterNotes.ts`.
 
 ### 6. Condition-specific note fields (big change, Trello #88)
 
