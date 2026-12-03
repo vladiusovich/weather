@@ -166,8 +166,7 @@ Dependabot: 3 moderate alerts are left in dev tooling only (esbuild via `drizzle
 ### Cleanup
 
 - ~~`src/features/uikit/typography copy/` looks like an accidental duplicate~~ ✅ removed
-- `src/utils/fileSystemHelper.ts` is imported nowhere; it is the only user of `dom-to-image` (plus `declare module` in `src/types/types.d.ts`)
-- `dom-to-image` is not imported anywhere except `fileSystemHelper.ts` (see above)
+- ~~`src/utils/fileSystemHelper.ts` and the packages only it used (`dom-to-image`, `expo-media-library`, `react-native-view-shot`) were unused~~ ✅ removed; the native modules are gone, so the next dev build must be rebuilt
 - `d3` is imported as a whole (`import * as d3` in `src/shared/components/charts/d3/lineChart/`); `d3-scale` and `d3-shape` are probably enough
 - The `android` script in `package.json` hardcodes the `Pixel_6_API_30` device
 
