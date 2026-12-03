@@ -39,8 +39,9 @@ Not done: a pressure overlay. It needs a location and the Open-Meteo archive API
   - New table such as `weatherSnapshots` linked to `diaryHistoryRecords`, or just the note's location plus the Open-Meteo archive API
   - Backfill old notes from the Open-Meteo archive API
   - Kp does **not** need a snapshot: it is global and the GFZ archive has every date, so the statistics fetch it on demand
-- Next weather factors for weather-sensitive users, in order of usefulness: ~~pressure change over 3h/24h and sharp jumps in the forecast~~ ✅; day-to-day temperature swings; a combined "unfavourable day" index for today and tomorrow. Then the same "storm vs calm" comparison for pressure drops.
+- Next weather factors for weather-sensitive users, in order of usefulness: ~~pressure change over 3h/24h and sharp jumps in the forecast~~ ✅; ~~day-to-day temperature swings~~ ✅; a combined "unfavourable day" index for today and tomorrow. Then the same "storm vs calm" comparison for pressure drops.
   - Pressure done: a card on the weather screen and a "Pressure" screen rate today's and tomorrow's largest 24-hour and 3-hour changes as calm / moderate / strong (see [pressure.md](pressure.md)).
+  - Temperature swings done: a card on the weather screen and a "Temperature swings" screen compare today's and tomorrow's mean temperature with the day before (see [temperature.md](temperature.md)).
   - Personal thresholds: the default thresholds are general guidelines. Plan: first a sensitivity setting (low / normal / high), then thresholds learned from the user's own diary (pain on days grouped by pressure change, like the storm analysis). Needs past pressure per note day and some "felt fine" notes.
 - Generalize to a "diary + factors" model. Other factors are likely more relevant for recovery: **sleep, medications/procedures, physical activity**.
 
@@ -54,13 +55,49 @@ Not done: a pressure overlay. It needs a location and the Open-Meteo archive API
 Export: Settings → "Export" (also a button under the statistic). A PDF report (summary, daily pain chart, per-symptom table, every note) is built from HTML with `expo-print`; CSV has one row per symptom of a note, with a BOM and `;` as the delimiter in Russian so Excel opens it. The file can be saved to a folder the user picks (`Directory.pickDirectoryAsync` from `expo-file-system`) or sent through the share sheet (`expo-sharing`). The builders are pure functions in `src/features/export/utils/`.
 Custom symptoms: Settings → "My symptoms" to add, rename, hide and delete. A symptom used in notes can only be hidden (`symptoms.isHidden`, migration `0001`), so the history never changes. Typing the name of a hidden symptom in the note form brings it back instead of creating a duplicate.
 
-### 6. Optional: weather alerts
+### 6. Condition-specific note fields (big change, Trello #88)
+
+**Priority: high.** It changes the core data model, so the diary form, statistics, export and the database all follow from it. Better done before more features are built on the current "symptom + intensity + comment" note.
+
+Context: today a diary note is a symptom + intensity (a scale) + a short comment. That is not enough for a real diary: different conditions have their own important parameters (blood sugar for diabetes, the type of migraine, and so on).
+
+Goal: every symptom/condition has its own set of fields. Some fields come from a template, others are added by the user.
+
+Requirements:
+
+- Entry type: a symptom or a condition (a chronic disease).
+- Templates: known symptoms/conditions come with a predefined set of fields.
+  - Diabetes: blood sugar (number + unit mmol/L / mg/dL), plus related parameters.
+  - Migraine: type (with aura / without aura / tension / cluster, etc. — a choice from a list), intensity on its own scale, duration, location.
+- Intensity stays, but its scale can be set per condition (0–10, 1–5, custom labels).
+- User fields: any symptom/condition can get its own fields. Field types at least: number (with a unit, optional min/max), text, choice from a list, scale, yes/no.
+- Fields can be required or optional.
+- The note form is built dynamically from the fields of the chosen symptom/condition (template + user fields).
+- The free-text comment stays.
+
+Technical draft:
+
+- A `Condition` entity (symptom/disease) → a set of `FieldDefinition` (`key`, `label`, `type`, `unit`, `options`, `scale`, `required`, `source: template | user`).
+- A note stores values as a map `fieldKey → value`, tied to the version of the field definitions.
+- The template catalog is built into the app (seed); user fields are stored separately from it.
+- Migration: existing notes (intensity + comment) become a `Condition` with basic fields. Today's tables: `symptoms` (custom symptoms, `isHidden`), the `strengthOfPain` column (SQL name `"strengtOfPain"`, see "Database schema"), migrations `0000`, `0001`. Fix the column typo in the same migration.
+
+Affected: the note form (`src/features/diary`), statistics (per-symptom charts use intensity only), export (PDF/CSV columns become dynamic), the "My symptoms" settings screen, the storm and pressure comparisons.
+
+Open questions:
+
+- Old notes when the user deletes or changes a field: soft delete or versioned definitions.
+- How many notes per condition a day: one, or several with a time (several for blood sugar for sure).
+- How numeric fields take part in correlations with weather and geomagnetic activity (a chart for any numeric field?).
+- Should the template catalog be extendable from a server, or local only for now.
+
+### 7. Optional: weather alerts
 
 Push notifications like "pressure will drop by 8 hPa tomorrow" or "geomagnetic storm expected, Kp ≥ 5". Needs `expo-notifications` and background fetch. Low priority under the new direction.
 
 In-app part done: the geomagnetic screen shows the NOAA 3-day Kp forecast, current and upcoming storms and a banner for active NOAA watches/warnings/alerts. Next: the CME arrival forecast from NASA DONKI (free API key), which warns 1–2 days earlier than the Kp forecast.
 
-### 7. Offline cache
+### 8. Offline cache
 
 Weather data lives only in memory. Persisting the last response (AsyncStorage or SQLite) gives instant start and offline mode.
 
@@ -122,6 +159,7 @@ There are 12 test files now (stores, statistic utils, export, form, helpers). St
 2. ~~Rework statistics around symptom dynamics, including the "feeling good" fix~~ ✅
 3. ~~Weather visibility toggle~~ ✅; background weather snapshots — still open
 4. Recovery features: ~~export~~ ✅, ~~custom symptoms~~ ✅; reminders and event markers — still open
-5. Technical cleanup and tests along the way (schema typo first)
+5. **Condition-specific note fields** (section 6, Trello #88): changes the data model, so do it before building more on the current note
+6. Technical cleanup and tests along the way (schema typo first)
 
-Also done outside the plan: a theme setting (system / light / dark); the geomagnetic activity screen (Kp now and forecast, storms, Ap, NOAA bulletins); the pressure card and screen.
+Also done outside the plan: a theme setting (system / light / dark); the geomagnetic activity screen (Kp now and forecast, storms, Ap, NOAA bulletins); the pressure and temperature swing cards and screens.
