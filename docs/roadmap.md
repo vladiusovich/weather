@@ -30,13 +30,16 @@ Done: the diary is `app/(tabs)/index.tsx`, weather moved to `weather.tsx`; the t
 - Weather/Kp overlay: an optional toggle, off by default
 
 Done: values are aggregated per local day (`src/features/healthStatistic/utils/statistic.utils.ts`). The trend compares the last 7/30 days with the 7/30 days before them, and a change under 0.5 counts as "no change". The Kp overlay loads daily max Kp from the GFZ archive only after it is turned on, and the toggle is shown only while weather factors are enabled.
+Also done: the "Wellbeing and geomagnetic storms" card compares pain on storm days, 1 and 2 days after them, and calm days over the whole diary (see [geomagnetic.md](geomagnetic.md)).
 Not done: a pressure overlay. It needs a location and the Open-Meteo archive API, so it fits better with the weather snapshots in section 4.
 
 ### 4. Weather as one of several "factors"
 
-- Save a weather snapshot with every diary note in the background: pressure, 24h pressure change, Kp, temperature, humidity. It is cheap and invisible. The data is there if the correlation is ever interesting, and it doesn't get in the way if not.
-  - New table such as `weatherSnapshots` linked to `diaryHistoryRecords`
-  - Backfill old notes from the Open-Meteo archive API and GFZ history
+- Save a weather snapshot with every diary note in the background: pressure, 24h pressure change, temperature, humidity. It is cheap and invisible. The data is there if the correlation is ever interesting, and it doesn't get in the way if not.
+  - New table such as `weatherSnapshots` linked to `diaryHistoryRecords`, or just the note's location plus the Open-Meteo archive API
+  - Backfill old notes from the Open-Meteo archive API
+  - Kp does **not** need a snapshot: it is global and the GFZ archive has every date, so the statistics fetch it on demand
+- Next weather factors for weather-sensitive users, in order of usefulness: pressure change over 3h/24h and sharp jumps in the forecast; day-to-day temperature swings; a combined "unfavourable day" index for today and tomorrow. Then the same "storm vs calm" comparison for pressure drops.
 - Generalize to a "diary + factors" model. Other factors are likely more relevant for recovery: **sleep, medications/procedures, physical activity**.
 
 ### 5. Recovery-oriented features
@@ -51,7 +54,9 @@ Custom symptoms: Settings → "My symptoms" to add, rename, hide and delete. A s
 
 ### 6. Optional: weather alerts
 
-Push notifications like "pressure will drop by 8 hPa tomorrow" or "geomagnetic storm expected, Kp ≥ 5". Needs `expo-notifications` and background fetch. NOAA SWPC provides a 3-day Kp forecast. Low priority under the new direction.
+Push notifications like "pressure will drop by 8 hPa tomorrow" or "geomagnetic storm expected, Kp ≥ 5". Needs `expo-notifications` and background fetch. Low priority under the new direction.
+
+In-app part done: the geomagnetic screen shows the NOAA 3-day Kp forecast, current and upcoming storms and a banner for active NOAA watches/warnings/alerts. Next: the CME arrival forecast from NASA DONKI (free API key), which warns 1–2 days earlier than the Kp forecast.
 
 ### 7. Offline cache
 
@@ -62,8 +67,12 @@ Weather data lives only in memory. Persisting the last response (AsyncStorage or
 ### Error handling
 
 In `src/features/weather/hooks/useWeatherData.ts`:
-- An error is shown only when **both** requests fail. A partial failure (only weather or only Kp) is silent.
+- The screen error depends on the weather request only; a NOAA Kp failure is silent by design (the Kp tile hides).
 - The `"Cant get data"` message is hardcoded and not translated with i18n.
+
+### HTTP cache
+
+API clients pass `cacheTimeInSeconds`, but `AxiosHttpClient` ignores it (TODO in the file), so every call goes to the network. Implement it (or drop the option) before relying on it.
 
 ### Timezone
 
@@ -98,4 +107,4 @@ There are 12 test files now (stores, statistic utils, export, form, helpers). St
 4. Recovery features: ~~export~~ ✅, ~~custom symptoms~~ ✅; reminders and event markers — still open
 5. Technical cleanup and tests along the way (schema typo first)
 
-Also done outside the plan: a theme setting (system / light / dark).
+Also done outside the plan: a theme setting (system / light / dark); the geomagnetic activity screen (Kp now and forecast, storms, Ap, NOAA bulletins).

@@ -60,13 +60,13 @@ A well-being diary with weather and geomagnetic context. Notes with symptoms and
 ```
 app/                      expo-router screens (thin: render a feature component)
   (tabs)/                 bottom tabs: diary (index), healthStatistic, weather (hideable in settings)
-  diary/ settings/ solarTransition/ dev/
+  diary/ settings/ solarTransition/ geoMagnetic/ dev/
 src/
   appInit/                app bootstrap and DI (see "App startup")
   appStore/               global MobX stores (weather, diary)
   services/               business logic between stores and api/db
   infrastructure/
-    api/rest/             HTTP clients: openMeteo, gfzGeoMagnetic, core/httpClient
+    api/rest/             HTTP clients: openMeteo, gfzGeoMagnetic, noaaSpaceWeather, core/httpClient
     db/                   Drizzle schema, repositories, migrations, seeds
   features/               feature UI; a feature may have its own store/service/tests
   shared/                 shared components (ui, charts), form, validation, routing
@@ -100,6 +100,19 @@ Data flows in one direction: **screen → feature component → store → servic
 - **Repositories** (`src/infrastructure/db/repositories`) only make DB queries. They are grouped in `UnitOfWork`.
 - **Services** map raw data to app models and hold the business logic.
 - **Stores** (MobX) hold UI state and call services. Components read stores through `useAppContext()`.
+- **Parsing and calculations are pure functions** in a `utils/` folder (of the service or the feature), tested without mocks. Services and stores call them; they don't hold the logic in static or private methods.
+
+### Conventions
+
+- **Name a store after its class.** `SpaceWeatherStore` → `spaceWeatherStore`, for variables, props, test variables and new fields of root stores (older fields such as `weather.weatherData` or `diary.symptoms` keep their names). Never a generic `store` or `form`. Get stores like this:
+
+    ```ts
+    const { appStore } = useAppContext();
+    const { spaceWeatherStore } = appStore.weather;
+    ```
+
+- **Feature helpers go to `<feature>/utils/`**, not the feature root (`geoMagnetic/utils/geoMagnetic.helpers.ts`, `solarTransition/utils/solar.helpers.ts`). Tests stay in the feature's `__tests__/`.
+- **Colors with a meaning are theme tokens** in `themes.ts` (light and dark shades), not hex values in components. SVG/d3 charts read raw values from the theme through a hook (`useChartColors`).
 
 ### App startup
 
@@ -151,7 +164,10 @@ Never edit migrations that are already applied: add a new one. To start from an 
 No API keys are needed.
 
 - [Open-Meteo](https://open-meteo.com/en/docs): forecast (current / hourly / daily). Notes: `src/infrastructure/api/rest/openMeteo/README.md`
-- [GFZ Kp index](https://kp.gfz-potsdam.de/en/data): geomagnetic Kp for the last hours. Notes: `src/infrastructure/api/rest/gfzGeoMagnetic/README.md`
+- [NOAA SWPC](https://services.swpc.noaa.gov/): real-time Kp with the 3-day forecast and storm bulletins, for the Kp tile and the geomagnetic screen. Notes: `src/infrastructure/api/rest/noaaSpaceWeather/README.md`
+- [GFZ Kp index](https://kp.gfz-potsdam.de/en/data): definitive Kp archive, for the statistics (Kp overlay, storm analysis). Notes: `src/infrastructure/api/rest/gfzGeoMagnetic/README.md`
+
+Why two Kp sources, how time zones and scales work: [docs/geomagnetic.md](docs/geomagnetic.md). Note: `cacheTimeInSeconds` in the API clients has no effect yet, `AxiosHttpClient` does not implement caching.
 
 Location comes from `expo-location` (foreground permission), see `src/features/weather/hooks/useCurrentLocation.ts`.
 
@@ -176,6 +192,7 @@ eas build -p android --profile production   # store build, version auto-incremen
 - [Roadmap & improvement ideas](docs/roadmap.md): product direction (diary first, weather as an optional factor) and technical improvements
 - [Test data seeding](docs/dev-seed.md): generate test diary notes from the JS console in dev builds (`devSeed.diary()`)
 - [Diary backup](docs/backup.md): backup file format, format versions and migrations, import merge rules, how to change the format
+- [Geomagnetic activity](docs/geomagnetic.md): NOAA vs GFZ, UTC data vs local display (3-hour slots), Kp/Ap/G scales, storms and bulletins, the storm analysis in the statistics
 
 ## Tamagui shorthands
 
