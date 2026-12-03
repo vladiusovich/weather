@@ -14,7 +14,7 @@ class GeoMagneticApi {
         const d = await this.httpClient.request<GfzGeoMagneticResponse>({
             method: "GET",
             url: "/json/", // the last "/" is required
-            cacheTimeInSeconds: 60,
+            cacheTimeInSeconds: 600,
             params: request,
         });
 
