@@ -1,6 +1,6 @@
 # WeatherSense app
 
-A well-being diary with weather and geomagnetic context. Notes with symptoms and pain intensity are stored locally; weather (Open-Meteo) and the Kp index (NOAA SWPC, GFZ Potsdam) are fetched for the current location. The weather screen also rates pressure changes and day-to-day temperature swings for today and tomorrow.
+A well-being diary with weather and geomagnetic context. Notes with symptoms and pain intensity are stored locally; weather (Open-Meteo) and the Kp index (NOAA SWPC, GFZ Potsdam) are fetched for the current location. The weather screen also rates pressure changes, day-to-day temperature swings and mugginess (by the dew point) for today and tomorrow.
 
 ## Stack
 
@@ -61,7 +61,7 @@ A well-being diary with weather and geomagnetic context. Notes with symptoms and
 ```
 app/                      expo-router screens (thin: render a feature component)
   (tabs)/                 bottom tabs: diary (index), healthStatistic, weather (hideable in settings)
-  diary/ settings/ solarTransition/ geoMagnetic/ pressure/ temperature/ dev/
+  diary/ settings/ solarTransition/ geoMagnetic/ pressure/ temperature/ humidity/ dev/
 src/
   appInit/                app bootstrap and DI (see "App startup")
   appStore/               global MobX stores (weather, diary)
@@ -70,7 +70,7 @@ src/
     api/rest/             HTTP clients: openMeteo, gfzGeoMagnetic, noaaSpaceWeather, core/httpClient
     db/                   Drizzle schema, repositories, migrations, seeds
   features/               feature UI; a feature may have its own store/service/tests
-  shared/                 shared components (ui, charts), form, validation, routing
+  shared/                 shared components (ui, charts, weatherFactor cards), form, validation, routing
   hooks/ utils/ theme/ types/
 assets/locales/           translation files (en.json, ru.json)
 docs/                     project docs
@@ -164,11 +164,11 @@ Never edit migrations that are already applied: add a new one. To start from an 
 
 No API keys are needed.
 
-- [Open-Meteo](https://open-meteo.com/en/docs): forecast (current / hourly / daily); hourly data runs 48 hours back and 72 hours ahead for the pressure changes and temperature swings. Notes: `src/infrastructure/api/rest/openMeteo/README.md`
+- [Open-Meteo](https://open-meteo.com/en/docs): forecast (current / hourly / daily); hourly data runs 48 hours back and 72 hours ahead for the weather factors (pressure changes, temperature swings, humidity and mugginess). Notes: `src/infrastructure/api/rest/openMeteo/README.md`
 - [NOAA SWPC](https://services.swpc.noaa.gov/): real-time Kp with the 3-day forecast and storm bulletins, for the Kp tile and the geomagnetic screen. Notes: `src/infrastructure/api/rest/noaaSpaceWeather/README.md`
 - [GFZ Kp index](https://kp.gfz-potsdam.de/en/data): definitive Kp archive, for the statistics (Kp overlay, storm analysis). Notes: `src/infrastructure/api/rest/gfzGeoMagnetic/README.md`
 
-Why two Kp sources, how time zones and scales work: [docs/geomagnetic.md](docs/geomagnetic.md). How pressure changes are rated: [docs/pressure.md](docs/pressure.md); temperature swings: [docs/temperature.md](docs/temperature.md). Note: `cacheTimeInSeconds` in the API clients has no effect yet, `AxiosHttpClient` does not implement caching.
+Why two Kp sources, how time zones and scales work: [docs/geomagnetic.md](docs/geomagnetic.md). How pressure changes are rated: [docs/pressure.md](docs/pressure.md); temperature swings: [docs/temperature.md](docs/temperature.md); humidity and mugginess: [docs/humidity.md](docs/humidity.md). Note: `cacheTimeInSeconds` in the API clients has no effect yet, `AxiosHttpClient` does not implement caching.
 
 Location comes from `expo-location` (foreground permission), see `src/features/weather/hooks/useCurrentLocation.ts`. The weather screen shows the nearest place (city, or the closest area plus country) from `Location.reverseGeocodeAsync`: the system geocoder, no API key and no extra package. It is resolved after the coordinates and doesn't block the weather; until it resolves, or if the geocoder finds nothing (for example, Android without Google Play Services or offline), coordinates are shown. The place can't be chosen manually yet.
 
@@ -195,6 +195,8 @@ eas build -p android --profile production   # store build, version auto-incremen
 - [Diary backup](docs/backup.md): backup file format, format versions and migrations, import merge rules, how to change the format
 - [Geomagnetic activity](docs/geomagnetic.md): NOAA vs GFZ, UTC data vs local display (3-hour slots), Kp/Ap/G scales, storms and bulletins, the storm analysis in the statistics
 - [Atmospheric pressure](docs/pressure.md): hourly data range, how 24-hour and 3-hour changes are rated, default thresholds and the plan for personal ones, units
+- [Temperature swings](docs/temperature.md): day means against the previous day, why not hourly changes, thresholds
+- [Humidity and mugginess](docs/humidity.md): why the dew point and not relative humidity, levels and their nuances (cold, heat, one humid hour), outdoor vs indoor air and the indoor estimate, the two charts
 
 ## Tamagui shorthands
 

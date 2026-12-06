@@ -29,10 +29,10 @@ what is deliberately left for later.
 WeatherDataStore.data.hourly ─► usePressure (hook) ─► pressure.utils (pure) ─► PressureCard, Pressure screen
 ```
 
-- `features/weatherFactors/utils/pressure.utils.ts`: parsing and calculations, pure functions
+- `features/pressure/utils/pressure.utils.ts`: parsing and calculations, pure functions
   tested without mocks (`__tests__/pressure.utils.test.ts`).
-- `features/weatherFactors/utils/pressureUnits.ts`: display units and formatting.
-- `features/weatherFactors/hooks/usePressure.ts`: reads the store, memoizes the points and the
+- `features/pressure/utils/pressureUnits.ts`: display units and formatting.
+- `features/pressure/hooks/usePressure.ts`: reads the store, memoizes the points and the
   outlook (recalculated when the data or the hour changes). Stores don't import feature code, so
   the calculation lives in the hook, not in `WeatherDataStore`.
 
@@ -91,10 +91,10 @@ All calculations and thresholds are in hPa. Display units depend on the app lang
 
 ## Colors
 
-Levels reuse the Kp tokens (`FACTOR_LEVEL_COLORS` in `components/levelColors.ts`, shared by all weather factors):
+Levels reuse the Kp tokens (`FACTOR_LEVEL_COLORS` in `shared/components/weatherFactor/levelColors.ts`, shared by all weather factors):
 calm `$kpQuiet`, moderate `$kpActive`, strong `$kpG3`. The chart line is `$chartPressure` in
-`themes.ts` (light and dark shades); the chart (`components/HourlyChart.tsx`, shared with the
-temperature screen) reads it through `useTheme()`, because SVG doesn't understand tokens. Axis colors come from `useChartTheme()` of the statistics.
+`themes.ts` (light and dark shades); the chart (`shared/components/weatherFactor/HourlyChart.tsx`, shared by all
+weather factor screens) reads it through `useTheme()`, because SVG doesn't understand tokens. Axis colors come from `useChartTheme()` of the statistics.
 
 ## Wording
 
@@ -105,5 +105,5 @@ not a medical assessment. No promises about symptoms.
 
 - Only today and tomorrow are rated; the chart shows the whole series, 48 hours back and 72 hours ahead.
 - Pressure is not compared with the diary yet: that needs the note's location (see above).
-- Temperature swings are done (see [temperature.md](temperature.md)); the combined "unfavourable day" index is next.
+- Temperature swings and humidity are done (see [temperature.md](temperature.md), [humidity.md](humidity.md)); the combined "unfavourable day" index is next.
 - No HTTP cache yet, so every weather load fetches the extra 120 hourly values again.

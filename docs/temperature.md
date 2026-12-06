@@ -23,12 +23,19 @@ and the screen behind it (`app/temperature`). It is the second weather factor af
 WeatherDataStore.data.hourly ─► useTemperature (hook) ─► temperature.utils (pure) ─► TemperatureCard, Temperature screen
 ```
 
-- `features/weatherFactors/utils/temperature.utils.ts`: day summaries, levels and formatting,
-  tested in `__tests__/temperature.utils.test.ts`.
-- Shared by all weather factors:
-  - `utils/hourly.utils.ts`: `toHourlyPoints` (Open-Meteo GMT times → epoch ms) and `findCurrentPoint`;
-  - `utils/levels.utils.ts`: `FactorLevel` (calm / moderate / strong), `getFactorLevel`, `worseLevel`;
-  - `components/levelColors.ts`: level colors; `components/HourlyChart.tsx`: the hourly chart.
+- `features/temperature/utils/temperature.utils.ts`: day summaries and levels, tested in
+  `__tests__/temperature.utils.test.ts`.
+- Each weather factor is a separate feature (`features/pressure`, `features/temperature`,
+  `features/humidity`) and they don't import each other. Code shared by them lives outside the
+  features, with tests in `utils/__tests__/`:
+  - `utils/hourlySeries.helper.ts`: `toHourlyPoints` (Open-Meteo GMT times → epoch ms),
+    `findCurrentPoint`, `summarizeRange` and `MIN_HOURS_PER_DAY`;
+  - `utils/factorLevel.helper.ts`: `FactorLevel` (calm / moderate / strong), `getFactorLevel`,
+    `getValueLevel`, `worseLevel`;
+  - `utils/temperature.helper.ts`: `formatTemperature`, `formatTemperatureDelta`;
+  - `shared/components/weatherFactor/`: `levelColors.ts` (level colors), `HourlyChart.tsx` (the
+    hourly chart), `FactorCard`, `FactorDayRow`, `FactorValueRow` (the card on the weather screen
+    and its rows).
 - `hooks/useTemperatureLevelLabel.ts`: the level's wording, which depends on the direction
   ("noticeable cooling", "sharp warming"); calm has one wording.
 
@@ -70,6 +77,6 @@ weather. The mean of a whole day removes that cycle.
 
 ## Known limitations
 
-- Only the mean temperature: humidity and wind (felt temperature) are not taken into account.
+- Only the mean temperature: humidity and wind (felt temperature) are not taken into account. Humidity is rated separately as mugginess (see [humidity.md](humidity.md)).
 - Not compared with the diary yet: like pressure, it needs the note's location.
 - The combined "unfavourable day" index (pressure, temperature, Kp) is the next step.

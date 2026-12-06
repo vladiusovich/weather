@@ -39,9 +39,10 @@ Not done: a pressure overlay. It needs a location and the Open-Meteo archive API
   - New table such as `weatherSnapshots` linked to `diaryHistoryRecords`, or just the note's location plus the Open-Meteo archive API
   - Backfill old notes from the Open-Meteo archive API
   - Kp does **not** need a snapshot: it is global and the GFZ archive has every date, so the statistics fetch it on demand
-- Next weather factors for weather-sensitive users, in order of usefulness: ~~pressure change over 3h/24h and sharp jumps in the forecast~~ ✅; ~~day-to-day temperature swings~~ ✅; a combined "unfavourable day" index for today and tomorrow. Then the same "storm vs calm" comparison for pressure drops.
+- Next weather factors for weather-sensitive users, in order of usefulness: ~~pressure change over 3h/24h and sharp jumps in the forecast~~ ✅; ~~day-to-day temperature swings~~ ✅; ~~humidity and mugginess~~ ✅; a combined "unfavourable day" index for today and tomorrow. Then the same "storm vs calm" comparison for pressure drops.
   - Pressure done: a card on the weather screen and a "Pressure" screen rate today's and tomorrow's largest 24-hour and 3-hour changes as calm / moderate / strong (see [pressure.md](pressure.md)).
   - Temperature swings done: a card on the weather screen and a "Temperature swings" screen compare today's and tomorrow's mean temperature with the day before (see [temperature.md](temperature.md)).
+  - Humidity and mugginess done: a card on the weather screen opens a "Humidity and mugginess" screen. Today and tomorrow are rated by the day's highest dew point (not muggy / humid / muggy, from 16 and 21 °C) with the number of humid hours; relative humidity is shown as a range; charts of temperature with dew point and of relative humidity; an estimate of outdoor air heated to 22 °C (see [humidity.md](humidity.md)). Heat stress (heat + humidity) is not rated yet; it could join the combined index.
   - Personal thresholds: the default thresholds are general guidelines. Plan: first a sensitivity setting (low / normal / high), then thresholds learned from the user's own diary (pain on days grouped by pressure change, like the storm analysis). Needs past pressure per note day and some "felt fine" notes.
 - Generalize to a "diary + factors" model. Other factors are likely more relevant for recovery: **sleep, medications/procedures, physical activity**.
 
@@ -185,4 +186,4 @@ There are 12 test files now (stores, statistic utils, export, form, helpers). St
 5. Condition-specific note fields (section 6, Trello #88): postponed, the plan is kept in section 6
 6. Technical cleanup and tests along the way (schema typo first)
 
-Also done outside the plan: a theme setting (system / light / dark); the geomagnetic activity screen (Kp now and forecast, storms, Ap, NOAA bulletins); the pressure and temperature swing cards and screens.
+Also done outside the plan: a theme setting (system / light / dark); the geomagnetic activity screen (Kp now and forecast, storms, Ap, NOAA bulletins); the pressure, temperature swing and humidity cards and screens.
