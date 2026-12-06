@@ -3,7 +3,6 @@ import { Settings } from "../settings/settings";
 const requestConfiguration: Settings = {
     current: [
         "temperature_2m",
-        "relative_humidity_2m",
         "apparent_temperature",
         "precipitation",
         "weather_code",
@@ -11,7 +10,6 @@ const requestConfiguration: Settings = {
         "surface_pressure",
         "wind_speed_10m",
         "wind_direction_10m",
-        "relative_humidity_2m",
     ],
     daily: [
         "weather_code",
@@ -27,13 +25,14 @@ const requestConfiguration: Settings = {
     hourly: [
         "temperature_2m",
         "relative_humidity_2m",
+        "dew_point_2m",
         "apparent_temperature",
         "precipitation_probability",
         "weather_code",
         "pressure_msl",
         "surface_pressure",
     ],
-    // pressure changes need yesterday (24h comparisons for today) and all of tomorrow
+    // weather factors (pressure, temperature, humidity) need all of yesterday and all of tomorrow
     past_hours: 48,
     forecast_hours: 72,
 } as const;

@@ -5,7 +5,6 @@ export interface CurrentMeteoData {
     apparentTemperature?: number;
     temperature2mMax?: number;
     temperature2mMin?: number;
-    relativeHumidity2m?: number;
     precipitation?: number;
     timezone?: string;
 };

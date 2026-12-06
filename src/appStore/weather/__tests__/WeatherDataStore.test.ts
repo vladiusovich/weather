@@ -21,6 +21,7 @@ const makeHourly = (time: string[]) => {
         precipitationProbability: series(400),
         pressureMsl: series(500),
         surfacePressure: series(600),
+        dewPoint2m: series(700),
         temperature2mMax: [],
         temperature2mMin: [],
     };

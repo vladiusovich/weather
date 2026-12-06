@@ -4,6 +4,7 @@ import { LocationCoords } from "../LocationCoords";
 const weatherVariables = [
     "temperature_2m",
     "relative_humidity_2m",
+    "dew_point_2m",
     "temperature_2m_max",
     "temperature_2m_min",
     "apparent_temperature",

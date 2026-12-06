@@ -2,7 +2,6 @@ import { observer } from "mobx-react-lite";
 import UI from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import SolarTransitionCard from "./solarTransitionCard/SolarTransitionCard";
-import HumidityCard from "./humidityCard/HumidityCard";
 import KIndexCard from "./KIndexCard/KIndexCard";
 import CurrentTemperatureCard from "./currentTemperatureCard/CurrentTemperatureCard";
 import LocationStatus from "../locationStatus/LocationStatus";
@@ -15,10 +14,10 @@ import LocationStatus from "../locationStatus/LocationStatus";
  * │ Cloudy                       │
  * │ Feels like 10° Max 14° Min 8°│
  * └──────────────────────────────┘
- * ┌────────┐ ┌────────┐ ┌────────┐
- * │  💧    │ │  🧲    │ │ ☀ 07:12│  equal tiles
- * │  85%   │ │  3 Kp  │ │ ☾ 16:40│
- * └────────┘ └────────┘ └────────┘
+ * ┌──────────────┐ ┌──────────────┐
+ * │  🧲          │ │ ☀ 07:12      │  equal tiles
+ * │  3 Kp        │ │ ☾ 16:40      │
+ * └──────────────┘ └──────────────┘
  */
 const CurrentWeatherStatus: React.FC = () => {
     const { appStore } = useAppContext();
@@ -36,7 +35,6 @@ const CurrentWeatherStatus: React.FC = () => {
                 min={today?.temperature2mMin}
             />
             <UI.XStack gap="$2" items="stretch">
-                <HumidityCard value={current.relativeHumidity2m} />
                 <KIndexCard />
                 <SolarTransitionCard />
             </UI.XStack>

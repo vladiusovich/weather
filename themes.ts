@@ -87,19 +87,25 @@ const kpDark = {
     kpG5: "#CE93D8",
 };
 
-// Chart series: pain and the Kp overlay (statistics), hourly pressure and temperature
+// Chart series: pain and the Kp overlay (statistics), hourly pressure, temperature, dew point and humidity.
+// Temperature and dew point share a chart: that pair is checked for colorblind separation, and every color
+// for 3:1 contrast against the card surface of its mode (white / dark gray) without being too pale.
 const chartLight = {
     chartPain: "#5B9A28",
     chartKp: "#7C5CD6",
     chartPressure: "#1E6FD9",
     chartTemperature: "#E0662B",
+    chartDewPoint: "#3949AB",
+    chartHumidity: "#00897B",
 };
 
 const chartDark = {
     chartPain: "#8CC152",
     chartKp: "#A78BFA",
     chartPressure: "#64B5F6",
-    chartTemperature: "#FFB74D",
+    chartTemperature: "#E07B28",
+    chartDewPoint: "#7986CB",
+    chartHumidity: "#26A69A",
 };
 
 // we're adding some example sub-themes for you to show how they are done, "success" "warning", "error":

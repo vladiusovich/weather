@@ -225,6 +225,40 @@
                 "levels": "Noticeable from {{moderate}}°, sharp from {{strong}}°"
             },
             "source": "Data: Open-Meteo, air temperature at 2 m."
+        },
+        "humidity": {
+            "title": "Humidity and mugginess",
+            "levels": {
+                "calm": "Not muggy",
+                "moderate": "Humid",
+                "strong": "Muggy"
+            },
+            "relativeHumidity": "Relative humidity",
+            "dewPoint": "Dew point",
+            "dewPointMax": "Dew point, day's highest",
+            "dewPointUpTo": "dew point up to {{value}}",
+            "mean": "mean {{value}}",
+            "humidHours": "Hours of humid or muggy air",
+            "hours": "{{count}} h",
+            "indoor": "This air heated to {{temperature}}",
+            "indoorHint": "Roughly what you get at home after airing the room, without a humidifier, cooking or other sources of moisture",
+            "chartDewPoint": "Temperature and dew point",
+            "chartDewPointHint": "The closer the lines, the higher the relative humidity (they meet at 100%). Mugginess depends on how high the dew point is.",
+            "chartHumidity": "Hourly relative humidity",
+            "legend": {
+                "temperature": "Temperature",
+                "dewPoint": "Dew point"
+            },
+            "empty": "No humidity data",
+            "about": {
+                "title": "How mugginess is rated",
+                "text": "Mugginess depends on how much water the air holds, not on relative humidity. Relative humidity depends on temperature: 90% in frost is little water, 50% in hot weather is a lot. So the rating uses the dew point, the temperature at which the air would be saturated. The higher it is, the more water the air holds and the worse sweat evaporates.",
+                "levels": "A day is rated by its most humid hour: humid from a dew point of {{moderate}}°, muggy from {{strong}}°. Below {{moderate}}° it is not muggy.",
+                "cold": "The dew point is never above the air temperature, so cool weather is never muggy, even at 100% humidity.",
+                "heat": "Heat itself is not part of this rating: dry heat shows as \"Not muggy\", but it is still heat.",
+                "indoor": "The data is for outdoors. In winter the air at home is much drier: outdoor air heated to {{temperature}} loses relative humidity; the estimate is in the \"Now\" block when it is colder outside. A stuffy room with little fresh air is something else: the app can't see it."
+            },
+            "source": "Data: Open-Meteo, relative humidity and dew point at 2 m."
         }
     },
     "screens": {

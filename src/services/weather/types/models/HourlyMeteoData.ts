@@ -7,6 +7,7 @@ export interface HourlyMeteoData {
     temperature2mMin: number[];
     temperature2m: number[];
     relativeHumidity2m: number[];
+    dewPoint2m: number[];
     precipitationProbability: number[];
     pressureMsl: number[];
     surfacePressure: number[];

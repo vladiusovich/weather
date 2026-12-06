@@ -34,7 +34,6 @@ class OpenMeteoService {
                 apparentTemperature: response.current.apparent_temperature ?? undefined,
                 temperature2mMax: response.current?.temperature_2m_max ?? undefined,
                 temperature2mMin: response.current?.temperature_2m_min ?? undefined,
-                relativeHumidity2m: response?.current?.relative_humidity_2m ?? undefined,
                 precipitation: response?.current?.precipitation ?? undefined,
                 timezone: response.timezone
             } : undefined,
@@ -58,6 +57,7 @@ class OpenMeteoService {
                 temperature2mMin: (response.hourly.temperature_2m_min ?? []) as number[],
                 temperature2m: (response.hourly.temperature_2m ?? []) as number[],
                 relativeHumidity2m: (response.hourly.relative_humidity_2m ?? []) as number[],
+                dewPoint2m: (response.hourly.dew_point_2m ?? []) as number[],
                 precipitationProbability: (response.hourly.precipitation_probability ?? []) as number[],
                 pressureMsl: (response.hourly.pressure_msl ?? []) as number[],
                 surfacePressure: (response.hourly.surface_pressure ?? []) as number[],
@@ -84,6 +84,7 @@ class OpenMeteoService {
                 temperature2mMin: response.hourly_units.temperature_2m_min,
                 temperature2m: response.hourly_units.temperature_2m,
                 relativeHumidity2m: response.hourly_units.relative_humidity_2m,
+                dewPoint2m: response.hourly_units.dew_point_2m,
                 precipitationProbability: response.hourly_units.precipitation_probability,
                 pressureMsl: response.hourly_units.pressure_msl,
                 surfacePressure: response.hourly_units.surface_pressure

@@ -24,7 +24,8 @@ export const CHART_CONSTANTS = {
 
 // Default padding for chart
 export const DEFAULT_PADDING = {
-    top: 0,
+    // the top tick label is centered on the plot's top edge (e.g. 100 on a 0–100 axis): keep room for it
+    top: CHART_CONSTANTS.FONT_SIZE,
     right: 18,
     bottom: 24,
     left: 24,
