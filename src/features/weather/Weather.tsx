@@ -13,6 +13,7 @@ import PressureCard from "@features/pressure/components/PressureCard";
 import TemperatureCard from "@features/temperature/components/TemperatureCard";
 import HumidityCard from "@features/humidity/components/HumidityCard";
 import AirQualityCard from "@features/airQuality/components/AirQualityCard";
+import PollenCard from "@features/pollen/components/PollenCard";
 import { useWeatherData } from "./hooks/useWeatherData";
 import { useCurrentLocation } from "./hooks/useCurrentLocation";
 
@@ -77,6 +78,7 @@ const Weather = () => {
                 <TemperatureCard />
                 <HumidityCard />
                 <AirQualityCard />
+                <PollenCard />
                 <HourlyForecast />
                 <DailyForecast />
             </UI.YStack>

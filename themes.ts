@@ -88,7 +88,7 @@ const kpDark = {
 };
 
 // Chart series: pain and the Kp overlay (statistics), hourly pressure, temperature, dew point, humidity,
-// air quality index and pollutants. Temperature and dew point share a chart, so do PM2.5 and PM10
+// air quality index, pollutants and pollen. Temperature and dew point share a chart, so do PM2.5 and PM10
 // (purple / amber) and NO₂, O₃ and SO₂ (brown / blue / pink): those sets are picked for colorblind separation, and every color
 // for 3:1 contrast against the card surface of its mode (white / dark gray) without being too pale.
 const chartLight = {
@@ -104,6 +104,7 @@ const chartLight = {
     chartNitrogenDioxide: "#795548",
     chartOzone: "#0277BD",
     chartSulphurDioxide: "#C2185B",
+    chartPollen: "#558B2F",
 };
 
 const chartDark = {
@@ -119,6 +120,7 @@ const chartDark = {
     chartNitrogenDioxide: "#BCAAA4",
     chartOzone: "#4FC3F7",
     chartSulphurDioxide: "#F06292",
+    chartPollen: "#9CCC65",
 };
 
 // we're adding some example sub-themes for you to show how they are done, "success" "warning", "error":

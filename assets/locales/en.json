@@ -328,6 +328,41 @@
                 "plan": "If you have an asthma action plan from your doctor, follow it: the index does not replace it."
             },
             "source": "Data: Open-Meteo Air Quality API, CAMS model (Copernicus Atmosphere Monitoring Service)."
+        },
+        "pollen": {
+            "title": "Pollen",
+            "types": {
+                "alder": "Alder",
+                "birch": "Birch",
+                "olive": "Olive",
+                "grass": "Grasses",
+                "mugwort": "Mugwort",
+                "ragweed": "Ragweed"
+            },
+            "levels": {
+                "calm": "Low",
+                "moderate": "Moderate",
+                "strong": "High"
+            },
+            "none": "no pollen in the air",
+            "noneDay": "No pollen in the air.",
+            "cardDetail": "{{type}}, {{value}}/m³",
+            "dayMean": "Daily mean, grains/m³",
+            "peak": "peak {{value}} at {{time}}",
+            "chart": "{{type}}, grains/m³",
+            "empty": "No pollen data",
+            "notCovered": "There is no pollen forecast for this place: it covers Europe only.",
+            "about": {
+                "title": "How pollen is rated",
+                "text": "The forecast gives grains of pollen per cubic metre of air for six plants. A day is rated by the daily mean, as monitoring stations report it. \"Moderate\" is roughly where sensitive people start to react, \"high\" where most people allergic to the plant have symptoms:",
+                "thresholds": "moderate from {{moderate}}, high from {{strong}}",
+                "peak": "Pollen in the air changes during the day, and the hourly peak can be several times the mean. A day with a low mean can still have a few bad hours.",
+                "weather": "Rain washes pollen out of the air; dry, warm and windy days carry more. A thunderstorm in the pollen season can cause severe asthma attacks in people with pollen allergy, even those who have never had asthma.",
+                "notCovered": "Not in the forecast: hazel, oak, plane, cypress, nettle and mould spores. People allergic to birch often react to alder and hazel too, and in the season some foods (apples, nuts, stone fruit) can make the mouth itch.",
+                "limits": "Pollen is modelled (CAMS European forecast) for an area of about 10 km, not counted near you. Out of season the values are zero; outside Europe there is no data and the card is hidden.",
+                "personal": "Sensitivity differs a lot between people, and the published thresholds differ between studies. Later the app will let you set your own."
+            },
+            "source": "Data: Open-Meteo Air Quality API, CAMS European pollen forecast."
         }
     },
     "screens": {
