@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
-import { findCurrentPoint, toHourlyPoints } from "../utils/hourly.utils";
+import { findCurrentPoint, toHourlyPoints } from "@utils/hourlySeries.helper";
 import { calcTemperatureOutlook } from "../utils/temperature.utils";
 
 /**

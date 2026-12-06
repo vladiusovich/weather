@@ -1,10 +1,12 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import UI from "@shared/components/ui";
-import { DayTemperature, DayTemperatureSummary, formatTemperature, formatTemperatureDelta } from "../utils/temperature.utils";
-import { FACTOR_LEVEL_COLORS } from "./levelColors";
+import { formatTemperature, formatTemperatureDelta } from "@utils/temperature.helper";
+import { DayTemperature } from "../utils/temperature.utils";
+import { RangeSummary } from "@utils/hourlySeries.helper";
+import { FACTOR_LEVEL_COLORS } from "@shared/components/weatherFactor/levelColors";
 import useTemperatureLevelLabel from "../hooks/useTemperatureLevelLabel";
-import { FactorLevel } from "../utils/levels.utils";
+import FactorValueRow from "@shared/components/weatherFactor/FactorValueRow";
 
 type Props = {
     title: string;
@@ -12,31 +14,14 @@ type Props = {
     day: DayTemperature;
 };
 
-const range = (s: DayTemperatureSummary) => `${formatTemperature(s.min)} … ${formatTemperature(s.max)}`;
-
-type RowProps = {
-    label: string;
-    detail?: string;
-    value: string;
-    color?: (typeof FACTOR_LEVEL_COLORS)[FactorLevel];
-};
-
-const Row: React.FC<RowProps> = ({ label, detail, value, color }) => (
-    <UI.XStack gap="$3" items="center">
-        <UI.YStack flex={1}>
-            <UI.Typo.Text fontSize="$3">{label}</UI.Typo.Text>
-            {detail && <UI.Typo.Text fontSize="$1" opacity={0.6}>{detail}</UI.Typo.Text>}
-        </UI.YStack>
-        <UI.Typo.Text fontSize="$4" fontWeight="600" color={color}>{value}</UI.Typo.Text>
-    </UI.XStack>
-);
+const range = (s: RangeSummary) => `${formatTemperature(s.min)} … ${formatTemperature(s.max)}`;
 
 /**
- * Завтра                        Заметное похолодание
- * Средняя за день                               −4.2°
+ * Tomorrow                        Noticeable cooling
+ * Day mean                                      −4.2°
  * −7° … −1°
- * Средняя накануне                              +2.2°
- * Изменение средней                             −6.4°
+ * Today's mean                                  +2.2°
+ * Change of the mean                            −6.4°
  */
 const TemperatureDayCard: React.FC<Props> = ({ title, previousTitle, day }) => {
     const { t } = useTranslation();
@@ -54,20 +39,20 @@ const TemperatureDayCard: React.FC<Props> = ({ title, previousTitle, day }) => {
                 )}
             </UI.XStack>
 
-            <Row
+            <FactorValueRow
                 label={t("meteo.temperature.dayMean")}
                 detail={summary ? range(summary) : undefined}
                 value={summary ? formatTemperatureDelta(summary.mean) : "—"}
             />
-            <Row
+            <FactorValueRow
                 label={previousTitle}
                 detail={previous ? range(previous) : undefined}
                 value={previous ? formatTemperatureDelta(previous.mean) : "—"}
             />
-            <Row
+            <FactorValueRow
                 label={t("meteo.temperature.change")}
                 value={delta !== null ? formatTemperatureDelta(delta) : "—"}
-                color={day.level ? FACTOR_LEVEL_COLORS[day.level] : undefined}
+                level={day.level}
             />
         </UI.Paper>
     );

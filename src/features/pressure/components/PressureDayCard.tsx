@@ -5,7 +5,7 @@ import UI from "@shared/components/ui";
 import { TIME_FORMAT } from "@utils/datetime.helper";
 import { DayPressure, PressureChange } from "../utils/pressure.utils";
 import { formatPressureDelta, PressureUnit } from "../utils/pressureUnits";
-import { FACTOR_LEVEL_COLORS } from "./levelColors";
+import { FACTOR_LEVEL_COLORS } from "@shared/components/weatherFactor/levelColors";
 
 type Props = {
     title: string;
@@ -37,10 +37,10 @@ const ChangeRow: React.FC<{ label: string; detail: string; change: PressureChang
 };
 
 /**
- * Завтра                    Сильный перепад
- * Изменение за сутки               −5.1 мм рт. ст.
- * к 18:00
- * Самый резкий скачок за 3 часа    −4.6 мм рт. ст.
+ * Tomorrow                     Strong change
+ * Change in 24 hours               −5.1 mm Hg
+ * by 18:00
+ * Sharpest 3-hour jump             −4.6 mm Hg
  * 15:00–18:00
  */
 const PressureDayCard: React.FC<Props> = ({ title, day, unit }) => {

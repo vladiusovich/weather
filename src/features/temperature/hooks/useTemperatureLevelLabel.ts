@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { DayTemperature, getTemperatureDirection } from "../utils/temperature.utils";
 
-/** A function giving "Резкое похолодание" for a day's level and the sign of its change; calm has one wording */
+/** A function giving "Sharp cold snap" for a day's level and the sign of its change; calm has one wording */
 const useTemperatureLevelLabel = () => {
     const { t } = useTranslation();
     return (day: DayTemperature): string | null => {

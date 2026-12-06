@@ -3,15 +3,19 @@ export type FactorLevel = "calm" | "moderate" | "strong";
 
 export const FACTOR_LEVELS: readonly FactorLevel[] = ["calm", "moderate", "strong"];
 
-/** Change (either sign) from which a level starts, in the factor's own unit */
+/** Value from which a level starts, in the factor's own unit: a change of either sign or a plain value */
 export type LevelThresholds = { moderate: number; strong: number };
 
-export const getFactorLevel = (delta: number, thresholds: LevelThresholds): FactorLevel => {
-    const abs = Math.abs(delta);
-    if (abs >= thresholds.strong) return "strong";
-    if (abs >= thresholds.moderate) return "moderate";
+/** Level of a value that is worse the higher it is (dew point); a negative value is always calm */
+export const getValueLevel = (value: number, thresholds: LevelThresholds): FactorLevel => {
+    if (value >= thresholds.strong) return "strong";
+    if (value >= thresholds.moderate) return "moderate";
     return "calm";
 };
+
+/** Level of a change: a drop and a rise count alike */
+export const getFactorLevel = (delta: number, thresholds: LevelThresholds): FactorLevel =>
+    getValueLevel(Math.abs(delta), thresholds);
 
 export const compareLevels = (a: FactorLevel, b: FactorLevel): number =>
     FACTOR_LEVELS.indexOf(a) - FACTOR_LEVELS.indexOf(b);

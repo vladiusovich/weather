@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 import { useTranslation } from "react-i18next";
-import Pressure from "@features/weatherFactors/Pressure";
+import Pressure from "@features/pressure/Pressure";
 
 const PressureScreen = () => {
     const { t } = useTranslation();

@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 import { useTranslation } from "react-i18next";
-import Temperature from "@features/weatherFactors/Temperature";
+import Temperature from "@features/temperature/Temperature";
 
 const TemperatureScreen = () => {
     const { t } = useTranslation();

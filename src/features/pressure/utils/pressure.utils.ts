@@ -1,8 +1,8 @@
 import { Dayjs } from "dayjs";
-import { findCurrentPoint } from "./hourly.utils";
-import { compareLevels, FactorLevel, getFactorLevel, LevelThresholds, worseLevel } from "./levels.utils";
+import { findCurrentPoint } from "@utils/hourlySeries.helper";
+import { compareLevels, FactorLevel, getFactorLevel, LevelThresholds, worseLevel } from "@utils/factorLevel.helper";
 
-export type { LevelThresholds } from "./levels.utils";
+export type { LevelThresholds } from "@utils/factorLevel.helper";
 
 /** How strong a pressure change is for a weather-sensitive person */
 export type PressureLevel = FactorLevel;
