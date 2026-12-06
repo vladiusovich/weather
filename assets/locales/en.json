@@ -259,6 +259,75 @@
                 "indoor": "The data is for outdoors. In winter the air at home is much drier: outdoor air heated to {{temperature}} loses relative humidity; the estimate is in the \"Now\" block when it is colder outside. A stuffy room with little fresh air is something else: the app can't see it."
             },
             "source": "Data: Open-Meteo, relative humidity and dew point at 2 m."
+        },
+        "airQuality": {
+            "title": "Air quality",
+            "index": "European air quality index (EAQI)",
+            "categories": {
+                "good": "Good",
+                "fair": "Fair",
+                "moderate": "Moderate",
+                "poor": "Poor",
+                "veryPoor": "Very poor",
+                "extremelyPoor": "Extremely poor"
+            },
+            "adviceFor": "For people with asthma, other lung or heart conditions, children and older people",
+            "advice": {
+                "good": "The air is clean. Usual outdoor activities are fine.",
+                "fair": "Usual outdoor activities are fine.",
+                "moderate": "Consider reducing intense outdoor activity if symptoms appear.",
+                "poor": "Consider reducing physical activity, especially outdoors, if symptoms appear.",
+                "veryPoor": "Reduce physical activity, especially outdoors. Everyone else should consider reducing it too.",
+                "extremelyPoor": "Avoid physical activity outdoors. Everyone else should reduce it."
+            },
+            "mainPollutant": "Main pollutant",
+            "unit": "µg/m³",
+            "upTo": "up to {{value}}",
+            "indexUpTo": "index up to {{value}}",
+            "above": "{{value}}+",
+            "worstHour": "Worst hour",
+            "worstAt": "at {{time}}",
+            "worstAtBy": "at {{time}}, mostly {{pollutant}}",
+            "elevatedHours": "Hours with the index from {{value}}",
+            "hours": "{{count}} h",
+            "cleanest": "Cleanest daytime hours",
+            "who": {
+                "title": "Against the WHO guidelines, µg/m³",
+                "24h": "24-hour mean, guideline {{value}}",
+                "8h": "highest 8-hour mean, guideline {{value}}"
+            },
+            "pollutants": {
+                "pm25": "PM2.5",
+                "pm10": "PM10",
+                "nitrogenDioxide": "NO₂",
+                "ozone": "O₃",
+                "sulphurDioxide": "SO₂"
+            },
+            "pollutantNames": {
+                "pm25": "Fine particles PM2.5",
+                "pm10": "Particles PM10",
+                "nitrogenDioxide": "Nitrogen dioxide NO₂",
+                "ozone": "Ozone O₃",
+                "sulphurDioxide": "Sulphur dioxide SO₂"
+            },
+            "chartAqi": "Hourly air quality index",
+            "chartAqiHint": "Up to 20 is good, 20–40 fair, 40–60 moderate, 60–80 poor, 80–100 very poor, above 100 extremely poor.",
+            "chartParticles": "Particles PM2.5 and PM10, µg/m³",
+            "chartParticlesHint": "Smoke, traffic, heating, dust. The finer the particles, the deeper they get into the lungs.",
+            "chartGases": "NO₂, ozone and SO₂, µg/m³",
+            "chartGasesHint": "NO₂ comes mostly from traffic; ozone builds up on sunny afternoons; SO₂ comes from industry, coal and volcanoes.",
+            "empty": "No air quality data",
+            "about": {
+                "title": "How air quality is rated",
+                "text": "The European air quality index (EAQI) covers five pollutants: fine particles PM2.5 and PM10, nitrogen dioxide, ozone and sulphur dioxide. Each gets its own sub-index; the index is the worst of them, and that pollutant is shown as the main one.",
+                "levels": "For sensitive people a day is rated by its worst hour: from {{moderate}} (moderate) take care, from {{strong}} (poor) the air is unfavourable. The advice follows the European Environment Agency.",
+                "who": "The WHO guidelines are stricter than the index: above them, studies see harm to health. A value above its guideline is shown in amber even when the index is still fair.",
+                "cleanest": "The cleanest hours are the {{hours}} daytime hours between {{from}} and {{to}} with the lowest index: a hint for when to go for a walk or air the room. They are shown when the day is not clean all day.",
+                "limits": "The data is a model forecast (CAMS) for an area of about 10 km in Europe and about 40 km elsewhere, not a measurement at your street. Next to a busy road, near wood or coal heating or indoors the air can be quite different; local wildfire smoke can be missed.",
+                "notCovered": "Not part of this rating: pollen (it has its own card), cold or very dry air, physical effort, and thunderstorms, which can trigger asthma attacks in people with pollen allergy.",
+                "plan": "If you have an asthma action plan from your doctor, follow it: the index does not replace it."
+            },
+            "source": "Data: Open-Meteo Air Quality API, CAMS model (Copernicus Atmosphere Monitoring Service)."
         }
     },
     "screens": {

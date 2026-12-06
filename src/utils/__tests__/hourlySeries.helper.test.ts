@@ -1,5 +1,7 @@
 import dayjs from "dayjs";
-import { findCurrentPoint, HourlyPoint, MIN_HOURS_PER_DAY, summarizeRange, toHourlyPoints } from "../hourlySeries.helper";
+import {
+    findCurrentPoint, HourlyPoint, MIN_HOURS_PER_DAY, summarizeRange, toHourlyPoints, zeroBasedDomain,
+} from "../hourlySeries.helper";
 
 const HOUR = 3_600_000;
 
@@ -45,5 +47,16 @@ describe("summarizeRange", () => {
         const points = hourly(24 + MIN_HOURS_PER_DAY - 1, () => 5);
 
         expect(summarizeRange(points, todayStart, todayStart + 24 * HOUR)).toBeNull();
+    });
+});
+
+describe("zeroBasedDomain", () => {
+    it("runs from 0 to the highest value of all series, rounded up", () => {
+        expect(zeroBasedDomain([hourly(3, i => i * 10.2), hourly(2, () => 7)])).toEqual([0, 21]);
+    });
+
+    it("is at least [0, minTop]", () => {
+        expect(zeroBasedDomain([hourly(3, () => 0)], 10)).toEqual([0, 10]);
+        expect(zeroBasedDomain([])).toEqual([0, 1]);
     });
 });

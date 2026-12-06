@@ -87,8 +87,9 @@ const kpDark = {
     kpG5: "#CE93D8",
 };
 
-// Chart series: pain and the Kp overlay (statistics), hourly pressure, temperature, dew point and humidity.
-// Temperature and dew point share a chart: that pair is checked for colorblind separation, and every color
+// Chart series: pain and the Kp overlay (statistics), hourly pressure, temperature, dew point, humidity,
+// air quality index and pollutants. Temperature and dew point share a chart, so do PM2.5 and PM10
+// (purple / amber) and NO₂, O₃ and SO₂ (brown / blue / pink): those sets are picked for colorblind separation, and every color
 // for 3:1 contrast against the card surface of its mode (white / dark gray) without being too pale.
 const chartLight = {
     chartPain: "#5B9A28",
@@ -97,6 +98,12 @@ const chartLight = {
     chartTemperature: "#E0662B",
     chartDewPoint: "#3949AB",
     chartHumidity: "#00897B",
+    chartAqi: "#546E7A",
+    chartPm25: "#8E24AA",
+    chartPm10: "#B26A00",
+    chartNitrogenDioxide: "#795548",
+    chartOzone: "#0277BD",
+    chartSulphurDioxide: "#C2185B",
 };
 
 const chartDark = {
@@ -106,6 +113,12 @@ const chartDark = {
     chartTemperature: "#E07B28",
     chartDewPoint: "#7986CB",
     chartHumidity: "#26A69A",
+    chartAqi: "#90A4AE",
+    chartPm25: "#CE93D8",
+    chartPm10: "#FFB74D",
+    chartNitrogenDioxide: "#BCAAA4",
+    chartOzone: "#4FC3F7",
+    chartSulphurDioxide: "#F06292",
 };
 
 // we're adding some example sub-themes for you to show how they are done, "success" "warning", "error":
