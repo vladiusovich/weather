@@ -3,7 +3,7 @@ import { waitForPaint } from "../promise.helper";
 describe("waitForPaint", () => {
     it("resolves only after two frames: the second one comes after the paint", async () => {
         const frames: FrameRequestCallback[] = [];
-        const raf = jest.spyOn(global, "requestAnimationFrame").mockImplementation((cb) => {
+        const raf = jest.spyOn(globalThis, "requestAnimationFrame").mockImplementation((cb) => {
             frames.push(cb);
             return frames.length;
         });
