@@ -45,11 +45,11 @@ const Row: React.FC<{ label: string; group: ImpactGroup; showDelta: boolean }> =
 };
 
 /**
- * Самочувствие и магнитные бури
- * В день бури     3.4  +1.2
- * Через день      2.9  +0.7
- * Через 2 дня     2.3  +0.1
- * Спокойные дни   2.2
+ * Well-being and geomagnetic storms
+ * On the storm day  3.4  +1.2
+ * A day after       2.9  +0.7
+ * 2 days after      2.3  +0.1
+ * Calm days         2.2
  */
 const StormImpactCard: React.FC<Props> = ({ healthStatisticStore }) => {
     const { t } = useTranslation();

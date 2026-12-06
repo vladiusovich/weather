@@ -15,14 +15,14 @@ type Props = {
 
 const HOUR_MS = 3_600_000;
 
-/** "Пн 14:00" in local time */
+/** "Mon 14:00" in local time */
 const formatMoment = (t: TFunction, iso: string) => {
     const d = dayjs(iso);
     const dow = getDayOfWeek(d.format("YYYY-MM-DD"));
     return `${dow ? t(`meteo.daysOfWeekShort.${dow}`) : d.format("DD.MM")} ${d.format(TIME_FORMAT)}`;
 };
 
-/** "9 ч", "1 д 3 ч" */
+/** "9 h", "1 d 3 h" */
 const formatHours = (t: TFunction, ms: number) => {
     const hours = Math.max(0, Math.round(ms / HOUR_MS));
     return hours >= 24
@@ -50,12 +50,12 @@ const Line: React.FC<{ storm: StormEpisode; title: string; details: string }> = 
 };
 
 /**
- * ⚡ Магнитные бури
- * ● Буря идёт с Пн 14:00
- *   уже 9 ч, по прогнозу до Вт 03:00 · максимум G2 (умеренная)
- * ● Ожидается буря: Чт 15:00
- *   ~6 ч · максимум G1 (слабая)
- * Влияние на самочувствие обычно ищут в день бури и 1–2 дня после...
+ * ⚡ Geomagnetic storms
+ * ● Storm in progress since Mon 14:00
+ *   9 h so far, forecast until Tue 03:00 · peak G2 (moderate)
+ * ● Storm expected: Thu 15:00
+ *   about 6 h · peak G1 (minor)
+ * Effects of storms on wellbeing are usually looked for on the storm day and 1–2 days after it...
  */
 const StormCard: React.FC<Props> = ({ summary, now }) => {
     const { t } = useTranslation();

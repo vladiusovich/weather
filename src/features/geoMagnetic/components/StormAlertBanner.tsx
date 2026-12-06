@@ -9,7 +9,7 @@ import { KP_LEVEL_COLORS, KpLevel } from "@utils/kp.helper";
 type Props = { alert?: GeoMagneticAlert };
 
 /**
- * ⚠ Ожидается магнитная буря G1 (слабая)
+ * ⚠ Geomagnetic storm G1 (minor) expected
  *   WATCH: Geomagnetic Storm Category G1 Predicted
  *   NOAA, 02.12 17:03
  */

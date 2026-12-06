@@ -13,11 +13,11 @@ type Props = {
 };
 
 /**
- * Сейчас
- * 3+   Слабо возмущённо
- *      оценка · 12:00–15:00
+ * Now
+ * 3+   Unsettled
+ *      estimate · 12:00–15:00
  * ─────────────────────────
- * Пик прогноза: 5− G1, Чт 18:00
+ * Forecast peak: 5− G1, Thu 18:00
  */
 const CurrentKpCard: React.FC<Props> = ({ current, peak }) => {
     const { t } = useTranslation();

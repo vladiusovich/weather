@@ -40,7 +40,7 @@ const Bar: React.FC<{ point: KpForecastPoint | null; isCurrent: boolean }> = ({ 
 };
 
 /**
- * Пн  ▁▂▁▃▅▃▂▁  4−
+ * Mon ▁▂▁▃▅▃▂▁  4−
  * 02.12        Ap 22
  */
 const KpDayRow: React.FC<Props> = ({ day, current }) => {
