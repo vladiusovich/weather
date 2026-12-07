@@ -191,6 +191,7 @@ eas build -p android --profile production   # store build, version auto-incremen
 ## Docs
 
 - [Safe area & bottom insets](docs/safe-area.md): how screens avoid the system navigation bar and the floating tab bar (Android edge-to-edge)
+- [Tamagui tokens](docs/tamagui-tokens.md): the project's themes and tokens: surface layers, text steps, accent and status colors, Kp/chart tokens, space/size/radius scales, shorthands-only rule
 - [Roadmap & improvement ideas](docs/roadmap.md): product direction (diary first, weather as an optional factor) and technical improvements
 - [Test data seeding](docs/dev-seed.md): generate test diary notes from the JS console in dev builds (`devSeed.diary()`)
 - [Diary backup](docs/backup.md): backup file format, format versions and migrations, import merge rules, how to change the format
