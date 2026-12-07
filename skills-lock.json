@@ -1,0 +1,29 @@
+{
+  "skills": {
+    "drizzle-sqlite": {
+      "commit": "cf93c57cac89d6fc3e4194686000411567f5caf3",
+      "computedHash": "3295ab5fc75220365964893888a0b659dbfe205efac1d9627884e725f21f9b0f",
+      "installMode": "copy",
+      "skillPath": "skills/.experimental/drizzle-sqlite/SKILL.md",
+      "source": "pproenca/dot-skills",
+      "sourceType": "github"
+    },
+    "react-native-best-practices": {
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "computedHash": "03a527a04426ca72763396170997a51d6d07600100a549f09915a6b4e8dc10c1",
+      "installMode": "copy",
+      "skillPath": "skills/react-native-best-practices/SKILL.md",
+      "source": "callstackincubator/agent-skills",
+      "sourceType": "github"
+    },
+    "tamagui-upgrade-v3": {
+      "commit": "1d5e750ec5a17c97843613d86c916bad44ec900e",
+      "computedHash": "506b21dad028e8f98bafd95333ed701de35b570ce12047a2140e733cca6f7928",
+      "installMode": "copy",
+      "skillPath": "skills/tamagui-upgrade-v3/SKILL.md",
+      "source": "tamagui/tamagui",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
