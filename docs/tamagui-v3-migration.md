@@ -1,6 +1,6 @@
 # Tamagui 2.7.7 → 3 and Config v6 migration plan
 
-Status: in progress on the `feat/tamagui-v3` branch. Steps 0–2 are done, step 3 is next; the app doesn't build until step 5 is finished. Checked on 2026-12-19 against `tamagui@3.3.3`.
+Status: in progress on the `feat/tamagui-v3` branch. Steps 0–3 are done, step 4 is next; the app doesn't build until step 5 is finished. Checked on 2026-12-19 against `tamagui@3.3.3`.
 
 The work has two stages:
 
@@ -18,7 +18,7 @@ Sources: [upgrade guide](https://www.tamagui.dev/docs/guides/how-to-upgrade), [L
 | Icons | Not a blocker. v3 drops `@tamagui/lucide-icons-2`; the CLI generates icons into the project. All 75 icons we use were generated in a trial run. |
 | Platform | v3 needs React 19, React Native 0.81+ and TypeScript 5+. We have 19.3, 0.88 and 6.0. |
 | Config | We use `@tamagui/config/v4`, which v3 no longer preserves: the guide maps it to v6. Config v5 has the same space, size, radius and zIndex values as v4, but different font sizes, line heights, weights, media queries and settings, and no animations. |
-| Themes | `@tamagui/theme-builder` is removed. `@tamagui/config-v5/builder` exports the same functions: our `themes.ts` gave identical output (200 themes, 4594 values, 0 differences). |
+| Themes | `@tamagui/theme-builder` is removed. `@tamagui/config-v5/builder` exports the same functions: our `themes.ts` gave identical output (200 themes, 4594 values, 0 differences). It has no kebab-case names, so we add them ourselves (step 3). |
 | Syntax | 803 `$token` strings in 126 files. The codemod found only 72 places in 39 files: it doesn't recognise components used through our `UI.*` object. Its "fully migrated" message covers only the files it recognised. |
 
 ## Stage A: v3, same look
@@ -48,9 +48,22 @@ Done:
 
 ### 3. Config and themes
 
-- `tamagui.config.ts`: start from `@tamagui/config/v5` and override it with the values frozen in step 1. Keep `defaultPosition: "relative"`: v4 sets it, v5 doesn't. Check whether `styleCompat: "legacy"` still works; v5 uses `"web"`, which affects flex layout.
-- `themes.ts`: import the builder from `@tamagui/config-v5/builder`.
-- v3 no longer applies component themes automatically (for example, a button's own background). Compare Button, Switch, Checkbox, Input and Slider with the baseline, and set colors explicitly where they differ.
+Done:
+
+- `tamagui.config.ts` is based on `@tamagui/config/v5`, with our fonts, animations, themes, `styleCompat: "legacy"` and `defaultPosition: "relative"` on top. Both settings still work in v3; they affect only web, as in v2.
+- `themes.ts` imports the builder from `@tamagui/config-v5/builder` and **adds kebab-case names** (`border-color`, `background-press` and so on) next to the camelCase ones. v3 components and style strings use the kebab-case names, but the builder doesn't create them, and v3 doesn't convert the spelling: without them the style is lost without an error.
+- Compared with the v2 config: the fonts, shorthands and all 200 themes have the same values. Tokens too, except that the `true` key is gone, so `"$true"` must be replaced. The media queries differ, but the app doesn't use them.
+
+Left for steps 5 and 6: v3 no longer applies component themes automatically. These are the colors they gave, the same in both themes. Where a component relied on them, set the color explicitly:
+
+| Component | `background` | `background-press` | `border-color` |
+| --- | --- | --- | --- |
+| `Button` | `color4` | `color7` | `color7` |
+| `Switch`, `Checkbox`, `Slider` active track | `color3` | `color6` | `color6` |
+| `Switch` thumb, `Slider` track and thumb | `color12` | `color9` | `color9` |
+| `Input`, `TextArea`, `Card`, `ListItem`, `Progress` | `color2` | `color5` | `color5` |
+
+When nothing uses the component themes any more, remove `componentThemes` from `themes.ts`.
 
 ### 4. Icons
 

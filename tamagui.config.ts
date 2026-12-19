@@ -1,6 +1,6 @@
 import { createTamagui } from "tamagui";
 import { themes } from "./themes";
-import { defaultConfig } from "@tamagui/config/v4";
+import { defaultConfig } from "@tamagui/config/v5";
 import { animations } from "./src/theme/animations";
 import { fonts } from "./src/theme/fonts";
 

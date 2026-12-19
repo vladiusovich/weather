@@ -1,4 +1,4 @@
-import { createThemes, defaultComponentThemes } from "@tamagui/theme-builder";
+import { createThemes, defaultComponentThemes } from "@tamagui/config-v5/builder";
 import * as Colors from "@tamagui/colors";
 
 // 1-2: app bg, 3-5: surfaces/hover/press, 6-8: borders,
@@ -244,15 +244,57 @@ const builtThemes = createThemes({
     // },
 });
 
-export type Themes = typeof builtThemes
+// Tamagui 3 components and style strings use the kebab-case names ("border-color"),
+// but the builder only creates camelCase ones, and a missing name loses the style without an error.
+// Our own names (kpQuiet, chartPain, bottomSheetBg) keep their spelling.
+const KEBAB_NAMES = {
+    accentBackground: "accent-background",
+    accentColor: "accent-color",
+    backgroundHover: "background-hover",
+    backgroundPress: "background-press",
+    backgroundFocus: "background-focus",
+    borderColor: "border-color",
+    borderColorHover: "border-color-hover",
+    borderColorPress: "border-color-press",
+    borderColorFocus: "border-color-focus",
+    colorHover: "color-hover",
+    colorPress: "color-press",
+    colorFocus: "color-focus",
+    colorTransparent: "color-transparent",
+    placeholderColor: "placeholder-color",
+    outlineColor: "outline-color",
+    shadowColor: "shadow-color",
+} as const;
+
+type KebabNames = typeof KEBAB_NAMES;
+
+type WithKebabNames<Theme> = Theme & {
+    [Key in keyof KebabNames & keyof Theme as KebabNames[Key]]: Theme[Key];
+};
+
+const addKebabNames = <Theme extends object>(theme: Theme) => {
+    const aliases = Object.entries(KEBAB_NAMES)
+        .filter(([name]) => name in theme)
+        .map(([name, kebabName]) => [kebabName, theme[name as keyof Theme]]);
+
+    return { ...theme, ...Object.fromEntries(aliases) } as WithKebabNames<Theme>;
+};
+
+export type Themes = {
+    [Name in keyof typeof builtThemes]: WithKebabNames<(typeof builtThemes)[Name]>;
+};
+
+const namedThemes = Object.fromEntries(
+    Object.entries(builtThemes).map(([name, theme]) => [name, addKebabNames(theme)]),
+) as Themes;
 
 // the process.env conditional here is optional but saves web client-side bundle
 // size by leaving out themes JS. tamagui automatically hydrates themes from CSS
 // back into JS for you, and the bundler plugins set TAMAGUI_ENVIRONMENT. so
 // long as you are using the Vite, Next, Webpack plugins this should just work,
-// but if not you can just export builtThemes directly as themes:
+// but if not you can just export namedThemes directly as themes:
 export const themes: Themes =
     process.env.TAMAGUI_ENVIRONMENT === "client" &&
         process.env.NODE_ENV === "production"
         ? ({} as any)
-        : (builtThemes as any);
+        : namedThemes;
