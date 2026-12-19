@@ -18,8 +18,8 @@ const KpLegend: React.FC = () => {
             <UI.YStack gap="2">
                 {KP_LEVELS.map(level => (
                     <UI.XStack key={level} gap="3" items="center">
-                        <UI.View width={12} height={12} rounded={3} bg={KP_LEVEL_COLORS[level]} />
-                        <UI.Typo.Text width={36} fontSize="3" fontWeight="600">{KP_LEVEL_RANGES[level]}</UI.Typo.Text>
+                        <UI.View w={12} h={12} rounded={3} bg={KP_LEVEL_COLORS[level]} />
+                        <UI.Typo.Text w={36} fontSize="3" fontWeight="600">{KP_LEVEL_RANGES[level]}</UI.Typo.Text>
                         <UI.Typo.Text flex={1} fontSize="3">{t(`meteo.geo.levels.${level}`)}</UI.Typo.Text>
                     </UI.XStack>
                 ))}

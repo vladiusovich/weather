@@ -1,47 +1,26 @@
-import { createFont, isWeb } from "tamagui";
+import { fonts as v6Fonts } from "@tamagui/config/v6-base";
 
-// Our own copy of the @tamagui/config/v4 font scale: newer Tamagui configs use other sizes,
-// line heights and weights, so a library update would change every text in the app.
-const BODY_SIZES = {
-    1: 11,
-    2: 12,
-    3: 13,
-    4: 14,
-    true: 14,
-    5: 16,
-    6: 18,
-    7: 20,
-    8: 23,
-    9: 30,
-    10: 46,
-    11: 55,
-    12: 62,
-    13: 72,
-    14: 92,
-    15: 114,
-    16: 134,
-} as const;
+/** All texts are a bit smaller than in Config v6. To change the size of every text, change this number. */
+const FONT_SCALE = 0.85;
+/** Smaller text is hard to read */
+const MIN_FONT_SIZE = 11;
 
-type FontScale = Record<keyof typeof BODY_SIZES, number>;
+type Scale = Record<string, number>;
 
-const HEADING_SCALE = 1.4;
-const LINE_HEIGHT_EXTRA = 10;
+const mapScale = <T extends object>(scale: T, fn: (value: number, name: string) => number) =>
+    Object.fromEntries(Object.entries(scale as Scale).map(([name, value]) => [name, fn(value, name)])) as T;
 
-const mapScale = (scale: FontScale, fn: (value: number) => number) =>
-    Object.fromEntries(Object.entries(scale).map(([key, value]) => [key, fn(value)])) as FontScale;
+const isNumericName = (name: string) => Number.isFinite(Number(name));
 
-const createAppFont = (size: FontScale) => createFont({
-    family: isWeb
-        ? "-apple-system, system-ui, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
-        : "System",
-    size,
-    lineHeight: mapScale(size, value => value + LINE_HEIGHT_EXTRA),
-    // a single value applies to the whole scale
-    weight: { 4: "300" },
-    letterSpacing: { 4: 0 },
+const scaleFont = <T extends { size: object; lineHeight: object }>(font: T): T => ({
+    ...font,
+    size: mapScale(font.size, value => Math.max(MIN_FONT_SIZE, Math.round(value * FONT_SCALE))),
+    // control heights are calculated from the named line heights ("sm", "lg"): those stay, or buttons get lower
+    lineHeight: mapScale(font.lineHeight, (value, name) =>
+        (isNumericName(name) ? Math.round(value * FONT_SCALE) : value)),
 });
 
 export const fonts = {
-    body: createAppFont(BODY_SIZES),
-    heading: createAppFont(mapScale(BODY_SIZES, value => value * HEADING_SCALE)),
+    body: scaleFont(v6Fonts.body),
+    heading: scaleFont(v6Fonts.heading),
 };

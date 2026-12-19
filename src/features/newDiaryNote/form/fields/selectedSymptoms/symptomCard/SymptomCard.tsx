@@ -16,7 +16,7 @@ const SymptomCard: React.FC<Symptom> = ({
     const newNoteFormStore = useFormContext<NewNoteFormStore>();
 
     return (
-        <UI.Paper p="3" bg="background02">
+        <UI.Paper p="3">
             <UI.YStack gap="2">
                 <UI.XStack gap="3" items="center" justify={"space-between"}>
                     <UI.Typo.H6 flex={1}>
@@ -24,10 +24,10 @@ const SymptomCard: React.FC<Symptom> = ({
                     </UI.Typo.H6>
                     {/* 36px target + hitSlop: easy to hit with a thumb */}
                     <UI.Button
-                        size="3"
+                        size="md"
                         circular
                         chromeless
-                        icon={<X size={18} color="color10" />}
+                        icon={<X size={18} color="textMuted" />}
                         hitSlop={6}
                         onPress={() => newNoteFormStore.deleteSymptom(props.id)}
                         accessibilityLabel={t("screens.newDiaryNote.removeSymptom")}

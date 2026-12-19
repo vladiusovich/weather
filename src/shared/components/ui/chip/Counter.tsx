@@ -2,16 +2,16 @@ import { styled, Text, View } from "tamagui";
 import { ChipProps } from "./Chip";
 
 const CounterView = styled(View, {
-    bg: "background04",
+    bg: "surfaceCard",
     justify: "center",
     items: "center",
     rounded: 24,
     variants: {
         size: {
             // minWidth + px: two-digit values ("10") must not overflow the badge
-            sm: { minW: 16, height: 16, px: 3 },
-            md: { minW: 18, height: 18, px: 4 },
-            lg: { minW: 22, height: 22, px: 5 },
+            sm: { minW: 16, h: 16, px: 3 },
+            md: { minW: 18, h: 18, px: 4 },
+            lg: { minW: 22, h: 22, px: 5 },
         },
     },
     defaultVariants: { size: "sm" }

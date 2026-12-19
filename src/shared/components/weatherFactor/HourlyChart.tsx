@@ -34,7 +34,7 @@ const HourlyChart: React.FC<Props> = ({ title, hint, series, now, yMargin = 2, y
     const chartTheme = useChartTheme();
     const theme = useTheme();
     const tokens = theme as Record<string, { val?: unknown } | undefined>;
-    const nowColor = theme.color9?.val as string;
+    const nowColor = theme.textFaint?.val as string;
     // SVG needs raw colors, not tokens
     const colors = series.map(s => tokens[s.colorToken]?.val as string);
     const colorsKey = colors.join();

@@ -6,13 +6,13 @@ import {
     ButtonText as BaseButtonText,
     useButton,
 } from "tamagui/unstyled";
-import { ControlSize, DEFAULT_CONTROL_SIZE, sizing } from "@theme/sizing";
+import { ControlSize, DEFAULT_CONTROL_SIZE, getControlSizing } from "@theme/sizing";
 
 type ButtonIconProps = { color?: any; size?: any }
 type IconProp = JSX.Element | FunctionComponent<ButtonIconProps> | null
 
 const ButtonFrame = styled(BaseButtonFrame, {
-    bg: "color4 hover:color6 press:color7",
+    bg: "control hover:controlPress press:controlPress",
     borderWidth: 1,
     borderColor: "transparent",
     cursor: "web:pointer",
@@ -24,7 +24,7 @@ const ButtonFrame = styled(BaseButtonFrame, {
         variant: {
             outlined: {
                 bg: "transparent hover:transparent press:transparent",
-                borderColor: "color7",
+                borderColor: "controlBorder",
             },
         },
         chromeless: {
@@ -38,7 +38,7 @@ const ButtonFrame = styled(BaseButtonFrame, {
 const ButtonText = styled(BaseButtonText, {
     fontFamily: "body",
     color: "color",
-    fontWeight: "300",
+    fontWeight: "400",
     select: "none",
 });
 
@@ -66,7 +66,10 @@ const Button = ({
     disabled = false,
     ...rest
 }: ButtonProps) => {
-    const { fontSize, paddingInline, gap, radius, px } = sizing.sizes[size];
+    const { fontSize, lineHeight, paddingInline, gap, radius, height, icon } = getControlSizing(size);
+
+    // a button that shares a row with others is as wide as the row allows: keep the space for the label
+    const sharesRow = rest.flex !== undefined;
 
     const { props } = useButton(
         {
@@ -79,20 +82,20 @@ const Button = ({
         },
         {
             Text: ButtonText,
-            iconSize: px.icon,
+            iconSize: icon,
             // not `ellipsis`: in v3 it does nothing on native
-            textProps: { fontSize, lineHeight: fontSize, numberOfLines: 1 },
+            textProps: { fontSize, lineHeight, numberOfLines: 1 },
         },
     );
 
     return (
         <ButtonFrame
-            height={size}
+            h={height}
             gap={gap}
             rounded={circular ? 1000 : radius}
             {...(circular || square
-                ? { width: size, minW: size, maxW: size, minH: size, maxH: size, p: 0 }
-                : { px: paddingInline })}
+                ? { w: height, minW: height, maxW: height, minH: height, maxH: height, p: 0 }
+                : { px: sharesRow ? "2" : paddingInline })}
             {...props}
         />
     );

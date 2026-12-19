@@ -41,17 +41,17 @@ const DiaryNoticeBanner: React.FC = () => {
             px="3-5"
             py="2"
             rounded={20}
-            bg="green3"
+            bg="green-3"
             borderWidth={1}
-            borderColor="green6"
+            borderColor="green-6"
             transition="quick"
             opacity="1 enter:0"
             y="0 enter:-8px"
             pointerEvents="none"
             accessibilityLiveRegion="polite"
         >
-            <CheckCircle2 size={16} color="green10" />
-            <UI.Typo.Text fontSize="3" color="green11">
+            <CheckCircle2 size={16} color="green-10" />
+            <UI.Typo.Text fontSize="3" color="green-11">
                 {t(`screens.diary.notice.${notice.kind}`, { count: notice.count })}
             </UI.Typo.Text>
         </UI.XStack>

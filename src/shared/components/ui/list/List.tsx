@@ -1,6 +1,6 @@
 import React from "react";
 import { ListItem, ListItemProps as TamaguiListItemProps, SizableText, YGroup } from "tamagui";
-import { sizing } from "@theme/sizing";
+import type { ControlSize } from "@theme/sizing";
 
 export type ListItemProps = TamaguiListItemProps;
 
@@ -8,11 +8,13 @@ export interface ListProps {
     items: ListItemProps[];
 };
 
+const SIZE: ControlSize = "xl";
+
 const defaultProps = {
-    size: "5",
+    size: SIZE,
     // space between the icons and the text
-    gap: sizing.sizes["5"].px.icon * 0.4,
-    bg: "background04 hover:color4 press:color5",
+    gap: "2",
+    bg: "surfaceCard hover:surfaceHighlight press:surfaceHighlight",
 } as const;
 
 // own texts instead of the ones ListItem creates from strings: in v3 those give the title

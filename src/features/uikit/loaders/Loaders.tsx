@@ -4,7 +4,7 @@ import UI from "@shared/components/ui";
 import UiSection, { UiVariant } from "../UiSection";
 import { ColorTokens } from "tamagui";
 
-const colors: (ColorTokens | undefined)[] = [undefined, "green9", "red9"];
+const colors: (ColorTokens | undefined)[] = [undefined, "green-9", "red-9"];
 const sizes: ("small" | "large")[] = ["small", "large"];
 
 const Loaders: React.FC = () => {
@@ -13,7 +13,7 @@ const Loaders: React.FC = () => {
             {sizes.map((size) => (
                 <UiVariant key={size} label={size} row>
                     {colors.map((color) => (
-                        <UI.View key={color ?? "default"} width={48} height={48}>
+                        <UI.View key={color ?? "default"} w={48} h={48}>
                             <UI.Loader isLoading size={size} color={color} />
                         </UI.View>
                     ))}

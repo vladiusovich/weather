@@ -44,19 +44,19 @@ const ConfirmSheet: React.FC<ConfirmSheetProps> = ({
                 <YStack gap="1">
                     <Typo.H6>{title}</Typo.H6>
                     {description && (
-                        <Typo.Text color="color10">{description}</Typo.Text>
+                        <Typo.Text color="textMuted">{description}</Typo.Text>
                     )}
                 </YStack>
 
                 <XStack gap="2">
-                    <Button flex={1} size="5" onPress={onClose}>
+                    <Button flex={1} size="xl" onPress={onClose}>
                         {cancelText ?? t("common.actions.cancel")}
                     </Button>
                     <Button
                         flex={1}
-                        size="5"
+                        size="xl"
                         {...(destructive
-                            ? { bg: "red9 press:red10", color: "white" }
+                            ? { bg: "red-9 press:red-10", color: "white" }
                             : {})}
                         onPress={confirm}
                     >

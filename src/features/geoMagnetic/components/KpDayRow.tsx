@@ -28,7 +28,7 @@ const Bar: React.FC<{ point: KpForecastPoint | null; isCurrent: boolean }> = ({ 
     return (
         <UI.View
             flex={1}
-            height={Math.max(3, (point.kp / MAX_KP) * CHART_HEIGHT)}
+            h={Math.max(3, (point.kp / MAX_KP) * CHART_HEIGHT)}
             rounded={3}
             bg={KP_LEVEL_COLORS[getKpLevel(point.kp)]}
             // forecast is translucent, measured data is solid
@@ -54,33 +54,33 @@ const KpDayRow: React.FC<Props> = ({ day, current }) => {
             px="3"
             py="2"
             rounded={16}
-            bg={day.isToday ? "background08" : "transparent"}
+            bg={day.isToday ? "surfaceNested" : "transparent"}
         >
-            <UI.YStack width={LABEL_WIDTH}>
+            <UI.YStack w={LABEL_WIDTH}>
                 <UI.Typo.Text fontSize="4" fontWeight="600">
                     {dow ? t(`meteo.daysOfWeekShort.${dow}`) : ""}
                 </UI.Typo.Text>
                 <UI.Typo.Text fontSize="1" opacity={0.6}>{day.date.format("DD.MM")}</UI.Typo.Text>
             </UI.YStack>
 
-            <UI.View flex={1} height={CHART_HEIGHT} justify="flex-end">
+            <UI.View flex={1} h={CHART_HEIGHT} justify="flex-end">
                 <UI.View
                     position="absolute"
                     l={0}
                     r={0}
                     b={(STORM_KP / MAX_KP) * CHART_HEIGHT}
-                    height={1}
+                    h={1}
                     bg={KP_LEVEL_COLORS.g1}
                     opacity={0.35}
                 />
-                <UI.XStack gap={BAR_GAP} items="flex-end" height={CHART_HEIGHT}>
+                <UI.XStack gap={BAR_GAP} items="flex-end" h={CHART_HEIGHT}>
                     {day.slots.map((point, i) => (
                         <Bar key={i} point={point} isCurrent={!!point && point.time === current?.time} />
                     ))}
                 </UI.XStack>
             </UI.View>
 
-            <UI.YStack width={MAX_WIDTH} items="flex-end">
+            <UI.YStack w={MAX_WIDTH} items="flex-end">
                 <UI.Typo.Text fontSize="4" fontWeight="600" color={KP_LEVEL_COLORS[getKpLevel(day.maxKp)]}>
                     {formatKp(day.maxKp)}
                 </UI.Typo.Text>

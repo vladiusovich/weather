@@ -4,7 +4,7 @@ import UI from "@shared/components/ui";
 import UiSection, { UiVariant } from "../UiSection";
 import type { ControlSize } from "@theme/sizing";
 
-const sizes: ControlSize[] = ["3", "4", "5"];
+const sizes: ControlSize[] = ["md", "lg", "xl"];
 
 const Checkboxes: React.FC = () => {
     const [notify, setNotify] = useState(true);

@@ -4,7 +4,7 @@ const radius = 12;
 
 const InputContainer = styled(XStack, {
     overflow: "hidden",
-    borderWidth: "0-5",
+    borderWidth: 1,
     borderBottomStartRadius: radius,
     borderBottomEndRadius: radius,
     borderTopStartRadius: radius,
@@ -12,21 +12,21 @@ const InputContainer = styled(XStack, {
     variants: {
         variant: {
             outlined: {
-                borderColor: "color5 hover:color7",
+                borderColor: "controlBorder hover:outline-color",
             },
         },
         isFocused: {
             true: {
                 // This should have been the outlineColor, need to understand the theme better
-                outlineColor: "color7",
+                outlineColor: "outline-color",
                 outlineWidth: 2,
                 outlineStyle: "solid",
             },
         },
         isError: {
             true: {
-                borderColor: "red6 hover:red6",
-                outlineColor: "red6",
+                borderColor: "red-6 hover:red-6",
+                outlineColor: "red-6",
             },
         },
     } as const,

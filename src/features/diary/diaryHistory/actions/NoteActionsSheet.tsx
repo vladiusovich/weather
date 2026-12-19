@@ -51,18 +51,18 @@ const NoteActionsSheet: React.FC<NoteActionsSheetProps> = ({
                 <UI.YStack gap="3">
                     <UI.YStack gap="1">
                         <UI.Typo.H6>{t("screens.diary.menu.title")}</UI.Typo.H6>
-                        <Format.Date color="color10" fontSize="3" value={note.date} variant="datetime" />
+                        <Format.Date color="textMuted" fontSize="3" value={note.date} variant="datetime" />
                     </UI.YStack>
 
                     <UI.YStack gap="2">
-                        <UI.Button size="5" icon={Pencil} justify="flex-start" onPress={run(onEdit)}>
+                        <UI.Button size="xl" icon={Pencil} justify="flex-start" onPress={run(onEdit)}>
                             {t("common.actions.edit")}
                         </UI.Button>
                         <UI.Button
-                            size="5"
+                            size="xl"
                             icon={Trash2}
                             justify="flex-start"
-                            color="red10"
+                            color="red-10"
                             onPress={() => setStep("confirmDelete")}
                         >
                             {t("common.actions.delete")}
@@ -75,19 +75,19 @@ const NoteActionsSheet: React.FC<NoteActionsSheetProps> = ({
                 <UI.YStack gap="3">
                     <UI.YStack gap="1">
                         <UI.Typo.H6>{t("screens.diary.delete.title")}</UI.Typo.H6>
-                        <UI.Typo.Text color="color10">
+                        <UI.Typo.Text color="textMuted">
                             {t("screens.diary.delete.description")}
                         </UI.Typo.Text>
                     </UI.YStack>
 
                     <UI.XStack gap="2">
-                        <UI.Button flex={1} size="5" onPress={onClose}>
+                        <UI.Button flex={1} size="xl" onPress={onClose}>
                             {t("common.actions.cancel")}
                         </UI.Button>
                         <UI.Button
                             flex={1}
-                            size="5"
-                            bg="red9 press:red10"
+                            size="xl"
+                            bg="red-9 press:red-10"
                             color="white"
                             onPress={run(onDelete)}
                         >

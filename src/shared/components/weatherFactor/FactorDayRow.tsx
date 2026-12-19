@@ -23,11 +23,11 @@ const FactorDayRow: React.FC<Props> = ({ label, level, levelLabel, detail }) => 
 
     return (
         <UI.XStack gap="2" items="center">
-            <UI.Typo.Text width="8" fontSize="3" opacity={0.7} numberOfLines={1}>{label}</UI.Typo.Text>
+            <UI.Typo.Text w="20" fontSize="3" opacity={0.7} numberOfLines={1}>{label}</UI.Typo.Text>
 
             {level && levelLabel ? (
                 <>
-                    <UI.View width="0-75" height="0-75" rounded="10" bg={FACTOR_LEVEL_COLORS[level]} />
+                    <UI.View w="2" h="2" rounded="10" bg={FACTOR_LEVEL_COLORS[level]} />
                     <UI.Typo.Text flex={1} fontSize="3" fontWeight="600" numberOfLines={1}>{levelLabel}</UI.Typo.Text>
                 </>
             ) : (

@@ -2,7 +2,7 @@ import { styled, withStaticProperties } from "tamagui";
 import { CardFooter, CardFrame, CardHeader } from "tamagui/unstyled";
 
 const StyledCard = styled(CardFrame, {
-    bg: "color2",
+    bg: "surfaceCard",
     rounded: "4",
 });
 

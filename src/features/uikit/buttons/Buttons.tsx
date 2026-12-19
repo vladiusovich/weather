@@ -5,7 +5,7 @@ import UiSection, { UiVariant } from "../UiSection";
 import { Heart, Plus, Settings, Trash2 } from "@shared/components/icons";
 import type { ControlSize } from "@theme/sizing";
 
-const sizes: ControlSize[] = ["2", "3", "4", "5"];
+const sizes: ControlSize[] = ["xs", "sm", "md", "lg", "xl"];
 
 const Buttons: React.FC = () => {
     return (
@@ -14,7 +14,7 @@ const Buttons: React.FC = () => {
                 <UI.Button>Default</UI.Button>
                 <UI.Button variant="outlined">Outlined</UI.Button>
                 <UI.Button chromeless>Chromeless</UI.Button>
-                <UI.Button theme="accent">Accent</UI.Button>
+                <UI.Button bg="accent-background press:accentPress" color="accent-color">Accent</UI.Button>
             </UiVariant>
 
             <UiVariant label="Sizes" row>
@@ -31,7 +31,7 @@ const Buttons: React.FC = () => {
             <UiVariant label="Icon only" row>
                 <UI.Button circular icon={Heart} />
                 <UI.Button square icon={Plus} />
-                <UI.Button circular size="5" icon={Trash2} />
+                <UI.Button circular size="xl" icon={Trash2} />
             </UiVariant>
 
             <UiVariant label="States" row>
@@ -41,7 +41,7 @@ const Buttons: React.FC = () => {
             </UiVariant>
 
             <UiVariant label="Full width">
-                <UI.Button size="5">Primary action</UI.Button>
+                <UI.Button size="xl">Primary action</UI.Button>
             </UiVariant>
         </UiSection>
     );

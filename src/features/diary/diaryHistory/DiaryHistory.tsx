@@ -14,7 +14,7 @@ import NoteActionsSheet from "./actions/NoteActionsSheet";
 import { DiaryDaySection, groupByDay } from "../utils/groupByDay";
 import NoMatches from "../filter/NoMatches";
 
-const ItemSeparator = () => <UI.View height="0-75" />;
+const ItemSeparator = () => <UI.View h="2" />;
 const keyExtractor = (item: DiaryHistoryItem) => item.id;
 
 interface DiaryHistoryProps {

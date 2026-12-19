@@ -101,8 +101,8 @@ const Export = () => {
     return (
         <UI.ScreenWrapper Component={ScrollView} contentContainerStyle={{ gap: 20 }}>
             <UI.Paper flexDirection="row" gap="3" items="center">
-                <Info size={22} color="color11" />
-                <UI.Typo.Text flex={1} color="color11">{t("screens.export.notice")}</UI.Typo.Text>
+                <Info size={22} color="textSecondary" />
+                <UI.Typo.Text flex={1} color="textSecondary">{t("screens.export.notice")}</UI.Typo.Text>
             </UI.Paper>
 
             <UI.YStack gap="2">
@@ -138,18 +138,18 @@ const Export = () => {
                                 flexDirection="row"
                                 items="center"
                                 borderWidth={1}
-                                borderColor={selected ? "color9" : "transparent"}
+                                borderColor={selected ? "textFaint" : "transparent"}
                             >
-                                <Icon size={24} color="color11" />
+                                <Icon size={24} color="textSecondary" />
                                 <UI.YStack flex={1} gap="1">
                                     <UI.Typo.Text fontWeight="600">
                                         {t(`screens.export.formats.${value}.title`)}
                                     </UI.Typo.Text>
-                                    <UI.Typo.Text fontSize="2" color="color10">
+                                    <UI.Typo.Text fontSize="2" color="textMuted">
                                         {t(`screens.export.formats.${value}.description`)}
                                     </UI.Typo.Text>
                                 </UI.YStack>
-                                <Check size={22} color={selected ? "color12" : "color8"} />
+                                <Check size={22} color={selected ? "color" : "textFaint"} />
                             </UI.Paper>
                         </Pressable>
                     );
@@ -157,7 +157,7 @@ const Export = () => {
             </UI.YStack>
 
             <UI.YStack gap="2">
-                <UI.Typo.Text color="color10" text="center">
+                <UI.Typo.Text color="textMuted" text="center">
                     {isEmpty
                         ? t("screens.export.empty")
                         : t("screens.export.summary", { count: report.notes.length, days: report.daysWithNotes })}
@@ -166,7 +166,7 @@ const Export = () => {
                     {!isWebExport() && (
                         <UI.Button
                             flex={1}
-                            size="5"
+                            size="xl"
                             icon={Download}
                             loading={busy === "save"}
                             disabled={busy !== null || isEmpty}
@@ -178,7 +178,7 @@ const Export = () => {
                     )}
                     <UI.Button
                         flex={1}
-                        size="5"
+                        size="xl"
                         icon={isWebExport() ? Download : Share2}
                         loading={busy === "share"}
                         disabled={busy !== null || isEmpty}
@@ -189,12 +189,12 @@ const Export = () => {
                     </UI.Button>
                 </UI.XStack>
                 {result?.kind === "saved" && (
-                    <UI.Typo.Text color="green10" text="center" fontSize="2">
+                    <UI.Typo.Text color="green-10" text="center" fontSize="2">
                         {t("screens.export.saved", { name: result.fileName })}
                     </UI.Typo.Text>
                 )}
                 {result?.kind === "error" && (
-                    <UI.Typo.Text color="red10" text="center" fontSize="2">
+                    <UI.Typo.Text color="red-10" text="center" fontSize="2">
                         {t("screens.export.error")}
                     </UI.Typo.Text>
                 )}

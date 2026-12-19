@@ -39,7 +39,7 @@ const HistoryItem: React.FC<HistoryItemProps> = ({
                 l={0}
                 t={0}
                 b={0}
-                width={STRIPE_WIDTH}
+                w={STRIPE_WIDTH}
                 bg={stripeColor as any}
             />
 
@@ -47,7 +47,7 @@ const HistoryItem: React.FC<HistoryItemProps> = ({
                 <Format.Date
                     fontSize="2"
                     fontWeight="600"
-                    color="color10"
+                    color="textMuted"
                     value={data.date}
                     variant="time"
                 />

@@ -57,7 +57,7 @@ const DayHeader: React.FC<DayHeaderProps> = ({ dayKey }) => {
             <UI.Typo.Text
                 fontSize="3"
                 fontWeight="700"
-                color="color11"
+                color="textSecondary"
                 textTransform="capitalize"
             >
                 {title}

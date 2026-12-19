@@ -19,7 +19,7 @@ const ExportSection = ({ backupStore }: ExportSectionProps) => {
 
     const buttonProps = {
         flex: 1,
-        size: "5",
+        size: "xl",
         disabled: exporting !== null || isDiaryEmpty,
         opacity: isDiaryEmpty ? 0.5 : 1,
     } as const;
@@ -27,7 +27,7 @@ const ExportSection = ({ backupStore }: ExportSectionProps) => {
     return (
         <UI.YStack gap="2">
             <UI.Typo.H6>{t("screens.backup.export.title")}</UI.Typo.H6>
-            <UI.Typo.Text color="color10">
+            <UI.Typo.Text color="textMuted">
                 {isDiaryEmpty
                     ? t("screens.backup.export.empty")
                     : t("screens.backup.export.summary", { count: backupStore.notesCount })}

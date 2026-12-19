@@ -16,30 +16,30 @@ export interface SelectorProps extends SelectProps {
 };
 
 const Trigger = styled(Select.Trigger, {
-    width: "100%",
+    w: "100%",
     justify: "space-between",
-    minH: "4",
+    minH: "11",
     px: "4",
     py: "2-5",
-    bg: "color2 hover:color4 press:color5",
+    bg: "surfaceField hover:surfaceHighlight press:surfaceHighlight",
     borderWidth: 1,
-    borderColor: "color5",
+    borderColor: "controlBorder",
     outlineColor: "focus-visible:outline-color",
     outlineStyle: "focus-visible:solid",
     outlineWidth: "focus-visible:2px",
 });
 
 const Item = styled(Select.Item, {
-    width: "100%",
+    w: "100%",
     justify: "space-between",
-    minH: "4",
+    minH: "11",
     p: "4",
-    bg: "color2 hover:color4 press:color5",
+    bg: "surfaceField hover:surfaceHighlight press:surfaceHighlight",
 });
 
 const textStyle = {
     fontFamily: "body",
-    fontWeight: "300",
+    fontWeight: "400",
     color: "color",
 } as const;
 
@@ -47,8 +47,8 @@ const scrollButtonProps = {
     items: "center",
     justify: "center",
     position: "relative",
-    width: "100%",
-    height: "3",
+    w: "100%",
+    h: "9",
 } as const satisfies GetProps<typeof Select.ScrollUpButton>;
 
 /**

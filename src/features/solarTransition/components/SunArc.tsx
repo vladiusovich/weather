@@ -41,10 +41,10 @@ const SunArc: React.FC<Props> = ({ sunrise, sunset, now, height = 160 }) => {
         // eslint-disable-next-line max-len
         ? { night: "#000", nightOpacity: 0.3, day: color, dayOpacity: 0.75, dim: color, dimOpacity: 0.35, horizon: color, horizonOpacity: 0.35 }
         : {
-            night: theme.color5?.val ?? "#ddd", nightOpacity: 0.6,
+            night: theme["border-color"]?.val ?? "#ddd", nightOpacity: 0.6,
             day: SUN_COLOR, dayOpacity: 0.35,
-            dim: theme.color8?.val ?? "#999", dimOpacity: 0.3,
-            horizon: theme.color8?.val ?? "#999", horizonOpacity: 0.5,
+            dim: theme.textFaint?.val ?? "#999", dimOpacity: 0.3,
+            horizon: theme.textFaint?.val ?? "#999", horizonOpacity: 0.5,
         };
 
     const riseH = dayFraction(sunrise) * 24;

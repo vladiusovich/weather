@@ -7,7 +7,7 @@ import {
 } from "tamagui/unstyled";
 import { ControlSize, getControlHeight, sizing } from "@theme/sizing";
 
-const DEFAULT_SIZE: ControlSize = "3";
+const DEFAULT_SIZE: ControlSize = "md";
 
 const getTrackHeight = (size: ControlSize) => Math.round(getControlHeight(size) * 0.65);
 
@@ -23,7 +23,7 @@ const thumbSizes = styled.dynamic<SizeTokens>((size) => {
 
 const SwitchFrame = styled(BaseSwitchFrame, {
     rounded: 1000,
-    bg: "color7",
+    bg: "controlBorder",
     outlineColor: "focus-visible:outline-color",
     outlineStyle: "focus-visible:solid",
     outlineWidth: "focus-visible:2px",
@@ -60,7 +60,7 @@ const Switch: React.FC<SwitchProps> = ({
     onCheckedChange,
     ...props
 }) => {
-    // Only size names ("3") count: ListItem's iconAfter clones the element and injects
+    // Only size names ("md") count: ListItem's iconAfter clones the element and injects
     // its numeric icon size, which would shrink the switch to a thin bar
     const size = typeof sizeProp === "string" ? sizeProp : DEFAULT_SIZE;
     const generatedId = useId();
@@ -83,7 +83,7 @@ const Switch: React.FC<SwitchProps> = ({
             onCheckedChange={onChange}
             // same accent as the selected tab in the tab bar, faded in/out
             transition={{ preset: "quick", properties: "background-color" }}
-            activeStyle={{ backgroundColor: "accent7" }}
+            activeStyle={{ backgroundColor: "accentIcon" }}
             {...props}
         >
             <BaseSwitch.Thumb transition="quick" />

@@ -25,18 +25,18 @@ const SymptomChipsField: React.FC<Props> = ({ onPressOpen }) => {
     return (
         <UI.YStack gap={"3"}>
             <UI.YStack gap={"1"}>
-                <UI.Typo.H5 color={"color12"} fontWeight={900}>
+                <UI.Typo.H5 color={"color"} fontWeight={900}>
                     {t("screens.newDiaryNote.symptomsSection.howAreYou")}
                 </UI.Typo.H5>
 
-                <UI.Typo.SizableText size={"3"} color={"color08"}>
+                <UI.Typo.SizableText size={"3"} color={"textSecondary"}>
                     {t("screens.newDiaryNote.symptomsSection.description")}
                 </UI.Typo.SizableText>
             </UI.YStack>
 
             {showRepeat && (
                 <UI.Button
-                    size="3"
+                    size="md"
                     self="flex-start"
                     chromeless
                     icon={History}
@@ -54,7 +54,7 @@ const SymptomChipsField: React.FC<Props> = ({ onPressOpen }) => {
             >
                 <Chip
                     id="feelingGood"
-                    icon={<Smile size={16} color={feelingGood ? "green10" : "color10"} />}
+                    icon={<Smile size={16} color={feelingGood ? "green-10" : "textMuted"} />}
                     label={t("screens.newDiaryNote.symptomsSection.feelingGood")}
                     onPress={() => newNoteFormStore.setFeelingGood(!feelingGood)}
                     size="md"

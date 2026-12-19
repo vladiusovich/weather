@@ -6,7 +6,7 @@ export const StyledInput = styled(Input, {
     fontSize: "4",
     // line height breaks the native input
     lineHeight: isWeb ? "4" : undefined,
-    fontWeight: "300",
+    fontWeight: "400",
     color: "color",
     flex: 1,
     bg: "transparent",

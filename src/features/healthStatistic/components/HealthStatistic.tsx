@@ -56,10 +56,10 @@ const HealthStatistic = (() => {
                     ? <UI.Loader isLoading />
                     : (
                         <UI.FallbackMessage
-                            icon={<ChartLine size={56} color="color10" />}
+                            icon={<ChartLine size={56} color="textMuted" />}
                             header={t("screens.healthStatistic.empty.header")}
                             description={
-                                <UI.Typo.Text text="center" color="color10">
+                                <UI.Typo.Text text="center" color="textMuted">
                                     {t("screens.healthStatistic.empty.description")}
                                 </UI.Typo.Text>
                             }
@@ -92,7 +92,7 @@ const HealthStatistic = (() => {
                 <SymptomCard key={s.id} symptom={s} xDomain={healthStatisticStore.xDomain} />
             ))}
 
-            <UI.Button mt="2" size="5" icon={FileDown} onPress={() => router.push("/export")}>
+            <UI.Button mt="2" size="xl" icon={FileDown} onPress={() => router.push("/export")}>
                 {t("screens.healthStatistic.export")}
             </UI.Button>
         </UI.ScreenWrapper>

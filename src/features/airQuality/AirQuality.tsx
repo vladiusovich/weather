@@ -146,7 +146,7 @@ const AirQuality = () => {
                             const next = EAQI_CATEGORIES[i + 1];
                             return (
                                 <UI.XStack key={band.category} gap="2" items="center">
-                                    <UI.View width="0-75" height="0-75" rounded="10" bg={EAQI_CATEGORY_COLORS[band.category]} />
+                                    <UI.View w="2" h="2" rounded="10" bg={EAQI_CATEGORY_COLORS[band.category]} />
                                     <UI.Typo.Text flex={1} fontSize="2">{t(`meteo.airQuality.categories.${band.category}`)}</UI.Typo.Text>
                                     <UI.Typo.Text fontSize="2" opacity={0.7}>
                                         {next

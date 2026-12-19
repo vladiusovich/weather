@@ -33,7 +33,7 @@ const Chips: React.FC = () => {
 
             <UiVariant label="Counter & icon" row>
                 <UI.Chip id="c1" label="Counter" counter={3} />
-                <UI.Chip id="c2" label="Colored" counter={8} counterBg="green8" counterColor="white" />
+                <UI.Chip id="c2" label="Colored" counter={8} counterBg="green-8" counterColor="white" />
                 <UI.Chip id="c3" label="Icon" icon={<Sun size={14} />} />
             </UiVariant>
 

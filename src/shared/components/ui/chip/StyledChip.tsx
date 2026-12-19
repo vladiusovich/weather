@@ -7,8 +7,8 @@ const StyledChip = styled(XStack, {
     rounded: 24,
     variants: {
         variant: {
-            solid: { bg: "background04" },
-            outline: { bg: "transparent", borderWidth: 1, borderColor: "color6" },
+            solid: { bg: "surfaceCard" },
+            outline: { bg: "transparent", borderWidth: 1, borderColor: "controlBorder" },
         },
         selected: styled.dynamic<boolean>(),
         size: {
@@ -25,8 +25,8 @@ const StyledChip = styled(XStack, {
     if (!selected) return;
 
     return variant === "outline"
-        ? { backgroundColor: "green2", borderColor: "green6" }
-        : { backgroundColor: "background08" };
+        ? { bg: "green-2", borderColor: "green-6" }
+        : { bg: "surfaceHighlight" };
 });
 
 export default StyledChip;

@@ -18,7 +18,7 @@ const FullScreenLoader: React.FC<FullScreenLoaderProps> = ({ ...props }) => {
             pointerEvents="auto"
             z={1}
         >
-            <Spinner size="large" color="accent-color" {...props} />
+            <Spinner size="large" color="accentIcon" {...props} />
         </YStack>
     );
 };

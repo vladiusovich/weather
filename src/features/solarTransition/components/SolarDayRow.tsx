@@ -27,9 +27,9 @@ const SolarDayRow: React.FC<Props> = ({ day }) => {
             px="3"
             py="2-5"
             rounded={16}
-            bg={day.isToday ? "background08" : "transparent"}
+            bg={day.isToday ? "surfaceNested" : "transparent"}
         >
-            <UI.YStack width={44}>
+            <UI.YStack w={44}>
                 <UI.Typo.Text fontSize="4" fontWeight="600">
                     {dow ? t(`meteo.daysOfWeekShort.${dow}`) : ""}
                 </UI.Typo.Text>
@@ -43,13 +43,13 @@ const SolarDayRow: React.FC<Props> = ({ day }) => {
                 </UI.XStack>
 
                 {/* 24h track with the daylight segment */}
-                <UI.View height={BAR_HEIGHT} rounded={BAR_HEIGHT / 2} bg="background04" overflow="hidden">
+                <UI.View h={BAR_HEIGHT} rounded={BAR_HEIGHT / 2} bg="surfaceHighlight" overflow="hidden">
                     <UI.View
                         position="absolute"
                         t={0}
                         b={0}
                         l={`${start * 100}%`}
-                        width={`${Math.max(0, end - start) * 100}%`}
+                        w={`${Math.max(0, end - start) * 100}%`}
                         rounded={BAR_HEIGHT / 2}
                         bg={SUN_COLOR}
                     />

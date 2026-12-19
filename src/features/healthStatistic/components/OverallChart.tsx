@@ -57,14 +57,14 @@ const OverallChart: React.FC<Props> = ({ healthStatisticStore, allowKpOverlay })
         <UI.Paper gap="3">
             <UI.YStack gap="1">
                 <UI.Typo.H6>{t("screens.healthStatistic.overall")}</UI.Typo.H6>
-                <UI.Typo.Text fontSize="2" color="color10">
+                <UI.Typo.Text fontSize="2" color="textMuted">
                     {t("screens.healthStatistic.overallHint")}
                 </UI.Typo.Text>
             </UI.YStack>
 
             {painSeries.length === 0
                 ? (
-                    <UI.Typo.Text color="color10" py="6" text="center">
+                    <UI.Typo.Text color="textMuted" py="6" text="center">
                         {t("screens.healthStatistic.noPeriodData")}
                     </UI.Typo.Text>
                 )
@@ -93,7 +93,7 @@ const OverallChart: React.FC<Props> = ({ healthStatisticStore, allowKpOverlay })
                         {healthStatisticStore.isKpLoading
                             ? (
                                 // Fixed box: Loader's own wrapper is flex={1} and would stretch across the row
-                                <UI.YStack width={20} height={20} items="center" justify="center">
+                                <UI.YStack w={20} h={20} items="center" justify="center">
                                     <UI.Loader isLoading size="small" />
                                 </UI.YStack>
                             )
@@ -101,12 +101,12 @@ const OverallChart: React.FC<Props> = ({ healthStatisticStore, allowKpOverlay })
                                 <UI.Switch
                                     checked={healthStatisticStore.showKpOverlay}
                                     onCheckedChange={v => healthStatisticStore.setShowKpOverlay(v)}
-                                    size="2"
+                                    size="xs"
                                 />
                             )}
                     </UI.XStack>
                     {showKp && !!healthStatisticStore.kpError && (
-                        <UI.Typo.Text fontSize="2" color="red10">
+                        <UI.Typo.Text fontSize="2" color="red-10">
                             {t("screens.healthStatistic.kpError")}
                         </UI.Typo.Text>
                     )}

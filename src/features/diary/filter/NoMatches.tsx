@@ -13,10 +13,10 @@ const NoMatches: React.FC = () => {
     return (
         <UI.YStack flex={1} justify="center" px="4" py="10">
             <UI.FallbackMessage
-                icon={<SearchX size={52} color="color10" />}
+                icon={<SearchX size={52} color="textMuted" />}
                 header={t("screens.diary.filter.noMatches.header")}
                 description={
-                    <UI.Typo.Text text="center" color="color10">
+                    <UI.Typo.Text text="center" color="textMuted">
                         {t("screens.diary.filter.noMatches.description")}
                     </UI.Typo.Text>
                 }

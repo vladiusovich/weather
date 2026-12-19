@@ -2,14 +2,14 @@ import React, { useId } from "react";
 import { Check } from "@shared/components/icons";
 import { Label, styled, XStack } from "tamagui";
 import { Checkbox as BaseCheckbox, CheckboxProps as BaseCheckboxProps } from "tamagui/unstyled";
-import { ControlSize, DEFAULT_CONTROL_SIZE, getControlHeight, sizing } from "@theme/sizing";
+import { ControlSize, DEFAULT_CONTROL_SIZE, getControlSizing } from "@theme/sizing";
 
 const CheckboxFrame = styled(BaseCheckbox, {
     items: "center",
     justify: "center",
-    bg: "color3 press:color6",
+    bg: "background press:surfaceHighlight",
     borderWidth: 1,
-    borderColor: "color6 hover:color7 press:color7",
+    borderColor: "controlBorder",
     outlineColor: "focus-visible:outline-color",
     outlineStyle: "focus-visible:solid",
     outlineWidth: "focus-visible:2px",
@@ -34,14 +34,13 @@ const Checkbox: React.FC<CheckboxProps> = ({
     const generatedId = useId();
     const checkboxId = id ?? generatedId;
 
-    const { fontSize, px } = sizing.sizes[size];
-    const height = getControlHeight(size);
+    const { fontSize, height, square } = getControlSizing(size);
 
     const box = (
         <CheckboxFrame
             id={checkboxId}
-            width={px.square}
-            height={px.square}
+            w={square}
+            h={square}
             rounded={height / 8}
             checked={checked}
             // tamagui also reports "indeterminate"; this component is boolean only

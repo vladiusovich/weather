@@ -10,7 +10,7 @@ const Cards: React.FC = () => {
                 <UI.Card borderWidth={1} borderColor="border-color">
                     <UI.Card.Header p="4">
                         <UI.Typo.H6>Header</UI.Typo.H6>
-                        <UI.Typo.Text color="color11">Now available</UI.Typo.Text>
+                        <UI.Typo.Text color="textSecondary">Now available</UI.Typo.Text>
                     </UI.Card.Header>
                     <UI.Card.Footer p="4">
                         <UI.Button flex={1}>Submit</UI.Button>
@@ -24,13 +24,13 @@ const Cards: React.FC = () => {
                 >
                     <UI.Card.Header p="4">
                         <UI.Typo.H6>Elevated</UI.Typo.H6>
-                        <UI.Typo.Text color="color11">With shadow</UI.Typo.Text>
+                        <UI.Typo.Text color="textSecondary">With shadow</UI.Typo.Text>
                     </UI.Card.Header>
                 </UI.Card>
             </UiVariant>
 
             <UiVariant label="Paper">
-                <UI.Paper bg="background06">
+                <UI.Paper bg="surfaceHighlight">
                     <UI.Typo.Text>Paper is the base surface for sections</UI.Typo.Text>
                 </UI.Paper>
             </UiVariant>

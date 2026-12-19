@@ -1,11 +1,11 @@
 # Tamagui 2.7.7 → 3 and Config v6 migration plan
 
-Status: in progress on the `feat/tamagui-v3` branch. Stage A (steps 0–7) is done and waits for the merge into master; stage B is not started. Checked on 2026-12-19 against `tamagui@3.3.3`.
+Status: stage A (steps 0–7) is done and merged into master. Stage B (steps 8–13) is written on the `feat/tamagui-config-v6` branch and waits for the check on screen. Checked on 2026-12-19 against `tamagui@3.3.3`.
 
 The work has two stages:
 
 - **Stage A: v3 packages and APIs, with the app looking the same** (steps 0–7).
-- **Stage B: Config v6, with our own colors kept** (steps 8–13). This one changes the look on purpose.
+- **Stage B: Config v6, with our accent kept** (steps 8–13). This one changes the look on purpose.
 
 Stage B starts only after stage A is verified and merged. Otherwise any visual difference could come from either the new API or the new design values, and we couldn't tell which. Tailwind authoring and new component skins are out of scope.
 
@@ -83,7 +83,7 @@ Done:
 
 - The codemod converted 18 files; a one-off script converted the remaining 712 tokens, including the `UI.*` usages. `npx @tamagui/cli@3.3.3 check --strict` finds no problems.
 - **Default v3 components don't fit our config**: their sizes are `xs`–`xl` and they use names that exist only in Config v6. `Button`, `Checkbox`, `Switch`, `Input`, `TextArea`, `Card` and `Selector` are now built from `tamagui/unstyled` with our own styles.
-- `src/theme/sizing.ts` describes our control sizes (`2`, `2-5`, `3`, `4`, `5`); the config uses it too. In stage B change the sizes there.
+- `src/theme/sizing.ts` describes our control sizes (`2`, `2-5`, `3`, `4`, `5`); the config uses it too. Stage B replaced them with the v6 ones.
 - Sizes and colors were measured in a browser for v2 and v3 and match for all these components.
 
 What to remember when writing styles in v3:
@@ -130,76 +130,26 @@ Work on a second branch, created after stage A is merged.
 
 ### Decisions
 
-Proposed defaults, to be confirmed before step 8:
+Decided on 2026-12-19:
 
-1. **Colors: keep ours** (gray surfaces, teal accent, Kp and chart colors). They were tuned for contrast in both themes. The alternative is the stock v6 palette with a blue accent.
-2. **Spacing: map by value, not by name**, so the layout moves by 2 px at most in nearly all places.
-3. **Control sizes: define our own `sizing`** so that the main buttons stay about 52 px high. Stock v6 sizes are too small for comfortable touch.
-4. **Fonts: take v6 as is.** This is the most visible change: text becomes bolder and more compact.
+1. **Colors**: the v6 grays with our teal accent. The blue accent of v6 was tried and rejected. Kp, chart and status colors are ours.
+2. **Spacing and control sizes**: the v6 defaults.
+3. **Fonts**: the v6 ones, 15% smaller but not less than 11 px.
+4. **No new screenshots**: the app is checked by hand.
 
-### 8. New baseline
+### 8–13. What was done
 
-Take the screenshots again after stage A is merged.
+- **Config**: `createV6Config` in `tamagui.config.ts`. `@tamagui/config-v5` is removed. Only the themes we use are included: `light` and `dark`.
+- **Colors have names by purpose** (`surfaceCard`, `textMuted`, `controlBorder`…, see `src/theme/palette.ts`) instead of shifted step numbers. The v6 grays are spread differently from our old ones, so step-by-step replacement would lose the difference between muted and main text in the dark theme.
+- **Surfaces**: the stock v6 look puts nested blocks on darker grays (`level3`, `level4`). Ours take the screen color: Kp and chart colors have less than 3:1 contrast on those grays. `chartPain` and `chartTemperature` (light) and `kpG4` (dark) were adjusted a little for the same reason.
+- **Status colors**: the 12-step red, green and yellow scales from `@tamagui/colors` didn't change, only the names did: `red10` → `red-10`.
+- **Spacing**: the names didn't change, only their values did.
+- **Width and height** were mapped by value, because the same names would give much smaller blocks: `0-75` → `2`, `3` → `9`, `4` → `11`, `8` → `20`, `20` → `72`.
+- **Control sizes** were mapped in order: `2` → `xs`, `2-5` → `sm`, `3` → `md`, `4` → `lg`, `5` → `xl`. Controls without a size became smaller: 44 → 36 px.
+- **Fonts**: `src/theme/fonts.ts` scales the v6 fonts. Named line heights (`sm`, `lg`) are not scaled, because control heights are calculated from them.
+- Type check, lint, `npm run check:tamagui` and the Android bundle pass. In the tests there are the same 5 time zone failures as before.
 
-### 9. Themes
-
-- Rewrite `themes.ts` with `createThemes` from `@tamagui/themes/builder`; build the config with `createV6Config` from `@tamagui/config/v6-base`.
-- Turn our 12-step gray and accent palettes into 11 steps by merging steps 6 and 7. The other steps keep their exact color, only the number changes.
-- Define the tree: `light`, `dark`, `accent`, and `success`, `warning`, `error` instead of `childrenThemes`.
-- Keep `kp*`, `chart*`, `bottomSheetBg` and the shadows as our own theme keys with the same values.
-- Keep the 12-step red, green and yellow scales from `@tamagui/colors`, so `red10` and similar don't change color.
-- Compare the old and new values with a script, not by eye.
-- Remove `@tamagui/config-v5`.
-
-### 10. Color names in code
-
-| Now | v6 |
-| --- | --- |
-| `color1`–`color6` | `color-1`–`color-6` |
-| `color7` | `color-6` |
-| `color8`–`color12` | `color-7`–`color-11` (`color10`, used 52 times, becomes `color-9`) |
-| `accent1`–`accent12` | Same shift, under the names chosen in step 9 |
-| `background02`–`background08` | `level2`–`level4` surfaces, or our own keys where the light theme needs an exact color |
-
-- Make all replacements in one pass: `color8` → `color-7` and `color7` → `color-6` must not be applied one after another.
-- Update `useTheme()` as well: `useChartTheme`, `SunArc`, `HourlyChart`, `TabButton`, `AppTabs`, `Stack`, `useHeaderOptions`. A missing key returns `undefined` there without an error.
-
-### 11. Spacing, sizes and controls
-
-Space (`gap`, padding, margin):
-
-| Now | px | v6 | px |
-| --- | --- | --- | --- |
-| `0-5` | 1 | `px` | 1 |
-| `1` | 2 | `0-5` | 2 |
-| `1-5` | 4 | `1` | 4 |
-| `2` | 7 | `2` | 8 |
-| `2-5` | 10 | `2-5` | 10 |
-| `3` | 13 | `3` | 12 |
-| `3-5` | 16 | `4` | 16 |
-| `4` | 18 | `4` | 16 |
-| `5` | 24 | `6` | 24 |
-| `6` | 32 | `8` | 32 |
-| `10` | 60 | `14` or `16` | 56 or 64 |
-
-- Width and height use the size scale, so they need their own mapping: `0-75` → `2`, `3` → `9`, `8` → `20`, `20` → `72`.
-- `rounded` and `fontSize` use other scales: don't apply the space mapping to them.
-- Review border widths and offsets (`t`, `l`) by hand.
-- Replace numeric `size` on Button, Switch, Checkbox, Input and Slider with `xs`–`xl`. Rewrite the size lookups in `Button` and `Slider`, and `getTokenValue` in `SheetView` and `SymptomsManagerForm`.
-
-### 12. Fonts
-
-- Switch to the v6 fonts and remove the frozen v4 ones.
-- Check large numbers (`fontSize` `10` and `12`), headings, and long Russian labels in buttons, chips and cards: bolder text is wider.
-- `Typo.H6` is the most used heading (46 places): check it first.
-
-### 13. Verification
-
-- Type check, lint, tests, `npx tamagui check --strict`.
-- Search for leftovers: `color12`, `color10`, `accent7`, `background0`, numeric `size`.
-- Compare every screen in both themes with the step 8 baseline. Differences are expected here: each one must be explained by the tables above.
-- Check text contrast, chart and Kp colors, touch targets of at least 48 px, and large system font size on Android.
-- Update `docs/tamagui-tokens.md` with the new scale and color names.
+Left: check every screen in both themes by hand, and with a large system font on Android.
 
 ## Main risks
 
@@ -207,7 +157,7 @@ Space (`gap`, padding, margin):
 2. **Text size changes in stage A** if fonts are taken from v5 instead of the frozen v4 values.
 3. **Sheets and animations on Android**: the parts whose API changed most.
 
-4. **Stage B has no automatic check of the result**: the code compiles with either scale, so the screenshots need a careful review.
+4. **Stage B has no automatic check of the result**: the code compiles with either scale, so the screens need a careful review.
 5. **Mixed scales**: the same name (`3`, `5`) means different sizes before and after step 11, so finish each scale in one commit.
 
 Rollback: each stage has its own branch; don't merge it. No data or database changes are involved.

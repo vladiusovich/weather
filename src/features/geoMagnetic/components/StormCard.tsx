@@ -36,7 +36,7 @@ const Line: React.FC<{ storm: StormEpisode; title: string; details: string }> = 
 
     return (
         <UI.XStack gap="3" items="flex-start">
-            <UI.View width={10} height={10} mt="1-5" rounded={5} bg={color} />
+            <UI.View w={10} h={10} mt="1-5" rounded={5} bg={color} />
             <UI.YStack flex={1} gap="0-5">
                 <UI.Typo.Text fontSize="4" fontWeight="600">{title}</UI.Typo.Text>
                 <UI.Typo.Text fontSize="2" opacity={0.7}>

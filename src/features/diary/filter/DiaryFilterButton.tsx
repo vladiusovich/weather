@@ -26,10 +26,10 @@ const DiaryFilterButton: React.FC = () => {
                         position="absolute"
                         t={0}
                         r={0}
-                        width="0-75"
-                        height="0-75"
+                        w="2"
+                        h="2"
                         rounded="10"
-                        bg="accent1"
+                        bg="accent-background"
                     />
                 )}
             </UI.View>

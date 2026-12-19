@@ -18,7 +18,7 @@ const Typography: React.FC = () => {
                             {i > 0 && <UI.Separator />}
                             <UI.XStack items="center" justify="space-between" gap="3">
                                 <C numberOfLines={1}>Weather</C>
-                                <UI.Typo.Text fontSize="2" color="color10">{t}</UI.Typo.Text>
+                                <UI.Typo.Text fontSize="2" color="textMuted">{t}</UI.Typo.Text>
                             </UI.XStack>
                         </React.Fragment>
                     );

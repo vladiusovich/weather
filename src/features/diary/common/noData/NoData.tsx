@@ -10,10 +10,10 @@ const NoData: React.FC = () => {
     return (
         <UI.YStack flex={1} justify="center" px="4" py="10">
             <UI.FallbackMessage
-                icon={<NotebookPen size={56} color="color10" />}
+                icon={<NotebookPen size={56} color="textMuted" />}
                 header={t("screens.diary.empty.header")}
                 description={
-                    <UI.Typo.Text text="center" color="color10">
+                    <UI.Typo.Text text="center" color="textMuted">
                         {t("screens.diary.empty.description")}
                     </UI.Typo.Text>
                 }

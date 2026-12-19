@@ -6,8 +6,8 @@ import React from "react";
 import { useRouter } from "expo-router";
 import { useScreenBottomInset } from "@shared/components/ui/layoutWrapper/LayoutWrapper";
 
-/** Size token of the button ($5 ≈ 52px) — lists reserve this much extra space so the last card isn't covered */
-export const NEW_NOTE_BUTTON_SPACE = 52 + 20;
+/** Height of the button (size "xl" is 48px) — lists reserve this much extra space so the last card isn't covered */
+export const NEW_NOTE_BUTTON_SPACE = 48 + 20;
 
 const NewNoteButton: React.FC = () => {
     const router = useRouter();
@@ -19,18 +19,18 @@ const NewNoteButton: React.FC = () => {
     return (
         <UI.Button
             position="absolute"
-            size="5"
+            size="xl"
             b={bottomInset + 8}
             r={insets.right + 20}
             square
             rounded={"10"}
-            bg={"accent1"}
+            bg={"accent-background"}
             boxShadow="0 2px 4px shadow-color"
             accessibilityLabel={t("screens.diary.addNote")}
             accessibilityRole="button"
             onPress={() => router.push("/diary/newDiary")}
         >
-            <Plus size={26} color="accent12" />
+            <Plus size={26} color="accent-color" />
         </UI.Button>
     );
 };

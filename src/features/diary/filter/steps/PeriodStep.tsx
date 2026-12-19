@@ -30,19 +30,19 @@ const DayField: React.FC<DayFieldProps> = ({ label, value, active, onPress, onCl
             gap="2"
             px="3"
             py="2"
-            bg={active ? "green2" : undefined}
+            bg={active ? "green-2" : undefined}
             onPress={onPress}
             accessibilityRole="button"
         >
             <UI.YStack flex={1}>
-                <UI.Typo.Text fontSize="2" color="color10">{label}</UI.Typo.Text>
-                <UI.Typo.Text fontSize="4" color={value ? "color12" : "color9"}>
+                <UI.Typo.Text fontSize="2" color="textMuted">{label}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="4" color={value ? "color" : "textFaint"}>
                     {value ? dayjs(value).format(DATE_FORMAT) : t("screens.diary.filter.anyDay")}
                 </UI.Typo.Text>
             </UI.YStack>
             {value && (
                 <UI.Button
-                    size="2"
+                    size="xs"
                     circular
                     chromeless
                     icon={X}
@@ -90,7 +90,7 @@ const PeriodStep: React.FC<PeriodStepProps> = ({ value, onDone, onBack }) => {
     return (
         <UI.YStack gap="3">
             <UI.XStack items="center" gap="2">
-                <UI.Button size="3" circular chromeless icon={ChevronLeft} onPress={onBack} />
+                <UI.Button size="md" circular chromeless icon={ChevronLeft} onPress={onBack} />
                 <UI.Typo.H6>{t("screens.diary.filter.customPeriod")}</UI.Typo.H6>
             </UI.XStack>
 
@@ -124,7 +124,7 @@ const PeriodStep: React.FC<PeriodStepProps> = ({ value, onDone, onBack }) => {
                 locale={i18n.language}
             />
 
-            <UI.Button size="5" disabled={!range} opacity={range ? 1 : 0.5} onPress={() => range && onDone(range)}>
+            <UI.Button size="xl" disabled={!range} opacity={range ? 1 : 0.5} onPress={() => range && onDone(range)}>
                 {t("screens.diary.filter.done")}
             </UI.Button>
         </UI.YStack>

@@ -3,6 +3,7 @@ import React from "react";
 import { KeyboardAwareScrollView, KeyboardStickyView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getTokenValue } from "tamagui";
+import { getControlHeight } from "@theme/sizing";
 import UI from "@shared/components/ui";
 import CommentField from "./fields/commentField/CommentField";
 import useModalController from "@hooks/useModalController";
@@ -24,7 +25,7 @@ const SymptomsManagerForm: React.FC = () => {
     const newNoteFormStore = useFormContext<NewNoteFormStore>();
     const insets = useSafeAreaInsets();
 
-    const submitHeight = getTokenValue("5", "size");
+    const submitHeight = getControlHeight("xl");
     const submitMarginTop = getTokenValue("2", "space");
 
     return (
@@ -53,7 +54,7 @@ const SymptomsManagerForm: React.FC = () => {
               (system nav bar), and that area is covered by the keyboard too — so travel that much less.
             */}
             <KeyboardStickyView offset={{ closed: 0, opened: insets.bottom - KEYBOARD_GAP }}>
-                <Form.Submit size={"5"} mt={"2"} loading={newNoteFormStore.isSubmitting}>
+                <Form.Submit size={"xl"} mt={"2"} loading={newNoteFormStore.isSubmitting}>
                     {newNoteFormStore.isEditing ? t("screens.newDiaryNote.save") : t("screens.newDiaryNote.submit")}
                 </Form.Submit>
             </KeyboardStickyView>

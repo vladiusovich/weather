@@ -59,7 +59,7 @@ const AppTabs: React.FC<AppTabsProps> = ({
         >
             {/* shadow lives on this layer: overflow:hidden below would clip it */}
             <XStack
-                width={"100%"}
+                w={"100%"}
                 rounded={999}
                 style={{ boxShadow: isDark ? "0 8px 24px rgba(0,0,0,0.25)" : "0 6px 20px rgba(16,24,40,0.12)" }}
             >
@@ -68,7 +68,7 @@ const AppTabs: React.FC<AppTabsProps> = ({
                     rounded={999}
                     overflow="hidden"
                     borderWidth={1}
-                    borderColor={isDark ? "rgba(255,255,255,0.12)" : theme.borderColor}
+                    borderColor={isDark ? "rgba(255,255,255,0.12)" : theme["border-color"]}
                 >
                     <BlurView
                         intensity={70}

@@ -40,7 +40,7 @@ const ExtendedSymptomsListSheet: React.FC<Props> = ({
                         placeholder={t("screens.newDiaryNote.fields.searchSymptom.placeholder")}
                         onValueChange={setSearchingValue}
                         value={searchingValue}
-                        bg={"background06"}
+                        bg={"surfaceField"}
                     />
                     <UI.ScrollView flex={1} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
                         <ExtendedSymptomsList

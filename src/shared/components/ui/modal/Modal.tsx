@@ -51,7 +51,7 @@ const Modal = ({
             <Dialog.Portal>
                 <DialogOverlay
                     key="overlay"
-                    bg="shadow6"
+                    bg="shadow-6"
                     transition={TRANSITION}
                     opacity="1 enter:0 exit:0"
                 />

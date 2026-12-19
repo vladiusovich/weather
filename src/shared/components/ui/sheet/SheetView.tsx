@@ -76,12 +76,12 @@ const SheetView = <T extends Record<string, any>>({
         >
             <Sheet.Overlay
                 transition='100ms'
-                bg="shadow2"
+                bg="shadow-4"
                 opacity="1 enter:0 exit:0"
             />
 
             <Sheet.Handle
-                height={10}
+                h={10}
                 mx="35%"
                 mb="2"
                 rounded={100}
@@ -98,7 +98,7 @@ const SheetView = <T extends Record<string, any>>({
                 // See docs/safe-area.md.
                 pb={bottom + getTokenValue("5", "space")}
                 mx={mx}
-                width={frameWidth}
+                w={frameWidth}
             >
                 <Sheet.Background bg="bottomSheetBg" borderTopLeftRadius="4" borderTopRightRadius="4" />
                 {wrapWithProviders(open && children)}

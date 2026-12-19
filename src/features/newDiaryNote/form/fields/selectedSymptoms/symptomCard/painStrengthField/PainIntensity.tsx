@@ -31,17 +31,17 @@ const PainIntensity: React.FC<Symptom> = ({
     return (
         <UI.YStack gap="2-5">
             <UI.XStack items='center' justify="space-between" gap="2">
-                <UI.Typo.Text color="color10">
+                <UI.Typo.Text color="textMuted">
                     {t("screens.newDiaryNote.fields.painPower.title")}
                 </UI.Typo.Text>
 
                 <UI.XStack items="center" gap="2">
-                    <UI.Typo.Text color="color11" fontSize="3">
+                    <UI.Typo.Text color="textSecondary" fontSize="3">
                         {t(getPainLabelKey(value))}
                     </UI.Typo.Text>
                     <UI.View
                         minW={28}
-                        height={28}
+                        h={28}
                         px="1-5"
                         rounded={14}
                         items="center"
@@ -56,7 +56,7 @@ const PainIntensity: React.FC<Symptom> = ({
             </UI.XStack>
 
             <UI.Slider
-                size="2"
+                size="xs"
                 value={[value]}
                 min={MIN_PAIN}
                 max={MAX_PAIN}
@@ -67,8 +67,8 @@ const PainIntensity: React.FC<Symptom> = ({
             />
 
             <UI.XStack justify="space-between">
-                <UI.Typo.Text fontSize="1" color="color9">{MIN_PAIN}</UI.Typo.Text>
-                <UI.Typo.Text fontSize="1" color="color9">{MAX_PAIN}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="1" color="textFaint">{MIN_PAIN}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="1" color="textFaint">{MAX_PAIN}</UI.Typo.Text>
             </UI.XStack>
         </UI.YStack>
     );

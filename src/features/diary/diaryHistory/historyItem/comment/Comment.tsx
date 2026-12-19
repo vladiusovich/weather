@@ -29,10 +29,10 @@ const Comment: React.FC<CommentProps> = ({
     };
 
     return (
-        <UI.Paper py={8} px={10} rounded={8} bg="background02" gap="1">
+        <UI.Paper py={8} px={10} rounded={8} bg="surfaceNested" gap="1">
             <UI.Typo.Text
                 fontSize="2"
-                color="color11"
+                color="textSecondary"
                 numberOfLines={canExpand && !expanded ? COLLAPSED_LINES : undefined}
                 onTextLayout={onTextLayout}
             >
@@ -42,7 +42,7 @@ const Comment: React.FC<CommentProps> = ({
             {canExpand && (
                 <UI.Typo.Text
                     fontSize="2"
-                    color="color10"
+                    color="textMuted"
                     fontWeight="600"
                     self="flex-start"
                     onPress={() => setExpanded((v) => !v)}

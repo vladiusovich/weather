@@ -93,7 +93,7 @@ const Datepicker: React.FC<DatepickerPropsType> = ({
                     />
                 </YStack>
 
-                <Button size={"5"} onPress={onPressApply}>
+                <Button size={"xl"} onPress={onPressApply}>
                     {t("common.actions.apply")}
                 </Button>
             </SheetView>

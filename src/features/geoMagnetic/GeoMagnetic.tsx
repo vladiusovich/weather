@@ -85,7 +85,7 @@ const GeoMagnetic = () => {
 
                     {/* hour axis, aligned with the bar columns */}
                     <UI.XStack gap="3" px="3" pt="1">
-                        <UI.View width={LABEL_WIDTH} />
+                        <UI.View w={LABEL_WIDTH} />
                         <UI.XStack flex={1} gap={3}>
                             {hourLabels.map(label => (
                                 <UI.Typo.Text key={label} flex={1} text="center" fontSize="1" opacity={0.5}>
@@ -93,7 +93,7 @@ const GeoMagnetic = () => {
                                 </UI.Typo.Text>
                             ))}
                         </UI.XStack>
-                        <UI.View width={MAX_WIDTH} />
+                        <UI.View w={MAX_WIDTH} />
                     </UI.XStack>
                 </UI.Paper>
 

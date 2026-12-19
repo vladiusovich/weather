@@ -20,7 +20,7 @@ const NotFoundScreen = () => {
                 <UI.Typo.H5>
                     {t("screens.notFound.header")}
                 </UI.Typo.H5>
-                <UI.Button size={"4"} onPress={() => router.back()}>
+                <UI.Button size={"lg"} onPress={() => router.back()}>
                     {t("screens.notFound.submit")}
                 </UI.Button>
             </UI.YStack>

@@ -31,7 +31,7 @@ export const FORECAST_ITEM_WIDTH = 64;
  * render items of exactly the same size regardless of content.
  */
 const Slot: React.FC<{ height: number; children?: React.ReactNode }> = ({ height, children }) => (
-    <UI.View height={height} items="center" justify="center">
+    <UI.View h={height} items="center" justify="center">
         {children}
     </UI.View>
 );
@@ -48,12 +48,12 @@ const ForecastItem: React.FC<ForecastItemProps> = ({
 }) => {
     return (
         <UI.YStack
-            width={FORECAST_ITEM_WIDTH}
+            w={FORECAST_ITEM_WIDTH}
             py="3"
             gap="1-5"
             items="center"
             rounded={FORECAST_ITEM_WIDTH / 2}
-            bg={current ? "background08" : "background02"}
+            bg={current ? "surfaceHighlight" : "surfaceNested"}
         >
             <Slot height={18}>
                 <Format.Date fontSize="2" variant={labelVariant} value={time} />

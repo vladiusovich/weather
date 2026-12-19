@@ -117,7 +117,7 @@ const Symptoms = () => {
                             />
                         </UI.YStack>
                         <UI.Button
-                            size="4"
+                            size="lg"
                             icon={Plus}
                             loading={adding}
                             disabled={!canAdd}
@@ -128,11 +128,11 @@ const Symptoms = () => {
                         </UI.Button>
                     </UI.XStack>
                     {addError && (
-                        <UI.Typo.Text color="red10" fontSize="2">
+                        <UI.Typo.Text color="red-10" fontSize="2">
                             {t(`screens.symptoms.errors.${addError}`)}
                         </UI.Typo.Text>
                     )}
-                    <UI.Typo.Text color="color10" fontSize="2">
+                    <UI.Typo.Text color="textMuted" fontSize="2">
                         {t("screens.symptoms.hint")}
                     </UI.Typo.Text>
                 </UI.YStack>

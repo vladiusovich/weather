@@ -20,7 +20,7 @@ const UiSection: React.FC<UiSectionProps> = ({
                 <UI.YStack gap="1">
                     <UI.Typo.H6>{header}</UI.Typo.H6>
                     {description && (
-                        <UI.Typo.Text fontSize="3" color="color10">
+                        <UI.Typo.Text fontSize="3" color="textMuted">
                             {description}
                         </UI.Typo.Text>
                     )}
@@ -44,7 +44,7 @@ export const UiVariant: React.FC<UiVariantProps> = ({ label, row = false, childr
 
     return (
         <UI.YStack gap="2">
-            <UI.Typo.Text fontSize="2" color="color10" textTransform="uppercase" letterSpacing={0.5}>
+            <UI.Typo.Text fontSize="2" color="textMuted" textTransform="uppercase" letterSpacing={0.5}>
                 {label}
             </UI.Typo.Text>
             <Stack gap="2" {...(row ? { flexWrap: "wrap", items: "center" } : {})}>
@@ -63,7 +63,7 @@ interface UiGroupProps {
 export const UiGroup: React.FC<UiGroupProps> = ({ title, children }) => {
     return (
         <UI.YStack gap="3">
-            <UI.Typo.H5 px="2" color="color11">{title}</UI.Typo.H5>
+            <UI.Typo.H5 px="2" color="textSecondary">{title}</UI.Typo.H5>
             {children}
         </UI.YStack>
     );

@@ -24,7 +24,7 @@ const SymptomsStep: React.FC<SymptomsStepProps> = ({ options, selectedIds, onTog
     return (
         <UI.YStack gap="3">
             <UI.XStack items="center" gap="2">
-                <UI.Button size="3" circular chromeless icon={ChevronLeft} onPress={onDone} />
+                <UI.Button size="md" circular chromeless icon={ChevronLeft} onPress={onDone} />
                 <UI.Typo.H6>{t("screens.diary.filter.allSymptoms")}</UI.Typo.H6>
             </UI.XStack>
 
@@ -32,16 +32,16 @@ const SymptomsStep: React.FC<SymptomsStepProps> = ({ options, selectedIds, onTog
                 placeholder={t("screens.diary.filter.searchSymptom")}
                 value={query}
                 onValueChange={setQuery}
-                bg="background06"
+                bg="surfaceField"
             />
 
             <UI.ScrollView
-                height="20"
+                h="72"
                 showsVerticalScrollIndicator={false}
                 keyboardShouldPersistTaps="handled"
             >
                 {found.length === 0 ? (
-                    <UI.Typo.Text color="color10" text="center" pt="4">
+                    <UI.Typo.Text color="textMuted" text="center" pt="4">
                         {t("screens.diary.filter.noSymptomsFound")}
                     </UI.Typo.Text>
                 ) : (
@@ -60,7 +60,7 @@ const SymptomsStep: React.FC<SymptomsStepProps> = ({ options, selectedIds, onTog
                 )}
             </UI.ScrollView>
 
-            <UI.Button size="5" onPress={onDone}>
+            <UI.Button size="xl" onPress={onDone}>
                 {t("screens.diary.filter.done")}
             </UI.Button>
         </UI.YStack>

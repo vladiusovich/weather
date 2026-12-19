@@ -22,7 +22,6 @@
     "@tamagui/animations-react-native": "^3.3.3",
     "@tamagui/colors": "^3.3.3",
     "@tamagui/config": "^3.3.3",
-    "@tamagui/config-v5": "^3.3.3",
     "@tamagui/core": "^3.3.3",
     "@tamagui/helpers-icon": "^3.3.3",
     "@tamagui/portal": "^3.3.3",

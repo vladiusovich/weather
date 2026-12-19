@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { AccessibilityActionEvent, LayoutChangeEvent, View } from "react-native";
 import { GestureDetector, useCompetingGestures, usePanGesture, useTapGesture } from "react-native-gesture-handler";
-import { ColorTokens, getTokens, styled, YStack, YStackProps } from "tamagui";
+import { ColorTokens, styled, YStack, YStackProps } from "tamagui";
 import { ControlSize, getControlHeight } from "@theme/sizing";
 
 /**
@@ -32,7 +32,7 @@ const Track = styled(YStack, {
     position: "absolute",
     l: 0,
     r: 0,
-    bg: "background",
+    bg: "surfaceHighlight",
     rounded: 100_000,
     overflow: "hidden",
 });
@@ -42,7 +42,7 @@ const TrackActive = styled(YStack, {
     l: 0,
     t: 0,
     b: 0,
-    bg: "background",
+    bg: "accentIcon",
     rounded: 100_000,
 });
 
@@ -51,29 +51,18 @@ const Thumb = styled(YStack, {
     t: 0,
     borderWidth: 2,
     rounded: 100_000,
-    borderColor: "color9",
-    bg: "color12",
+    borderColor: "textFaint",
+    bg: "color",
 
     variants: {
         dragging: {
             true: {
-                bg: "color9",
-                borderColor: "color8",
+                bg: "textFaint",
+                borderColor: "controlBorder",
             },
         },
     } as const,
 });
-
-/** Thumb is one size step below the slider size (as in the Tamagui Slider) */
-const getThumbSize = (size: ControlSize): number => {
-    const tokens = getTokens().size as Record<string, { val: unknown }>;
-    const base = getControlHeight(size);
-    const sorted = [...new Set(Object.values(tokens).map(t => Number(t.val)))]
-        .filter(v => Number.isFinite(v) && v > 0)
-        .sort((a, b) => a - b);
-    const index = sorted.indexOf(base);
-    return index > 0 ? sorted[index - 1] : base;
-};
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
@@ -91,7 +80,7 @@ const Slider: React.FC<ExSliderProps> = ({
     max = 100,
     step = 1,
     disabled = false,
-    size = "2",
+    size = "xs",
     activeColor,
     onValueChange,
     onSlideEnd,
@@ -104,8 +93,8 @@ const Slider: React.FC<ExSliderProps> = ({
 
     const current = clamp(value?.[0] ?? innerValue, min, max);
 
-    const thumbSize = getThumbSize(size);
-    const trackHeight = Math.max(2, Math.round(getControlHeight(size) / 6));
+    const thumbSize = getControlHeight(size);
+    const trackHeight = Math.max(2, Math.round(thumbSize / 6));
 
     // the thumb stays inside the track: its left edge travels from 0 to width - thumbSize
     const travel = Math.max(0, width - thumbSize);
@@ -188,15 +177,15 @@ const Slider: React.FC<ExSliderProps> = ({
                     accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
                     onAccessibilityAction={onAccessibilityAction}
                 >
-                    <Track height={trackHeight} t={(thumbSize - trackHeight) / 2}>
+                    <Track h={trackHeight} t={(thumbSize - trackHeight) / 2}>
                         <TrackActive
-                            width={thumbLeft + thumbSize / 2}
+                            w={thumbLeft + thumbSize / 2}
                             {...(activeColor ? { bg: activeColor as any } : {})}
                         />
                     </Track>
                     <Thumb
-                        width={thumbSize}
-                        height={thumbSize}
+                        w={thumbSize}
+                        h={thumbSize}
                         l={thumbLeft}
                         dragging={dragging}
                         // hidden until measured, otherwise it flashes at the left edge

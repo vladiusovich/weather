@@ -9,7 +9,7 @@ const Fallbacks: React.FC = () => {
         <UiSection header="FallbackMessage" description="Empty and error states">
             <UiVariant label="Empty">
                 <UI.FallbackMessage
-                    icon={<Inbox size={32} color="color10" />}
+                    icon={<Inbox size={32} color="textMuted" />}
                     header="No entries yet"
                     description="Add your first record"
                 />
@@ -19,7 +19,7 @@ const Fallbacks: React.FC = () => {
 
             <UiVariant label="With actions">
                 <UI.FallbackMessage
-                    icon={<CloudOff size={32} color="color10" />}
+                    icon={<CloudOff size={32} color="textMuted" />}
                     header="No connection"
                     description="Check the network and try again"
                     actions={[{ children: "Retry" }]}

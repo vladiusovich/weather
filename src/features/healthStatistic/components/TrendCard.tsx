@@ -13,10 +13,10 @@ type Props = {
 
 // Less pain is better, so "better" points down
 const TREND_VIEW: Record<TrendDirection, { icon: typeof Minus; color: string }> = {
-    better: { icon: TrendingDown, color: "green10" },
-    worse: { icon: TrendingUp, color: "red10" },
-    stable: { icon: Minus, color: "color10" },
-    noData: { icon: Minus, color: "color8" },
+    better: { icon: TrendingDown, color: "green-10" },
+    worse: { icon: TrendingUp, color: "red-10" },
+    stable: { icon: Minus, color: "textMuted" },
+    noData: { icon: Minus, color: "textFaint" },
 };
 
 const formatDelta = (delta: number) => `${delta > 0 ? "+" : "−"}${Math.abs(delta).toFixed(1)}`;
@@ -42,7 +42,7 @@ const TrendCard: React.FC<Props> = ({ title, trend, compact = false }) => {
 
     return (
         <UI.Paper flex={1} gap="1-5">
-            <UI.Typo.Text fontSize="2" color="color10">{title}</UI.Typo.Text>
+            <UI.Typo.Text fontSize="2" color="textMuted">{title}</UI.Typo.Text>
             <UI.XStack gap="2" items="center">
                 <Icon size={20} color={view.color as any} />
                 <UI.Typo.Text fontSize="4" fontWeight="600" color={view.color as any} shrink={1}>
@@ -50,12 +50,12 @@ const TrendCard: React.FC<Props> = ({ title, trend, compact = false }) => {
                 </UI.Typo.Text>
             </UI.XStack>
             {trend.current !== null && (
-                <UI.Typo.Text fontSize="2" color="color10">
+                <UI.Typo.Text fontSize="2" color="textMuted">
                     {t("screens.healthStatistic.trend.average", { value: trend.current.toFixed(1) })}
                 </UI.Typo.Text>
             )}
             {trend.delta !== null && (
-                <UI.Typo.Text fontSize="2" color="color10">
+                <UI.Typo.Text fontSize="2" color="textMuted">
                     {t("screens.healthStatistic.trend.vsPrevious", { delta: formatDelta(trend.delta) })}
                 </UI.Typo.Text>
             )}

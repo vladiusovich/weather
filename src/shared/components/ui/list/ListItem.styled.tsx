@@ -5,5 +5,5 @@ import { ListItem, styled } from "tamagui";
 // For the parts use ListItem.Frame / ListItem.Title / ListItem.Subtitle / ListItem.Text.
 // TODO: not used yet
 export const StyledListItem = styled(ListItem, {
-    bg: "background02"
+    bg: "surfaceNested"
 });
