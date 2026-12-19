@@ -5,7 +5,7 @@ import useModalController from "@hooks/useModalController";
 import Input, { InputProps } from "../input/Input";
 import { CalendarDays } from "@shared/components/icons";
 import SheetView from "../sheet/SheetView";
-import { NativeSyntheticEvent, NativeTouchEvent, Pressable } from "react-native";
+import { NativeSyntheticEvent, NativeTouchEvent, Pressable, View } from "react-native";
 import Button from "../button/Button";
 import { getDatetimeFormatter } from "@utils/datetime.helper";
 import { useTranslation } from "react-i18next";
@@ -62,13 +62,15 @@ const Datepicker: React.FC<DatepickerPropsType> = ({
     return (
         <>
             <Pressable onPress={onPressOpen}>
-                <Input
-                    value={inputReadOnlyValue}
-                    iconRight={CalendarDays}
-                    readOnly
-                    pointerEvents="none"
-                    {...props}
-                />
+                {/* the native text input ignores pointerEvents and would take the tap, so turn touches off around it */}
+                <View pointerEvents="none">
+                    <Input
+                        value={inputReadOnlyValue}
+                        iconRight={CalendarDays}
+                        readOnly
+                        {...props}
+                    />
+                </View>
             </Pressable>
 
             <SheetView

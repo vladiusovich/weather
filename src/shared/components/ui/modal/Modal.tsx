@@ -7,9 +7,13 @@ import {
 import { ReactNode } from "react";
 import Button from "../button/Button";
 
+// The window springs into place while it and the overlay fade in. Both close in the same time and without a spring:
+// a spring needs about a second to settle, and the window stays on the screen until its animation is over.
 const TRANSITION = {
-    preset: "quicker",
-    opacity: { preset: "quicker", spring: { overshootClamping: true } },
+    preset: "quick",
+    opacity: "200ms ease-out",
+    properties: "transform, opacity",
+    exit: "transform 180ms ease-in, opacity 180ms ease-in",
 } as const;
 
 // TODO: bad implementation
@@ -48,7 +52,7 @@ const Modal = ({
                 <DialogOverlay
                     key="overlay"
                     bg="shadow6"
-                    transition={{ ...TRANSITION, properties: "transform, opacity" }}
+                    transition={TRANSITION}
                     opacity="1 enter:0 exit:0"
                 />
 
@@ -58,9 +62,9 @@ const Modal = ({
                         elevate
                         minW={300}
                         transition={TRANSITION}
-                        y="0 enter:20px exit:10px"
+                        y="0 enter:40px exit:20px"
                         opacity="1 enter:0 exit:0"
-                        scale="1 exit:0.95"
+                        scale="1 enter:0.9 exit:0.95"
                     >
                         {title && <Dialog.Title size="6">{title}</Dialog.Title>}
                         {description && (
