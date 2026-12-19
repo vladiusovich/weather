@@ -7,7 +7,6 @@ import Typography from "./typography/Typography";
 import Loaders from "./loaders/Loaders";
 import Cards from "./cards/Cards";
 import Skeletons from "./skeletons/Skeletons";
-import Selectors from "./selectors/Selectors";
 import Buttons from "./buttons/Buttons";
 import Overlays from "./overlays/Overlays";
 import TextAreas from "./textAreas/TextAreas";
@@ -40,7 +39,6 @@ const Uikit = () => {
                     <TextAreas />
                     <Checkboxes />
                     <Switches />
-                    <Selectors />
                     <Datepicker />
                     <Sliders />
                 </UiGroup>

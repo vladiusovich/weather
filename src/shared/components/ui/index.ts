@@ -14,7 +14,6 @@ import Datepicker from "./datepicker/Datepicker";
 import ScreenWrapper from "./layoutWrapper/LayoutWrapper";
 import Paper from "./paper/Paper";
 import SheetView from "./sheet/SheetView";
-import Selector from "./selector/Selector";
 import Slider from "./slider/Slider";
 import TextArea from "./textArea/TextArea";
 import Chip from "./chip/Chip";
@@ -27,7 +26,6 @@ import List from "./list/List";
 import FallbackMessage from "./fallbackMessage/FallbackMessage";
 import ConfirmSheet from "./confirmSheet/ConfirmSheet";
 
-export * from "./selector/Selector";
 export * from "./input/Input";
 export * from "./checkbox/Checkbox";
 export * from "./switch/Switch";
@@ -55,7 +53,6 @@ const UI = {
 
     Separator,
 
-    Selector,
     TextArea,
     Input,
     Searchbar,
