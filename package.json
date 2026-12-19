@@ -14,7 +14,8 @@
     "check:tamagui": "node ./scripts/check-tamagui.mjs"
   },
   "jest": {
-    "preset": "jest-expo"
+    "preset": "jest-expo",
+    "globalSetup": "./jest.global-setup.js"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
