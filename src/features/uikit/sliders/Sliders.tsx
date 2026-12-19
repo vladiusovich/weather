@@ -10,7 +10,7 @@ const Sliders: React.FC = () => {
         <UiSection header="Slider" description="UI.Slider">
             <UiVariant label={`Default · ${value[0]}`}>
                 <UI.Slider
-                    size="$2"
+                    size="2"
                     min={0}
                     max={10}
                     step={1}
@@ -21,18 +21,18 @@ const Sliders: React.FC = () => {
 
             <UiVariant label="Active color">
                 <UI.Slider
-                    size="$2"
+                    size="2"
                     min={0}
                     max={10}
                     step={1}
                     defaultValue={[7]}
-                    activeColor="$green9"
+                    activeColor="green9"
                 />
             </UiVariant>
 
             <UiVariant label="Disabled">
                 <UI.Slider
-                    size="$2"
+                    size="2"
                     min={0}
                     max={10}
                     defaultValue={[3]}

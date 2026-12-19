@@ -72,7 +72,7 @@ const Weather = () => {
                 />
             }
         >
-            <UI.YStack gap="$3">
+            <UI.YStack gap="3">
                 <CurrentWeatherStatus />
                 <PressureCard />
                 <TemperatureCard />

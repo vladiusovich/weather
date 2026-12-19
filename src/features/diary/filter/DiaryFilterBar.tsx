@@ -19,19 +19,19 @@ const DiaryFilterBar: React.FC<DiaryFilterBarProps> = ({ shown, total }) => {
     if (!diaryFilterStore.isActive) return null;
 
     return (
-        <UI.XStack items="center" gap="$2" pt="$2">
+        <UI.XStack items="center" gap="2" pt="2">
             <UI.XStack
                 flex={1}
                 items="center"
-                gap="$2"
+                gap="2"
                 onPress={() => diaryFilterStore.openSheet()}
                 accessibilityRole="button"
             >
-                <UI.Typo.Text fontSize="$3" color="$color11">
+                <UI.Typo.Text fontSize="3" color="color11">
                     {t("screens.diary.filter.shown", { shown, total })}
                 </UI.Typo.Text>
             </UI.XStack>
-            <UI.Button size="$2.5" icon={X} chromeless onPress={() => diaryFilterStore.reset()}>
+            <UI.Button size="2-5" icon={X} chromeless onPress={() => diaryFilterStore.reset()}>
                 {t("screens.diary.filter.reset")}
             </UI.Button>
         </UI.XStack>

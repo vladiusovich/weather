@@ -50,10 +50,10 @@ const Field = observer(<
     const hasError = form.errors[name];
 
     return (
-        <YStack gap='$2'>
+        <YStack gap="2">
             <Component {...componentProps} />
             {touched && hasError ? (
-                <Typo.Text fontSize={"$4"} color='$red9'>{form.errors[name]}</Typo.Text>
+                <Typo.Text fontSize={"4"} color="red9">{form.errors[name]}</Typo.Text>
             ) : null}
         </YStack>
     );

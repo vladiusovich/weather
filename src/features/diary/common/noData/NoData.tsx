@@ -8,19 +8,19 @@ const NoData: React.FC = () => {
     const router = useRouter();
 
     return (
-        <UI.YStack flex={1} justify="center" px="$4" py="$10">
+        <UI.YStack flex={1} justify="center" px="4" py="10">
             <UI.FallbackMessage
                 icon={<NotebookPen size={56} color="color10" />}
                 header={t("screens.diary.empty.header")}
                 description={
-                    <UI.Typo.Text text="center" color="$color10">
+                    <UI.Typo.Text text="center" color="color10">
                         {t("screens.diary.empty.description")}
                     </UI.Typo.Text>
                 }
                 actions={[{
                     children: t("screens.diary.empty.action"),
                     onPress: () => router.push("/diary/newDiary"),
-                    mt: "$3",
+                    mt: "3",
                 }]}
             />
         </UI.YStack>

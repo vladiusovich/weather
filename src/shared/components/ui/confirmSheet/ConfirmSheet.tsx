@@ -40,23 +40,23 @@ const ConfirmSheet: React.FC<ConfirmSheetProps> = ({
 
     return (
         <SheetView open={open} onClose={onClose} snapPointsMode="fit">
-            <YStack gap="$3">
-                <YStack gap="$1">
+            <YStack gap="3">
+                <YStack gap="1">
                     <Typo.H6>{title}</Typo.H6>
                     {description && (
-                        <Typo.Text color="$color10">{description}</Typo.Text>
+                        <Typo.Text color="color10">{description}</Typo.Text>
                     )}
                 </YStack>
 
-                <XStack gap="$2">
-                    <Button flex={1} size="$5" onPress={onClose}>
+                <XStack gap="2">
+                    <Button flex={1} size="5" onPress={onClose}>
                         {cancelText ?? t("common.actions.cancel")}
                     </Button>
                     <Button
                         flex={1}
-                        size="$5"
+                        size="5"
                         {...(destructive
-                            ? { bg: "$red9", color: "white", pressStyle: { bg: "$red10" } }
+                            ? { bg: "red9 press:red10", color: "white" }
                             : {})}
                         onPress={confirm}
                     >

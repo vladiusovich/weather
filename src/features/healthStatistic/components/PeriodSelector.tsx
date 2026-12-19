@@ -14,7 +14,7 @@ const PeriodSelector: React.FC<Props> = ({ value, onChange }) => {
     const { t } = useTranslation();
 
     return (
-        <UI.XStack gap="$2">
+        <UI.XStack gap="2">
             {PERIODS.map(p => (
                 <UI.Chip
                     key={p}

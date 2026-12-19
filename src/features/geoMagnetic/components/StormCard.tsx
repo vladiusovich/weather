@@ -35,11 +35,11 @@ const Line: React.FC<{ storm: StormEpisode; title: string; details: string }> = 
     const color = KP_LEVEL_COLORS[`g${storm.maxLevel}` as KpLevel];
 
     return (
-        <UI.XStack gap="$3" items="flex-start">
-            <UI.View width={10} height={10} mt="$1.5" rounded={5} bg={color} />
-            <UI.YStack flex={1} gap="$0.5">
-                <UI.Typo.Text fontSize="$4" fontWeight="600">{title}</UI.Typo.Text>
-                <UI.Typo.Text fontSize="$2" opacity={0.7}>
+        <UI.XStack gap="3" items="flex-start">
+            <UI.View width={10} height={10} mt="1-5" rounded={5} bg={color} />
+            <UI.YStack flex={1} gap="0-5">
+                <UI.Typo.Text fontSize="4" fontWeight="600">{title}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="2" opacity={0.7}>
                     {details}
                     {" · "}
                     {t("meteo.geo.storm.max", { level: t(`meteo.geo.gScale.${storm.maxLevel}`) })}
@@ -62,10 +62,10 @@ const StormCard: React.FC<Props> = ({ summary, now }) => {
     const { current, upcoming, last } = summary;
 
     return (
-        <UI.Paper gap="$3">
-            <UI.XStack gap="$2" items="center">
+        <UI.Paper gap="3">
+            <UI.XStack gap="2" items="center">
                 <Zap size={16} />
-                <UI.Typo.Text fontSize="$4" fontWeight="600">{t("meteo.geo.storm.title")}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.geo.storm.title")}</UI.Typo.Text>
             </UI.XStack>
 
             {current && (
@@ -102,10 +102,10 @@ const StormCard: React.FC<Props> = ({ summary, now }) => {
             )}
 
             {!current && !upcoming && !last && (
-                <UI.Typo.Text fontSize="$3" opacity={0.7}>{t("meteo.geo.storm.none")}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="3" opacity={0.7}>{t("meteo.geo.storm.none")}</UI.Typo.Text>
             )}
 
-            <UI.Typo.Text fontSize="$2" opacity={0.6}>{t("meteo.geo.storm.hint")}</UI.Typo.Text>
+            <UI.Typo.Text fontSize="2" opacity={0.6}>{t("meteo.geo.storm.hint")}</UI.Typo.Text>
         </UI.Paper>
     );
 };

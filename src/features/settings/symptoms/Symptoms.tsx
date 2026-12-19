@@ -101,8 +101,8 @@ const Symptoms = () => {
                 keyboardShouldPersistTaps="handled"
                 contentContainerStyle={{ gap: 16 }}
             >
-                <UI.YStack gap="$2">
-                    <UI.XStack gap="$2" items="center">
+                <UI.YStack gap="2">
+                    <UI.XStack gap="2" items="center">
                         <UI.YStack flex={1}>
                             <UI.Input
                                 value={newName}
@@ -117,7 +117,7 @@ const Symptoms = () => {
                             />
                         </UI.YStack>
                         <UI.Button
-                            size="$4"
+                            size="4"
                             icon={Plus}
                             loading={adding}
                             disabled={!canAdd}
@@ -128,11 +128,11 @@ const Symptoms = () => {
                         </UI.Button>
                     </UI.XStack>
                     {addError && (
-                        <UI.Typo.Text color="$red10" fontSize="$2">
+                        <UI.Typo.Text color="red10" fontSize="2">
                             {t(`screens.symptoms.errors.${addError}`)}
                         </UI.Typo.Text>
                     )}
-                    <UI.Typo.Text color="$color10" fontSize="$2">
+                    <UI.Typo.Text color="color10" fontSize="2">
                         {t("screens.symptoms.hint")}
                     </UI.Typo.Text>
                 </UI.YStack>

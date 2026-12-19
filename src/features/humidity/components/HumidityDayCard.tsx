@@ -24,11 +24,11 @@ const HumidityDayCard: React.FC<Props> = ({ title, day }) => {
     const { dewPoint, humidity, humidHours, level } = day;
 
     return (
-        <UI.Paper gap="$3">
-            <UI.XStack gap="$2" items="center" justify="space-between">
-                <UI.Typo.Text fontSize="$4" fontWeight="600">{title}</UI.Typo.Text>
+        <UI.Paper gap="3">
+            <UI.XStack gap="2" items="center" justify="space-between">
+                <UI.Typo.Text fontSize="4" fontWeight="600">{title}</UI.Typo.Text>
                 {level && (
-                    <UI.Typo.Text fontSize="$3" fontWeight="600" color={FACTOR_LEVEL_COLORS[level]}>
+                    <UI.Typo.Text fontSize="3" fontWeight="600" color={FACTOR_LEVEL_COLORS[level]}>
                         {t(`meteo.humidity.levels.${level}`)}
                     </UI.Typo.Text>
                 )}

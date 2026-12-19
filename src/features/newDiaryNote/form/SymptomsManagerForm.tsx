@@ -24,8 +24,8 @@ const SymptomsManagerForm: React.FC = () => {
     const newNoteFormStore = useFormContext<NewNoteFormStore>();
     const insets = useSafeAreaInsets();
 
-    const submitHeight = getTokenValue("$5", "size");
-    const submitMarginTop = getTokenValue("$2", "space");
+    const submitHeight = getTokenValue("5", "size");
+    const submitMarginTop = getTokenValue("2", "space");
 
     return (
         <UI.YStack flex={1}>
@@ -37,10 +37,10 @@ const SymptomsManagerForm: React.FC = () => {
                 keyboardShouldPersistTaps="handled"
                 // the focused field must stay visible above the button that rides on the keyboard
                 bottomOffset={submitHeight + submitMarginTop + KEYBOARD_GAP * 2}
-                contentContainerStyle={{ paddingBottom: getTokenValue("$4", "space") }}
+                contentContainerStyle={{ paddingBottom: getTokenValue("4", "space") }}
             >
                 {/* order follows how a note is filled: when → what → how strong → notes */}
-                <UI.YStack gap={"$5"}>
+                <UI.YStack gap={"5"}>
                     <DateField />
                     <SymptomChipsField onPressOpen={onOpen} />
                     <SelectedSymptomCards />
@@ -53,7 +53,7 @@ const SymptomsManagerForm: React.FC = () => {
               (system nav bar), and that area is covered by the keyboard too — so travel that much less.
             */}
             <KeyboardStickyView offset={{ closed: 0, opened: insets.bottom - KEYBOARD_GAP }}>
-                <Form.Submit size={"$5"} mt={"$2"} loading={newNoteFormStore.isSubmitting}>
+                <Form.Submit size={"5"} mt={"2"} loading={newNoteFormStore.isSubmitting}>
                     {newNoteFormStore.isEditing ? t("screens.newDiaryNote.save") : t("screens.newDiaryNote.submit")}
                 </Form.Submit>
             </KeyboardStickyView>

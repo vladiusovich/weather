@@ -14,9 +14,9 @@ type Props = {
 const LabelTemp: React.FC<{ label: string; value?: number | null }> = ({ label, value }) => {
     if (value == null) return null;
     return (
-        <UI.XStack gap="$1" items="center">
-            <UI.Typo.Text fontSize="$3" opacity={0.7}>{label}</UI.Typo.Text>
-            <Format.Temp fontSize="$3" fontWeight="600" value={value} />
+        <UI.XStack gap="1" items="center">
+            <UI.Typo.Text fontSize="3" opacity={0.7}>{label}</UI.Typo.Text>
+            <Format.Temp fontSize="3" fontWeight="600" value={value} />
         </UI.XStack>
     );
 };
@@ -35,22 +35,22 @@ const CurrentTemperatureCard: React.FC<Props> = ({
     const { t } = useTranslation();
 
     return (
-        <UI.Paper p="$5" gap="$3">
-            <UI.XStack items="center" justify="space-between" gap="$3">
-                <UI.YStack flex={1} gap="$1">
+        <UI.Paper p="5" gap="3">
+            <UI.XStack items="center" justify="space-between" gap="3">
+                <UI.YStack flex={1} gap="1">
                     <Format.Temp
-                        fontSize="$12"
-                        lineHeight="$12"
+                        fontSize="12"
+                        lineHeight="12"
                         fontWeight="300"
                         value={temperature ?? apparentTemperature}
                     />
-                    <Format.WmoCode fontSize="$4" value={weatherCode} />
+                    <Format.WmoCode fontSize="4" value={weatherCode} />
                 </UI.YStack>
 
                 <Format.WmoIcon size={88} strokeWidth={1} value={weatherCode} />
             </UI.XStack>
 
-            <UI.XStack gap="$4" flexWrap="wrap">
+            <UI.XStack gap="4" flexWrap="wrap">
                 <LabelTemp label={t("meteo.glossary.apparent_temperature")} value={apparentTemperature} />
                 <LabelTemp label={t("meteo.glossary.temperature_2m_max")} value={max} />
                 <LabelTemp label={t("meteo.glossary.temperature_2m_min")} value={min} />

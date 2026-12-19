@@ -41,19 +41,19 @@ const Humidity = () => {
 
     return (
         <UI.ScreenWrapper Component={ScrollView} showsVerticalScrollIndicator={false}>
-            <UI.YStack gap="$3" py="$3">
-                <UI.Paper gap="$3">
-                    <UI.YStack gap="$1">
-                        <UI.XStack gap="$2" items="center" justify="space-between">
-                            <UI.Typo.Text fontSize="$4" fontWeight="600">{t("meteo.pressure.now")}</UI.Typo.Text>
+            <UI.YStack gap="3" py="3">
+                <UI.Paper gap="3">
+                    <UI.YStack gap="1">
+                        <UI.XStack gap="2" items="center" justify="space-between">
+                            <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.pressure.now")}</UI.Typo.Text>
                             {current.level && (
-                                <UI.Typo.Text fontSize="$3" fontWeight="600" color={FACTOR_LEVEL_COLORS[current.level]}>
+                                <UI.Typo.Text fontSize="3" fontWeight="600" color={FACTOR_LEVEL_COLORS[current.level]}>
                                     {t(`meteo.humidity.levels.${current.level}`)}
                                 </UI.Typo.Text>
                             )}
                         </UI.XStack>
-                        <UI.Typo.Text fontSize="$10" fontWeight="700">{formatHumidity(current.humidity)}</UI.Typo.Text>
-                        <UI.Typo.Text fontSize="$2" opacity={0.7}>{t("meteo.humidity.relativeHumidity")}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="10" fontWeight="700">{formatHumidity(current.humidity)}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="2" opacity={0.7}>{t("meteo.humidity.relativeHumidity")}</UI.Typo.Text>
                     </UI.YStack>
 
                     {current.dewPoint !== null && (
@@ -89,19 +89,19 @@ const Humidity = () => {
                     yDomain={PERCENT_DOMAIN}
                 />
 
-                <UI.Paper gap="$2">
-                    <UI.Typo.Text fontSize="$4" fontWeight="600">{t("meteo.humidity.about.title")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2">{t("meteo.humidity.about.text")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2">{t("meteo.humidity.about.levels", { moderate, strong })}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2">{t("meteo.humidity.about.cold")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2">{t("meteo.humidity.about.heat")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2">
+                <UI.Paper gap="2">
+                    <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.humidity.about.title")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">{t("meteo.humidity.about.text")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">{t("meteo.humidity.about.levels", { moderate, strong })}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">{t("meteo.humidity.about.cold")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">{t("meteo.humidity.about.heat")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">
                         {t("meteo.humidity.about.indoor", { temperature: indoorTemperature })}
                     </UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2" opacity={0.7}>{t("meteo.pressure.about.disclaimer")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2" opacity={0.7}>{t("meteo.pressure.about.disclaimer")}</UI.Typo.Text>
                 </UI.Paper>
 
-                <UI.Typo.Text px="$2" fontSize="$1" opacity={0.5} text="center">
+                <UI.Typo.Text px="2" fontSize="1" opacity={0.5} text="center">
                     {t("meteo.humidity.source")}
                 </UI.Typo.Text>
             </UI.YStack>

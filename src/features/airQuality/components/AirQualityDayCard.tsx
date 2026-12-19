@@ -38,11 +38,11 @@ const AirQualityDayCard: React.FC<Props> = ({ title, day }) => {
             : t("meteo.airQuality.worstAt", { time: time(worstHour) });
 
     return (
-        <UI.Paper gap="$3">
-            <UI.XStack gap="$2" items="center" justify="space-between">
-                <UI.Typo.Text fontSize="$4" fontWeight="600">{title}</UI.Typo.Text>
+        <UI.Paper gap="3">
+            <UI.XStack gap="2" items="center" justify="space-between">
+                <UI.Typo.Text fontSize="4" fontWeight="600">{title}</UI.Typo.Text>
                 {category && (
-                    <UI.Typo.Text fontSize="$3" fontWeight="600" color={EAQI_CATEGORY_COLORS[category]}>
+                    <UI.Typo.Text fontSize="3" fontWeight="600" color={EAQI_CATEGORY_COLORS[category]}>
                         {t(`meteo.airQuality.categories.${category}`)}
                     </UI.Typo.Text>
                 )}

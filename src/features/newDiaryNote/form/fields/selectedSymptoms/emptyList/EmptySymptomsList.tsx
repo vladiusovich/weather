@@ -15,12 +15,12 @@ const EmptySymptomsList: React.FC = () => {
         <UI.View
             rounded={15}
             minH={120}
-            borderWidth={"$1"}
-            borderColor={error ? "$red4" : "$borderColor"}
+            borderWidth={"1"}
+            borderColor={error ? "red4" : "border-color"}
             borderStyle="dotted"
         >
             <UI.YStack flex={1} justify={"center"} items={"center"}>
-                <UI.Typo.Text color={error ? "$red9" : "$color9"} text="center" px="$4">
+                <UI.Typo.Text color={error ? "red9" : "color9"} text="center" px="4">
                     {error ?? t("screens.newDiaryNote.selectedSymptomsSection.emptyList")}
                 </UI.Typo.Text>
             </UI.YStack>

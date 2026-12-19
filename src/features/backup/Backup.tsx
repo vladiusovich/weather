@@ -23,9 +23,9 @@ const Backup = () => {
 
     return (
         <UI.ScreenWrapper Component={ScrollView} contentContainerStyle={{ gap: 20 }}>
-            <UI.Paper flexDirection="row" gap="$3" items="center">
+            <UI.Paper flexDirection="row" gap="3" items="center">
                 <Info size={22} color="color11" />
-                <UI.Typo.Text flex={1} color="$color11">{t("screens.backup.notice")}</UI.Typo.Text>
+                <UI.Typo.Text flex={1} color="color11">{t("screens.backup.notice")}</UI.Typo.Text>
             </UI.Paper>
 
             <ExportSection backupStore={backupStore} />

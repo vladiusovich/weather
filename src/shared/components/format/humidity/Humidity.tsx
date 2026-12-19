@@ -12,7 +12,7 @@ type HumidityProps = {
 
 const Humidity: React.FC<HumidityProps> = ({ value, hideIcon = false, ...props }) => {
     return (
-        <UI.XStack gap='$0.5' items={"center"}>
+        <UI.XStack gap="0-5" items={"center"}>
             {!hideIcon && <Droplet size={14} />}
             <UI.XStack items={"baseline"}>
                 <UI.Typo.Text {...props}>{value ?? "N/A"}</UI.Typo.Text>

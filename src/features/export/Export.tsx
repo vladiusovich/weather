@@ -100,14 +100,14 @@ const Export = () => {
 
     return (
         <UI.ScreenWrapper Component={ScrollView} contentContainerStyle={{ gap: 20 }}>
-            <UI.Paper flexDirection="row" gap="$3" items="center">
+            <UI.Paper flexDirection="row" gap="3" items="center">
                 <Info size={22} color="color11" />
-                <UI.Typo.Text flex={1} color="$color11">{t("screens.export.notice")}</UI.Typo.Text>
+                <UI.Typo.Text flex={1} color="color11">{t("screens.export.notice")}</UI.Typo.Text>
             </UI.Paper>
 
-            <UI.YStack gap="$2">
+            <UI.YStack gap="2">
                 <UI.Typo.H6>{t("screens.export.period")}</UI.Typo.H6>
-                <UI.XStack gap="$2" flexWrap="wrap">
+                <UI.XStack gap="2" flexWrap="wrap">
                     {EXPORT_PERIODS.map((p) => (
                         <UI.Chip
                             key={p}
@@ -120,7 +120,7 @@ const Export = () => {
                 </UI.XStack>
             </UI.YStack>
 
-            <UI.YStack gap="$2">
+            <UI.YStack gap="2">
                 <UI.Typo.H6>{t("screens.export.format")}</UI.Typo.H6>
                 {FORMATS.map(({ value, icon: Icon }) => {
                     const selected = value === format;
@@ -134,18 +134,18 @@ const Export = () => {
                             accessibilityState={{ selected }}
                         >
                             <UI.Paper
-                                gap="$3"
+                                gap="3"
                                 flexDirection="row"
                                 items="center"
                                 borderWidth={1}
-                                borderColor={selected ? "$color9" : "transparent"}
+                                borderColor={selected ? "color9" : "transparent"}
                             >
                                 <Icon size={24} color="color11" />
-                                <UI.YStack flex={1} gap="$1">
+                                <UI.YStack flex={1} gap="1">
                                     <UI.Typo.Text fontWeight="600">
                                         {t(`screens.export.formats.${value}.title`)}
                                     </UI.Typo.Text>
-                                    <UI.Typo.Text fontSize="$2" color="$color10">
+                                    <UI.Typo.Text fontSize="2" color="color10">
                                         {t(`screens.export.formats.${value}.description`)}
                                     </UI.Typo.Text>
                                 </UI.YStack>
@@ -156,17 +156,17 @@ const Export = () => {
                 })}
             </UI.YStack>
 
-            <UI.YStack gap="$2">
-                <UI.Typo.Text color="$color10" text="center">
+            <UI.YStack gap="2">
+                <UI.Typo.Text color="color10" text="center">
                     {isEmpty
                         ? t("screens.export.empty")
                         : t("screens.export.summary", { count: report.notes.length, days: report.daysWithNotes })}
                 </UI.Typo.Text>
-                <UI.XStack gap="$2">
+                <UI.XStack gap="2">
                     {!isWebExport() && (
                         <UI.Button
                             flex={1}
-                            size="$5"
+                            size="5"
                             icon={Download}
                             loading={busy === "save"}
                             disabled={busy !== null || isEmpty}
@@ -178,7 +178,7 @@ const Export = () => {
                     )}
                     <UI.Button
                         flex={1}
-                        size="$5"
+                        size="5"
                         icon={isWebExport() ? Download : Share2}
                         loading={busy === "share"}
                         disabled={busy !== null || isEmpty}
@@ -189,12 +189,12 @@ const Export = () => {
                     </UI.Button>
                 </UI.XStack>
                 {result?.kind === "saved" && (
-                    <UI.Typo.Text color="$green10" text="center" fontSize="$2">
+                    <UI.Typo.Text color="green10" text="center" fontSize="2">
                         {t("screens.export.saved", { name: result.fileName })}
                     </UI.Typo.Text>
                 )}
                 {result?.kind === "error" && (
-                    <UI.Typo.Text color="$red10" text="center" fontSize="$2">
+                    <UI.Typo.Text color="red10" text="center" fontSize="2">
                         {t("screens.export.error")}
                     </UI.Typo.Text>
                 )}

@@ -13,10 +13,10 @@ const KIndex: React.FC<KIndexProps> = ({ value, ...props }) => {
     }
 
     return (
-        <UI.XStack gap='$1' items={"baseline"}>
+        <UI.XStack gap="1" items={"baseline"}>
             {/* thirds notation: 2.33 -> "2+" */}
             <UI.Typo.Text {...props}>{formatKp(value)}</UI.Typo.Text>
-            <UI.Typo.Text fontSize='$1'>Kp</UI.Typo.Text>
+            <UI.Typo.Text fontSize="1">Kp</UI.Typo.Text>
         </UI.XStack>
     );
 };

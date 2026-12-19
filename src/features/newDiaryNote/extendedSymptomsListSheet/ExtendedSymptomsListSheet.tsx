@@ -32,7 +32,7 @@ const ExtendedSymptomsListSheet: React.FC<Props> = ({
             snapPoints={[70, 85]}
         >
             <Form.Provider form={newNoteFormStore}>
-                <UI.YStack gap={"$3"} flex={1}>
+                <UI.YStack gap={"3"} flex={1}>
                     <UI.Typo.H6>
                         {t("screens.newDiaryNote.extendedSymptomsList.header")}
                     </UI.Typo.H6>
@@ -40,7 +40,7 @@ const ExtendedSymptomsListSheet: React.FC<Props> = ({
                         placeholder={t("screens.newDiaryNote.fields.searchSymptom.placeholder")}
                         onValueChange={setSearchingValue}
                         value={searchingValue}
-                        bg={"$background06"}
+                        bg={"background06"}
                     />
                     <UI.ScrollView flex={1} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
                         <ExtendedSymptomsList

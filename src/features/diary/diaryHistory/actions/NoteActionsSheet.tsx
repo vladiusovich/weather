@@ -48,21 +48,21 @@ const NoteActionsSheet: React.FC<NoteActionsSheetProps> = ({
             snapPointsMode="fit"
         >
             {note && step === "menu" && (
-                <UI.YStack gap="$3">
-                    <UI.YStack gap="$1">
+                <UI.YStack gap="3">
+                    <UI.YStack gap="1">
                         <UI.Typo.H6>{t("screens.diary.menu.title")}</UI.Typo.H6>
-                        <Format.Date color="$color10" fontSize="$3" value={note.date} variant="datetime" />
+                        <Format.Date color="color10" fontSize="3" value={note.date} variant="datetime" />
                     </UI.YStack>
 
-                    <UI.YStack gap="$2">
-                        <UI.Button size="$5" icon={Pencil} justify="flex-start" onPress={run(onEdit)}>
+                    <UI.YStack gap="2">
+                        <UI.Button size="5" icon={Pencil} justify="flex-start" onPress={run(onEdit)}>
                             {t("common.actions.edit")}
                         </UI.Button>
                         <UI.Button
-                            size="$5"
+                            size="5"
                             icon={Trash2}
                             justify="flex-start"
-                            color="$red10"
+                            color="red10"
                             onPress={() => setStep("confirmDelete")}
                         >
                             {t("common.actions.delete")}
@@ -72,24 +72,23 @@ const NoteActionsSheet: React.FC<NoteActionsSheetProps> = ({
             )}
 
             {note && step === "confirmDelete" && (
-                <UI.YStack gap="$3">
-                    <UI.YStack gap="$1">
+                <UI.YStack gap="3">
+                    <UI.YStack gap="1">
                         <UI.Typo.H6>{t("screens.diary.delete.title")}</UI.Typo.H6>
-                        <UI.Typo.Text color="$color10">
+                        <UI.Typo.Text color="color10">
                             {t("screens.diary.delete.description")}
                         </UI.Typo.Text>
                     </UI.YStack>
 
-                    <UI.XStack gap="$2">
-                        <UI.Button flex={1} size="$5" onPress={onClose}>
+                    <UI.XStack gap="2">
+                        <UI.Button flex={1} size="5" onPress={onClose}>
                             {t("common.actions.cancel")}
                         </UI.Button>
                         <UI.Button
                             flex={1}
-                            size="$5"
-                            bg="$red9"
+                            size="5"
+                            bg="red9 press:red10"
                             color="white"
-                            pressStyle={{ bg: "$red10" }}
                             onPress={run(onDelete)}
                         >
                             {t("common.actions.delete")}

@@ -17,18 +17,18 @@ const StatTile: React.FC<Props> = ({ icon, label, children, onPress }) => {
     return (
         <UI.Paper
             flex={1}
-            p="$3"
+            p="3"
             minH={104}
-            gap="$1.5"
+            gap="1-5"
             items="center"
             justify="center"
             onPress={onPress}
-            pressStyle={onPress ? { opacity: 0.7 } : undefined}
+            opacity={onPress ? "1 press:0.7" : undefined}
         >
             {icon}
             {children}
             {label && (
-                <UI.Typo.Text fontSize="$1" opacity={0.7} numberOfLines={1}>
+                <UI.Typo.Text fontSize="1" opacity={0.7} numberOfLines={1}>
                     {label}
                 </UI.Typo.Text>
             )}

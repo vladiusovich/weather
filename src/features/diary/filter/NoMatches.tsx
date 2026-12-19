@@ -11,19 +11,19 @@ const NoMatches: React.FC = () => {
     const { appStore } = useAppContext();
 
     return (
-        <UI.YStack flex={1} justify="center" px="$4" py="$10">
+        <UI.YStack flex={1} justify="center" px="4" py="10">
             <UI.FallbackMessage
                 icon={<SearchX size={52} color="color10" />}
                 header={t("screens.diary.filter.noMatches.header")}
                 description={
-                    <UI.Typo.Text text="center" color="$color10">
+                    <UI.Typo.Text text="center" color="color10">
                         {t("screens.diary.filter.noMatches.description")}
                     </UI.Typo.Text>
                 }
                 actions={[{
                     children: t("screens.diary.filter.reset"),
                     onPress: () => appStore.diary.diaryFilterStore.reset(),
-                    mt: "$3",
+                    mt: "3",
                 }]}
             />
         </UI.YStack>

@@ -34,8 +34,8 @@ const Skeleton: React.FC<{ height?: number }> = ({ height = 80 }) => {
             onLayout={onLayout}
             width="100%"
             height={height}
-            bg="$background02"
-            rounded="$4"
+            bg="background02"
+            rounded="4"
             overflow="hidden"
             position="relative"
         >
@@ -48,7 +48,7 @@ const Skeleton: React.FC<{ height?: number }> = ({ height = 80 }) => {
                     ]}
                 >
                     <LinearGradient
-                        colors={["transparent", "$background06", "transparent"]}
+                        colors={["transparent", "background06", "transparent"]}
                         start={[0, 0]}
                         end={[1, 0]}
                         style={{

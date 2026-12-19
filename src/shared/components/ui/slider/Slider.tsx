@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { AccessibilityActionEvent, LayoutChangeEvent, View } from "react-native";
 import { GestureDetector, useCompetingGestures, usePanGesture, useTapGesture } from "react-native-gesture-handler";
-import { ColorTokens, getTokens, SizeTokens, styled, ThemeableStack, YStack, YStackProps } from "tamagui";
+import { ColorTokens, getTokens, styled, YStack, YStackProps } from "tamagui";
+import { ControlSize, getControlHeight } from "@theme/sizing";
 
 /**
  * Distance (px) the finger travels before the slider decides who owns the gesture:
@@ -19,7 +20,7 @@ export interface ExSliderProps extends Omit<YStackProps, "children" | "size" | "
     max?: number;
     step?: number;
     disabled?: boolean;
-    size?: SizeTokens;
+    size?: ControlSize;
     /** Color of the filled part of the track */
     activeColor?: ColorTokens | string;
     onValueChange?: (value: number[]) => void;
@@ -27,54 +28,46 @@ export interface ExSliderProps extends Omit<YStackProps, "children" | "size" | "
     onSlideEnd?: (value: number[]) => void;
 }
 
-// Same component names as the Tamagui Slider parts, so the same component themes apply
 const Track = styled(YStack, {
-    name: "Slider",
     position: "absolute",
     l: 0,
     r: 0,
-    bg: "$background",
+    bg: "background",
     rounded: 100_000,
     overflow: "hidden",
 });
 
 const TrackActive = styled(YStack, {
-    name: "SliderActive",
     position: "absolute",
     l: 0,
     t: 0,
     b: 0,
-    bg: "$background",
+    bg: "background",
     rounded: 100_000,
 });
 
-const Thumb = styled(ThemeableStack, {
-    name: "SliderThumb",
+const Thumb = styled(YStack, {
     position: "absolute",
     t: 0,
     borderWidth: 2,
-    borderColor: "$borderColor",
-    bg: "$background",
+    rounded: 100_000,
+    borderColor: "color9",
+    bg: "color12",
 
     variants: {
         dragging: {
             true: {
-                bg: "$backgroundPress",
-                borderColor: "$borderColorPress",
+                bg: "color9",
+                borderColor: "color8",
             },
         },
     } as const,
 });
 
-const getSizeTokenValue = (size: SizeTokens): number => {
-    const tokens = getTokens({ prefixed: true }).size as Record<string, { val: unknown }>;
-    return Number(tokens[size as string]?.val ?? 28);
-};
-
 /** Thumb is one size step below the slider size (as in the Tamagui Slider) */
-const getThumbSize = (size: SizeTokens): number => {
-    const tokens = getTokens({ prefixed: true }).size as Record<string, { val: unknown }>;
-    const base = getSizeTokenValue(size);
+const getThumbSize = (size: ControlSize): number => {
+    const tokens = getTokens().size as Record<string, { val: unknown }>;
+    const base = getControlHeight(size);
     const sorted = [...new Set(Object.values(tokens).map(t => Number(t.val)))]
         .filter(v => Number.isFinite(v) && v > 0)
         .sort((a, b) => a - b);
@@ -98,7 +91,7 @@ const Slider: React.FC<ExSliderProps> = ({
     max = 100,
     step = 1,
     disabled = false,
-    size = "$2",
+    size = "2",
     activeColor,
     onValueChange,
     onSlideEnd,
@@ -112,7 +105,7 @@ const Slider: React.FC<ExSliderProps> = ({
     const current = clamp(value?.[0] ?? innerValue, min, max);
 
     const thumbSize = getThumbSize(size);
-    const trackHeight = Math.max(2, Math.round(getSizeTokenValue(size) / 6));
+    const trackHeight = Math.max(2, Math.round(getControlHeight(size) / 6));
 
     // the thumb stays inside the track: its left edge travels from 0 to width - thumbSize
     const travel = Math.max(0, width - thumbSize);
@@ -202,7 +195,6 @@ const Slider: React.FC<ExSliderProps> = ({
                         />
                     </Track>
                     <Thumb
-                        circular
                         width={thumbSize}
                         height={thumbSize}
                         l={thumbLeft}

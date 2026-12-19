@@ -21,7 +21,7 @@ const SymptomItems: React.FC<SymptomItemsProps> = ({
     return (
         <UI.XStack
             items="stretch"
-            gap="$1.5"
+            gap="1-5"
             flexWrap="wrap"
         >
             {sorted.map((i) => <SymptomChip key={i.id} data={i} />)}

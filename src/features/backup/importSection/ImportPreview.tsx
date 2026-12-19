@@ -16,13 +16,13 @@ const ImportPreview = ({ summary, importing, onConfirm, onCancel }: ImportPrevie
     const nothingNew = summary.addedNotes === 0 && summary.addedSymptoms === 0;
 
     return (
-        <UI.Paper gap="$2">
+        <UI.Paper gap="2">
             <UI.Typo.Text fontWeight="600">
                 {t("screens.backup.import.preview.total", { count: summary.totalNotes })}
             </UI.Typo.Text>
             <UI.Typo.Text>{t("screens.backup.import.preview.added", { count: summary.addedNotes })}</UI.Typo.Text>
             {summary.skippedNotes > 0 && (
-                <UI.Typo.Text color="$color10">
+                <UI.Typo.Text color="color10">
                     {t("screens.backup.import.preview.skipped", { count: summary.skippedNotes })}
                 </UI.Typo.Text>
             )}
@@ -32,16 +32,16 @@ const ImportPreview = ({ summary, importing, onConfirm, onCancel }: ImportPrevie
                 </UI.Typo.Text>
             )}
             {nothingNew && (
-                <UI.Typo.Text color="$color10">{t("screens.backup.import.preview.nothingNew")}</UI.Typo.Text>
+                <UI.Typo.Text color="color10">{t("screens.backup.import.preview.nothingNew")}</UI.Typo.Text>
             )}
 
-            <UI.XStack gap="$2" mt="$2">
-                <UI.Button flex={1} size="$4" disabled={importing} onPress={onCancel}>
+            <UI.XStack gap="2" mt="2">
+                <UI.Button flex={1} size="4" disabled={importing} onPress={onCancel}>
                     {t("screens.backup.import.cancel")}
                 </UI.Button>
                 <UI.Button
                     flex={1}
-                    size="$4"
+                    size="4"
                     icon={Upload}
                     loading={importing}
                     disabled={importing || nothingNew}

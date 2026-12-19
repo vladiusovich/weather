@@ -32,7 +32,7 @@ export type ScreenWrapperProps<T extends React.ElementType = typeof View> =
 
 const baseStyle = {
     flex: 1,
-    px: "$4",
+    px: "4",
     rounded: 35,
 } as const;
 

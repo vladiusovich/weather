@@ -1,6 +1,6 @@
 # Tamagui 2.7.7 → 3 and Config v6 migration plan
 
-Status: in progress on the `feat/tamagui-v3` branch. Steps 0–4 are done, step 5 is next; the app doesn't build until step 5 is finished. Checked on 2026-12-19 against `tamagui@3.3.3`.
+Status: in progress on the `feat/tamagui-v3` branch. Steps 0–5 are done, step 6 is next; the app builds and runs on Android again. Checked on 2026-12-19 against `tamagui@3.3.3`.
 
 The work has two stages:
 
@@ -54,7 +54,7 @@ Done:
 - `themes.ts` imports the builder from `@tamagui/config-v5/builder` and **adds kebab-case names** (`border-color`, `background-press` and so on) next to the camelCase ones. v3 components and style strings use the kebab-case names, but the builder doesn't create them, and v3 doesn't convert the spelling: without them the style is lost without an error.
 - Compared with the v2 config: the fonts, shorthands and all 200 themes have the same values. Tokens too, except that the `true` key is gone, so `"$true"` must be replaced. The media queries differ, but the app doesn't use them.
 
-Left for steps 5 and 6: v3 no longer applies component themes automatically. These are the colors they gave, the same in both themes. Where a component relied on them, set the color explicitly:
+v3 no longer applies component themes automatically. These are the colors they gave, the same in both themes. Since step 5 our components set them explicitly:
 
 | Component | `background` | `background-press` | `border-color` |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Left for steps 5 and 6: v3 no longer applies component themes automatically. The
 | `Switch` thumb, `Slider` track and thumb | `color12` | `color9` | `color9` |
 | `Input`, `TextArea`, `Card`, `ListItem`, `Progress` | `color2` | `color5` | `color5` |
 
-When nothing uses the component themes any more, remove `componentThemes` from `themes.ts`.
+In step 7, check that nothing uses the component themes any more and remove `componentThemes` from `themes.ts`.
 
 ### 4. Icons
 
@@ -75,39 +75,31 @@ Done:
 - Literal icon colors have no `$` any more. Colors that come from constants (`KP_LEVEL_COLORS`, `TREND_VIEW`) are shared with text and change in step 5.
 - The shapes come from a newer Lucide version, so some icons look slightly different from the baseline: `Settings`, `Heart`, `Smile`, `Magnet`, `Umbrella`, `Zap`, `Moon`, `Calendar`, `Cloudy` and others. This is not a migration error.
 
-Left for step 5: v3 icons don't take their size from the parent component any more. The check mark in `Checkbox` was 14 px and would become 24: set its size explicitly.
+v3 icons don't take their size from the parent component any more: the check mark in `Checkbox` has its own size.
 
 ### 5. Styles and components
 
-Order: `src/shared/components/ui` first, then other shared components, then features and `app`.
+Done:
 
-1. Run `npx @tamagui/codemod-flat-values --source-semantics v2-pixels --report <file> ./src ./app`, read the report, then repeat with `--write`.
-2. Convert the `UI.*` usages with a small one-off script and review the diff. Rules:
-   - `"$3"` → `"3"`, `"$color10"` → `"color10"`;
-   - fractions use a hyphen: `"$2.5"` → `"2-5"`;
-   - built-in theme names become kebab-case: `"$borderColor"` → `"border-color"`;
-   - our own names keep their spelling: `"$kpQuiet"` → `"kpQuiet"`, `"$bottomSheetBg"` → `"bottomSheetBg"`.
-3. Fix by hand:
+- The codemod converted 18 files; a one-off script converted the remaining 712 tokens, including the `UI.*` usages. `npx @tamagui/cli@3.3.3 check --strict` finds no problems.
+- **Default v3 components don't fit our config**: their sizes are `xs`–`xl` and they use names that exist only in Config v6. `Button`, `Checkbox`, `Switch`, `Input`, `TextArea`, `Card` and `Selector` are now built from `tamagui/unstyled` with our own styles.
+- `src/theme/sizing.ts` describes our control sizes (`2`, `2-5`, `3`, `4`, `5`); the config uses it too. In stage B change the sizes there.
+- Sizes and colors were measured in a browser for v2 and v3 and match for all these components.
 
-| Where | What |
-| --- | --- |
-| `KP_LEVEL_COLORS` and other token constants | Change the constant together with its users |
-| `ConfirmSheet`, `StatTile`, `NoteActionsSheet`, `SymptomActionsSheet`, `DiaryFilterSheet`, `HistoryItem`, `FactorCard` | `pressStyle` → `press:` values |
-| `DiaryNoticeBanner`, `Modal`, `SheetView`, `Selector` | `enterStyle` / `exitStyle` → `enter:` / `exit:`; check both animations |
-| `SheetView`, `Selector` | `Sheet.Frame` → `Sheet.Container` + `Sheet.Background`; remove the empty `backgroundBlendMode`; keep the bottom inset |
-| `Modal`, `Switch` | New `transition` format |
-| `Button` | Replace `"$true"`; rewrite the size lookup |
-| `Slider` | `ThemeableStack` → `YStack` with explicit styles; rewrite the size lookup |
-| `SheetView`, `SymptomsManagerForm` | `getTokenValue("$5", …)` → names without `$` |
-| `uikit` screens | `$` in `SizeTokens` / `ColorTokens` lists |
+What to remember when writing styles in v3:
 
-Leave `useTheme().x.val` in charts and navigation as it is.
+- A prop with the value `undefined` removes the style of the styled component. Use a default value or don't pass the prop.
+- `ellipsis` does nothing on native: use `numberOfLines={1}`.
+- `opacity` on an icon does nothing on Android: use `style={{ opacity }}`.
+- `elevation` is not in the types: use `boxShadow`. Shadows on Android may look slightly different.
+- On web, plain `Text` no longer gets the body font's weight and line height from the page. Check this if the web version is needed.
 
 ### 6. Verification
 
 - No `"$…"` tokens or condition objects left (search the code, don't rely on the codemod report alone).
 - `npx tamagui check --strict`, `npx tsc --noEmit`, lint, tests.
 - Start with a clean cache (`npx expo start -c`). TypeScript will not catch a wrong token name, so compare every screen with the baseline in both themes.
+- Compared so far, in the dark theme: main screens and UI Kit, no differences except the new icon shapes. After the last fixes (`TextArea` background, disabled `Selector`, icon opacity, list texts) the screens were not compared again. The light theme and everything that opens on top of a screen are not checked.
 - On Android, check by hand: sheets (drag, keyboard, bottom inset), selector, modal, slider, switch, inputs, skeleton gradient, icon sizes, safe area.
 
 ### 7. Cleanup

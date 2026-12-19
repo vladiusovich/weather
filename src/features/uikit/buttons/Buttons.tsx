@@ -3,9 +3,9 @@ import { observer } from "mobx-react-lite";
 import UI from "@shared/components/ui";
 import UiSection, { UiVariant } from "../UiSection";
 import { Heart, Plus, Settings, Trash2 } from "@shared/components/icons";
-import { SizeTokens } from "tamagui";
+import type { ControlSize } from "@theme/sizing";
 
-const sizes: SizeTokens[] = ["$2", "$3", "$4", "$5"];
+const sizes: ControlSize[] = ["2", "3", "4", "5"];
 
 const Buttons: React.FC = () => {
     return (
@@ -31,7 +31,7 @@ const Buttons: React.FC = () => {
             <UiVariant label="Icon only" row>
                 <UI.Button circular icon={Heart} />
                 <UI.Button square icon={Plus} />
-                <UI.Button circular size="$5" icon={Trash2} />
+                <UI.Button circular size="5" icon={Trash2} />
             </UiVariant>
 
             <UiVariant label="States" row>
@@ -41,7 +41,7 @@ const Buttons: React.FC = () => {
             </UiVariant>
 
             <UiVariant label="Full width">
-                <UI.Button size="$5">Primary action</UI.Button>
+                <UI.Button size="5">Primary action</UI.Button>
             </UiVariant>
         </UiSection>
     );

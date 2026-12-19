@@ -23,24 +23,24 @@ const SymptomChipsField: React.FC<Props> = ({ onPressOpen }) => {
         && !feelingGood;
 
     return (
-        <UI.YStack gap={"$3"}>
-            <UI.YStack gap={"$1"}>
-                <UI.Typo.H5 color={"$color12"} fontWeight={900}>
+        <UI.YStack gap={"3"}>
+            <UI.YStack gap={"1"}>
+                <UI.Typo.H5 color={"color12"} fontWeight={900}>
                     {t("screens.newDiaryNote.symptomsSection.howAreYou")}
                 </UI.Typo.H5>
 
-                <UI.Typo.SizableText size={"$3"} color={"$color08"}>
+                <UI.Typo.SizableText size={"3"} color={"color08"}>
                     {t("screens.newDiaryNote.symptomsSection.description")}
                 </UI.Typo.SizableText>
             </UI.YStack>
 
             {showRepeat && (
                 <UI.Button
-                    size="$3"
+                    size="3"
                     self="flex-start"
                     chromeless
                     icon={History}
-                    px="$2"
+                    px="2"
                     onPress={() => newNoteFormStore.repeatLastNote()}
                 >
                     {t("screens.newDiaryNote.symptomsSection.buttons.repeatLast")}
@@ -49,7 +49,7 @@ const SymptomChipsField: React.FC<Props> = ({ onPressOpen }) => {
 
             <UI.XStack
                 items='stretch'
-                gap='$2'
+                gap="2"
                 flexWrap='wrap'
             >
                 <Chip

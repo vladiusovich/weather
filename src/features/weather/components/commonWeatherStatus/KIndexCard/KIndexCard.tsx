@@ -34,7 +34,7 @@ const KIndexCard: React.FC = () => {
             label={t("meteo.glossary.kp_index")}
             onPress={() => router.push("/geoMagnetic")}
         >
-            <Format.KIndex value={value} fontSize="$7" fontWeight="600" />
+            <Format.KIndex value={value} fontSize="7" fontWeight="600" />
         </StatTile>
     );
 };

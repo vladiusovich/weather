@@ -52,7 +52,7 @@ const Pollen = () => {
 
     return (
         <UI.ScreenWrapper Component={ScrollView} showsVerticalScrollIndicator={false}>
-            <UI.YStack gap="$3" py="$3">
+            <UI.YStack gap="3" py="3">
                 <PollenDayCard title={t("meteo.pressure.today")} day={outlook.today} />
                 <PollenDayCard title={t("meteo.pressure.tomorrow")} day={outlook.tomorrow} />
 
@@ -60,28 +60,28 @@ const Pollen = () => {
                     <PollenChart key={type} type={type} points={series[type]} now={now.valueOf()} />
                 ))}
 
-                <UI.Paper gap="$2">
-                    <UI.Typo.Text fontSize="$4" fontWeight="600">{t("meteo.pollen.about.title")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2">{t("meteo.pollen.about.text")}</UI.Typo.Text>
-                    <UI.YStack gap="$1">
+                <UI.Paper gap="2">
+                    <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.pollen.about.title")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">{t("meteo.pollen.about.text")}</UI.Typo.Text>
+                    <UI.YStack gap="1">
                         {POLLEN_TYPES.map(type => (
-                            <UI.XStack key={type} gap="$2">
-                                <UI.Typo.Text flex={1} fontSize="$2">{t(`meteo.pollen.types.${type}`)}</UI.Typo.Text>
-                                <UI.Typo.Text fontSize="$2" opacity={0.7}>
+                            <UI.XStack key={type} gap="2">
+                                <UI.Typo.Text flex={1} fontSize="2">{t(`meteo.pollen.types.${type}`)}</UI.Typo.Text>
+                                <UI.Typo.Text fontSize="2" opacity={0.7}>
                                     {t("meteo.pollen.about.thresholds", DEFAULT_POLLEN_THRESHOLDS[type])}
                                 </UI.Typo.Text>
                             </UI.XStack>
                         ))}
                     </UI.YStack>
-                    <UI.Typo.Text fontSize="$2">{t("meteo.pollen.about.peak")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2">{t("meteo.pollen.about.weather")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2">{t("meteo.pollen.about.notCovered")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2">{t("meteo.pollen.about.limits")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2">{t("meteo.pollen.about.personal")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2" opacity={0.7}>{t("meteo.pressure.about.disclaimer")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">{t("meteo.pollen.about.peak")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">{t("meteo.pollen.about.weather")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">{t("meteo.pollen.about.notCovered")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">{t("meteo.pollen.about.limits")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">{t("meteo.pollen.about.personal")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2" opacity={0.7}>{t("meteo.pressure.about.disclaimer")}</UI.Typo.Text>
                 </UI.Paper>
 
-                <UI.Typo.Text px="$2" fontSize="$1" opacity={0.5} text="center">
+                <UI.Typo.Text px="2" fontSize="1" opacity={0.5} text="center">
                     {t("meteo.pollen.source")}
                 </UI.Typo.Text>
             </UI.YStack>

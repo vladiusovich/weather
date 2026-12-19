@@ -29,7 +29,7 @@ const TemperatureCard: React.FC = () => {
             href="/temperature"
             icon={<Thermometer size={20} strokeWidth={1.5} />}
             title={t("meteo.temperature.title")}
-            value={<UI.Typo.Text fontSize="$5" fontWeight="600">{formatTemperature(current.value)}</UI.Typo.Text>}
+            value={<UI.Typo.Text fontSize="5" fontWeight="600">{formatTemperature(current.value)}</UI.Typo.Text>}
         >
             <TemperatureDayRow label={t("meteo.pressure.today")} day={outlook.today} />
             <TemperatureDayRow label={t("meteo.pressure.tomorrow")} day={outlook.tomorrow} />

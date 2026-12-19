@@ -25,7 +25,7 @@ const CurrentWeatherStatus: React.FC = () => {
     const today = appStore.weather.weatherData?.daily[0];
 
     return (
-        <UI.YStack gap="$2">
+        <UI.YStack gap="2">
             <LocationStatus />
             <CurrentTemperatureCard
                 temperature={current.temperature2m}
@@ -34,7 +34,7 @@ const CurrentWeatherStatus: React.FC = () => {
                 max={today?.temperature2mMax}
                 min={today?.temperature2mMin}
             />
-            <UI.XStack gap="$2" items="stretch">
+            <UI.XStack gap="2" items="stretch">
                 <KIndexCard />
                 <SolarTransitionCard />
             </UI.XStack>

@@ -47,7 +47,7 @@ const PollenCard: React.FC = () => {
             icon={<Flower2 size={20} strokeWidth={1.5} />}
             title={t("meteo.pollen.title")}
             value={main && main.level !== "calm"
-                ? <UI.Typo.Text fontSize="$3" fontWeight="600">{t(`meteo.pollen.types.${main.type}`)}</UI.Typo.Text>
+                ? <UI.Typo.Text fontSize="3" fontWeight="600">{t(`meteo.pollen.types.${main.type}`)}</UI.Typo.Text>
                 : null}
         >
             {row(t("meteo.pressure.today"), outlook.today)}

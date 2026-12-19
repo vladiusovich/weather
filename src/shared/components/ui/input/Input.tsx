@@ -32,10 +32,10 @@ const Input: React.FC<InputProps> = ({
     scaleIcon = 1.3,
     error = false,
     variant = "outlined",
-    color,
+    // defaults instead of undefined: in v3 an undefined value removes the style of StyledInput
+    color = "color",
     bg,
-    size,
-    fontSize,
+    fontSize = "4",
     ...props
 }) => {
     const [isFocused, setIsFocused] = useState(false);
@@ -52,7 +52,7 @@ const Input: React.FC<InputProps> = ({
         >
             {themedIconLeft && (
                 <IconContainer
-                    paddingInlineStart={"$3"}
+                    paddingInlineStart="3"
                 >
                     {themedIconLeft}
                 </IconContainer>
@@ -69,7 +69,7 @@ const Input: React.FC<InputProps> = ({
 
             {themedIconRight && (
                 <IconContainer
-                    paddingInlineEnd={"$3"}
+                    paddingInlineEnd="3"
                 >
                     {themedIconRight}
                 </IconContainer>

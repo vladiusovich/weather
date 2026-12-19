@@ -78,10 +78,10 @@ const HourlyChart: React.FC<Props> = ({ title, hint, series, now, yMargin = 2, y
     const legend = series.flatMap((s, i) => (s.label ? [{ label: s.label, color: colors[i] }] : []));
 
     return (
-        <UI.Paper gap="$3">
-            <UI.YStack gap="$1">
-                <UI.Typo.Text fontSize="$4" fontWeight="600">{title}</UI.Typo.Text>
-                <UI.Typo.Text fontSize="$2" opacity={0.7}>{hint}</UI.Typo.Text>
+        <UI.Paper gap="3">
+            <UI.YStack gap="1">
+                <UI.Typo.Text fontSize="4" fontWeight="600">{title}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="2" opacity={0.7}>{hint}</UI.Typo.Text>
             </UI.YStack>
 
             {chart && (

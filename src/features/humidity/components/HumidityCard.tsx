@@ -41,7 +41,7 @@ const HumidityCard: React.FC = () => {
             href="/humidity"
             icon={<Droplets size={20} strokeWidth={1.5} />}
             title={t("meteo.humidity.title")}
-            value={<UI.Typo.Text fontSize="$5" fontWeight="600">{formatHumidity(current.humidity)}</UI.Typo.Text>}
+            value={<UI.Typo.Text fontSize="5" fontWeight="600">{formatHumidity(current.humidity)}</UI.Typo.Text>}
         >
             {row(t("meteo.pressure.today"), outlook.today)}
             {row(t("meteo.pressure.tomorrow"), outlook.tomorrow)}

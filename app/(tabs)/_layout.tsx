@@ -30,7 +30,7 @@ const tabBarIcon = (Icon: React.ElementType, strokeWidth = 1) => {
 };
 
 const DiaryHeaderRight = () => (
-    <UI.XStack items="center" gap="$5">
+    <UI.XStack items="center" gap="5">
         <DiaryFilterButton />
         <SettingsHeaderButton />
     </UI.XStack>

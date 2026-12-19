@@ -18,16 +18,16 @@ const ScrollableForecast: React.FC<ScrollableForecastProps> = ({
         <UI.Paper px={0}>
             <UI.Loader isLoading={isLoading} />
             {!isLoading && (
-                <UI.YStack gap="$3">
-                    <UI.XStack gap="$2" items="center" px="$4">
+                <UI.YStack gap="3">
+                    <UI.XStack gap="2" items="center" px="4">
                         {headerIcon}
-                        <UI.Typo.Text fontSize="$4" fontWeight="600">
+                        <UI.Typo.Text fontSize="4" fontWeight="600">
                             {header}
                         </UI.Typo.Text>
                     </UI.XStack>
 
                     <UI.ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                        <UI.XStack gap="$2" px="$4">
+                        <UI.XStack gap="2" px="4">
                             {children}
                         </UI.XStack>
                     </UI.ScrollView>

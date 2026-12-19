@@ -76,7 +76,7 @@ const Datepicker: React.FC<DatepickerPropsType> = ({
                 onClose={onClose}
                 snapPoints={snapPoints}
             >
-                <YStack gap={"$3"} flex={1}>
+                <YStack gap="3" flex={1}>
                     <DateTimePicker
                         mode="single"
                         hideWeekdays
@@ -91,7 +91,7 @@ const Datepicker: React.FC<DatepickerPropsType> = ({
                     />
                 </YStack>
 
-                <Button size={"$5"} onPress={onPressApply}>
+                <Button size={"5"} onPress={onPressApply}>
                     {t("common.actions.apply")}
                 </Button>
             </SheetView>

@@ -24,7 +24,7 @@ import Fallbacks from "./fallbacks/Fallbacks";
 const Uikit = () => {
     return (
         <UI.ScreenWrapper Component={ScrollView}>
-            <UI.YStack gap="$6" py="$4">
+            <UI.YStack gap="6" py="4">
                 <UiGroup title="Foundations">
                     <Colors />
                     <Typography />

@@ -29,15 +29,15 @@ const SymptomCard: React.FC<Props> = ({ symptom, xDomain }) => {
     }], [symptom.id, symptom.series, chartColors.pain]);
 
     return (
-        <UI.Paper gap="$2">
-            <UI.XStack justify="space-between" items="center" gap="$2" flexWrap="wrap">
+        <UI.Paper gap="2">
+            <UI.XStack justify="space-between" items="center" gap="2" flexWrap="wrap">
                 <Format.Symptom name={symptom.name} fontWeight="600" />
                 <TrendCard title={t("screens.healthStatistic.trend.week")} trend={symptom.weekTrend} compact />
             </UI.XStack>
 
             {symptom.series.length === 0
                 ? (
-                    <UI.Typo.Text fontSize="$2" color="$color10">
+                    <UI.Typo.Text fontSize="2" color="color10">
                         {t("screens.healthStatistic.noPeriodData")}
                     </UI.Typo.Text>
                 )

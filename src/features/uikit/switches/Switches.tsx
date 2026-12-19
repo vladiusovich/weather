@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { observer } from "mobx-react-lite";
 import UI from "@shared/components/ui";
 import UiSection, { UiVariant } from "../UiSection";
-import { SizeTokens } from "tamagui";
+import type { ControlSize } from "@theme/sizing";
 
-const sizes: SizeTokens[] = ["$2", "$3", "$4"];
+const sizes: ControlSize[] = ["2", "3", "4"];
 
 const Switches: React.FC = () => {
     const [wifi, setWifi] = useState(true);

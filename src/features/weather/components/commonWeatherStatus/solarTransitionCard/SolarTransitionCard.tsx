@@ -18,9 +18,9 @@ type RowProps = {
 };
 
 const Row: React.FC<RowProps> = ({ Icon, time, active }) => (
-    <UI.XStack gap="$2" items="center" opacity={active ? 1 : 0.45}>
+    <UI.XStack gap="2" items="center" opacity={active ? 1 : 0.45}>
         <Icon size={18} strokeWidth={1.5} />
-        <UI.Typo.Text fontSize="$6" fontWeight={active ? "600" : "400"}>
+        <UI.Typo.Text fontSize="6" fontWeight={active ? "600" : "400"}>
             {time.format(TIME_FORMAT)}
         </UI.Typo.Text>
     </UI.XStack>
@@ -51,7 +51,7 @@ const SolarTransitionCard: React.FC = () => {
 
     return (
         <StatTile onPress={() => router.push("/solarTransition")}>
-            <UI.YStack gap="$2">
+            <UI.YStack gap="2">
                 <Row Icon={Sun} time={today.sunrise} active={!isDay} />
                 <Row Icon={Moon} time={today.sunset} active={isDay} />
             </UI.YStack>

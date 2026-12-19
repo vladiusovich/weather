@@ -22,9 +22,9 @@ const SymptomsStep: React.FC<SymptomsStepProps> = ({ options, selectedIds, onTog
     const found = useMemo(() => searchSymptomOptions(options, query, getLabel), [options, query, getLabel]);
 
     return (
-        <UI.YStack gap="$3">
-            <UI.XStack items="center" gap="$2">
-                <UI.Button size="$3" circular chromeless icon={ChevronLeft} onPress={onDone} />
+        <UI.YStack gap="3">
+            <UI.XStack items="center" gap="2">
+                <UI.Button size="3" circular chromeless icon={ChevronLeft} onPress={onDone} />
                 <UI.Typo.H6>{t("screens.diary.filter.allSymptoms")}</UI.Typo.H6>
             </UI.XStack>
 
@@ -32,20 +32,20 @@ const SymptomsStep: React.FC<SymptomsStepProps> = ({ options, selectedIds, onTog
                 placeholder={t("screens.diary.filter.searchSymptom")}
                 value={query}
                 onValueChange={setQuery}
-                bg="$background06"
+                bg="background06"
             />
 
             <UI.ScrollView
-                height="$20"
+                height="20"
                 showsVerticalScrollIndicator={false}
                 keyboardShouldPersistTaps="handled"
             >
                 {found.length === 0 ? (
-                    <UI.Typo.Text color="$color10" text="center" pt="$4">
+                    <UI.Typo.Text color="color10" text="center" pt="4">
                         {t("screens.diary.filter.noSymptomsFound")}
                     </UI.Typo.Text>
                 ) : (
-                    <UI.XStack gap="$2" flexWrap="wrap">
+                    <UI.XStack gap="2" flexWrap="wrap">
                         {found.map((o) => (
                             <SymptomOptionChip
                                 key={o.id}
@@ -60,7 +60,7 @@ const SymptomsStep: React.FC<SymptomsStepProps> = ({ options, selectedIds, onTog
                 )}
             </UI.ScrollView>
 
-            <UI.Button size="$5" onPress={onDone}>
+            <UI.Button size="5" onPress={onDone}>
                 {t("screens.diary.filter.done")}
             </UI.Button>
         </UI.YStack>

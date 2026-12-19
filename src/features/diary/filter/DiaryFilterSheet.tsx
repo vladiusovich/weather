@@ -18,8 +18,8 @@ const SHOWN_SYMPTOMS = 5;
 type Step = "main" | "period" | "symptoms";
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-    <UI.YStack gap="$2">
-        <UI.Typo.Text fontSize="$3" fontWeight="600" color="$color11">{title}</UI.Typo.Text>
+    <UI.YStack gap="2">
+        <UI.Typo.Text fontSize="3" fontWeight="600" color="color11">{title}</UI.Typo.Text>
         {children}
     </UI.YStack>
 );
@@ -107,25 +107,25 @@ const DiaryFilterSheet: React.FC = () => {
             )}
 
             {step === "main" && (
-                <UI.YStack gap="$4">
+                <UI.YStack gap="4">
                     <UI.Typo.H6>{t("screens.diary.filter.title")}</UI.Typo.H6>
 
-                    <UI.YStack gap="$1.5">
+                    <UI.YStack gap="1-5">
                         <UI.Searchbar
                             placeholder={t("screens.diary.filter.searchPlaceholder")}
                             value={draft.query}
                             onValueChange={(query) => setDraft((d) => ({ ...d, query }))}
-                            bg="$background06"
+                            bg="background06"
                             returnKeyType="search"
                             onSubmitEditing={apply}
                         />
-                        <UI.Typo.Text fontSize="$2" color="$color10">
+                        <UI.Typo.Text fontSize="2" color="color10">
                             {t("screens.diary.filter.searchHint")}
                         </UI.Typo.Text>
                     </UI.YStack>
 
                     <Section title={t("screens.diary.filter.period")}>
-                        <UI.XStack gap="$2" flexWrap="wrap">
+                        <UI.XStack gap="2" flexWrap="wrap">
                             {PRESET_PERIODS.map((p) => (
                                 <UI.Chip
                                     key={p}
@@ -150,7 +150,7 @@ const DiaryFilterSheet: React.FC = () => {
 
                     {symptoms.length > 0 && (
                         <Section title={t("screens.diary.filter.symptoms")}>
-                            <UI.XStack gap="$2" flexWrap="wrap">
+                            <UI.XStack gap="2" flexWrap="wrap">
                                 {shownSymptoms.map((o) => (
                                     <SymptomOptionChip
                                         key={o.id}
@@ -170,22 +170,21 @@ const DiaryFilterSheet: React.FC = () => {
                                     />
                                 )}
                             </UI.XStack>
-                            <UI.Typo.Text fontSize="$2" color="$color10">
+                            <UI.Typo.Text fontSize="2" color="color10">
                                 {t("screens.diary.filter.symptomsHint")}
                             </UI.Typo.Text>
                         </Section>
                     )}
 
-                    <UI.XStack gap="$2">
-                        <UI.Button flex={1} size="$5" onPress={reset}>
+                    <UI.XStack gap="2">
+                        <UI.Button flex={1} size="5" onPress={reset}>
                             {t("screens.diary.filter.reset")}
                         </UI.Button>
                         <UI.Button
                             flex={1}
-                            size="$5"
-                            bg="$accent1"
-                            color="$accent12"
-                            pressStyle={{ bg: "$accent2" }}
+                            size="5"
+                            bg="accent1 press:accent2"
+                            color="accent12"
                             onPress={apply}
                         >
                             {t("common.actions.apply")}

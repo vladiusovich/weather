@@ -16,15 +16,15 @@ const SymptomCard: React.FC<Symptom> = ({
     const newNoteFormStore = useFormContext<NewNoteFormStore>();
 
     return (
-        <UI.Paper p="$3" bg="$background02">
-            <UI.YStack gap='$2'>
-                <UI.XStack gap='$3' items="center" justify={"space-between"}>
+        <UI.Paper p="3" bg="background02">
+            <UI.YStack gap="2">
+                <UI.XStack gap="3" items="center" justify={"space-between"}>
                     <UI.Typo.H6 flex={1}>
                         <Format.Symptom {...props} />
                     </UI.Typo.H6>
                     {/* 36px target + hitSlop: easy to hit with a thumb */}
                     <UI.Button
-                        size="$3"
+                        size="3"
                         circular
                         chromeless
                         icon={<X size={18} color="color10" />}

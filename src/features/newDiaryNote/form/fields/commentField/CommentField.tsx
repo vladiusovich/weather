@@ -12,8 +12,8 @@ const CommentField: React.FC = () => {
     const length = newNoteFormStore.values.comment?.length ?? 0;
 
     return (
-        <UI.YStack gap='$1.5'>
-            <UI.Typo.H6 color={"$color08"} fontWeight={900}>
+        <UI.YStack gap="1-5">
+            <UI.Typo.H6 color={"color08"} fontWeight={900}>
                 {t("screens.newDiaryNote.fields.comment.title")}
             </UI.Typo.H6>
             <Form.Field
@@ -25,8 +25,8 @@ const CommentField: React.FC = () => {
             />
             <UI.Typo.Text
                 self="flex-end"
-                fontSize="$1"
-                color={length >= COMMENT_MAX_LENGTH ? "$red10" : "$color9"}
+                fontSize="1"
+                color={length >= COMMENT_MAX_LENGTH ? "red10" : "color9"}
             >
                 {`${length}/${COMMENT_MAX_LENGTH}`}
             </UI.Typo.Text>

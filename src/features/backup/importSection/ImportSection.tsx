@@ -16,9 +16,9 @@ const ImportSection = ({ backupStore }: ImportSectionProps) => {
     const state = backupStore.importState;
 
     return (
-        <UI.YStack gap="$2">
+        <UI.YStack gap="2">
             <UI.Typo.H6>{t("screens.backup.import.title")}</UI.Typo.H6>
-            <UI.Typo.Text color="$color10">{t("screens.backup.import.description")}</UI.Typo.Text>
+            <UI.Typo.Text color="color10">{t("screens.backup.import.description")}</UI.Typo.Text>
 
             {state.kind === "preview" || state.kind === "importing" ? (
                 <ImportPreview
@@ -29,7 +29,7 @@ const ImportSection = ({ backupStore }: ImportSectionProps) => {
                 />
             ) : (
                 <UI.Button
-                    size="$5"
+                    size="5"
                     icon={FolderOpen}
                     loading={state.kind === "reading"}
                     disabled={state.kind === "reading"}

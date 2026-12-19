@@ -1,12 +1,52 @@
 import React, { useId, useState } from "react";
+import { GetProps, Label, SizeTokens, styled, XStack } from "tamagui";
 import {
-    Label,
-    Switch as TamaguiSwitch,
-    SwitchProps as TamaguiSwitchProps,
-    XStack,
-} from "tamagui";
+    createSwitch,
+    SwitchFrame as BaseSwitchFrame,
+    SwitchThumbFrame as BaseSwitchThumbFrame,
+} from "tamagui/unstyled";
+import { ControlSize, getControlHeight, sizing } from "@theme/sizing";
 
-export interface SwitchProps extends TamaguiSwitchProps {
+const DEFAULT_SIZE: ControlSize = "3";
+
+const getTrackHeight = (size: ControlSize) => Math.round(getControlHeight(size) * 0.65);
+
+const trackSizes = styled.dynamic<SizeTokens>((size) => {
+    const height = getTrackHeight(size as ControlSize);
+    return { width: height * 2, height, minHeight: height };
+});
+
+const thumbSizes = styled.dynamic<SizeTokens>((size) => {
+    const side = getTrackHeight(size as ControlSize);
+    return { width: side, height: side };
+});
+
+const SwitchFrame = styled(BaseSwitchFrame, {
+    rounded: 1000,
+    bg: "color7",
+    outlineColor: "focus-visible:outline-color",
+    outlineStyle: "focus-visible:solid",
+    outlineWidth: "focus-visible:2px",
+    variants: {
+        size: trackSizes,
+    } as const,
+});
+
+/** White thumb reads on any track color in both themes, like native iOS/Android switches */
+const SwitchThumb = styled(BaseSwitchThumbFrame, {
+    rounded: 1000,
+    bg: "white",
+    boxShadow: "0 1px 2px rgba(0,0,0,0.2)",
+    variants: {
+        size: thumbSizes,
+    } as const,
+});
+
+const BaseSwitch = createSwitch({ Frame: SwitchFrame, Thumb: SwitchThumb });
+
+export interface SwitchProps extends Omit<GetProps<typeof BaseSwitch>, "size"> {
+    /** A number is ignored: ListItem passes its icon size to everything in `iconAfter` */
+    size?: ControlSize | number;
     /** Text next to the switch; tapping it toggles the switch too */
     label?: string;
 }
@@ -20,9 +60,9 @@ const Switch: React.FC<SwitchProps> = ({
     onCheckedChange,
     ...props
 }) => {
-    // Only size tokens ("$3") count: ListItem's iconAfter clones the element and injects
+    // Only size names ("3") count: ListItem's iconAfter clones the element and injects
     // its numeric icon size, which would shrink the switch to a thin bar
-    const size = typeof sizeProp === "string" ? sizeProp : "$3";
+    const size = typeof sizeProp === "string" ? sizeProp : DEFAULT_SIZE;
     const generatedId = useId();
     const switchId = id ?? generatedId;
 
@@ -36,38 +76,31 @@ const Switch: React.FC<SwitchProps> = ({
     };
 
     const control = (
-        <TamaguiSwitch
+        <BaseSwitch
             id={switchId}
             size={size}
             checked={isOn}
             onCheckedChange={onChange}
             // same accent as the selected tab in the tab bar, faded in/out
-            transition="quick"
-            animateOnly={["backgroundColor"]}
-            bg="$color7"
-            // v2: when checked the frame forces bg="$backgroundActive" over props, activeStyle replaces it
-            activeStyle={{ backgroundColor: "$accent7" }}
+            transition={{ preset: "quick", properties: "background-color" }}
+            activeStyle={{ backgroundColor: "accent7" }}
             {...props}
         >
-            {/* white thumb reads on any track color in both themes, like native iOS/Android switches */}
-            <TamaguiSwitch.Thumb
-                transition="quick"
-                bg="white"
-                shadowColor="black"
-                shadowOpacity={0.2}
-                shadowRadius={2}
-                shadowOffset={{ width: 0, height: 1 }}
-                elevation={2}
-            />
-        </TamaguiSwitch>
+            <BaseSwitch.Thumb transition="quick" />
+        </BaseSwitch>
     );
 
     if (!label) return control;
 
     return (
-        <XStack items="center" gap="$3">
+        <XStack items="center" gap="3">
             {control}
-            <Label size={size} htmlFor={switchId} disabled={props.disabled}>
+            <Label
+                size={sizing.sizes[size].fontSize}
+                lineHeight={`${getControlHeight(size)}px`}
+                htmlFor={switchId}
+                disabled={props.disabled}
+            >
                 {label}
             </Label>
         </XStack>

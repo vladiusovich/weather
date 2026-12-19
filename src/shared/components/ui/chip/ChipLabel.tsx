@@ -1,15 +1,21 @@
 import { styled, Text } from "tamagui";
 
 const ChipLabel = styled(Text, {
-    color: "$color",
+    color: "color",
     variants: {
         size: {
-            sm: { fontSize: "$2" },
-            md: { fontSize: "$4" },
-            lg: { fontSize: "$5" },
+            sm: {
+                fontSize: "2"
+            },
+            md: {
+                fontSize: "4"
+            },
+            lg: {
+                fontSize: "5"
+            },
         },
     },
-    defaultVariants: { size: "sm" },
+    defaultVariants: { size: "sm" }
 } as const);
 
 

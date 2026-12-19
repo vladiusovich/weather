@@ -19,8 +19,8 @@ const SelectedSymptomCards: React.FC = () => {
     const symptoms = newNoteFormStore.selectedSymptoms;
 
     return (
-        <UI.YStack gap='$2'>
-            <UI.Typo.H6 color={"$color08"} fontWeight={900}>
+        <UI.YStack gap="2">
+            <UI.Typo.H6 color={"color08"} fontWeight={900}>
                 {t("screens.newDiaryNote.selectedSymptomsSection.header")}
             </UI.Typo.H6>
             {symptoms.length === 0

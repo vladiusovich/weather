@@ -12,7 +12,7 @@ const Overlays: React.FC = () => {
 
     return (
         <UiSection header="Sheet, Modal, ConfirmSheet" description="Tap to open">
-            <UI.XStack gap="$2" flexWrap="wrap">
+            <UI.XStack gap="2" flexWrap="wrap">
                 <UI.Button onPress={sheet.onOpen}>Sheet</UI.Button>
                 <UI.Button onPress={modal.onOpen}>Modal</UI.Button>
                 <UI.Button onPress={confirm.onOpen}>Confirm</UI.Button>
@@ -20,9 +20,9 @@ const Overlays: React.FC = () => {
             </UI.XStack>
 
             <UI.SheetView open={sheet.open} onClose={sheet.onClose}>
-                <UI.YStack gap="$2">
+                <UI.YStack gap="2">
                     <UI.Typo.H6>Sheet view</UI.Typo.H6>
-                    <UI.Typo.Text color="$color10">Any content goes here</UI.Typo.Text>
+                    <UI.Typo.Text color="color10">Any content goes here</UI.Typo.Text>
                 </UI.YStack>
             </UI.SheetView>
 

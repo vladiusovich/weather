@@ -25,7 +25,7 @@ const FallbackMessage: React.FC<FallbackMessageProps> = ({
 }) => {
     return (
         <YStack justify='center' flex={1}>
-            <YStack gap='$3' items='center'>
+            <YStack gap="3" items='center'>
                 {icon}
 
                 <Typo.H4>
@@ -37,7 +37,7 @@ const FallbackMessage: React.FC<FallbackMessageProps> = ({
                 </Typo.Text>
 
                 {actions.length > 0 && (
-                    <YStack gap='$2' items='center'{...actionsPositionProps} >
+                    <YStack gap="2" items='center'{...actionsPositionProps} >
                         {actions.map((a, i) => <Button key={i} {...a} />)}
                     </YStack>
                 )}

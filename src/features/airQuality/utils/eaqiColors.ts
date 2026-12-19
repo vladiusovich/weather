@@ -5,10 +5,10 @@ import { EaqiCategory } from "./airQuality.utils";
  * and purple for "extremely poor" as the EEA uses
  */
 export const EAQI_CATEGORY_COLORS = {
-    good: "$kpQuiet",
-    fair: "$kpUnsettled",
-    moderate: "$kpActive",
-    poor: "$kpG2",
-    veryPoor: "$kpG4",
-    extremelyPoor: "$kpG5",
+    good: "kpQuiet",
+    fair: "kpUnsettled",
+    moderate: "kpActive",
+    poor: "kpG2",
+    veryPoor: "kpG4",
+    extremelyPoor: "kpG5",
 } as const satisfies Record<EaqiCategory, string>;

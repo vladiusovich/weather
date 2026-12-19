@@ -28,7 +28,6 @@ const DateField: React.FC = () => {
         <Form.Field
             component={DateTimeInput}
             name='date'
-            size={"$5"}
             scaleIcon={1.4}
             snapPoints={[60]}
         />

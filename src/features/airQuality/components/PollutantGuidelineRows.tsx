@@ -22,8 +22,8 @@ const PollutantGuidelineRows: React.FC<Props> = ({ pollutants }) => {
     }
 
     return (
-        <UI.YStack gap="$2">
-            <UI.Typo.Text fontSize="$2" opacity={0.7}>{t("meteo.airQuality.who.title")}</UI.Typo.Text>
+        <UI.YStack gap="2">
+            <UI.Typo.Text fontSize="2" opacity={0.7}>{t("meteo.airQuality.who.title")}</UI.Typo.Text>
             {pollutants.map(p => (
                 <FactorValueRow
                     key={p.pollutant}

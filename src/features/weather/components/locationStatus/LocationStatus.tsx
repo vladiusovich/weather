@@ -12,9 +12,9 @@ const LocationStatus: React.FC = () => {
     if (!currentLocation) return null;
 
     return (
-        <UI.XStack gap="$1.5" items="center" px="$2">
-            <MapPin size={16} strokeWidth={1.75} opacity={0.7} />
-            <UI.Typo.Text fontSize="$4" fontWeight="600" numberOfLines={1}>
+        <UI.XStack gap="1-5" items="center" px="2">
+            <MapPin size={16} strokeWidth={1.75} style={{ opacity: 0.7 }} />
+            <UI.Typo.Text fontSize="4" fontWeight="600" numberOfLines={1}>
                 {locationName ?? formatCoords(currentLocation)}
             </UI.Typo.Text>
         </UI.XStack>

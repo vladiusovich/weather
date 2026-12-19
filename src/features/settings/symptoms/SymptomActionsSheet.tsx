@@ -84,22 +84,22 @@ const SymptomActionsSheet: React.FC<SymptomActionsSheetProps> = ({
             snapPointsMode="fit"
         >
             {symptom && step === "menu" && (
-                <UI.YStack gap="$3">
-                    <UI.YStack gap="$1">
+                <UI.YStack gap="3">
+                    <UI.YStack gap="1">
                         <UI.Typo.H6>{label}</UI.Typo.H6>
-                        <UI.Typo.Text color="$color10" fontSize="$3">
+                        <UI.Typo.Text color="color10" fontSize="3">
                             {usage > 0
                                 ? t("screens.symptoms.usage", { count: usage })
                                 : t("screens.symptoms.unused")}
                         </UI.Typo.Text>
                     </UI.YStack>
 
-                    <UI.YStack gap="$2">
-                        <UI.Button size="$5" icon={Pencil} justify="flex-start" onPress={startRename}>
+                    <UI.YStack gap="2">
+                        <UI.Button size="5" icon={Pencil} justify="flex-start" onPress={startRename}>
                             {t("screens.symptoms.rename")}
                         </UI.Button>
                         <UI.Button
-                            size="$5"
+                            size="5"
                             icon={symptom.isHidden ? Eye : EyeOff}
                             justify="flex-start"
                             onPress={run(onToggleHidden)}
@@ -107,10 +107,10 @@ const SymptomActionsSheet: React.FC<SymptomActionsSheetProps> = ({
                             {symptom.isHidden ? t("screens.symptoms.show") : t("screens.symptoms.hide")}
                         </UI.Button>
                         <UI.Button
-                            size="$5"
+                            size="5"
                             icon={Trash2}
                             justify="flex-start"
-                            color="$red10"
+                            color="red10"
                             disabled={!canDelete}
                             opacity={canDelete ? 1 : 0.5}
                             onPress={() => setStep("confirmDelete")}
@@ -118,7 +118,7 @@ const SymptomActionsSheet: React.FC<SymptomActionsSheetProps> = ({
                             {t("common.actions.delete")}
                         </UI.Button>
                         {!canDelete && (
-                            <UI.Typo.Text color="$color10" fontSize="$2">
+                            <UI.Typo.Text color="color10" fontSize="2">
                                 {t("screens.symptoms.cantDelete")}
                             </UI.Typo.Text>
                         )}
@@ -127,9 +127,9 @@ const SymptomActionsSheet: React.FC<SymptomActionsSheetProps> = ({
             )}
 
             {symptom && step === "rename" && (
-                <UI.YStack gap="$3">
+                <UI.YStack gap="3">
                     <UI.Typo.H6>{t("screens.symptoms.rename")}</UI.Typo.H6>
-                    <UI.YStack gap="$1">
+                    <UI.YStack gap="1">
                         <UI.Input
                             value={name}
                             onValueChange={(v) => {
@@ -142,18 +142,18 @@ const SymptomActionsSheet: React.FC<SymptomActionsSheetProps> = ({
                             returnKeyType="done"
                         />
                         {error && (
-                            <UI.Typo.Text color="$red10" fontSize="$2">
+                            <UI.Typo.Text color="red10" fontSize="2">
                                 {t(`screens.symptoms.errors.${error}`)}
                             </UI.Typo.Text>
                         )}
                     </UI.YStack>
-                    <UI.XStack gap="$2">
-                        <UI.Button flex={1} size="$5" onPress={() => setStep("menu")}>
+                    <UI.XStack gap="2">
+                        <UI.Button flex={1} size="5" onPress={() => setStep("menu")}>
                             {t("common.actions.cancel")}
                         </UI.Button>
                         <UI.Button
                             flex={1}
-                            size="$5"
+                            size="5"
                             loading={saving}
                             disabled={saving}
                             onPress={saveName}
@@ -165,24 +165,23 @@ const SymptomActionsSheet: React.FC<SymptomActionsSheetProps> = ({
             )}
 
             {symptom && step === "confirmDelete" && (
-                <UI.YStack gap="$3">
-                    <UI.YStack gap="$1">
+                <UI.YStack gap="3">
+                    <UI.YStack gap="1">
                         <UI.Typo.H6>{t("screens.symptoms.delete.title", { name: label })}</UI.Typo.H6>
-                        <UI.Typo.Text color="$color10">
+                        <UI.Typo.Text color="color10">
                             {t("screens.symptoms.delete.description")}
                         </UI.Typo.Text>
                     </UI.YStack>
 
-                    <UI.XStack gap="$2">
-                        <UI.Button flex={1} size="$5" onPress={onClose}>
+                    <UI.XStack gap="2">
+                        <UI.Button flex={1} size="5" onPress={onClose}>
                             {t("common.actions.cancel")}
                         </UI.Button>
                         <UI.Button
                             flex={1}
-                            size="$5"
-                            bg="$red9"
+                            size="5"
+                            bg="red9 press:red10"
                             color="white"
-                            pressStyle={{ bg: "$red10" }}
                             onPress={run(onDelete)}
                         >
                             {t("common.actions.delete")}

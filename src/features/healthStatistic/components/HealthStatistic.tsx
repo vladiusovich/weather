@@ -42,7 +42,7 @@ const HealthStatistic = (() => {
                     actions={[{
                         children: t("screens.healthStatistic.errors.submit"),
                         onPress: () => healthStatisticStore.fetch(),
-                        mt: "$3",
+                        mt: "3",
                     }]}
                 />
             </UI.ScreenWrapper>
@@ -59,7 +59,7 @@ const HealthStatistic = (() => {
                             icon={<ChartLine size={56} color="color10" />}
                             header={t("screens.healthStatistic.empty.header")}
                             description={
-                                <UI.Typo.Text text="center" color="$color10">
+                                <UI.Typo.Text text="center" color="color10">
                                     {t("screens.healthStatistic.empty.description")}
                                 </UI.Typo.Text>
                             }
@@ -74,7 +74,7 @@ const HealthStatistic = (() => {
             Component={ScrollView}
             contentContainerStyle={{ gap: 12 }}
         >
-            <UI.XStack gap="$3">
+            <UI.XStack gap="3">
                 <TrendCard title={t("screens.healthStatistic.trend.week")} trend={healthStatisticStore.weekTrend} />
                 <TrendCard title={t("screens.healthStatistic.trend.month")} trend={healthStatisticStore.monthTrend} />
             </UI.XStack>
@@ -86,13 +86,13 @@ const HealthStatistic = (() => {
             {showWeatherFactors && <StormImpactCard healthStatisticStore={healthStatisticStore} />}
 
             {healthStatisticStore.symptoms.length > 0 && (
-                <UI.Typo.H6 mt="$2">{t("screens.healthStatistic.bySymptom")}</UI.Typo.H6>
+                <UI.Typo.H6 mt="2">{t("screens.healthStatistic.bySymptom")}</UI.Typo.H6>
             )}
             {healthStatisticStore.symptoms.map(s => (
                 <SymptomCard key={s.id} symptom={s} xDomain={healthStatisticStore.xDomain} />
             ))}
 
-            <UI.Button mt="$2" size="$5" icon={FileDown} onPress={() => router.push("/export")}>
+            <UI.Button mt="2" size="5" icon={FileDown} onPress={() => router.push("/export")}>
                 {t("screens.healthStatistic.export")}
             </UI.Button>
         </UI.ScreenWrapper>

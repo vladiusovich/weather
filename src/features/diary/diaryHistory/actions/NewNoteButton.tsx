@@ -19,13 +19,13 @@ const NewNoteButton: React.FC = () => {
     return (
         <UI.Button
             position="absolute"
-            size="$5"
+            size="5"
             b={bottomInset + 8}
             r={insets.right + 20}
             square
-            rounded={"$10"}
-            bg={"$accent1"}
-            elevation={4}
+            rounded={"10"}
+            bg={"accent1"}
+            boxShadow="0 2px 4px shadow-color"
             accessibilityLabel={t("screens.diary.addNote")}
             accessibilityRole="button"
             onPress={() => router.push("/diary/newDiary")}

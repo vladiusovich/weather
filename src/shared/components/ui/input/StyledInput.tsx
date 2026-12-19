@@ -1,21 +1,21 @@
-import { styled, Input } from "tamagui";
+import { isWeb, styled } from "tamagui";
+import { Input } from "tamagui/unstyled";
 
 export const StyledInput = styled(Input, {
-    borderColor: "transparent",
+    fontFamily: "body",
+    fontSize: "4",
+    // line height breaks the native input
+    lineHeight: isWeb ? "4" : undefined,
+    fontWeight: "300",
+    color: "color",
     flex: 1,
     bg: "transparent",
-    px: "$3",
-    py: "$3",
+    px: "3",
+    py: "3",
     height: "auto",
-    focusVisibleStyle: {
-        outlineColor: "$outlineColor",
-        outlineWidth: 0,
-        outlineStyle: "solid",
-    },
-    focusStyle: {
-        borderColor: "transparent",
-    },
-    hoverStyle: {
-        borderColor: "transparent",
-    },
+    rounded: "4",
+    borderWidth: 1,
+    // the visible border and the focus outline belong to InputContainer
+    borderColor: "transparent",
+    outlineWidth: 0,
 });

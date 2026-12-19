@@ -18,12 +18,12 @@ type Props = {
  * −7° … −1°
  */
 const FactorValueRow: React.FC<Props> = ({ label, detail, value, level }) => (
-    <UI.XStack gap="$3" items="center">
+    <UI.XStack gap="3" items="center">
         <UI.YStack flex={1}>
-            <UI.Typo.Text fontSize="$3">{label}</UI.Typo.Text>
-            {detail && <UI.Typo.Text fontSize="$1" opacity={0.6}>{detail}</UI.Typo.Text>}
+            <UI.Typo.Text fontSize="3">{label}</UI.Typo.Text>
+            {detail && <UI.Typo.Text fontSize="1" opacity={0.6}>{detail}</UI.Typo.Text>}
         </UI.YStack>
-        <UI.Typo.Text fontSize="$4" fontWeight="600" color={level ? FACTOR_LEVEL_COLORS[level] : undefined}>
+        <UI.Typo.Text fontSize="4" fontWeight="600" color={level ? FACTOR_LEVEL_COLORS[level] : undefined}>
             {value}
         </UI.Typo.Text>
     </UI.XStack>

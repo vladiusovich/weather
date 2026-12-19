@@ -14,13 +14,13 @@ const NotFoundScreen = () => {
                 flex={1}
                 justify='center'
                 items='center'
-                gap={"$3"}
+                gap={"3"}
             >
                 <AlertCircle size={80} />
                 <UI.Typo.H5>
                     {t("screens.notFound.header")}
                 </UI.Typo.H5>
-                <UI.Button size={"$4"} onPress={() => router.back()}>
+                <UI.Button size={"4"} onPress={() => router.back()}>
                     {t("screens.notFound.submit")}
                 </UI.Button>
             </UI.YStack>

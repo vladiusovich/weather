@@ -4,7 +4,7 @@ import UI from "@shared/components/ui";
 import UiSection, { UiVariant } from "../UiSection";
 import { ColorTokens } from "tamagui";
 
-const colors: (ColorTokens | undefined)[] = [undefined, "$green9", "$red9"];
+const colors: (ColorTokens | undefined)[] = [undefined, "green9", "red9"];
 const sizes: ("small" | "large")[] = ["small", "large"];
 
 const Loaders: React.FC = () => {

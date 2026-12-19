@@ -20,17 +20,17 @@ const ChangeRow: React.FC<{ label: string; detail: string; change: PressureChang
     const unitLabel = t(`meteo.pressure.unit.${unit}`);
 
     return (
-        <UI.XStack gap="$3" items="center">
+        <UI.XStack gap="3" items="center">
             <UI.YStack flex={1}>
-                <UI.Typo.Text fontSize="$3">{label}</UI.Typo.Text>
-                {change && <UI.Typo.Text fontSize="$1" opacity={0.6}>{detail}</UI.Typo.Text>}
+                <UI.Typo.Text fontSize="3">{label}</UI.Typo.Text>
+                {change && <UI.Typo.Text fontSize="1" opacity={0.6}>{detail}</UI.Typo.Text>}
             </UI.YStack>
             {change ? (
-                <UI.Typo.Text fontSize="$4" fontWeight="600" color={FACTOR_LEVEL_COLORS[change.level]}>
+                <UI.Typo.Text fontSize="4" fontWeight="600" color={FACTOR_LEVEL_COLORS[change.level]}>
                     {formatPressureDelta(change.delta, unit)} {unitLabel}
                 </UI.Typo.Text>
             ) : (
-                <UI.Typo.Text fontSize="$3" opacity={0.5}>—</UI.Typo.Text>
+                <UI.Typo.Text fontSize="3" opacity={0.5}>—</UI.Typo.Text>
             )}
         </UI.XStack>
     );
@@ -48,11 +48,11 @@ const PressureDayCard: React.FC<Props> = ({ title, day, unit }) => {
     const time = (ms: number) => dayjs(ms).format(TIME_FORMAT);
 
     return (
-        <UI.Paper gap="$3">
-            <UI.XStack gap="$2" items="center" justify="space-between">
-                <UI.Typo.Text fontSize="$4" fontWeight="600">{title}</UI.Typo.Text>
+        <UI.Paper gap="3">
+            <UI.XStack gap="2" items="center" justify="space-between">
+                <UI.Typo.Text fontSize="4" fontWeight="600">{title}</UI.Typo.Text>
                 {day.level && (
-                    <UI.Typo.Text fontSize="$3" fontWeight="600" color={FACTOR_LEVEL_COLORS[day.level]}>
+                    <UI.Typo.Text fontSize="3" fontWeight="600" color={FACTOR_LEVEL_COLORS[day.level]}>
                         {t(`meteo.pressure.levels.${day.level}`)}
                     </UI.Typo.Text>
                 )}

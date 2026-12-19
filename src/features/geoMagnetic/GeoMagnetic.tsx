@@ -69,26 +69,26 @@ const GeoMagnetic = () => {
             showsVerticalScrollIndicator={false}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
         >
-            <UI.YStack gap="$3" py="$3">
+            <UI.YStack gap="3" py="3">
                 <StormAlertBanner alert={alert} />
                 <CurrentKpCard current={current} peak={peak} />
                 <StormCard summary={stormSummary} now={nowMs} />
 
-                <UI.Paper px="$2" gap="$1">
-                    <UI.XStack gap="$2" items="center" px="$2" pb="$1">
+                <UI.Paper px="2" gap="1">
+                    <UI.XStack gap="2" items="center" px="2" pb="1">
                         <ChartColumn size={16} />
-                        <UI.Typo.Text fontSize="$4" fontWeight="600">{t("meteo.geo.byDays")}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.geo.byDays")}</UI.Typo.Text>
                     </UI.XStack>
-                    <UI.Typo.Text px="$2" pb="$2" fontSize="$2" opacity={0.7}>{t("meteo.geo.chartHint")}</UI.Typo.Text>
+                    <UI.Typo.Text px="2" pb="2" fontSize="2" opacity={0.7}>{t("meteo.geo.chartHint")}</UI.Typo.Text>
 
                     {days.map(day => <KpDayRow key={day.key} day={day} current={current} />)}
 
                     {/* hour axis, aligned with the bar columns */}
-                    <UI.XStack gap="$3" px="$3" pt="$1">
+                    <UI.XStack gap="3" px="3" pt="1">
                         <UI.View width={LABEL_WIDTH} />
                         <UI.XStack flex={1} gap={3}>
                             {hourLabels.map(label => (
-                                <UI.Typo.Text key={label} flex={1} text="center" fontSize="$1" opacity={0.5}>
+                                <UI.Typo.Text key={label} flex={1} text="center" fontSize="1" opacity={0.5}>
                                     {label}
                                 </UI.Typo.Text>
                             ))}
@@ -99,7 +99,7 @@ const GeoMagnetic = () => {
 
                 <KpLegend />
 
-                <UI.Typo.Text px="$2" fontSize="$1" opacity={0.5} text="center">
+                <UI.Typo.Text px="2" fontSize="1" opacity={0.5} text="center">
                     {t("meteo.geo.source")}
                 </UI.Typo.Text>
             </UI.YStack>

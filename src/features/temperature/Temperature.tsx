@@ -26,10 +26,10 @@ const Temperature = () => {
 
     return (
         <UI.ScreenWrapper Component={ScrollView} showsVerticalScrollIndicator={false}>
-            <UI.YStack gap="$3" py="$3">
-                <UI.Paper gap="$1">
-                    <UI.Typo.Text fontSize="$4" fontWeight="600">{t("meteo.pressure.now")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$10" fontWeight="700">{formatTemperature(current.value)}</UI.Typo.Text>
+            <UI.YStack gap="3" py="3">
+                <UI.Paper gap="1">
+                    <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.pressure.now")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="10" fontWeight="700">{formatTemperature(current.value)}</UI.Typo.Text>
                 </UI.Paper>
 
                 <TemperatureDayCard
@@ -50,16 +50,16 @@ const Temperature = () => {
                     now={now.valueOf()}
                 />
 
-                <UI.Paper gap="$2">
-                    <UI.Typo.Text fontSize="$4" fontWeight="600">{t("meteo.temperature.about.title")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2">{t("meteo.temperature.about.text")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2">
+                <UI.Paper gap="2">
+                    <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.temperature.about.title")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">{t("meteo.temperature.about.text")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2">
                         {t("meteo.temperature.about.levels", DEFAULT_TEMPERATURE_THRESHOLDS.dayMeanChange)}
                     </UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$2" opacity={0.7}>{t("meteo.pressure.about.disclaimer")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2" opacity={0.7}>{t("meteo.pressure.about.disclaimer")}</UI.Typo.Text>
                 </UI.Paper>
 
-                <UI.Typo.Text px="$2" fontSize="$1" opacity={0.5} text="center">
+                <UI.Typo.Text px="2" fontSize="1" opacity={0.5} text="center">
                     {t("meteo.temperature.source")}
                 </UI.Typo.Text>
             </UI.YStack>

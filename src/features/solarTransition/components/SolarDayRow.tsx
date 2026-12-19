@@ -22,28 +22,28 @@ const SolarDayRow: React.FC<Props> = ({ day }) => {
 
     return (
         <UI.XStack
-            gap="$3"
+            gap="3"
             items="center"
-            px="$3"
-            py="$2.5"
+            px="3"
+            py="2-5"
             rounded={16}
-            bg={day.isToday ? "$background08" : "transparent"}
+            bg={day.isToday ? "background08" : "transparent"}
         >
             <UI.YStack width={44}>
-                <UI.Typo.Text fontSize="$4" fontWeight="600">
+                <UI.Typo.Text fontSize="4" fontWeight="600">
                     {dow ? t(`meteo.daysOfWeekShort.${dow}`) : ""}
                 </UI.Typo.Text>
-                <UI.Typo.Text fontSize="$1" opacity={0.6}>{day.sunrise.format("DD.MM")}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="1" opacity={0.6}>{day.sunrise.format("DD.MM")}</UI.Typo.Text>
             </UI.YStack>
 
-            <UI.YStack flex={1} gap="$1.5">
+            <UI.YStack flex={1} gap="1-5">
                 <UI.XStack justify="space-between">
-                    <UI.Typo.Text fontSize="$3" fontWeight="500">{day.sunrise.format(TIME_FORMAT)}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="$3" fontWeight="500">{day.sunset.format(TIME_FORMAT)}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="3" fontWeight="500">{day.sunrise.format(TIME_FORMAT)}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="3" fontWeight="500">{day.sunset.format(TIME_FORMAT)}</UI.Typo.Text>
                 </UI.XStack>
 
                 {/* 24h track with the daylight segment */}
-                <UI.View height={BAR_HEIGHT} rounded={BAR_HEIGHT / 2} bg="$background04" overflow="hidden">
+                <UI.View height={BAR_HEIGHT} rounded={BAR_HEIGHT / 2} bg="background04" overflow="hidden">
                     <UI.View
                         position="absolute"
                         t={0}
@@ -56,9 +56,9 @@ const SolarDayRow: React.FC<Props> = ({ day }) => {
                 </UI.View>
 
                 <UI.XStack justify="space-between">
-                    <UI.Typo.Text fontSize="$1" opacity={0.7}>{formatDuration(t, day.daylight, true)}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1" opacity={0.7}>{formatDuration(t, day.daylight, true)}</UI.Typo.Text>
                     {day.delta != null && (
-                        <UI.Typo.Text fontSize="$1" opacity={0.7}>{formatDelta(t, day.delta)}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="1" opacity={0.7}>{formatDelta(t, day.delta)}</UI.Typo.Text>
                     )}
                 </UI.XStack>
             </UI.YStack>

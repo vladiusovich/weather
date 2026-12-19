@@ -20,10 +20,10 @@ type PainColors = {
 };
 
 export const painColors: Record<PainLevel, PainColors> = {
-    none: { accent: "$green9", onAccent: "white", soft: "$green3" },
-    low: { accent: "$green9", onAccent: "white", soft: "$green3" },
-    medium: { accent: "$yellow9", onAccent: "black", soft: "$yellow3" },
-    high: { accent: "$red9", onAccent: "white", soft: "$red3" },
+    none: { accent: "green9", onAccent: "white", soft: "green3" },
+    low: { accent: "green9", onAccent: "white", soft: "green3" },
+    medium: { accent: "yellow9", onAccent: "black", soft: "yellow3" },
+    high: { accent: "red9", onAccent: "white", soft: "red3" },
 };
 
 export const getMaxPain = (symptoms: Symptom[]): number => {

@@ -25,8 +25,9 @@ const HistoryItem: React.FC<HistoryItemProps> = ({
     return (
         <UI.Paper
             overflow="hidden"
-            pl="$4"
-            pressStyle={{ opacity: 0.85, scale: 0.99 }}
+            pl="4"
+            opacity="1 press:0.85"
+            scale="1 press:0.99"
             transition="quick"
             onPress={() => onPress?.(data)}
             onLongPress={() => onLongPress?.(data)}
@@ -42,11 +43,11 @@ const HistoryItem: React.FC<HistoryItemProps> = ({
                 bg={stripeColor as any}
             />
 
-            <UI.YStack gap="$2.5">
+            <UI.YStack gap="2-5">
                 <Format.Date
-                    fontSize="$2"
+                    fontSize="2"
                     fontWeight="600"
-                    color="$color10"
+                    color="color10"
                     value={data.date}
                     variant="time"
                 />

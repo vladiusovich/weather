@@ -49,33 +49,33 @@ const ForecastItem: React.FC<ForecastItemProps> = ({
     return (
         <UI.YStack
             width={FORECAST_ITEM_WIDTH}
-            py="$3"
-            gap="$1.5"
+            py="3"
+            gap="1-5"
             items="center"
             rounded={FORECAST_ITEM_WIDTH / 2}
-            bg={current ? "$background08" : "$background02"}
+            bg={current ? "background08" : "background02"}
         >
             <Slot height={18}>
-                <Format.Date fontSize="$2" variant={labelVariant} value={time} />
+                <Format.Date fontSize="2" variant={labelVariant} value={time} />
             </Slot>
             <Slot height={32}>
                 <Format.WmoIcon size={26} strokeWidth={1.5} value={weatherCode} />
             </Slot>
             <Slot height={24}>
-                <Format.Temp fontSize="$5" fontWeight="600" value={temperature} />
+                <Format.Temp fontSize="5" fontWeight="600" value={temperature} />
             </Slot>
             <Slot height={18}>
                 {secondaryType === "humidity" ? (
-                    <Format.Humidity fontSize="$1" opacity={0.7} value={secondaryValue ?? undefined} />
+                    <Format.Humidity fontSize="1" opacity={0.7} value={secondaryValue ?? undefined} />
                 ) : (
-                    <Format.Temp fontSize="$2" opacity={0.7} value={secondaryValue} />
+                    <Format.Temp fontSize="2" opacity={0.7} value={secondaryValue} />
                 )}
             </Slot>
             <Slot height={18}>
                 {precipitation != null && (
-                    <UI.XStack gap="$0.5" items="center" opacity={precipitation > 0 ? 1 : 0.5}>
+                    <UI.XStack gap="0-5" items="center" opacity={precipitation > 0 ? 1 : 0.5}>
                         <Umbrella size={12} />
-                        <UI.Typo.Text fontSize="$1">{precipitation}%</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="1">{precipitation}%</UI.Typo.Text>
                     </UI.XStack>
                 )}
             </Slot>

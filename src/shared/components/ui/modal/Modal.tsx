@@ -7,6 +7,11 @@ import {
 import { ReactNode } from "react";
 import Button from "../button/Button";
 
+const TRANSITION = {
+    preset: "quicker",
+    opacity: { preset: "quicker", spring: { overshootClamping: true } },
+} as const;
+
 // TODO: bad implementation
 type ModalDialogProps = {
     open?: boolean;
@@ -42,18 +47,9 @@ const Modal = ({
             <Dialog.Portal>
                 <DialogOverlay
                     key="overlay"
-                    bg="$shadow6"
-                    animateOnly={["transform", "opacity"]}
-                    transition={[
-                        "quicker",
-                        {
-                            opacity: {
-                                overshootClamping: true,
-                            },
-                        },
-                    ]}
-                    enterStyle={{ opacity: 0 }}
-                    exitStyle={{ opacity: 0 }}
+                    bg="shadow6"
+                    transition={{ ...TRANSITION, properties: "transform, opacity" }}
+                    opacity="1 enter:0 exit:0"
                 />
 
                 <Dialog.FocusScope focusOnIdle>
@@ -61,18 +57,12 @@ const Modal = ({
                         bordered
                         elevate
                         minW={300}
-                        transition={[
-                            "quicker",
-                            {
-                                opacity: {
-                                    overshootClamping: true,
-                                },
-                            },
-                        ]}
-                        enterStyle={{ x: 0, y: 20, opacity: 0 }}
-                        exitStyle={{ x: 0, y: 10, opacity: 0, scale: 0.95 }}
+                        transition={TRANSITION}
+                        y="0 enter:20px exit:10px"
+                        opacity="1 enter:0 exit:0"
+                        scale="1 exit:0.95"
                     >
-                        {title && <Dialog.Title size={"$6"}>{title}</Dialog.Title>}
+                        {title && <Dialog.Title size="6">{title}</Dialog.Title>}
                         {description && (
                             <Dialog.Description>
                                 {description}
@@ -81,7 +71,7 @@ const Modal = ({
 
                         {children}
                         {showFooter && (
-                            <XStack justify="flex-end" gap="$2" mt="$4">
+                            <XStack justify="flex-end" gap="2" mt="4">
                                 <Dialog.Close asChild>
                                     <Button onPress={onCancel}>
                                         {cancelText}
@@ -97,7 +87,7 @@ const Modal = ({
 
                         {/* <Unspaced>
                             <Dialog.Close asChild>
-                                <Button position="absolute" r={0} size="$2" icon={X} />
+                                <Button position="absolute" r={0} size="2" icon={X} />
                             </Dialog.Close>
                         </Unspaced> */}
                     </DialogContent>

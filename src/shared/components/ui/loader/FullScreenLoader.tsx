@@ -13,12 +13,12 @@ const FullScreenLoader: React.FC<FullScreenLoaderProps> = ({ ...props }) => {
             b={0}
             items="center"
             justify="center"
-            // bg={"$background"}
+            // bg={"background"}
             // opacity={0.1}
             pointerEvents="auto"
             z={1}
         >
-            <Spinner size="large" color={"$accentColor"} {...props} />
+            <Spinner size="large" color="accent-color" {...props} />
         </YStack>
     );
 };

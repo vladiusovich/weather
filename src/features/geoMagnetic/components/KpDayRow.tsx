@@ -34,7 +34,7 @@ const Bar: React.FC<{ point: KpForecastPoint | null; isCurrent: boolean }> = ({ 
             // forecast is translucent, measured data is solid
             opacity={point.status === "predicted" ? 0.45 : 1}
             borderWidth={isCurrent ? 1.5 : 0}
-            borderColor="$color"
+            borderColor="color"
         />
     );
 };
@@ -49,18 +49,18 @@ const KpDayRow: React.FC<Props> = ({ day, current }) => {
 
     return (
         <UI.XStack
-            gap="$3"
+            gap="3"
             items="center"
-            px="$3"
-            py="$2"
+            px="3"
+            py="2"
             rounded={16}
-            bg={day.isToday ? "$background08" : "transparent"}
+            bg={day.isToday ? "background08" : "transparent"}
         >
             <UI.YStack width={LABEL_WIDTH}>
-                <UI.Typo.Text fontSize="$4" fontWeight="600">
+                <UI.Typo.Text fontSize="4" fontWeight="600">
                     {dow ? t(`meteo.daysOfWeekShort.${dow}`) : ""}
                 </UI.Typo.Text>
-                <UI.Typo.Text fontSize="$1" opacity={0.6}>{day.date.format("DD.MM")}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="1" opacity={0.6}>{day.date.format("DD.MM")}</UI.Typo.Text>
             </UI.YStack>
 
             <UI.View flex={1} height={CHART_HEIGHT} justify="flex-end">
@@ -81,11 +81,11 @@ const KpDayRow: React.FC<Props> = ({ day, current }) => {
             </UI.View>
 
             <UI.YStack width={MAX_WIDTH} items="flex-end">
-                <UI.Typo.Text fontSize="$4" fontWeight="600" color={KP_LEVEL_COLORS[getKpLevel(day.maxKp)]}>
+                <UI.Typo.Text fontSize="4" fontWeight="600" color={KP_LEVEL_COLORS[getKpLevel(day.maxKp)]}>
                     {formatKp(day.maxKp)}
                 </UI.Typo.Text>
                 {/* "≈" while the day is incomplete or partly a forecast */}
-                <UI.Typo.Text fontSize="$1" color={KP_LEVEL_COLORS[getApLevel(day.ap)]}>
+                <UI.Typo.Text fontSize="1" color={KP_LEVEL_COLORS[getApLevel(day.ap)]}>
                     {day.apIsFinal ? "" : "≈"}Ap {day.ap}
                 </UI.Typo.Text>
             </UI.YStack>
