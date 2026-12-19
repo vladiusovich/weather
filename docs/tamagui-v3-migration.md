@@ -1,6 +1,6 @@
 # Tamagui 2.7.7 → 3 and Config v6 migration plan
 
-Status: in progress on the `feat/tamagui-v3` branch. Steps 0 and 1 are done, step 2 is next. Checked on 2026-12-19 against `tamagui@3.3.3`.
+Status: in progress on the `feat/tamagui-v3` branch. Steps 0–2 are done, step 3 is next; the app doesn't build until step 5 is finished. Checked on 2026-12-19 against `tamagui@3.3.3`.
 
 The work has two stages:
 
@@ -39,10 +39,12 @@ Work on a separate branch. Each step is its own commit, but the app will not bui
 
 ### 2. Packages
 
-- Move `tamagui` and all remaining `@tamagui/*` packages to the same 3.x version.
-- Remove `@tamagui/lucide-icons-2` and `@tamagui/theme-builder`. Add `@tamagui/config-v5`.
-- Remove the `@tamagui/native/setup-expo-linear-gradient` import from `app/_layout.tsx`, then `expo-linear-gradient` (our code only uses Tamagui's `LinearGradient`).
-- Run `npx tamagui check` and make sure there is one copy of `@tamagui/core` and `@tamagui/web`.
+Done:
+
+- `tamagui` and all `@tamagui/*` packages are on 3.3.3; `@tamagui/config-v5` is added.
+- Removed: `@tamagui/lucide-icons-2`, `@tamagui/theme-builder`, `@tamagui/native` and `expo-linear-gradient`, with the gradient setup import in `app/_layout.tsx`.
+- **Keep `@tamagui/portal` as a direct dependency** even though the code doesn't import it: without it npm installs several copies, which breaks sheets.
+- In v3 npm also duplicates `dismissable`, `floating`, `select` and others. `tamagui check` doesn't report it. After every Tamagui update run `npm ls @tamagui/portal @tamagui/dismissable`; if a package is listed in more than one folder, run `npm dedupe`.
 
 ### 3. Config and themes
 

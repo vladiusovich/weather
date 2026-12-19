@@ -1,5 +1,3 @@
-// v2: native LinearGradient must be registered once, before any component renders
-import "@tamagui/native/setup-expo-linear-gradient";
 import { SplashScreen, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import React from "react";
