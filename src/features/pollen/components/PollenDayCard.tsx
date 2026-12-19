@@ -37,9 +37,6 @@ const PollenDayCard: React.FC<Props> = ({ title, day }) => {
                 )}
             </UI.XStack>
 
-            {level && !types.length && (
-                <UI.Typo.Text fontSize="$3" opacity={0.7}>{t("meteo.pollen.noneDay")}</UI.Typo.Text>
-            )}
             {types.length > 0 && (
                 <UI.YStack gap="$2">
                     <UI.Typo.Text fontSize="$2" opacity={0.7}>{t("meteo.pollen.dayMean")}</UI.Typo.Text>

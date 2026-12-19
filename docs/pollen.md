@@ -16,8 +16,8 @@ feature from [air quality](airQuality.md), although the data comes from the same
   see [airQuality.md](airQuality.md#data) for the request and the data flow.
 - **Europe only.** Outside the European domain every value is null (checked for New York). In Europe out
   of season the values are zero (checked for Moscow in December; in May birch reached about 2,000 grains/m³).
-  The app tells these apart: no data at all → the card is hidden and the screen says the forecast covers
-  Europe only; zeros → the card shows "Low, no pollen in the air".
+  In both cases the card is hidden. The screen tells them apart: no values → the forecast covers Europe
+  only; zeros for the whole series → "No pollen data".
 - Not in the forecast: hazel, oak, plane, cypress, nettle, ash, mould spores (Alternaria, Cladosporium).
 
 ## Data flow
@@ -38,7 +38,8 @@ For each local day (`calcDayPollen`):
 
 1. For each type: the **daily mean** (the level), the peak hour and its value. At least 18 hourly values.
 2. A type is listed only with a peak of at least 1 grain/m³ (`MIN_POLLEN`), worst first.
-3. **The day's level is the worst type's level.** A day with data but no pollen is "Low".
+3. **The day's level is the worst type's level.** A day with no type listed (no data or no
+   pollen) has no level and reads "No data"; "Low" means there is some pollen.
 4. **The main type**: the highest level, then the highest share of its own "high" threshold, so 40 grass
    (of 50) comes before 40 birch (of 80). The card shows it.
 
@@ -81,15 +82,17 @@ plants only (see [roadmap](roadmap.md)).
 ## Screen
 
 - Card on the weather screen: the main type of today in the title row (when it is not low); today and
-  tomorrow with the level and "Type, N/m³". Hidden when the place has no pollen data.
+  tomorrow with the level and "Type, N/m³". Hidden when neither day has pollen
+  (no forecast for the place, or out of season).
 - Screen (`features/pollen/Pollen.tsx`):
   - **Today / Tomorrow**: the level and every type in the air with its daily mean (level color) and
     "peak N at HH:mm";
   - **Charts**: one per type that reaches 1 grain/m³ at some hour of the series, axis from 0, "now" line;
-    in December there are none;
+    a type without pollen has none;
   - how pollen is rated: the thresholds of each type, peaks, weather and thunderstorms, types not in the
     forecast, model limits, personal sensitivity, the disclaimer.
-- Loader while loading, retry on an error, a "Europe only" message without data.
+- Loader while loading, retry on an error, a "Europe only" message without a forecast, "No pollen data" when
+  every value is zero.
 
 ## Colors
 

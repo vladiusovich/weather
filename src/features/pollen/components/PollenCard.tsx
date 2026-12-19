@@ -10,7 +10,7 @@ import FactorDayRow from "@shared/components/weatherFactor/FactorDayRow";
 
 /**
  * Card on the weather screen; opens the pollen screen on press.
- * Hidden without data, e.g. outside Europe, where there is no pollen forecast.
+ * Hidden when neither day has pollen: outside Europe (no forecast) or out of season (all zeros).
  * ┌──────────────────────────────────────────────┐
  * │ ✿ Pollen                            Birch  › │
  * │ Today     ● High             Birch, 120/m³    │
@@ -19,9 +19,9 @@ import FactorDayRow from "@shared/components/weatherFactor/FactorDayRow";
  */
 const PollenCard: React.FC = () => {
     const { t } = useTranslation();
-    const { hasData, outlook } = usePollen();
+    const { outlook } = usePollen();
 
-    if (!hasData) {
+    if (!outlook.today.main && !outlook.tomorrow.main) {
         return null;
     }
 
@@ -35,7 +35,7 @@ const PollenCard: React.FC = () => {
                     type: t(`meteo.pollen.types.${day.main.type}`),
                     value: formatPollen(day.main.mean),
                 })
-                : day.level ? t("meteo.pollen.none") : undefined}
+                : undefined}
         />
     );
 

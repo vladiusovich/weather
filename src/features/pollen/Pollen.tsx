@@ -40,6 +40,16 @@ const Pollen = () => {
         );
     }
 
+    // out of season every value is zero: nothing to rate or draw
+    if (!activeTypes.length) {
+        return (
+            <UI.FallbackMessage
+                header={t("meteo.pollen.title")}
+                description={t("meteo.pollen.empty")}
+            />
+        );
+    }
+
     return (
         <UI.ScreenWrapper Component={ScrollView} showsVerticalScrollIndicator={false}>
             <UI.YStack gap="$3" py="$3">

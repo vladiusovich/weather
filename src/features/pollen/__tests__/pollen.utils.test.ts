@@ -60,12 +60,19 @@ describe("calcDayPollen", () => {
         expect(day.main?.type).toBe("grass");
     });
 
-    it("is low with no pollen in the air", () => {
+    it("has no rating with no pollen in the air", () => {
         const day = calcDayPollen(makeSeries(), now);
 
-        expect(day.level).toBe("calm");
+        expect(day.level).toBeNull();
         expect(day.types).toEqual([]);
         expect(day.main).toBeNull();
+    });
+
+    it("is low with a little pollen in the air", () => {
+        const day = calcDayPollen(makeSeries({ birch: hourly(72, () => 2) }), now);
+
+        expect(day.level).toBe("calm");
+        expect(day.main?.type).toBe("birch");
     });
 
     it("has no rating without data", () => {
@@ -92,7 +99,7 @@ describe("calcPollenOutlook", () => {
 
         const { today, tomorrow } = calcPollenOutlook(makeSeries({ birch }), now);
 
-        expect(today.level).toBe("calm");
+        expect(today.level).toBeNull();
         expect(tomorrow.level).toBe("strong");
         expect(tomorrow.day).toBe(now.add(1, "day").format("YYYY-MM-DD"));
     });

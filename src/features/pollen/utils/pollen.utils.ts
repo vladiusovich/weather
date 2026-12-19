@@ -1,7 +1,7 @@
 import { Dayjs } from "dayjs";
 import { POLLEN_TYPES, PollenType } from "@services/airQuality/types/AirQualityData";
 import { HourlyPoint, summarizeRange } from "@utils/hourlySeries.helper";
-import { compareLevels, FactorLevel, getValueLevel, LevelThresholds, worseLevel } from "@utils/factorLevel.helper";
+import { compareLevels, FactorLevel, getValueLevel, LevelThresholds } from "@utils/factorLevel.helper";
 
 /** Daily mean pollen, grains/m³, from which a type counts as moderate / high */
 export type PollenThresholds = Record<PollenType, LevelThresholds>;
@@ -44,7 +44,7 @@ export type DayPollen = {
     day: string;
     /** Types with data for the day and some pollen (peak ≥ `MIN_POLLEN`), worst first */
     types: PollenTypeDay[];
-    /** The worst type's level; null without data for the day */
+    /** The worst type's level; null without data or with no pollen in the air: there is nothing to rate */
     level: FactorLevel | null;
     /** The type that matters most: the highest level, then the highest share of its "high" threshold */
     main: PollenTypeDay | null;
@@ -88,7 +88,7 @@ export const calcDayPollen = (
     return {
         day: day.startOf("day").format("YYYY-MM-DD"),
         types,
-        level: withData.reduce<FactorLevel | null>((worst, d) => worseLevel(worst, d.level), null),
+        level: types[0]?.level ?? null,
         main: types[0] ?? null,
     };
 };
