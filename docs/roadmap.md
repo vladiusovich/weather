@@ -151,7 +151,7 @@ Checked on 2026-12-04. Done: drizzle-orm 0.45.4 (security fix), Expo SDK 58 patc
 
 | Package | Now → latest | When | Notes |
 | --- | --- | --- | --- |
-| `tamagui` + all `@tamagui/*` | 2.7.7 → 3.x | **Blocked** until `@tamagui/lucide-icons-2` has a stable 3.x | The icons pin `@tamagui/core` to their own version, so every `@tamagui/*` package must move together with them. On 2026-12-04 the icons had only `3.0.0-beta`. Check with `npm run check:tamagui-icons`. The whole UI and `themes.ts` depend on Tamagui: plan a full visual check of both themes. |
+| `tamagui` + all `@tamagui/*` | 2.7.7 → 3.x | In progress | Icons are not a blocker: v3 generates them into the project instead of using `@tamagui/lucide-icons-2`. Two stages: v3 with the same look, then Config v6. Plan: [tamagui-v3-migration.md](tamagui-v3-migration.md). |
 | `mobx` / `mobx-react-lite` | 6 → 7 / 4 → 5 | Next library update | Read both migration guides first. Re-check the MobX rules from the README (field initializers, `makeObservable`, `runInAction`) and run all store tests. |
 | `typescript` | 6 → 7 | When Expo supports it | Expo SDK 58 expects `~6.0.3`. |
 | `eslint` | 9 → 10 | When `eslint-config-expo` supports it | |
