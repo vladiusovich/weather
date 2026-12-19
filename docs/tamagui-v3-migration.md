@@ -1,6 +1,6 @@
 # Tamagui 2.7.7 → 3 and Config v6 migration plan
 
-Status: stage A (steps 0–7) is done and merged into master. Stage B (steps 8–13) is written on the `feat/tamagui-config-v6` branch and waits for the check on screen. Checked on 2026-12-19 against `tamagui@3.3.3`.
+Status: done. Stage A (steps 0–7) and stage B (steps 8–13) are merged into master. Checked on 2026-12-19 against `tamagui@3.3.3`.
 
 The work has two stages:
 
@@ -149,7 +149,7 @@ Decided on 2026-12-19:
 - **Fonts**: `src/theme/fonts.ts` scales the v6 fonts. Named line heights (`sm`, `lg`) are not scaled, because control heights are calculated from them.
 - Type check, lint, `npm run check:tamagui` and the Android bundle pass. In the tests there are the same 5 time zone failures as before.
 
-Left: check every screen in both themes by hand, and with a large system font on Android.
+Still worth checking by hand: a large system font on Android.
 
 ## Main risks
 

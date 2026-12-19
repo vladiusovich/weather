@@ -147,11 +147,10 @@ API clients pass `cacheTimeInSeconds`, but `AxiosHttpClient` ignores it (TODO in
 
 ### Dependency updates
 
-Checked on 2026-12-04. Done: drizzle-orm 0.45.4 (security fix), Expo SDK 58 patch versions, in-range updates. Planned, each as a separate task with its own commit:
+Checked on 2026-12-04. Done: drizzle-orm 0.45.4 (security fix), Expo SDK 58 patch versions, in-range updates, Tamagui 3 with Config v6 ([tamagui-v3-migration.md](tamagui-v3-migration.md)). Planned, each as a separate task with its own commit:
 
 | Package | Now → latest | When | Notes |
 | --- | --- | --- | --- |
-| Tamagui Config v5 → v6 | | In review | Written on the `feat/tamagui-config-v6` branch, waits for the check on screen. Plan: [tamagui-v3-migration.md](tamagui-v3-migration.md). |
 | `mobx` / `mobx-react-lite` | 6 → 7 / 4 → 5 | Next library update | Read both migration guides first. Re-check the MobX rules from the README (field initializers, `makeObservable`, `runInAction`) and run all store tests. |
 | `typescript` | 6 → 7 | When Expo supports it | Expo SDK 58 expects `~6.0.3`. |
 | `eslint` | 9 → 10 | When `eslint-config-expo` supports it | |
