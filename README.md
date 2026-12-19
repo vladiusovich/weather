@@ -6,7 +6,7 @@ A well-being diary with weather and geomagnetic context. Notes with symptoms and
 
 - Expo SDK 58, React Native 0.88 (New Architecture), React 19.3
 - Routing: `expo-router` (file-based, typed routes), screens live in `app/`
-- UI: Tamagui (config in `tamagui.config.ts`, themes in `themes.ts`), `@tamagui/lucide-icons-2`
+- UI: Tamagui 3 (config in `tamagui.config.ts`, themes in `themes.ts`), Lucide icons generated into `src/shared/components/icons`
 - State: MobX (`mobx-react-lite`)
 - Local DB: `expo-sqlite` + Drizzle ORM, migrations bundled into the app
 - HTTP: axios behind an `IHttpClient` interface
@@ -53,7 +53,8 @@ A well-being diary with weather and geomagnetic context. Notes with symptoms and
 | `npm run web` | Web build (secondary target, not maintained) |
 | `npm test` | Jest tests |
 | `npm run lint` / `npm run lint:fix` | ESLint (`eslint-config-expo`) |
-| `npm run check:tamagui-icons` | Is Tamagui 3 unblocked? Checks for a stable 3.x of `@tamagui/lucide-icons-2` (see [roadmap](docs/roadmap.md#dependency-updates)) |
+| `npm run check:tamagui` | Finds wrong Tamagui token names and style syntax, including `UI.*` components |
+| `npx @tamagui/cli@3.3.3 icons add <names> --out src/shared/components/icons` | Adds Lucide icons |
 | `npx tsc --noEmit` | Type check |
 
 ## Project structure

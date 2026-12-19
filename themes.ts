@@ -1,4 +1,4 @@
-import { createThemes, defaultComponentThemes } from "@tamagui/config-v5/builder";
+import { createThemes } from "@tamagui/config-v5/builder";
 import * as Colors from "@tamagui/colors";
 
 // 1-2: app bg, 3-5: surfaces/hover/press, 6-8: borders,
@@ -126,7 +126,8 @@ const chartDark = {
 // we're adding some example sub-themes for you to show how they are done, "success" "warning", "error":
 
 const builtThemes = createThemes({
-    componentThemes: defaultComponentThemes,
+    // v3 doesn't apply them: our components set their colors themselves
+    componentThemes: {},
 
     base: {
         palette: {

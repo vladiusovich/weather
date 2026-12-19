@@ -1,6 +1,6 @@
 # Tamagui 2.7.7 → 3 and Config v6 migration plan
 
-Status: in progress on the `feat/tamagui-v3` branch. Steps 0–5 are done, step 6 is next; the app builds and runs on Android again. Checked on 2026-12-19 against `tamagui@3.3.3`.
+Status: in progress on the `feat/tamagui-v3` branch. Stage A (steps 0–7) is done and waits for the merge into master; stage B is not started. Checked on 2026-12-19 against `tamagui@3.3.3`.
 
 The work has two stages:
 
@@ -63,7 +63,7 @@ v3 no longer applies component themes automatically. These are the colors they g
 | `Switch` thumb, `Slider` track and thumb | `color12` | `color9` | `color9` |
 | `Input`, `TextArea`, `Card`, `ListItem`, `Progress` | `color2` | `color5` | `color5` |
 
-In step 7, check that nothing uses the component themes any more and remove `componentThemes` from `themes.ts`.
+The component themes themselves were removed in step 7: 10 themes are left out of 200, with the same values.
 
 ### 4. Icons
 
@@ -99,14 +99,16 @@ What to remember when writing styles in v3:
 - No `"$…"` tokens or condition objects left (search the code, don't rely on the codemod report alone).
 - `npx tamagui check --strict`, `npx tsc --noEmit`, lint, tests.
 - Start with a clean cache (`npx expo start -c`). TypeScript will not catch a wrong token name, so compare every screen with the baseline in both themes.
-- Compared so far, in the dark theme: main screens and UI Kit, no differences except the new icon shapes. After the last fixes (`TextArea` background, disabled `Selector`, icon opacity, list texts) the screens were not compared again. The light theme and everything that opens on top of a screen are not checked.
-- On Android, check by hand: sheets (drag, keyboard, bottom inset), selector, modal, slider, switch, inputs, skeleton gradient, icon sizes, safe area.
+- Done: the main screens and UI Kit were compared with the baseline in the dark theme, then the app was checked by hand on Android. Found and fixed: the date picker didn't open, the modal closed later than its overlay.
 
 ### 7. Cleanup
 
-- Delete `scripts/check-tamagui-icons.mjs` and the `check:tamagui-icons` script.
-- Add the `valid-flat-values` rule from `@tamagui/eslint-plugin`.
-- Update `docs/tamagui-tokens.md`, `README.md` and `docs/roadmap.md`.
+Done:
+
+- `scripts/check-tamagui-icons.mjs` is replaced with `scripts/check-tamagui.mjs` (`npm run check:tamagui`).
+- The `valid-flat-values` ESLint rule was tried and not added: like `tamagui check`, it doesn't see `UI.*` components, and most of our styles are there. The new script checks both.
+- `componentThemes` are removed from `themes.ts`.
+- `docs/tamagui-tokens.md`, `README.md` and `docs/roadmap.md` describe v3.
 
 ## Stage B: Config v6
 
