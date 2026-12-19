@@ -1,6 +1,6 @@
 # Tamagui tokens in this project
 
-The config is `@tamagui/config/v4` (`defaultConfig`) with our own themes from `themes.ts`, see `tamagui.config.ts`. Everything below is what this config actually produces, not generic Tamagui defaults: there are no `$background2`, `$blue*` or `white2` tokens here.
+The config is `@tamagui/config/v4` (`defaultConfig`) with our own themes (`themes.ts`), fonts (`src/theme/fonts.ts`) and animation presets (`src/theme/animations*.ts`), see `tamagui.config.ts`. Only the presets `100ms`, `quick`, `quicker` and `quickest` exist; add a new one to both the native and the web file. Everything below is what this config actually produces, not generic Tamagui defaults: there are no `$background2`, `$blue*` or `white2` tokens here.
 
 To check a value, build the themes and print them:
 
