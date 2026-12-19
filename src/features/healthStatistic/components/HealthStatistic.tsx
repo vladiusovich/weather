@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import { router, useFocusEffect } from "expo-router";
-import { ChartLine, FileDown } from "@tamagui/lucide-icons-2";
+import { ChartLine, FileDown } from "@shared/components/icons";
 import { ScrollView, View } from "react-native";
 import UI from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
@@ -56,7 +56,7 @@ const HealthStatistic = (() => {
                     ? <UI.Loader isLoading />
                     : (
                         <UI.FallbackMessage
-                            icon={<ChartLine size={56} color="$color10" />}
+                            icon={<ChartLine size={56} color="color10" />}
                             header={t("screens.healthStatistic.empty.header")}
                             description={
                                 <UI.Typo.Text text="center" color="$color10">

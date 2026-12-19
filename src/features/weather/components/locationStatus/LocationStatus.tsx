@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite";
-import { MapPin } from "@tamagui/lucide-icons-2";
+import { MapPin } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import { formatCoords } from "../../utils/locationName.utils";

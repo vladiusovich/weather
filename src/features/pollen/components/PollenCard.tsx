@@ -1,7 +1,7 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { Flower2 } from "@tamagui/lucide-icons-2";
+import { Flower2 } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import usePollen from "../hooks/usePollen";
 import { DayPollen, formatPollen } from "../utils/pollen.utils";
@@ -44,7 +44,7 @@ const PollenCard: React.FC = () => {
     return (
         <FactorCard
             href="/pollen"
-            icon={<Flower2 size="$1" strokeWidth={1.5} />}
+            icon={<Flower2 size={20} strokeWidth={1.5} />}
             title={t("meteo.pollen.title")}
             value={main && main.level !== "calm"
                 ? <UI.Typo.Text fontSize="$3" fontWeight="600">{t(`meteo.pollen.types.${main.type}`)}</UI.Typo.Text>

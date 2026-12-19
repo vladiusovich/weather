@@ -1,7 +1,7 @@
 import { observer } from "mobx-react-lite";
 import { ScrollView } from "tamagui";
 import { useTranslation } from "react-i18next";
-import { Check, Moon, Smartphone, Sun } from "@tamagui/lucide-icons-2";
+import { Check, Moon, Smartphone, Sun } from "@shared/components/icons";
 import UI, { ListItemProps } from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import useChangeTheme from "@hooks/useChangeTheme";

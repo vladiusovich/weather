@@ -2,7 +2,7 @@ import React from "react";
 import { observer } from "mobx-react-lite";
 import UI from "@shared/components/ui";
 import UiSection, { UiVariant } from "../UiSection";
-import { Heart, Plus, Settings, Trash2 } from "@tamagui/lucide-icons-2";
+import { Heart, Plus, Settings, Trash2 } from "@shared/components/icons";
 import { SizeTokens } from "tamagui";
 
 const sizes: SizeTokens[] = ["$2", "$3", "$4", "$5"];

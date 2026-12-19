@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Upload } from "@tamagui/lucide-icons-2";
+import { Upload } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import { ImportSummary } from "@services/diary/backup/importPlan";
 

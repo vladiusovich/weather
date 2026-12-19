@@ -3,7 +3,7 @@ import { YStack } from "tamagui";
 import DateTimePicker, { DateType, useDefaultStyles } from "react-native-ui-datepicker";
 import useModalController from "@hooks/useModalController";
 import Input, { InputProps } from "../input/Input";
-import { CalendarDays } from "@tamagui/lucide-icons-2";
+import { CalendarDays } from "@shared/components/icons";
 import SheetView from "../sheet/SheetView";
 import { NativeSyntheticEvent, NativeTouchEvent, Pressable } from "react-native";
 import Button from "../button/Button";

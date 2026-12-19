@@ -1,5 +1,5 @@
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Plus } from "@tamagui/lucide-icons-2";
+import { Plus } from "@shared/components/icons";
 import { useTranslation } from "react-i18next";
 import UI from "@shared/components/ui";
 import React from "react";
@@ -30,7 +30,7 @@ const NewNoteButton: React.FC = () => {
             accessibilityRole="button"
             onPress={() => router.push("/diary/newDiary")}
         >
-            <Plus size={26} color="$accent12" />
+            <Plus size={26} color="accent12" />
         </UI.Button>
     );
 };

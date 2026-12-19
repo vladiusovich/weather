@@ -1,7 +1,7 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { SearchX } from "@tamagui/lucide-icons-2";
+import { SearchX } from "@shared/components/icons";
 import useAppContext from "@hooks/useAppContext";
 import UI from "@shared/components/ui";
 
@@ -13,7 +13,7 @@ const NoMatches: React.FC = () => {
     return (
         <UI.YStack flex={1} justify="center" px="$4" py="$10">
             <UI.FallbackMessage
-                icon={<SearchX size="$5" color="$color10" />}
+                icon={<SearchX size={52} color="color10" />}
                 header={t("screens.diary.filter.noMatches.header")}
                 description={
                     <UI.Typo.Text text="center" color="$color10">

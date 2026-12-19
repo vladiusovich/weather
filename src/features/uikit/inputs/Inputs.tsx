@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { observer } from "mobx-react-lite";
 import UI from "@shared/components/ui";
 import UiSection, { UiVariant } from "../UiSection";
-import { Eye, User2 } from "@tamagui/lucide-icons-2";
+import { Eye, User2 } from "@shared/components/icons";
 
 const Inputs: React.FC = () => {
     const [search, setSearch] = useState("");

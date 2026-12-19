@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft } from "@tamagui/lucide-icons-2";
+import { ChevronLeft } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import { NoteSymptomOption, searchSymptomOptions } from "../../utils/filterNotes";
 import useSymptomOptionLabel from "../useSymptomOptionLabel";

@@ -1,7 +1,7 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { Droplets } from "@tamagui/lucide-icons-2";
+import { Droplets } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import useHumidity from "../hooks/useHumidity";
 import { DayHumidity, formatHumidity } from "../utils/humidity.utils";
@@ -39,7 +39,7 @@ const HumidityCard: React.FC = () => {
     return (
         <FactorCard
             href="/humidity"
-            icon={<Droplets size="$1" strokeWidth={1.5} />}
+            icon={<Droplets size={20} strokeWidth={1.5} />}
             title={t("meteo.humidity.title")}
             value={<UI.Typo.Text fontSize="$5" fontWeight="600">{formatHumidity(current.humidity)}</UI.Typo.Text>}
         >

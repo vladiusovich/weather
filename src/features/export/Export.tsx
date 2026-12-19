@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView } from "react-native";
-import { CheckCircle2, Circle, Download, FileSpreadsheet, FileText, Info, Share2 } from "@tamagui/lucide-icons-2";
+import { CheckCircle2, Circle, Download, FileSpreadsheet, FileText, Info, Share2 } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import useSymptomTranslation from "@shared/components/format/symptom/useSymptomTranslation";
@@ -101,7 +101,7 @@ const Export = () => {
     return (
         <UI.ScreenWrapper Component={ScrollView} contentContainerStyle={{ gap: 20 }}>
             <UI.Paper flexDirection="row" gap="$3" items="center">
-                <Info size={22} color="$color11" />
+                <Info size={22} color="color11" />
                 <UI.Typo.Text flex={1} color="$color11">{t("screens.export.notice")}</UI.Typo.Text>
             </UI.Paper>
 
@@ -140,7 +140,7 @@ const Export = () => {
                                 borderWidth={1}
                                 borderColor={selected ? "$color9" : "transparent"}
                             >
-                                <Icon size={24} color="$color11" />
+                                <Icon size={24} color="color11" />
                                 <UI.YStack flex={1} gap="$1">
                                     <UI.Typo.Text fontWeight="600">
                                         {t(`screens.export.formats.${value}.title`)}
@@ -149,7 +149,7 @@ const Export = () => {
                                         {t(`screens.export.formats.${value}.description`)}
                                     </UI.Typo.Text>
                                 </UI.YStack>
-                                <Check size={22} color={selected ? "$color12" : "$color8"} />
+                                <Check size={22} color={selected ? "color12" : "color8"} />
                             </UI.Paper>
                         </Pressable>
                     );

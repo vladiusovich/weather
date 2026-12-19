@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import { useIsFocused } from "expo-router";
-import { CheckCircle2 } from "@tamagui/lucide-icons-2";
+import { CheckCircle2 } from "@shared/components/icons";
 import useAppContext from "@hooks/useAppContext";
 import UI from "@shared/components/ui";
 
@@ -49,7 +49,7 @@ const DiaryNoticeBanner: React.FC = () => {
             pointerEvents="none"
             accessibilityLiveRegion="polite"
         >
-            <CheckCircle2 size={16} color="$green10" />
+            <CheckCircle2 size={16} color="green10" />
             <UI.Typo.Text fontSize="$3" color="$green11">
                 {t(`screens.diary.notice.${notice.kind}`, { count: notice.count })}
             </UI.Typo.Text>

@@ -1,6 +1,6 @@
 import UI from "@shared/components/ui";
 import React from "react";
-import { Smile } from "@tamagui/lucide-icons-2";
+import { Smile } from "@shared/components/icons";
 import { useTranslation } from "react-i18next";
 
 const FeelingGood: React.FC = () => {
@@ -16,7 +16,7 @@ const FeelingGood: React.FC = () => {
                 rounded={24}
                 bg="$green3"
             >
-                <Smile size={14} color="$green10" />
+                <Smile size={14} color="green10" />
                 <UI.Typo.Text fontSize="$2" color="$green11">
                     {t("screens.diary.noSymptoms")}
                 </UI.Typo.Text>

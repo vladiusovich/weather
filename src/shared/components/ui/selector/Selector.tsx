@@ -1,5 +1,5 @@
 import React from "react";
-import { Check, ChevronDown, ChevronUp } from "@tamagui/lucide-icons-2";
+import { Check, ChevronDown, ChevronUp } from "@shared/components/icons";
 import type { SelectProps } from "tamagui";
 import {
     Adapt,
@@ -97,7 +97,7 @@ const Selector: React.FC<SelectorProps> = ({
                             >
                                 <Select.ItemText fontSize={"$5"}>{item.name}</Select.ItemText>
                                 <Select.ItemIndicator>
-                                    <Check size={"$1"} />
+                                    <Check size={20} />
                                 </Select.ItemIndicator>
                             </Select.Item>
                         ))}

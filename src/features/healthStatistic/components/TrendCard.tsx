@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Minus, TrendingDown, TrendingUp } from "@tamagui/lucide-icons-2";
+import { Minus, TrendingDown, TrendingUp } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import { Trend, TrendDirection } from "../types/DiaryHealthStatisticItem";
 

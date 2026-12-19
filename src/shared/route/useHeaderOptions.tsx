@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import React from "react";
 import { Pressable, PressableProps } from "react-native";
-import { Settings } from "@tamagui/lucide-icons-2";
+import { Settings } from "@shared/components/icons";
 import { useTheme } from "tamagui";
 
 export const PressableHeaderIcon: React.FC<PressableProps> = ({ children, ...props }) => {
@@ -18,7 +18,7 @@ export const PressableHeaderIcon: React.FC<PressableProps> = ({ children, ...pro
 // Settings entry point: shown only on the main (tab) screens
 export const SettingsHeaderButton = () => (
     <PressableHeaderIcon onPress={() => router.push("/settings")}>
-        <Settings size="$1.5" />
+        <Settings size={24} />
     </PressableHeaderIcon>
 );
 

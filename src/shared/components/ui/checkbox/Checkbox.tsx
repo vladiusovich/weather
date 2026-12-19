@@ -1,5 +1,5 @@
 import React, { useId } from "react";
-import { Check } from "@tamagui/lucide-icons-2";
+import { Check } from "@shared/components/icons";
 import {
     Checkbox as TamaguiCheckbox,
     CheckboxProps as TamaguiCheckboxProps,

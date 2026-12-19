@@ -1,4 +1,4 @@
-import { BookHeart, CloudSun, ChartBar } from "@tamagui/lucide-icons-2";
+import { BookHeart, CloudSun, ChartBar } from "@shared/components/icons";
 import type { ColorValue } from "react-native";
 import { Tabs, router, useSegments } from "expo-router";
 import { observer } from "mobx-react-lite";

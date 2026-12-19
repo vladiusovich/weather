@@ -1,7 +1,7 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { Thermometer } from "@tamagui/lucide-icons-2";
+import { Thermometer } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import useTemperature from "../hooks/useTemperature";
 import { formatTemperature } from "@utils/temperature.helper";
@@ -27,7 +27,7 @@ const TemperatureCard: React.FC = () => {
     return (
         <FactorCard
             href="/temperature"
-            icon={<Thermometer size="$1" strokeWidth={1.5} />}
+            icon={<Thermometer size={20} strokeWidth={1.5} />}
             title={t("meteo.temperature.title")}
             value={<UI.Typo.Text fontSize="$5" fontWeight="600">{formatTemperature(current.value)}</UI.Typo.Text>}
         >

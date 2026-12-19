@@ -2,7 +2,7 @@ import React from "react";
 import { observer } from "mobx-react-lite";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Magnet } from "@tamagui/lucide-icons-2";
+import { Magnet } from "@shared/components/icons";
 import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
 import Format from "@shared/components/format";

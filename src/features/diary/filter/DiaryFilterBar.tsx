@@ -1,7 +1,7 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { X } from "@tamagui/lucide-icons-2";
+import { X } from "@shared/components/icons";
 import useAppContext from "@hooks/useAppContext";
 import UI from "@shared/components/ui";
 

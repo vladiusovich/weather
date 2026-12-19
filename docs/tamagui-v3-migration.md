@@ -1,6 +1,6 @@
 # Tamagui 2.7.7 → 3 and Config v6 migration plan
 
-Status: in progress on the `feat/tamagui-v3` branch. Steps 0–3 are done, step 4 is next; the app doesn't build until step 5 is finished. Checked on 2026-12-19 against `tamagui@3.3.3`.
+Status: in progress on the `feat/tamagui-v3` branch. Steps 0–4 are done, step 5 is next; the app doesn't build until step 5 is finished. Checked on 2026-12-19 against `tamagui@3.3.3`.
 
 The work has two stages:
 
@@ -67,9 +67,15 @@ When nothing uses the component themes any more, remove `componentThemes` from `
 
 ### 4. Icons
 
-- Generate the 75 icons with `npx tamagui icons add <names> --out <folder>`, for example into `src/shared/components/icons`, and change the imports in 58 files.
-- **String sizes change meaning.** In v2 `size="$1"` was 20 px (size scale); in v3 `size="1"` is a font size, 11 px in our config. Replace them with numbers: `$1` → `{20}`, `$1.5` → `{24}`, `$5` → `{52}`. Places: the air quality, humidity, pollen, pressure and temperature cards, `FactorCard`, `Selector`, `DiaryFilterButton`, `NoMatches`, `useHeaderOptions`.
-- Check `WmoIcon`, `TabButton` (it passes a theme variable as the color) and icons passed to `Button` and `Input`.
+Done:
+
+- The 75 icons are generated into `src/shared/components/icons` and imported from `@shared/components/icons`. ESLint ignores the folder: don't edit the files by hand.
+- To add icons: `npx @tamagui/cli@3.3.3 icons add <names> --out src/shared/components/icons`. Check that `index.ts` still exports the old ones.
+- **String sizes change meaning.** In v2 `size="$1"` was 20 px (size scale); in v3 `size="1"` is a font size, 11 px in our config. They are replaced with numbers: `$1` → `{20}`, `$1.5` → `{24}`, `$5` → `{52}`.
+- Literal icon colors have no `$` any more. Colors that come from constants (`KP_LEVEL_COLORS`, `TREND_VIEW`) are shared with text and change in step 5.
+- The shapes come from a newer Lucide version, so some icons look slightly different from the baseline: `Settings`, `Heart`, `Smile`, `Magnet`, `Umbrella`, `Zap`, `Moon`, `Calendar`, `Cloudy` and others. This is not a migration error.
+
+Left for step 5: v3 icons don't take their size from the parent component any more. The check mark in `Checkbox` was 14 px and would become 24: set its size explicitly.
 
 ### 5. Styles and components
 

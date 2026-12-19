@@ -2,7 +2,7 @@ import { observer } from "mobx-react-lite";
 import React from "react";
 import UI from "@shared/components/ui";
 import { useTranslation } from "react-i18next";
-import { History, Plus, Smile } from "@tamagui/lucide-icons-2";
+import { History, Plus, Smile } from "@shared/components/icons";
 import { useFormContext } from "@shared/form/formStore/FormContext";
 import Format from "@shared/components/format";
 import NewNoteFormStore from "@features/newDiaryNote/store/NewNoteFormStore";
@@ -54,7 +54,7 @@ const SymptomChipsField: React.FC<Props> = ({ onPressOpen }) => {
             >
                 <Chip
                     id="feelingGood"
-                    icon={<Smile size={16} color={feelingGood ? "$green10" : "$color10"} />}
+                    icon={<Smile size={16} color={feelingGood ? "green10" : "color10"} />}
                     label={t("screens.newDiaryNote.symptomsSection.feelingGood")}
                     onPress={() => newNoteFormStore.setFeelingGood(!feelingGood)}
                     size="md"

@@ -3,7 +3,7 @@ import { RefreshControl, ScrollView } from "react-native";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import { View } from "tamagui";
-import { ChartColumn } from "@tamagui/lucide-icons-2";
+import { ChartColumn } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import useRefreshController from "@hooks/useRefreshController";

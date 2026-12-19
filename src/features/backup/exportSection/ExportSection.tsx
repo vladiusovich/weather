@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { Download, Share2 } from "@tamagui/lucide-icons-2";
+import { Download, Share2 } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import BackupStore, { ExportAction } from "../store/BackupStore";
 import { isWebBackup } from "../service/backupFile";

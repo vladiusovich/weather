@@ -1,4 +1,4 @@
-import { NotebookPen } from "@tamagui/lucide-icons-2";
+import { NotebookPen } from "@shared/components/icons";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
 import UI from "@shared/components/ui";
@@ -10,7 +10,7 @@ const NoData: React.FC = () => {
     return (
         <UI.YStack flex={1} justify="center" px="$4" py="$10">
             <UI.FallbackMessage
-                icon={<NotebookPen size={56} color="$color10" />}
+                icon={<NotebookPen size={56} color="color10" />}
                 header={t("screens.diary.empty.header")}
                 description={
                     <UI.Typo.Text text="center" color="$color10">

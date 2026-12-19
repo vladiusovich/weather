@@ -1,7 +1,7 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { Haze } from "@tamagui/lucide-icons-2";
+import { Haze } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import useAirQuality from "../hooks/useAirQuality";
 import { DayAirQuality, formatAqi } from "../utils/airQuality.utils";
@@ -42,7 +42,7 @@ const AirQualityCard: React.FC = () => {
     return (
         <FactorCard
             href="/airQuality"
-            icon={<Haze size="$1" strokeWidth={1.5} />}
+            icon={<Haze size={20} strokeWidth={1.5} />}
             title={t("meteo.airQuality.title")}
             value={(
                 <UI.XStack gap="$1.5" items="baseline">

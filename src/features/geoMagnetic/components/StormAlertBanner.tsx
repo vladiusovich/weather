@@ -1,7 +1,7 @@
 import React from "react";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
-import { TriangleAlert } from "@tamagui/lucide-icons-2";
+import { TriangleAlert } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import { GeoMagneticAlert } from "@services/spaceWeather/types/KpForecast";
 import { KP_LEVEL_COLORS, KpLevel } from "@utils/kp.helper";

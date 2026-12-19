@@ -1,6 +1,6 @@
 import React, { PropsWithChildren } from "react";
 import { Href, useRouter } from "expo-router";
-import { ChevronRight } from "@tamagui/lucide-icons-2";
+import { ChevronRight } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 
 type Props = PropsWithChildren<{
@@ -28,7 +28,7 @@ const FactorCard: React.FC<Props> = ({ icon, title, value, href, children }) => 
                 {icon}
                 <UI.Typo.Text flex={1} fontSize="$4" fontWeight="600">{title}</UI.Typo.Text>
                 {value}
-                <ChevronRight size="$1" opacity={0.5} />
+                <ChevronRight size={20} opacity={0.5} />
             </UI.XStack>
             {children}
         </UI.Paper>

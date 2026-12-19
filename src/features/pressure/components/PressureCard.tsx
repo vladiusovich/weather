@@ -1,7 +1,7 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { Gauge } from "@tamagui/lucide-icons-2";
+import { Gauge } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import usePressure from "../hooks/usePressure";
 import { formatPressure } from "../utils/pressureUnits";
@@ -27,7 +27,7 @@ const PressureCard: React.FC = () => {
     return (
         <FactorCard
             href="/pressure"
-            icon={<Gauge size="$1" strokeWidth={1.5} />}
+            icon={<Gauge size={20} strokeWidth={1.5} />}
             title={t("meteo.pressure.title")}
             value={(
                 <>

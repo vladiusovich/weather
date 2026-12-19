@@ -1,7 +1,7 @@
 import { observer } from "mobx-react-lite";
 import React from "react";
 import UI from "@shared/components/ui";
-import { X } from "@tamagui/lucide-icons-2";
+import { X } from "@shared/components/icons";
 import { useTranslation } from "react-i18next";
 import PainIntensity from "./painStrengthField/PainIntensity";
 import NewNoteFormStore from "../../../../store/NewNoteFormStore";
@@ -27,7 +27,7 @@ const SymptomCard: React.FC<Symptom> = ({
                         size="$3"
                         circular
                         chromeless
-                        icon={<X size={18} color="$color10" />}
+                        icon={<X size={18} color="color10" />}
                         hitSlop={6}
                         onPress={() => newNoteFormStore.deleteSymptom(props.id)}
                         accessibilityLabel={t("screens.newDiaryNote.removeSymptom")}

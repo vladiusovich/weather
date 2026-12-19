@@ -2,7 +2,7 @@ import React from "react";
 import dayjs from "dayjs";
 import { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import { Zap } from "@tamagui/lucide-icons-2";
+import { Zap } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import { getDayOfWeek, TIME_FORMAT } from "@utils/datetime.helper";
 import { KP_LEVEL_COLORS, KpLevel } from "@utils/kp.helper";

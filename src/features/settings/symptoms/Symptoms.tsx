@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native";
-import { ChevronRight, EyeOff, Plus } from "@tamagui/lucide-icons-2";
+import { ChevronRight, EyeOff, Plus } from "@shared/components/icons";
 import UI, { ListItemProps } from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import useSymptomTranslation from "@shared/components/format/symptom/useSymptomTranslation";

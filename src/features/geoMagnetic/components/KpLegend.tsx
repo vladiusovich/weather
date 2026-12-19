@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Info } from "@tamagui/lucide-icons-2";
+import { Info } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import { KP_LEVEL_COLORS, KP_LEVEL_RANGES, KP_LEVELS } from "@utils/kp.helper";
 

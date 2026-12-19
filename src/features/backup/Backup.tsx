@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native";
-import { Info } from "@tamagui/lucide-icons-2";
+import { Info } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import BackupStore from "./store/BackupStore";
@@ -24,7 +24,7 @@ const Backup = () => {
     return (
         <UI.ScreenWrapper Component={ScrollView} contentContainerStyle={{ gap: 20 }}>
             <UI.Paper flexDirection="row" gap="$3" items="center">
-                <Info size={22} color="$color11" />
+                <Info size={22} color="color11" />
                 <UI.Typo.Text flex={1} color="$color11">{t("screens.backup.notice")}</UI.Typo.Text>
             </UI.Paper>
 

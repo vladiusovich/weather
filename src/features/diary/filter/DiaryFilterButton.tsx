@@ -1,7 +1,7 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
-import { Funnel } from "@tamagui/lucide-icons-2";
+import { Funnel } from "@shared/components/icons";
 import useAppContext from "@hooks/useAppContext";
 import UI from "@shared/components/ui";
 import { PressableHeaderIcon } from "@shared/route/useHeaderOptions";
@@ -20,7 +20,7 @@ const DiaryFilterButton: React.FC = () => {
             accessibilityState={{ selected: diaryFilterStore.isActive }}
         >
             <UI.View>
-                <Funnel size="$1.5" />
+                <Funnel size={24} />
                 {diaryFilterStore.isActive && (
                     <UI.View
                         position="absolute"

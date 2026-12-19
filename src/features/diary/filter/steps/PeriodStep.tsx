@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import dayjs from "dayjs";
-import { ChevronLeft, X } from "@tamagui/lucide-icons-2";
+import { ChevronLeft, X } from "@shared/components/icons";
 import DateTimePicker, { useDefaultStyles } from "react-native-ui-datepicker";
 import UI from "@shared/components/ui";
 import { DATE_FORMAT } from "@utils/datetime.helper";
