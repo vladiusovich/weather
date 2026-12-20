@@ -29,8 +29,9 @@ AirQualityStore.data.hourly.pollen ─► usePollen (hook) ─► pollen.utils (
 - `features/pollen/`: `Pollen.tsx` (screen), `components/PollenCard.tsx` (card on the weather screen),
   `PollenDayCard.tsx`, `PollenChart.tsx`, `hooks/usePollen.ts`; pure helpers in `utils/pollen.utils.ts`,
   tested in `__tests__/pollen.utils.test.ts`.
-- Shared code as for the other factors: `utils/hourlySeries.helper.ts`, `utils/factorLevel.helper.ts`,
-  `shared/components/weatherFactor/`.
+- Shared code as for the other factors: `domain/factors/hourlySeries.ts`, `domain/factors/level.ts`,
+  `utils/openMeteoSeries.helper.ts`, `shared/components/weatherFactor/`. The pollen types are in
+  `domain/factors/pollenType.ts`.
 
 ## How pollen is rated
 

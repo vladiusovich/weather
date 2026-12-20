@@ -50,7 +50,7 @@ Calls go down, data comes back up. Each layer has one reason to change:
 | `services` | `infrastructure`, `domain`, `utils`, `types` |
 | `infrastructure` | `domain`, `utils`, `types` |
 | `shared`, `hooks`, `theme` | each other, `domain`, `utils`, `types`; `hooks` also reach the app context |
-| `utils`, `types` | each other |
+| `utils`, `types` | each other, `domain` |
 | `domain` | itself and `dayjs`, nothing else (ESLint `no-restricted-imports` checks it) |
 
 Nothing imports upwards: not `services` → `appStore`, not `appStore` → `features`, not `shared` → `features`.
@@ -162,6 +162,11 @@ Code belongs in `src/domain` when both are true:
 | `diary/types.ts` | `Symptom` (in the user's list), `NoteSymptom` (in a note), `DiaryHistoryItem` |
 | `diary/symptomName.ts` | Which names count as equal, and the check of a new name |
 | `diary/dailyPain.ts` | Pain of a note and average pain per day |
+| `diary/painLevel.ts` | Pain levels: none / low / medium / high |
+| `factors/level.ts` | Calm / moderate / strong, and rating a value or a change by thresholds |
+| `factors/hourlySeries.ts` | `HourlyPoint`, the current hour, mean / min / max of a day |
+| `factors/kpLevel.ts`, `factors/kpForecast.ts` | Kp levels; a point of the Kp forecast |
+| `factors/airPollutant.ts`, `factors/pollenType.ts` | The pollutants and pollen types the app knows |
 
 - Name a file after one responsibility, not after an entity: `symptomName.ts`, not `symptoms.ts`.
 - Code for one screen stays in its feature, even if it is pure: the order of the "My symptoms" list is in
@@ -254,9 +259,8 @@ change.
   (`isPickerCancelled`), `weather` → `geoMagnetic` and `solarTransition` (helpers).
 - `shared` → `features`: `HourlyChart` takes `Legend` and `useChartTheme` from `healthStatistic`.
 - `shared` → `appStore`: `LocalizedFormStore` depends on `AppStoreType`.
-- Some shared rules are still in `src/utils` instead of `src/domain`: `factorLevel.helper.ts`,
-  `hourlySeries.helper.ts`, `kp.helper.ts` and `painLevel.ts`. The last two also hold colors, which must not
-  move to the domain with them.
+- `src/utils/wind.helper.ts` holds rules shared by the wind feature and the hourly strip (calm, compass
+  points), which belong in `src/domain`.
 - `runSeeds` logs a failed seeder and doesn't rethrow, so `SeedService` still sets the "seeded" flag: a failed seed
   neither shows `StartupError` nor runs again.
 - Response mapping is a private method in `OpenMeteoService` and `AirQualityService`. The preferred form is a

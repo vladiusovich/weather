@@ -27,11 +27,11 @@ WeatherDataStore.data.hourly ─► useTemperature (hook) ─► temperature.uti
   `__tests__/temperature.utils.test.ts`.
 - Each weather factor is a separate feature (`features/pressure`, `features/temperature`,
   `features/humidity`) and they don't import each other. Code shared by them lives outside the
-  features, with tests in `utils/__tests__/`:
-  - `utils/hourlySeries.helper.ts`: `toHourlyPoints` (Open-Meteo GMT times → epoch ms),
-    `findCurrentPoint`, `summarizeRange` and `MIN_HOURS_PER_DAY`;
-  - `utils/factorLevel.helper.ts`: `FactorLevel` (calm / moderate / strong), `getFactorLevel`,
+  features, with tests in the `__tests__/` next to it:
+  - `domain/factors/hourlySeries.ts`: `findCurrentPoint`, `summarizeRange` and `MIN_HOURS_PER_DAY`;
+  - `domain/factors/level.ts`: `FactorLevel` (calm / moderate / strong), `getFactorLevel`,
     `getValueLevel`, `worseLevel`;
+  - `utils/openMeteoSeries.helper.ts`: `toHourlyPoints` (Open-Meteo GMT times → epoch ms);
   - `utils/temperature.helper.ts`: `formatTemperature`, `formatTemperatureDelta`;
   - `shared/components/weatherFactor/`: `levelColors.ts` (level colors), `HourlyChart.tsx` (the
     hourly chart), `FactorCard`, `FactorDayRow`, `FactorValueRow` (the card on the weather screen

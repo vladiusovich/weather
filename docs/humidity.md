@@ -37,9 +37,9 @@ WeatherDataStore.data.hourly ─► useHumidity (hook) ─► humidity.utils (pu
 - `features/humidity/utils/humidity.utils.ts`: day and current-hour calculations, the
   vapour-pressure formula and formatting, tested in `__tests__/humidity.utils.test.ts`.
 - Shared with the other weather factors (see [temperature.md](temperature.md#data-flow)):
-  `utils/hourlySeries.helper.ts` (`toHourlyPoints`, `findCurrentPoint`, `summarizeRange`,
-  `MIN_HOURS_PER_DAY`), `utils/factorLevel.helper.ts` (`getValueLevel` for a value,
-  `getFactorLevel` for a change), `utils/temperature.helper.ts` (`formatTemperature`) and the
+  `domain/factors/hourlySeries.ts` (`findCurrentPoint`, `summarizeRange`, `MIN_HOURS_PER_DAY`),
+  `domain/factors/level.ts` (`getValueLevel` for a value, `getFactorLevel` for a change),
+  `utils/openMeteoSeries.helper.ts` (`toHourlyPoints`), `utils/temperature.helper.ts` (`formatTemperature`) and the
   components in `shared/components/weatherFactor/`: `FactorCard`, `FactorDayRow`,
   `FactorValueRow`, `HourlyChart` (several series with a legend, optional fixed Y range) and
   `levelColors`.

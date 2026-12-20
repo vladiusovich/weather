@@ -62,7 +62,8 @@ GeoMagneticApi ─► GeoMagneticService ─► HealthStatisticStore.fetchKp ─
 
 ## Scales
 
-All in `src/utils/kp.helper.ts` unless noted.
+Levels are in `src/domain/factors/kpLevel.ts`, `formatKp` in `src/utils/kp.helper.ts`, Ap in
+`src/features/geoMagnetic/utils/ap.utils.ts`.
 
 **Kp** is 0–9 in thirds and comes as decimals: 2.33 = "2+", 2.67 = "3−", 3 = "3". Always
 display it with `formatKp`, never the raw number.
