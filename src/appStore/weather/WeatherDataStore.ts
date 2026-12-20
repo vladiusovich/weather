@@ -15,25 +15,58 @@ const HOURLY_FORECAST_LIMIT = 24;
 
 class WeatherDataStore {
     public data: MeteoData | null = null;
+    public isLoading: boolean = false;
+    /** Error of the last load; the earlier forecast is kept */
+    public error: unknown = null;
+    /** Epoch ms of the last successful load */
+    public updatedAt: number | null = null;
+
+    private requestId: number = 0;
 
     constructor(protected args: ConstructorArgsType) {
         makeObservable(this, {
             data: observable,
+            isLoading: observable,
+            error: observable,
+            updatedAt: observable,
             current: computed,
             daily: computed,
             hourly: computed,
         });
     }
 
+    /** Never throws: a failure lands in `error` */
     async fetch(location: LocationCoords): Promise<void> {
-        const weather = await this.args.openMeteoService.fetch({
-            ...location,
-            timezone: "GMT",
+        const requestId = ++this.requestId;
+        runInAction(() => {
+            this.isLoading = true;
         });
 
-        runInAction(() => {
-            this.data = weather;
-        });
+        try {
+            const weather = await this.args.openMeteoService.fetch({
+                ...location,
+                timezone: "GMT",
+            });
+            // must not replace the earlier forecast with nothing
+            if (!weather) throw new Error("Empty weather response");
+            if (requestId !== this.requestId) return;
+
+            runInAction(() => {
+                this.data = weather;
+                this.updatedAt = Date.now();
+                this.error = null;
+                this.isLoading = false;
+            });
+        } catch (error) {
+            // a newer fetch has started; let it own the state
+            if (requestId !== this.requestId) return;
+
+            console.warn("WeatherDataStore: failed to load", error);
+            runInAction(() => {
+                this.error = error;
+                this.isLoading = false;
+            });
+        }
     }
 
     public get current() {

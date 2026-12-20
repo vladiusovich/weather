@@ -9,6 +9,7 @@ import AccessDenied from "@shared/components/accessDenied/AccessDenied";
 import CurrentWeatherStatus from "./components/commonWeatherStatus/CommonWeatherStatus";
 import HourlyForecast from "./components/hourlyForecast/HourlyForecast";
 import DailyForecast from "./components/dailyForecast/DailyForecast";
+import StaleForecastNotice from "./components/staleForecastNotice/StaleForecastNotice";
 import WeatherLoadCard from "@features/weatherLoad/components/WeatherLoadCard";
 import PressureCard from "@features/pressure/components/PressureCard";
 import TemperatureCard from "@features/temperature/components/TemperatureCard";
@@ -42,7 +43,7 @@ const Weather = () => {
         );
     }
 
-    if (location.status === "loading" || weather.isLoading) {
+    if (location.status === "loading" || weather.status === "loading") {
         return (
             <UI.ScreenWrapper Component={View}>
                 <UI.Loader isLoading size="large" />
@@ -50,7 +51,7 @@ const Weather = () => {
         );
     }
 
-    if (weather.error) {
+    if (weather.status === "error") {
         return (
             <UI.FallbackMessage
                 header={t("meteo.errors.data.header")}
@@ -58,6 +59,8 @@ const Weather = () => {
                 actions={[{
                     onPress: weather.handleRefresh,
                     children: t("meteo.errors.data.submit"),
+                    loading: weather.refreshing,
+                    disabled: weather.refreshing,
                 }]}
             />
         );
@@ -75,6 +78,7 @@ const Weather = () => {
             }
         >
             <UI.YStack gap="3">
+                <StaleForecastNotice />
                 <CurrentWeatherStatus />
                 <WeatherLoadCard />
                 <PressureCard />

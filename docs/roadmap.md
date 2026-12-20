@@ -134,9 +134,7 @@ Next: let the user pick a city instead of the GPS position. Use the Open-Meteo G
 
 ### Error handling
 
-In `src/features/weather/hooks/useWeatherData.ts`:
-- The screen error depends on the weather request only; a NOAA Kp failure is silent by design (the Kp tile hides).
-- The `"Cant get data"` message is hardcoded and not translated with i18n.
+Done: a failed refresh keeps the earlier forecast and shows a notice with the time of the data; the full-screen error is only for when there is no forecast yet. The screen error depends on the weather request only; a NOAA Kp failure is silent by design (the Kp tile hides).
 
 ### HTTP cache
 

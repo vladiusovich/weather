@@ -1,55 +1,41 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
 import useAppContext from "@hooks/useAppContext";
 import useRefreshController from "@hooks/useRefreshController";
 import { LocationCoords } from "@appTypes/LocationCoords";
 
+/** "error" only while there is nothing to show: a forecast loaded earlier stays "ready" after a failed refresh */
+export type WeatherStatus = "loading" | "error" | "ready";
+
+/** Loads everything the weather screen shows. Reads a store: the caller must be an `observer` */
 export const useWeatherData = (location: LocationCoords | null) => {
     const { appStore } = useAppContext();
     const { weatherData, spaceWeatherStore, airQualityStore } = appStore.weather;
-    // Location the last initial fetch finished for; a different one means a fetch is in flight
-    const [fetchedFor, setFetchedFor] = useState<LocationCoords | null>(null);
-    const [error, setError] = useState<string | null>(null);
 
-    // Fetches weather, geomagnetic and air quality data; resolves to the error to show (null on success)
-    const loadWeather = useCallback(async (coords: LocationCoords) => {
-        const [weatherResult] = await Promise.allSettled([
-            weatherData.fetch(coords),
-            // these never reject and keep their own errors, so they do not count towards the screen error
-            spaceWeatherStore.fetch(),
-            airQualityStore.fetch(coords),
-        ]);
-
-        if (weatherResult.status === "rejected") {
-            console.error("Weather fetch error:", weatherResult.reason);
-            return "Cant get data";
-        }
-        return null;
-    }, [weatherData, spaceWeatherStore, airQualityStore]);
-
-    // Pull-to-refresh
-    const fetchWeather = useCallback(async () => {
+    // the stores never reject and keep their own errors
+    const loadWeather = useCallback(async () => {
         if (!location) return;
-        setError(await loadWeather(location));
-    }, [location, loadWeather]);
+
+        await Promise.all([
+            weatherData.fetch(location),
+            spaceWeatherStore.fetch(),
+            airQualityStore.fetch(location),
+        ]);
+    }, [location, weatherData, spaceWeatherStore, airQualityStore]);
 
     useEffect(() => {
-        if (!location) return;
+        loadWeather();
+    }, [loadWeather]);
 
-        loadWeather(location).then((loadError) => {
-            setError(loadError);
-            setFetchedFor(location);
-        });
-    }, [location, loadWeather]);
+    const { refreshing, handleRefresh } = useRefreshController(loadWeather);
 
-    const isFetching = !location || fetchedFor !== location;
-
-    const { refreshing, handleRefresh } = useRefreshController(fetchWeather);
+    const getStatus = (): WeatherStatus => {
+        if (weatherData.data) return "ready";
+        return weatherData.error ? "error" : "loading";
+    };
 
     return {
-        // Keep showing cached data while refetching
-        isLoading: isFetching && !weatherData.current,
+        status: getStatus(),
         refreshing,
         handleRefresh,
-        error,
     };
 };

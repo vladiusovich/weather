@@ -139,8 +139,8 @@ Rules that stores follow:
   hook reading stores, in `observer`.
 - Use `observable.ref` for data that is replaced as a whole (lists, API data): deep proxies are slow.
 - **Reads don't reject.** `fetch()` catches, keeps the old data and puts the failure in `error`, so that the UI
-  can tell "loading", "failed" and "empty" apart. Older exceptions: `WeatherDataStore.fetch` and
-  `SymptomsStore.fetch` do reject, so their callers must handle it.
+  can tell "loading", "failed" and "empty" apart. An older exception: `SymptomsStore.fetch` does reject, so its
+  callers must handle it.
 - **Writes called by a form do reject.** `FormStore.handleSubmit` catches and shows `submitError`; a write that
   swallows its error looks saved.
 - If a fetch can be started twice, guard it with a `requestId` so that an older response can't overwrite a
@@ -214,7 +214,8 @@ The rating of one day and its thresholds are in `domain/factors/<factor>.ts`, so
 without importing the feature. `<factor>.utils.ts` adds today / tomorrow and what only the factor's screen shows.
 
 The weather screen owns loading: `useWeatherData` fetches the forecast, space weather and air quality together,
-and only a failed forecast is an error of the whole screen. Factor features read the stores, show an empty
+and only a failed forecast is an error of the whole screen, and only while there is no earlier one: otherwise
+the forecast stays with a notice (`StaleForecastNotice`). Factor features read the stores, show an empty
 state without data and, if their data has its own store, offer a retry. Features may share one source: pollen
 and air quality both read `airQualityStore`.
 

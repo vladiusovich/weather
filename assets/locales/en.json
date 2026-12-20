@@ -16,7 +16,8 @@
             "data": {
                 "header": "Hmm, something went wrong...",
                 "description": "Can't load the data. Please try again later.",
-                "submit": "Refresh"
+                "submit": "Refresh",
+                "stale": "Couldn't refresh the forecast. Data as of {{time}}. Pull down to try again."
             }
         },
         "daily": {
