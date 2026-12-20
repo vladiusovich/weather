@@ -1,12 +1,5 @@
-
-export interface SeederOptionsType {
-    force?: boolean;
-};
-
-export abstract class BaseSeederType {
-    name: string = "unnamed";
-    // eslint-disable-next-line class-methods-use-this
-    run(options: SeederOptionsType): Promise<void> {
-        throw "implement the method";
-    }
+export interface BaseSeederType {
+    name: string;
+    /** Must be safe to run again: startup can be retried */
+    run(): Promise<void>;
 }

@@ -2,27 +2,24 @@ import { DbContextType } from "@db/index";
 import { runSeeds } from "@db/seed/seedRunner";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const SEED_FLAG_KEY = "app:seeded:v1";
+/**
+ * v1 was also set after a failed seed, which left the symptom list empty for good.
+ * v2 runs the seeds once more for everyone; a list that has symptoms is not changed.
+ */
+const SEED_FLAG_KEY = "app:seeded:v2";
 
 export class SeedService {
     constructor(private dbContext: DbContextType) {
     }
 
-    async run({ force = false } = {}) {
+    /** The flag is set only after success: a failed seed rejects and runs again on the next start */
+    async run() {
         const isSeeded = await AsyncStorage.getItem(SEED_FLAG_KEY);
 
-        if (isSeeded && !force) {
-            // console.log('🌱 Seeds already applied — skipping');
-            return;
-        }
+        // the flag, not an empty list, decides: the user may have deleted all the symptoms
+        if (isSeeded) return;
 
-        await runSeeds(this.dbContext, { force });
+        await runSeeds(this.dbContext);
         await AsyncStorage.setItem(SEED_FLAG_KEY, "1");
-    }
-
-    // eslint-disable-next-line class-methods-use-this
-    async reset() {
-        await AsyncStorage.removeItem(SEED_FLAG_KEY);
-        // console.log('🔄 Seed flag reset');
     }
 }

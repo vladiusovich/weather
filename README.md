@@ -126,7 +126,7 @@ Data flows in one direction: **screen → feature component → store → servic
 1. Init i18n (saved language → device language → `en`), first, so that the startup error screen is translated
 2. Open the SQLite DB (`weatherSense.db`)
 3. Run Drizzle migrations
-4. Run seeds (base symptom list), once, guarded by the `app:seeded:v1` AsyncStorage flag
+4. Run seeds (base symptom list), once, guarded by the `app:seeded:v2` AsyncStorage flag, which is set only after success
 5. Create API clients → services → stores
 6. Install dev tools (`devSeed`, dev builds only)
 

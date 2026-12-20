@@ -1,6 +1,6 @@
 import { DbContextType } from "@db/index";
 import { generateUUID } from "@utils/generateUUID";
-import { BaseSeederType, SeederOptionsType } from "../baseSeedType";
+import { BaseSeederType } from "../baseSeedType";
 
 export class SymptomsSeed implements BaseSeederType {
     public readonly name = "Symptoms";
@@ -21,16 +21,11 @@ export class SymptomsSeed implements BaseSeederType {
 
     constructor(private ctx: DbContextType) { }
 
-    async run({ force = false }: SeederOptionsType): Promise<void> {
+    async run(): Promise<void> {
         const repo = this.ctx.unitOfWork.symptomRepository;
         const existing = await repo.getAll();
 
-        if (existing.length > 0 && !force) return;
-
-        // Uncomment if you really need to wipe the table before reseeding.
-        // if (force && typeof repo.deleteAll === 'function') {
-        //   await repo.deleteAll();
-        // }
+        if (existing.length > 0) return;
 
         await repo.createRange(
             SymptomsSeed.symptoms.map((name) => ({

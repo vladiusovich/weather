@@ -103,7 +103,7 @@ const { spaceWeatherStore } = appStore.weather;
 1. **i18n**, first, so that the error screen is translated whatever fails next
 2. **open the DB**
 3. **migrations**
-4. **seeds**, once, guarded by an AsyncStorage flag
+4. **seeds**, once, guarded by an AsyncStorage flag that is set only after success
 5. **API clients → services → stores**; `initAppStore` awaits `AppSettingsStore.load()`, so the first render
    already has the right theme and tabs
 6. **dev tools** (`devSeed`), dev builds only
@@ -270,8 +270,6 @@ change.
 - `shared` → `appStore`: `LocalizedFormStore` depends on `AppStoreType`.
 - `src/utils/wind.helper.ts` holds rules shared by the wind feature and the hourly strip (calm, compass
   points), which belong in `src/domain`.
-- `runSeeds` logs a failed seeder and doesn't rethrow, so `SeedService` still sets the "seeded" flag: a failed seed
-  neither shows `StartupError` nor runs again.
 - Response mapping is a private method in `OpenMeteoService` and `AirQualityService`. The preferred form is a
   pure function in the service's `utils/`, as in `spaceWeather/utils/spaceWeather.parsers.ts`.
 
