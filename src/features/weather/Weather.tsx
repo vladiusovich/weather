@@ -6,7 +6,10 @@ import { View } from "tamagui";
 import useAppContext from "@hooks/useAppContext";
 import UI from "@shared/components/ui";
 import AccessDenied from "@shared/components/accessDenied/AccessDenied";
+import LocationStatus from "./components/locationStatus/LocationStatus";
 import CurrentWeatherStatus from "./components/commonWeatherStatus/CommonWeatherStatus";
+import KIndexCard from "./components/commonWeatherStatus/KIndexCard/KIndexCard";
+import SolarTransitionCard from "./components/commonWeatherStatus/solarTransitionCard/SolarTransitionCard";
 import HourlyForecast from "./components/hourlyForecast/HourlyForecast";
 import DailyForecast from "./components/dailyForecast/DailyForecast";
 import StaleForecastNotice from "./components/staleForecastNotice/StaleForecastNotice";
@@ -79,8 +82,13 @@ const Weather = () => {
         >
             <UI.YStack gap="3">
                 <StaleForecastNotice />
-                <CurrentWeatherStatus />
+                <LocationStatus />
                 <WeatherLoadCard />
+                <CurrentWeatherStatus />
+                <UI.XStack gap="2" items="stretch">
+                    <KIndexCard />
+                    <SolarTransitionCard />
+                </UI.XStack>
                 <PressureCard />
                 <TemperatureCard />
                 <HumidityCard />

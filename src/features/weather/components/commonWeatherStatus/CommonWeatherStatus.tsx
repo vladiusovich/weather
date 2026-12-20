@@ -1,22 +1,14 @@
 import { observer } from "mobx-react-lite";
-import UI from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
-import SolarTransitionCard from "./solarTransitionCard/SolarTransitionCard";
-import KIndexCard from "./KIndexCard/KIndexCard";
 import CurrentTemperatureCard from "./currentTemperatureCard/CurrentTemperatureCard";
-import LocationStatus from "../locationStatus/LocationStatus";
 
 /**
  * Layout:
- *  📍 Berlin, Germany               detected place
  * ┌──────────────────────────────┐
  * │ 12°                     ☁    │  hero card, full width
  * │ Cloudy                       │
  * │ Feels like 10° Max 14° Min 8°│
  * └──────────────────────────────┘
- * ┌──────────┐ ┌─────────────────┐
- * │ 🧲 3 Kp  │ │ ☀ 07:12 ☾ 16:40 │  slim tiles, one line
- * └──────────┘ └─────────────────┘
  */
 const CurrentWeatherStatus: React.FC = () => {
     const { appStore } = useAppContext();
@@ -24,20 +16,13 @@ const CurrentWeatherStatus: React.FC = () => {
     const today = appStore.weather.weatherData?.daily[0];
 
     return (
-        <UI.YStack gap="2">
-            <LocationStatus />
-            <CurrentTemperatureCard
-                temperature={current.temperature2m}
-                apparentTemperature={current.apparentTemperature}
-                weatherCode={current.weatherCode}
-                max={today?.temperature2mMax}
-                min={today?.temperature2mMin}
-            />
-            <UI.XStack gap="2" items="stretch">
-                <KIndexCard />
-                <SolarTransitionCard />
-            </UI.XStack>
-        </UI.YStack>
+        <CurrentTemperatureCard
+            temperature={current.temperature2m}
+            apparentTemperature={current.apparentTemperature}
+            weatherCode={current.weatherCode}
+            max={today?.temperature2mMax}
+            min={today?.temperature2mMin}
+        />
     );
 };
 
