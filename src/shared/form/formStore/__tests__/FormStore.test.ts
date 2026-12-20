@@ -134,15 +134,63 @@ describe("FormStore", () => {
             expect(form.isSubmitted).toBe(true);
         });
 
-        it("stops being busy and rethrows when the submit fails", async () => {
-            const form = new TestForm();
-            fillValid(form);
-            form.submit.mockRejectedValueOnce(new Error("db down"));
+        describe("when the submit fails", () => {
+            const error = new Error("db down");
 
-            await expect(form.handleSubmit()).rejects.toThrow("db down");
+            beforeEach(() => {
+                jest.spyOn(console, "warn").mockImplementation(() => { });
+            });
 
-            expect(form.isSubmitting).toBe(false);
-            expect(form.isSubmitted).toBe(false);
+            afterEach(() => {
+                jest.restoreAllMocks();
+            });
+
+            const failSubmit = async () => {
+                const form = new TestForm();
+                fillValid(form);
+                form.submit.mockRejectedValueOnce(error);
+                await form.handleSubmit();
+                return form;
+            };
+
+            it("stops being busy and keeps the error and the values", async () => {
+                const form = await failSubmit();
+
+                expect(form.submitError).toBe(error);
+                expect(form.isSubmitting).toBe(false);
+                expect(form.isSubmitted).toBe(false);
+                expect(form.values).toEqual({ name: "Ann", age: 30 });
+            });
+
+            it("clears the error when the next submit succeeds", async () => {
+                const form = await failSubmit();
+
+                await form.handleSubmit();
+
+                expect(form.submitError).toBeNull();
+                expect(form.isSubmitted).toBe(true);
+            });
+
+            it("clears the error on reset", async () => {
+                const form = await failSubmit();
+
+                form.reset();
+
+                expect(form.submitError).toBeNull();
+            });
+
+            it("notifies observers", async () => {
+                const form = new TestForm();
+                fillValid(form);
+                form.submit.mockRejectedValueOnce(error);
+                const seen: unknown[] = [];
+                const dispose = autorun(() => { seen.push(form.submitError); });
+
+                await form.handleSubmit();
+                dispose();
+
+                expect(seen).toEqual([null, error]);
+            });
         });
     });
 

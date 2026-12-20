@@ -127,17 +127,19 @@ describe("DiaryHistoryStore", () => {
             expect(diaryHistoryStore.notice?.kind).toBe("deleted");
         });
 
-        it("brings the note back and shows no notice when the delete fails", async () => {
+        it("brings the note back and says so when the delete fails", async () => {
+            const warn = jest.spyOn(console, "warn").mockImplementation(() => { });
             const service = makeService();
             service.deleteNote.mockRejectedValueOnce(new Error("db is locked"));
             const diaryHistoryStore = new DiaryHistoryStore(service as any);
             await diaryHistoryStore.fetch();
 
-            await expect(diaryHistoryStore.deleteNote("a")).rejects.toThrow("db is locked");
+            await diaryHistoryStore.deleteNote("a");
             await flushPromises();
 
             expect(ids(diaryHistoryStore)).toEqual(["a", "b"]);
-            expect(diaryHistoryStore.notice).toBeNull();
+            expect(diaryHistoryStore.notice?.kind).toBe("deleteFailed");
+            warn.mockRestore();
         });
     });
 

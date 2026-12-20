@@ -3,7 +3,7 @@ import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
 import { reuseUnchanged } from "@utils/array.helper";
 import { makeObservable, observable, runInAction } from "mobx";
 
-export type DiaryNoticeKind = "created" | "updated" | "deleted" | "imported";
+export type DiaryNoticeKind = "created" | "updated" | "deleted" | "deleteFailed" | "imported";
 
 export interface DiaryNotice {
     /** Changes on every notify, so the same kind twice in a row still shows */
@@ -77,6 +77,7 @@ class DiaryHistoryStore {
         this.fetch();
     }
 
+    /** Never rejects: a failed delete is reported by the notice */
     public async deleteNote(id: string) {
         // remove right away so the list reacts instantly; the refetch restores it if the delete failed
         runInAction(() => {
@@ -86,9 +87,12 @@ class DiaryHistoryStore {
         try {
             await this.diaryHistoryService.deleteNote(id);
             this.notify("deleted");
-        } finally {
-            this.fetch();
+        } catch (e) {
+            console.warn("Diary: failed to delete a note", e);
+            this.notify("deleteFailed");
         }
+
+        this.fetch();
     }
 }
 

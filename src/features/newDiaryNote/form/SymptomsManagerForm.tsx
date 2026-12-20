@@ -54,6 +54,17 @@ const SymptomsManagerForm: React.FC = () => {
               (system nav bar), and that area is covered by the keyboard too — so travel that much less.
             */}
             <KeyboardStickyView offset={{ closed: 0, opened: insets.bottom - KEYBOARD_GAP }}>
+                {newNoteFormStore.submitError !== null && (
+                    <UI.Typo.Text
+                        mt="2"
+                        color="red-10"
+                        text="center"
+                        fontSize="2"
+                        accessibilityLiveRegion="polite"
+                    >
+                        {t("screens.newDiaryNote.errors.saveFailed")}
+                    </UI.Typo.Text>
+                )}
                 <Form.Submit size={"xl"} mt={"2"} loading={newNoteFormStore.isSubmitting}>
                     {newNoteFormStore.isEditing ? t("screens.newDiaryNote.save") : t("screens.newDiaryNote.submit")}
                 </Form.Submit>

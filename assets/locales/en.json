@@ -420,7 +420,8 @@
             "editHeader": "Edit note",
             "save": "Save",
             "errors": {
-                "noSymptoms": "Select at least one symptom or mark that you feel good"
+                "noSymptoms": "Select at least one symptom or mark that you feel good",
+                "saveFailed": "Couldn't save the note. Please try again."
             },
             "removeSymptom": "Remove symptom",
             "discard": {
@@ -510,6 +511,7 @@
                 "created": "Note saved",
                 "updated": "Changes saved",
                 "deleted": "Note deleted",
+                "deleteFailed": "Couldn't delete the note",
                 "imported_one": "Imported {{count}} note",
                 "imported_other": "Imported {{count}} notes"
             },

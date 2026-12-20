@@ -35,6 +35,8 @@ export abstract class FormStore<T extends Record<string, any>> {
     /** Submission state flags */
     isSubmitting = false;
     isSubmitted = false;
+    /** Why the last submit failed; null while there is nothing to show */
+    submitError: unknown = null;
 
     private initialValues: T = {} as T;
     private validators: Validator<T> = {} as Validator<T>;
@@ -50,6 +52,7 @@ export abstract class FormStore<T extends Record<string, any>> {
             hasError: computed,
             isSubmitting: observable,
             isSubmitted: observable,
+            submitError: observable.ref,
         });
 
         this.reset();
@@ -128,7 +131,8 @@ export abstract class FormStore<T extends Record<string, any>> {
     abstract submit(): Promise<void>;
 
     /**
-     * Submit handler: validates, calls onSubmit callback, and manages state flags.
+     * Submit handler: validates, calls `submit`, and manages state flags.
+     * Never rejects: a failed submit is kept in `submitError` for the form to show.
      */
     public async handleSubmit(): Promise<void> {
         this.markAllTouched();
@@ -137,11 +141,17 @@ export abstract class FormStore<T extends Record<string, any>> {
 
         runInAction(() => {
             this.isSubmitting = true;
+            this.submitError = null;
         });
         try {
             await this.submit();
             runInAction(() => {
                 this.isSubmitted = true;
+            });
+        } catch (e) {
+            console.warn("Form: failed to submit", e);
+            runInAction(() => {
+                this.submitError = e;
             });
         } finally {
             runInAction(() => {
@@ -167,6 +177,7 @@ export abstract class FormStore<T extends Record<string, any>> {
             this.disabled = {};
             this.isSubmitting = false;
             this.isSubmitted = false;
+            this.submitError = null;
         });
     }
 }
