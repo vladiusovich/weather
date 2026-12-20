@@ -58,6 +58,36 @@ describe("DiaryHistoryRepository", () => {
         expect(await getNotes()).toEqual([{ id, comment: "before", symptoms: [] }]);
     });
 
+    describe("createRange", () => {
+        const items = ["a", "b", "c"].map((id) => note({ id }));
+
+        it("adds the notes to the existing ones, in several chunks", async () => {
+            await diaryHistoryRepository.create(note());
+
+            await diaryHistoryRepository.createRange(items, { chunkSize: 2 });
+
+            expect(countRows("diaryHistoryRecords")).toBe(4);
+            expect(countRows("diaryHistoryRecords_to_symptoms")).toBe(4);
+        });
+
+        it("replaces the existing notes with `clear`", async () => {
+            await diaryHistoryRepository.create(note());
+
+            await diaryHistoryRepository.createRange(items, { clear: true });
+
+            expect((await getNotes()).map(({ id }) => id).sort()).toEqual(["a", "b", "c"]);
+        });
+    });
+
+    it("deletes every note", async () => {
+        await diaryHistoryRepository.create(note());
+
+        await diaryHistoryRepository.deleteAll();
+
+        expect(countRows("diaryHistoryRecords")).toBe(0);
+        expect(countRows("diaryHistoryRecords_to_symptoms")).toBe(0);
+    });
+
     describe("leaves the diary as it was when a write fails halfway", () => {
         it("create: no note without its symptoms", async () => {
             failOn("INSERT", "diaryHistoryRecords_to_symptoms");
@@ -83,6 +113,17 @@ describe("DiaryHistoryRepository", () => {
             failOn("DELETE", "diaryHistoryRecords");
 
             await expect(diaryHistoryRepository.delete(id)).rejects.toThrow();
+
+            expect(await getNotes()).toEqual([{ id, comment: "before", symptoms: [["s1", 3]] }]);
+        });
+
+        it("createRange with `clear`: the old notes are not wiped", async () => {
+            const id = await diaryHistoryRepository.create(note());
+            failOn("INSERT", "diaryHistoryRecords_to_symptoms");
+
+            await expect(
+                diaryHistoryRepository.createRange([note({ id: "a" })], { clear: true }),
+            ).rejects.toThrow();
 
             expect(await getNotes()).toEqual([{ id, comment: "before", symptoms: [["s1", 3]] }]);
         });

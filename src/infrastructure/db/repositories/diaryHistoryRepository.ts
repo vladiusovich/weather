@@ -24,6 +24,11 @@ const deleteSymptomLinks = (tx: DbTransaction, recordId: string) => {
         .run();
 };
 
+const deleteAllRecords = (tx: DbTransaction) => {
+    tx.delete(diaryHistoryRecordsToSymptoms).run();
+    tx.delete(diaryHistoryRecords).run();
+};
+
 /** Every write is one transaction: a failure halfway never leaves a note without its symptoms */
 export class DiaryHistoryRepository {
     constructor(
@@ -86,8 +91,11 @@ export class DiaryHistoryRepository {
         });
     }
 
-    /** Bulk insert of ready-made records (used by seeders); chunked to stay under SQLite's variable limit */
-    async createRange(items: DiaryHistoryItem[], chunkSize = 200) {
+    /**
+     * Bulk insert of ready-made records (used by seeders); chunked to stay under SQLite's variable limit.
+     * `clear` deletes the existing records in the same transaction.
+     */
+    async createRange(items: DiaryHistoryItem[], { clear = false, chunkSize = 200 } = {}) {
         const records = items.map(({ id, date, comment }) => ({ id, date, comment }));
         const links = items.flatMap((item) => item.symptoms.map((symptom) => ({
             diaryHistoryRecordId: item.id,
@@ -95,19 +103,24 @@ export class DiaryHistoryRepository {
             strengthOfPain: symptom.strengthOfPain,
         })));
 
-        for (let i = 0; i < records.length; i += chunkSize) {
-            await this.db.insert(diaryHistoryRecords).values(records.slice(i, i + chunkSize));
-        }
+        this.db.transaction((tx) => {
+            if (clear) {
+                deleteAllRecords(tx);
+            }
 
-        for (let i = 0; i < links.length; i += chunkSize) {
-            await this.db.insert(diaryHistoryRecordsToSymptoms).values(links.slice(i, i + chunkSize));
-        }
+            for (let i = 0; i < records.length; i += chunkSize) {
+                tx.insert(diaryHistoryRecords).values(records.slice(i, i + chunkSize)).run();
+            }
+
+            for (let i = 0; i < links.length; i += chunkSize) {
+                tx.insert(diaryHistoryRecordsToSymptoms).values(links.slice(i, i + chunkSize)).run();
+            }
+        });
     }
 
     /** Delete every record together with its symptom links */
     async deleteAll() {
-        await this.db.delete(diaryHistoryRecordsToSymptoms);
-        await this.db.delete(diaryHistoryRecords);
+        this.db.transaction(deleteAllRecords);
     }
 };
 

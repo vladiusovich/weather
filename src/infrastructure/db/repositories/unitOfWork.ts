@@ -24,8 +24,6 @@ export class UnitOfWork {
     public readonly diaryStatisticRepository: DiaryStatisticRepository;
     public readonly diaryBackupRepository: DiaryBackupRepository;
 
-    private readonly context: DbClient;
-
     /**
     private readonly tables: TableDefinitions = {
         symptoms: schema.symptoms,
@@ -34,7 +32,6 @@ export class UnitOfWork {
      */
 
     constructor(db: DbClient) {
-        this.context = db;
         this.symptomRepository = new SymptomRepository(db);
         this.diaryHistoryRepository = new DiaryHistoryRepository(db);
         this.diaryStatisticRepository = new DiaryStatisticRepository(db);
@@ -51,14 +48,4 @@ export class UnitOfWork {
         return new BaseGenericRepository(this.context, table, idField);
     }
      */
-
-    /**
-     * Runs a function inside a database transaction, with a new UnitOfWork scoped to that transaction.
-     */
-    async withTransaction<T>(action: (trxUow: UnitOfWork) => Promise<T>): Promise<T> {
-        return await this.context.transaction(async (tx) => {
-            const trxUow = new UnitOfWork(tx as unknown as DbClient); // TODO
-            return await action(trxUow);
-        });
-    }
 }

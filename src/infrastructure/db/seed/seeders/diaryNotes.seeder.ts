@@ -130,13 +130,7 @@ export class DiaryNotesSeed {
             }
         }
 
-        await this.ctx.unitOfWork.withTransaction(async (uow) => {
-            if (opts.clear) {
-                await uow.diaryHistoryRepository.deleteAll();
-            }
-
-            await uow.diaryHistoryRepository.createRange(notes);
-        });
+        await this.ctx.unitOfWork.diaryHistoryRepository.createRange(notes, { clear: opts.clear });
 
         const sorted = notes.map((n) => n.date).sort();
 
