@@ -1,9 +1,30 @@
 import { eq } from "drizzle-orm";
 import { generateUUID } from "@utils/generateUUID";
 import { diaryHistoryRecords, diaryHistoryRecordsToSymptoms } from "../schema";
-import { DbClient } from "./types/dbClient";
+import { DbClient, DbTransaction } from "./types/dbClient";
 import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
 
+const insertSymptomLinks = (tx: DbTransaction, recordId: string, data: DiaryHistoryItem) => {
+    if (data.symptoms.length === 0) {
+        return;
+    }
+
+    const values = data.symptoms.map((symptom) => ({
+        diaryHistoryRecordId: recordId,
+        symptomId: symptom.id,
+        strengthOfPain: symptom.strengthOfPain,
+    }));
+
+    tx.insert(diaryHistoryRecordsToSymptoms).values(values).run();
+};
+
+const deleteSymptomLinks = (tx: DbTransaction, recordId: string) => {
+    tx.delete(diaryHistoryRecordsToSymptoms)
+        .where(eq(diaryHistoryRecordsToSymptoms.diaryHistoryRecordId, recordId))
+        .run();
+};
+
+/** Every write is one transaction: a failure halfway never leaves a note without its symptoms */
 export class DiaryHistoryRepository {
     constructor(
         protected db: DbClient,
@@ -28,34 +49,41 @@ export class DiaryHistoryRepository {
     async create(data: DiaryHistoryItem) {
         const id = generateUUID();
 
-        await this.db.insert(diaryHistoryRecords).values({
-            id,
-            date: data.date,
-            comment: data.comment,
-        });
+        this.db.transaction((tx) => {
+            tx.insert(diaryHistoryRecords).values({
+                id,
+                date: data.date,
+                comment: data.comment,
+            }).run();
 
-        await this.insertSymptomLinks(id, data);
+            insertSymptomLinks(tx, id, data);
+        });
 
         return id;
     }
 
     /** Replace a record's date, comment and symptom set */
     async update(data: DiaryHistoryItem) {
-        await this.db.update(diaryHistoryRecords)
-            .set({
-                date: data.date,
-                comment: data.comment,
-            })
-            .where(eq(diaryHistoryRecords.id, data.id));
+        this.db.transaction((tx) => {
+            tx.update(diaryHistoryRecords)
+                .set({
+                    date: data.date,
+                    comment: data.comment,
+                })
+                .where(eq(diaryHistoryRecords.id, data.id))
+                .run();
 
-        await this.deleteSymptomLinks(data.id);
-        await this.insertSymptomLinks(data.id, data);
+            deleteSymptomLinks(tx, data.id);
+            insertSymptomLinks(tx, data.id, data);
+        });
     }
 
     /** Delete a record together with its symptom links */
     async delete(id: string) {
-        await this.deleteSymptomLinks(id);
-        await this.db.delete(diaryHistoryRecords).where(eq(diaryHistoryRecords.id, id));
+        this.db.transaction((tx) => {
+            deleteSymptomLinks(tx, id);
+            tx.delete(diaryHistoryRecords).where(eq(diaryHistoryRecords.id, id)).run();
+        });
     }
 
     /** Bulk insert of ready-made records (used by seeders); chunked to stay under SQLite's variable limit */
@@ -80,25 +108,6 @@ export class DiaryHistoryRepository {
     async deleteAll() {
         await this.db.delete(diaryHistoryRecordsToSymptoms);
         await this.db.delete(diaryHistoryRecords);
-    }
-
-    private async insertSymptomLinks(recordId: string, data: DiaryHistoryItem) {
-        if (data.symptoms.length === 0) {
-            return;
-        }
-
-        const values = data.symptoms.map((symptom) => ({
-            diaryHistoryRecordId: recordId,
-            symptomId: symptom.id,
-            strengthOfPain: symptom.strengthOfPain,
-        }));
-
-        await this.db.insert(diaryHistoryRecordsToSymptoms).values(values);
-    }
-
-    private async deleteSymptomLinks(recordId: string) {
-        await this.db.delete(diaryHistoryRecordsToSymptoms)
-            .where(eq(diaryHistoryRecordsToSymptoms.diaryHistoryRecordId, recordId));
     }
 };
 
