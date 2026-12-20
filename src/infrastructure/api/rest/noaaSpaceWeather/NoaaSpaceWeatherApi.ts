@@ -1,6 +1,6 @@
 import { NoaaKpForecastResponse } from "@appTypes/spaceWeather/noaaKpForecastResponse";
 import { NoaaAlertsResponse } from "@appTypes/spaceWeather/noaaAlertsResponse";
-import apiUrls from "../core/apiUrls";
+import apiUrls from "../apiUrls";
 import AxiosHttpClient from "../core/httpClient/AxiosHttpClient";
 import { IHttpClient } from "../core/httpClient/IHttpClient";
 

@@ -1,6 +1,6 @@
 import GfzGeoMagneticRequest from "@appTypes/geoMagnetic/gfzGeoMagneticRequest";
 import GfzGeoMagneticResponse from "@appTypes/geoMagnetic/gfzGeoMagneticResponse";
-import apiUrls from "../core/apiUrls";
+import apiUrls from "../apiUrls";
 import AxiosHttpClient from "../core/httpClient/AxiosHttpClient";
 import { IHttpClient } from "../core/httpClient/IHttpClient";
 

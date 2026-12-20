@@ -1,4 +1,4 @@
-import apiUrls from "../core/apiUrls";
+import apiUrls from "../apiUrls";
 import AxiosHttpClient from "../core/httpClient/AxiosHttpClient";
 import { IHttpClient } from "../core/httpClient/IHttpClient";
 import { AirQualityRequest } from "@appTypes/weather/AirQualityRequest";
