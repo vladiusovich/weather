@@ -26,7 +26,7 @@ const FactorCard: React.FC<Props> = ({ icon, title, value, href, children }) => 
         <UI.Paper gap="2-5" onPress={() => router.push(href)} opacity="1 press:0.7">
             <UI.XStack gap="2" items="center">
                 {icon}
-                <UI.Typo.Text flex={1} fontSize="4" fontWeight="600">{title}</UI.Typo.Text>
+                <UI.Typo.Text flex={1} fontSize="2" fontWeight="600">{title}</UI.Typo.Text>
                 {value}
                 <ChevronRight size={20} style={{ opacity: 0.5 }} />
             </UI.XStack>

@@ -59,7 +59,7 @@ const HealthStatistic = (() => {
                             icon={<ChartLine size={56} color="textMuted" />}
                             header={t("screens.healthStatistic.empty.header")}
                             description={
-                                <UI.Typo.Text text="center" color="textMuted">
+                                <UI.Typo.Text fontSize="2" text="center" color="textMuted">
                                     {t("screens.healthStatistic.empty.description")}
                                 </UI.Typo.Text>
                             }

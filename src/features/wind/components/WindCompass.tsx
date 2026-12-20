@@ -70,7 +70,7 @@ const WindCompass: React.FC<Props> = ({ from, label }) => {
         <UI.Typo.Text
             w="6"
             text="center"
-            fontSize="4"
+            fontSize="2"
             fontWeight={point === "n" ? "700" : "500"}
             color={point === "n" ? "color" : "textMuted"}
         >

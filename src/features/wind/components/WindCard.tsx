@@ -29,16 +29,16 @@ const WindCard: React.FC = () => {
 
     const row = (label: string, day: DayWind | null) => (
         <UI.XStack gap="2" items="center">
-            <UI.Typo.Text w="20" fontSize="3" opacity={0.7} numberOfLines={1}>{label}</UI.Typo.Text>
+            <UI.Typo.Text w="20" fontSize="1" opacity={0.7} numberOfLines={1}>{label}</UI.Typo.Text>
             {day ? (
-                <UI.Typo.Text flex={1} fontSize="3" fontWeight="600" numberOfLines={1}>
+                <UI.Typo.Text flex={1} fontSize="1" fontWeight="600" numberOfLines={1}>
                     {t("meteo.wind.speed", { value: format.range(day) })}
                 </UI.Typo.Text>
             ) : (
-                <UI.Typo.Text flex={1} fontSize="3" opacity={0.5}>{t("meteo.pressure.noData")}</UI.Typo.Text>
+                <UI.Typo.Text flex={1} fontSize="1" opacity={0.5}>{t("meteo.pressure.noData")}</UI.Typo.Text>
             )}
             {day?.gust && (
-                <UI.Typo.Text fontSize="2" opacity={0.7}>
+                <UI.Typo.Text fontSize="1" opacity={0.7}>
                     {t("meteo.wind.gustsUpTo", { value: format.speed(day.gust.value) })}
                 </UI.Typo.Text>
             )}
@@ -53,7 +53,7 @@ const WindCard: React.FC = () => {
             value={
                 <UI.XStack gap="2" items="center">
                     {current.direction !== null && <WindArrow from={current.direction} size={18} />}
-                    <UI.Typo.Text fontSize="5" fontWeight="600">
+                    <UI.Typo.Text fontSize="3" fontWeight="600">
                         {current.direction !== null && `${format.point(current.direction)}, `}
                         {format.speed(current.speed)}
                     </UI.Typo.Text>

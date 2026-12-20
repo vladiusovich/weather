@@ -24,10 +24,10 @@ const ScrollableForecast: React.FC<ScrollableForecastProps> = ({
                 <UI.YStack gap="3">
                     <UI.XStack gap="2" items="center" px="4">
                         {headerIcon}
-                        <UI.Typo.Text flex={1} fontSize="4" fontWeight="600">
+                        <UI.Typo.Text flex={1} fontSize="2" fontWeight="600">
                             {header}
                         </UI.Typo.Text>
-                        {hint && <UI.Typo.Text fontSize="2" color="textMuted">{hint}</UI.Typo.Text>}
+                        {hint && <UI.Typo.Text fontSize="1" color="textMuted">{hint}</UI.Typo.Text>}
                     </UI.XStack>
 
                     <UI.ScrollView horizontal showsHorizontalScrollIndicator={false}>

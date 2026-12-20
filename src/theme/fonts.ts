@@ -1,7 +1,7 @@
 import { fonts as v6Fonts } from "@tamagui/config/v6-base";
 
-/** All texts are a bit smaller than in Config v6. To change the size of every text, change this number. */
-const FONT_SCALE = 0.85;
+/** Multiplier of the Config v6 font sizes. To change the size of every text, change this number. */
+const FONT_SCALE = 1;
 /** Smaller text is hard to read */
 const MIN_FONT_SIZE = 11;
 

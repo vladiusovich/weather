@@ -28,8 +28,8 @@ const Temperature = () => {
         <UI.ScreenWrapper Component={ScrollView} showsVerticalScrollIndicator={false}>
             <UI.YStack gap="3" py="3">
                 <UI.Paper gap="1">
-                    <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.pressure.now")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="10" fontWeight="700">{formatTemperature(current.value)}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2" fontWeight="600">{t("meteo.pressure.now")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="8" fontWeight="700">{formatTemperature(current.value)}</UI.Typo.Text>
                 </UI.Paper>
 
                 <TemperatureDayCard
@@ -51,12 +51,12 @@ const Temperature = () => {
                 />
 
                 <UI.Paper gap="2">
-                    <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.temperature.about.title")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2">{t("meteo.temperature.about.text")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2">
+                    <UI.Typo.Text fontSize="2" fontWeight="600">{t("meteo.temperature.about.title")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1">{t("meteo.temperature.about.text")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1">
                         {t("meteo.temperature.about.levels", DEFAULT_TEMPERATURE_THRESHOLDS.dayMeanChange)}
                     </UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2" opacity={0.7}>{t("meteo.pressure.about.disclaimer")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1" opacity={0.7}>{t("meteo.pressure.about.disclaimer")}</UI.Typo.Text>
                 </UI.Paper>
 
                 <UI.Typo.Text px="2" fontSize="1" opacity={0.5} text="center">

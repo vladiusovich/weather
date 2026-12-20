@@ -29,7 +29,7 @@ const StartupError: React.FC<StartupErrorProps> = ({ isRetrying, onRetry }) => {
                         icon={<AlertCircle size={56} color="textMuted" />}
                         header={t("startupError.header")}
                         description={
-                            <UI.Typo.Text text="center" color="textMuted">
+                            <UI.Typo.Text fontSize="2" text="center" color="textMuted">
                                 {t("startupError.description")}
                             </UI.Typo.Text>
                         }

@@ -17,7 +17,7 @@ const FeelingGood: React.FC = () => {
                 bg="green-3"
             >
                 <Smile size={14} color="green-10" />
-                <UI.Typo.Text fontSize="2" color="green-11">
+                <UI.Typo.Text fontSize="1" color="green-11">
                     {t("screens.diary.noSymptoms")}
                 </UI.Typo.Text>
             </UI.XStack>

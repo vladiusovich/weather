@@ -31,9 +31,9 @@ const TemperatureDayCard: React.FC<Props> = ({ title, previousTitle, day }) => {
     return (
         <UI.Paper gap="3">
             <UI.XStack gap="2" items="center" justify="space-between">
-                <UI.Typo.Text fontSize="4" fontWeight="600">{title}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="2" fontWeight="600">{title}</UI.Typo.Text>
                 {day.level && levelLabel && (
-                    <UI.Typo.Text fontSize="3" fontWeight="600" color={FACTOR_LEVEL_COLORS[day.level]}>
+                    <UI.Typo.Text fontSize="1" fontWeight="600" color={FACTOR_LEVEL_COLORS[day.level]}>
                         {levelLabel}
                     </UI.Typo.Text>
                 )}

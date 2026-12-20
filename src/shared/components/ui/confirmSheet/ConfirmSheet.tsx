@@ -44,7 +44,7 @@ const ConfirmSheet: React.FC<ConfirmSheetProps> = ({
                 <YStack gap="1">
                     <Typo.H6>{title}</Typo.H6>
                     {description && (
-                        <Typo.Text color="textMuted">{description}</Typo.Text>
+                        <Typo.Text fontSize="2" color="textMuted">{description}</Typo.Text>
                     )}
                 </YStack>
 

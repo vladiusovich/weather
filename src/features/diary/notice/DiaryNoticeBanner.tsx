@@ -54,7 +54,7 @@ const DiaryNoticeBanner: React.FC = () => {
             accessibilityLiveRegion="polite"
         >
             <Icon size={16} color={isError ? "red-10" : "green-10"} />
-            <UI.Typo.Text fontSize="3" color={isError ? "red-11" : "green-11"}>
+            <UI.Typo.Text fontSize="1" color={isError ? "red-11" : "green-11"}>
                 {t(`screens.diary.notice.${notice.kind}`, { count: notice.count })}
             </UI.Typo.Text>
         </UI.XStack>

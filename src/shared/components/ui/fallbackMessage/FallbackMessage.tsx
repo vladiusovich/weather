@@ -32,7 +32,7 @@ const FallbackMessage: React.FC<FallbackMessageProps> = ({
                     {header}
                 </Typo.H4>
 
-                <Typo.Text>
+                <Typo.Text fontSize="2">
                     {description}
                 </Typo.Text>
 

@@ -42,7 +42,7 @@ const SolarTransition = () => {
                 <UI.Paper px="2" gap="1">
                     <UI.XStack gap="2" items="center" px="2" pb="2">
                         <CalendarDays size={16} />
-                        <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.solar.byDays")}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="2" fontWeight="600">{t("meteo.solar.byDays")}</UI.Typo.Text>
                     </UI.XStack>
                     {days.map(d => <SolarDayRow key={d.key} day={d} />)}
                 </UI.Paper>

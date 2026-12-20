@@ -46,10 +46,10 @@ const AirQualityCard: React.FC = () => {
             title={t("meteo.airQuality.title")}
             value={(
                 <UI.XStack gap="1-5" items="baseline">
-                    <UI.Typo.Text fontSize="5" fontWeight="600" color={EAQI_CATEGORY_COLORS[current.category]}>
+                    <UI.Typo.Text fontSize="3" fontWeight="600" color={EAQI_CATEGORY_COLORS[current.category]}>
                         {formatAqi(current.aqi)}
                     </UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2" opacity={0.7}>
+                    <UI.Typo.Text fontSize="1" opacity={0.7}>
                         {t(`meteo.airQuality.categories.${current.category}`)}
                     </UI.Typo.Text>
                 </UI.XStack>

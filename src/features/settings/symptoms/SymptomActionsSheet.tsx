@@ -87,7 +87,7 @@ const SymptomActionsSheet: React.FC<SymptomActionsSheetProps> = ({
                 <UI.YStack gap="3">
                     <UI.YStack gap="1">
                         <UI.Typo.H6>{label}</UI.Typo.H6>
-                        <UI.Typo.Text color="textMuted" fontSize="3">
+                        <UI.Typo.Text color="textMuted" fontSize="1">
                             {usage > 0
                                 ? t("screens.symptoms.usage", { count: usage })
                                 : t("screens.symptoms.unused")}
@@ -118,7 +118,7 @@ const SymptomActionsSheet: React.FC<SymptomActionsSheetProps> = ({
                             {t("common.actions.delete")}
                         </UI.Button>
                         {!canDelete && (
-                            <UI.Typo.Text color="textMuted" fontSize="2">
+                            <UI.Typo.Text color="textMuted" fontSize="1">
                                 {t("screens.symptoms.cantDelete")}
                             </UI.Typo.Text>
                         )}
@@ -142,7 +142,7 @@ const SymptomActionsSheet: React.FC<SymptomActionsSheetProps> = ({
                             returnKeyType="done"
                         />
                         {error && (
-                            <UI.Typo.Text color="red-10" fontSize="2">
+                            <UI.Typo.Text color="red-10" fontSize="1">
                                 {t(`screens.symptoms.errors.${error}`)}
                             </UI.Typo.Text>
                         )}
@@ -168,7 +168,7 @@ const SymptomActionsSheet: React.FC<SymptomActionsSheetProps> = ({
                 <UI.YStack gap="3">
                     <UI.YStack gap="1">
                         <UI.Typo.H6>{t("screens.symptoms.delete.title", { name: label })}</UI.Typo.H6>
-                        <UI.Typo.Text color="textMuted">
+                        <UI.Typo.Text fontSize="2" color="textMuted">
                             {t("screens.symptoms.delete.description")}
                         </UI.Typo.Text>
                     </UI.YStack>

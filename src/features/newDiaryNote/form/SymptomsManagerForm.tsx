@@ -59,7 +59,7 @@ const SymptomsManagerForm: React.FC = () => {
                         mt="2"
                         color="red-10"
                         text="center"
-                        fontSize="2"
+                        fontSize="1"
                         accessibilityLiveRegion="polite"
                     >
                         {t("screens.newDiaryNote.errors.saveFailed")}

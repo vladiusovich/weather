@@ -15,8 +15,8 @@ const LabelTemp: React.FC<{ label: string; value?: number | null }> = ({ label, 
     if (value == null) return null;
     return (
         <UI.XStack gap="1" items="center">
-            <UI.Typo.Text fontSize="3" opacity={0.7}>{label}</UI.Typo.Text>
-            <Format.Temp fontSize="3" fontWeight="600" value={value} />
+            <UI.Typo.Text fontSize="1" opacity={0.7}>{label}</UI.Typo.Text>
+            <Format.Temp fontSize="1" fontWeight="600" value={value} />
         </UI.XStack>
     );
 };
@@ -39,12 +39,12 @@ const CurrentTemperatureCard: React.FC<Props> = ({
             <UI.XStack items="center" justify="space-between" gap="3">
                 <UI.YStack flex={1} gap="1">
                     <Format.Temp
-                        fontSize="12"
-                        lineHeight="12"
+                        fontSize="10"
+                        lineHeight="10"
                         fontWeight="300"
                         value={temperature ?? apparentTemperature}
                     />
-                    <Format.WmoCode fontSize="4" value={weatherCode} />
+                    <Format.WmoCode fontSize="2" value={weatherCode} />
                 </UI.YStack>
 
                 <Format.WmoIcon size={88} strokeWidth={1} value={weatherCode} />

@@ -25,30 +25,30 @@ const WindDayCard: React.FC<Props> = ({ title, day }) => {
     return (
         <UI.Paper flex={1} gap="2">
             <UI.XStack gap="2" items="center" justify="space-between">
-                <UI.Typo.Text fontSize="4" fontWeight="600">{title}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="2" fontWeight="600">{title}</UI.Typo.Text>
                 {day && day.direction !== null && (
                     <UI.XStack gap="1" items="center">
                         <WindArrow from={day.direction} size={16} />
-                        <UI.Typo.Text fontSize="3" color="textMuted">{format.point(day.direction)}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="1" color="textMuted">{format.point(day.direction)}</UI.Typo.Text>
                     </UI.XStack>
                 )}
             </UI.XStack>
 
             {day ? (
                 <UI.XStack gap="1" items="baseline">
-                    <UI.Typo.Text fontSize="8" fontWeight="600">{format.range(day)}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="3" color="textMuted">{t("meteo.wind.unit")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="6" fontWeight="600">{format.range(day)}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1" color="textMuted">{t("meteo.wind.unit")}</UI.Typo.Text>
                 </UI.XStack>
             ) : (
-                <UI.Typo.Text fontSize="3" opacity={0.5}>{t("meteo.pressure.noData")}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="1" opacity={0.5}>{t("meteo.pressure.noData")}</UI.Typo.Text>
             )}
 
             {day?.gust && (
                 <UI.YStack>
-                    <UI.Typo.Text fontSize="2" color="textMuted">
+                    <UI.Typo.Text fontSize="1" color="textMuted">
                         {t("meteo.wind.dayGusts", { value: format.speed(day.gust.value) })}
                     </UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2" color="textMuted">
+                    <UI.Typo.Text fontSize="1" color="textMuted">
                         {t("meteo.wind.around", { time: dayjs(day.gust.time).format(TIME_FORMAT) })}
                     </UI.Typo.Text>
                 </UI.YStack>

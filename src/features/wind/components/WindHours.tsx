@@ -19,7 +19,7 @@ const MIN_SCALE_SPEED = 10;
 const LegendItem: React.FC<{ label: string; opacity?: number }> = ({ label, opacity = 1 }) => (
     <UI.XStack gap="1" items="center">
         <UI.View w="2" h="2" rounded="1" bg="accentIcon" opacity={opacity} />
-        <UI.Typo.Text fontSize="2" color="textMuted">{label}</UI.Typo.Text>
+        <UI.Typo.Text fontSize="1" color="textMuted">{label}</UI.Typo.Text>
     </UI.XStack>
 );
 
@@ -31,7 +31,7 @@ const WindHours: React.FC<Props> = ({ hours, selectedTime, onSelect }) => {
     return (
         <UI.Paper px={0} py="3" gap="2">
             <UI.XStack gap="2" px="4" items="center" justify="space-between">
-                <UI.Typo.Text flex={1} fontSize="4" fontWeight="600">{t("meteo.wind.byHours")}</UI.Typo.Text>
+                <UI.Typo.Text flex={1} fontSize="2" fontWeight="600">{t("meteo.wind.byHours")}</UI.Typo.Text>
                 <UI.XStack gap="3">
                     <LegendItem label={t("meteo.wind.legend.speed")} />
                     <LegendItem label={t("meteo.wind.legend.gusts")} opacity={0.3} />

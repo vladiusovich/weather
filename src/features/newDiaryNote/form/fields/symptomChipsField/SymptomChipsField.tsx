@@ -29,7 +29,7 @@ const SymptomChipsField: React.FC<Props> = ({ onPressOpen }) => {
                     {t("screens.newDiaryNote.symptomsSection.howAreYou")}
                 </UI.Typo.H5>
 
-                <UI.Typo.SizableText size={"3"} color={"textSecondary"}>
+                <UI.Typo.SizableText size={"1"} color={"textSecondary"}>
                     {t("screens.newDiaryNote.symptomsSection.description")}
                 </UI.Typo.SizableText>
             </UI.YStack>

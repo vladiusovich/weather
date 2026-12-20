@@ -20,7 +20,7 @@ const EmptySymptomsList: React.FC = () => {
             borderStyle="dotted"
         >
             <UI.YStack flex={1} justify={"center"} items={"center"}>
-                <UI.Typo.Text color={error ? "red-9" : "textFaint"} text="center" px="4">
+                <UI.Typo.Text fontSize="2" color={error ? "red-9" : "textFaint"} text="center" px="4">
                     {error ?? t("screens.newDiaryNote.selectedSymptomsSection.emptyList")}
                 </UI.Typo.Text>
             </UI.YStack>

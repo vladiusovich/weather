@@ -7,7 +7,7 @@ interface StatusMessageProps {
 
 /** A short centered line under an action: "Saved", "Couldn't import"… */
 const StatusMessage = ({ kind, children }: StatusMessageProps) => (
-    <UI.Typo.Text color={kind === "success" ? "green-10" : "red-10"} text="center" fontSize="2">
+    <UI.Typo.Text color={kind === "success" ? "green-10" : "red-10"} text="center" fontSize="1">
         {children}
     </UI.Typo.Text>
 );

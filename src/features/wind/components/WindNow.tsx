@@ -13,8 +13,8 @@ type Props = {
 
 const Fact: React.FC<{ value: string; label: string }> = ({ value, label }) => (
     <UI.YStack flex={1} gap="0-5" items="center">
-        <UI.Typo.Text fontSize="5" fontWeight="600">{value}</UI.Typo.Text>
-        <UI.Typo.Text fontSize="2" color="textMuted" text="center">{label}</UI.Typo.Text>
+        <UI.Typo.Text fontSize="3" fontWeight="600">{value}</UI.Typo.Text>
+        <UI.Typo.Text fontSize="1" color="textMuted" text="center">{label}</UI.Typo.Text>
     </UI.YStack>
 );
 
@@ -27,18 +27,18 @@ const WindNow: React.FC<Props> = ({ title, hour }) => {
 
     return (
         <UI.Paper py="3" gap="2" items="center">
-            <UI.Typo.Text fontSize="4" fontWeight="600">{title}</UI.Typo.Text>
+            <UI.Typo.Text fontSize="2" fontWeight="600">{title}</UI.Typo.Text>
 
             <WindCompass from={direction} label={`${format.from(direction)}, ${format.speed(speed)}`} />
 
             <UI.YStack items="center">
                 <UI.XStack gap="1-5" items="baseline">
-                    <UI.Typo.Text fontSize="8" fontWeight="300">{Math.round(speed)}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="4" color="textMuted">{t("meteo.wind.unit")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="6" fontWeight="300">{Math.round(speed)}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2" color="textMuted">{t("meteo.wind.unit")}</UI.Typo.Text>
                 </UI.XStack>
-                <UI.Typo.Text fontSize="5" fontWeight="600" text="center">{format.from(direction)}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="3" fontWeight="600" text="center">{format.from(direction)}</UI.Typo.Text>
                 {/* keeps its line when it is calm, so the screen doesn't jump between hours */}
-                <UI.Typo.Text fontSize="3" color="textMuted" text="center">
+                <UI.Typo.Text fontSize="1" color="textMuted" text="center">
                     {direction === null ? "\u00A0" : format.to(direction)}
                 </UI.Typo.Text>
             </UI.YStack>

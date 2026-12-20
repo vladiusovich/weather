@@ -18,7 +18,7 @@ const ImportSection = ({ backupStore }: ImportSectionProps) => {
     return (
         <UI.YStack gap="2">
             <UI.Typo.H6>{t("screens.backup.import.title")}</UI.Typo.H6>
-            <UI.Typo.Text color="textMuted">{t("screens.backup.import.description")}</UI.Typo.Text>
+            <UI.Typo.Text fontSize="2" color="textMuted">{t("screens.backup.import.description")}</UI.Typo.Text>
 
             {state.kind === "preview" || state.kind === "importing" ? (
                 <ImportPreview

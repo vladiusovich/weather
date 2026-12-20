@@ -30,7 +30,7 @@ const SolarDayRow: React.FC<Props> = ({ day }) => {
             bg={day.isToday ? "surfaceNested" : "transparent"}
         >
             <UI.YStack w={44}>
-                <UI.Typo.Text fontSize="4" fontWeight="600">
+                <UI.Typo.Text fontSize="2" fontWeight="600">
                     {dow ? t(`meteo.daysOfWeekShort.${dow}`) : ""}
                 </UI.Typo.Text>
                 <UI.Typo.Text fontSize="1" opacity={0.6}>{day.sunrise.format("DD.MM")}</UI.Typo.Text>
@@ -38,8 +38,8 @@ const SolarDayRow: React.FC<Props> = ({ day }) => {
 
             <UI.YStack flex={1} gap="1-5">
                 <UI.XStack justify="space-between">
-                    <UI.Typo.Text fontSize="3" fontWeight="500">{day.sunrise.format(TIME_FORMAT)}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="3" fontWeight="500">{day.sunset.format(TIME_FORMAT)}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1" fontWeight="500">{day.sunrise.format(TIME_FORMAT)}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1" fontWeight="500">{day.sunset.format(TIME_FORMAT)}</UI.Typo.Text>
                 </UI.XStack>
 
                 {/* 24h track with the daylight segment */}

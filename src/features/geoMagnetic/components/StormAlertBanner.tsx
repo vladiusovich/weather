@@ -26,12 +26,12 @@ const StormAlertBanner: React.FC<Props> = ({ alert }) => {
         <UI.Paper borderLeftWidth={4} borderLeftColor={color} gap="1-5">
             <UI.XStack gap="2" items="center">
                 <TriangleAlert size={18} color={color} />
-                <UI.Typo.Text flex={1} fontSize="4" fontWeight="600">
+                <UI.Typo.Text flex={1} fontSize="2" fontWeight="600">
                     {t(`meteo.geo.alert.${alert.kind}`, { level: t(`meteo.geo.gScale.${alert.stormLevel}`) })}
                 </UI.Typo.Text>
             </UI.XStack>
             {/* original NOAA headline, kept for transparency */}
-            <UI.Typo.Text fontSize="2" opacity={0.7}>{alert.title}</UI.Typo.Text>
+            <UI.Typo.Text fontSize="1" opacity={0.7}>{alert.title}</UI.Typo.Text>
             <UI.Typo.Text fontSize="1" opacity={0.5}>
                 {t("meteo.geo.alert.issued", { date: dayjs(alert.issuedAt).format("DD.MM HH:mm") })}
             </UI.Typo.Text>

@@ -79,20 +79,20 @@ const AirQuality = () => {
                 <UI.Paper gap="3">
                     <UI.YStack gap="1">
                         <UI.XStack gap="2" items="center" justify="space-between">
-                            <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.pressure.now")}</UI.Typo.Text>
-                            <UI.Typo.Text fontSize="3" fontWeight="600" color={EAQI_CATEGORY_COLORS[current.category]}>
+                            <UI.Typo.Text fontSize="2" fontWeight="600">{t("meteo.pressure.now")}</UI.Typo.Text>
+                            <UI.Typo.Text fontSize="1" fontWeight="600" color={EAQI_CATEGORY_COLORS[current.category]}>
                                 {t(`meteo.airQuality.categories.${current.category}`)}
                             </UI.Typo.Text>
                         </UI.XStack>
-                        <UI.Typo.Text fontSize="10" fontWeight="700" color={EAQI_CATEGORY_COLORS[current.category]}>
+                        <UI.Typo.Text fontSize="8" fontWeight="700" color={EAQI_CATEGORY_COLORS[current.category]}>
                             {formatAqi(current.aqi)}
                         </UI.Typo.Text>
-                        <UI.Typo.Text fontSize="2" opacity={0.7}>{t("meteo.airQuality.index")}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="1" opacity={0.7}>{t("meteo.airQuality.index")}</UI.Typo.Text>
                     </UI.YStack>
 
                     <UI.YStack gap="1">
-                        <UI.Typo.Text fontSize="2" opacity={0.7}>{t("meteo.airQuality.adviceFor")}</UI.Typo.Text>
-                        <UI.Typo.Text fontSize="3">{t(`meteo.airQuality.advice.${current.category}`)}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="1" opacity={0.7}>{t("meteo.airQuality.adviceFor")}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="1">{t(`meteo.airQuality.advice.${current.category}`)}</UI.Typo.Text>
                     </UI.YStack>
 
                     {current.dominant && (
@@ -139,16 +139,16 @@ const AirQuality = () => {
                 />
 
                 <UI.Paper gap="2">
-                    <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.airQuality.about.title")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2">{t("meteo.airQuality.about.text")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2" fontWeight="600">{t("meteo.airQuality.about.title")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1">{t("meteo.airQuality.about.text")}</UI.Typo.Text>
                     <UI.YStack gap="1">
                         {EAQI_CATEGORIES.map((band, i) => {
                             const next = EAQI_CATEGORIES[i + 1];
                             return (
                                 <UI.XStack key={band.category} gap="2" items="center">
                                     <UI.View w="2" h="2" rounded="10" bg={EAQI_CATEGORY_COLORS[band.category]} />
-                                    <UI.Typo.Text flex={1} fontSize="2">{t(`meteo.airQuality.categories.${band.category}`)}</UI.Typo.Text>
-                                    <UI.Typo.Text fontSize="2" opacity={0.7}>
+                                    <UI.Typo.Text flex={1} fontSize="1">{t(`meteo.airQuality.categories.${band.category}`)}</UI.Typo.Text>
+                                    <UI.Typo.Text fontSize="1" opacity={0.7}>
                                         {next
                                             ? t("meteo.pressure.range", { from: band.from, to: next.from })
                                             : t("meteo.airQuality.above", { value: band.from })}
@@ -157,19 +157,19 @@ const AirQuality = () => {
                             );
                         })}
                     </UI.YStack>
-                    <UI.Typo.Text fontSize="2">{t("meteo.airQuality.about.levels", { moderate, strong })}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2">{t("meteo.airQuality.about.who")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2">
+                    <UI.Typo.Text fontSize="1">{t("meteo.airQuality.about.levels", { moderate, strong })}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1">{t("meteo.airQuality.about.who")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1">
                         {t("meteo.airQuality.about.cleanest", {
                             hours: CLEAN_WINDOW_HOURS,
                             from: hourLabel(DAYTIME_HOURS.from),
                             to: hourLabel(DAYTIME_HOURS.to),
                         })}
                     </UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2">{t("meteo.airQuality.about.limits")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2">{t("meteo.airQuality.about.notCovered")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2" opacity={0.7}>{t("meteo.airQuality.about.plan")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2" opacity={0.7}>{t("meteo.pressure.about.disclaimer")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1">{t("meteo.airQuality.about.limits")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1">{t("meteo.airQuality.about.notCovered")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1" opacity={0.7}>{t("meteo.airQuality.about.plan")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1" opacity={0.7}>{t("meteo.pressure.about.disclaimer")}</UI.Typo.Text>
                 </UI.Paper>
 
                 <UI.Typo.Text px="2" fontSize="1" opacity={0.5} text="center">

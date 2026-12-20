@@ -20,7 +20,7 @@ type RowProps = {
 const Row: React.FC<RowProps> = ({ Icon, time, active }) => (
     <UI.XStack gap="2" items="center" opacity={active ? 1 : 0.45}>
         <Icon size={18} strokeWidth={1.5} />
-        <UI.Typo.Text fontSize="6" fontWeight={active ? "600" : "400"}>
+        <UI.Typo.Text fontSize="4" fontWeight={active ? "600" : "400"}>
             {time.format(TIME_FORMAT)}
         </UI.Typo.Text>
     </UI.XStack>

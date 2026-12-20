@@ -27,7 +27,7 @@ const ExportSection = ({ backupStore }: ExportSectionProps) => {
     return (
         <UI.YStack gap="2">
             <UI.Typo.H6>{t("screens.backup.export.title")}</UI.Typo.H6>
-            <UI.Typo.Text color="textMuted">
+            <UI.Typo.Text fontSize="2" color="textMuted">
                 {isDiaryEmpty
                     ? t("screens.backup.export.empty")
                     : t("screens.backup.export.summary", { count: backupStore.notesCount })}

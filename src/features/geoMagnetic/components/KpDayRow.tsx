@@ -57,7 +57,7 @@ const KpDayRow: React.FC<Props> = ({ day, current }) => {
             bg={day.isToday ? "surfaceNested" : "transparent"}
         >
             <UI.YStack w={LABEL_WIDTH}>
-                <UI.Typo.Text fontSize="4" fontWeight="600">
+                <UI.Typo.Text fontSize="2" fontWeight="600">
                     {dow ? t(`meteo.daysOfWeekShort.${dow}`) : ""}
                 </UI.Typo.Text>
                 <UI.Typo.Text fontSize="1" opacity={0.6}>{day.date.format("DD.MM")}</UI.Typo.Text>
@@ -81,7 +81,7 @@ const KpDayRow: React.FC<Props> = ({ day, current }) => {
             </UI.View>
 
             <UI.YStack w={MAX_WIDTH} items="flex-end">
-                <UI.Typo.Text fontSize="4" fontWeight="600" color={KP_LEVEL_COLORS[getKpLevel(day.maxKp)]}>
+                <UI.Typo.Text fontSize="2" fontWeight="600" color={KP_LEVEL_COLORS[getKpLevel(day.maxKp)]}>
                     {formatKp(day.maxKp)}
                 </UI.Typo.Text>
                 {/* "≈" while the day is incomplete or partly a forecast */}

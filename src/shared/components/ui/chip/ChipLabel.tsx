@@ -5,13 +5,13 @@ const ChipLabel = styled(Text, {
     variants: {
         size: {
             sm: {
-                fontSize: "2"
+                fontSize: "1"
             },
             md: {
-                fontSize: "4"
+                fontSize: "2"
             },
             lg: {
-                fontSize: "5"
+                fontSize: "3"
             },
         },
     },

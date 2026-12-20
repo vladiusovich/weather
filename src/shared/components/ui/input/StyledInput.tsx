@@ -3,9 +3,9 @@ import { Input } from "tamagui/unstyled";
 
 export const StyledInput = styled(Input, {
     fontFamily: "body",
-    fontSize: "4",
+    fontSize: "2",
     // line height breaks the native input
-    lineHeight: isWeb ? "4" : undefined,
+    lineHeight: isWeb ? "2" : undefined,
     fontWeight: "400",
     color: "color",
     flex: 1,

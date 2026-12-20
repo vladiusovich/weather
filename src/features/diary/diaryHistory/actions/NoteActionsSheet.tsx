@@ -51,7 +51,7 @@ const NoteActionsSheet: React.FC<NoteActionsSheetProps> = ({
                 <UI.YStack gap="3">
                     <UI.YStack gap="1">
                         <UI.Typo.H6>{t("screens.diary.menu.title")}</UI.Typo.H6>
-                        <Format.Date color="textMuted" fontSize="3" value={note.date} variant="datetime" />
+                        <Format.Date color="textMuted" fontSize="1" value={note.date} variant="datetime" />
                     </UI.YStack>
 
                     <UI.YStack gap="2">
@@ -75,7 +75,7 @@ const NoteActionsSheet: React.FC<NoteActionsSheetProps> = ({
                 <UI.YStack gap="3">
                     <UI.YStack gap="1">
                         <UI.Typo.H6>{t("screens.diary.delete.title")}</UI.Typo.H6>
-                        <UI.Typo.Text color="textMuted">
+                        <UI.Typo.Text fontSize="2" color="textMuted">
                             {t("screens.diary.delete.description")}
                         </UI.Typo.Text>
                     </UI.YStack>

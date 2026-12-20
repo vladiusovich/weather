@@ -11,8 +11,24 @@ export type ControlSize = keyof typeof sizing.sizes;
 
 export const DEFAULT_CONTROL_SIZE: ControlSize = sizing.default;
 
+/**
+ * Text of a control: smaller than in Config v6.
+ * It is separate from `sizing` because the heights are calculated from the fonts there.
+ */
+const TEXT_SIZES = {
+    xs: "1",
+    sm: "2",
+    md: "2",
+    lg: "3",
+    xl: "4",
+} as const satisfies Record<ControlSize, string>;
+
 /** Token names and pixel values of a size. Call it while rendering: it needs the created config. */
-export const getControlSizing = (size: ControlSize) => ({ ...resolveSizing(size), ...sizing.sizes[size] });
+export const getControlSizing = (size: ControlSize) => ({
+    ...resolveSizing(size),
+    ...sizing.sizes[size],
+    fontSize: TEXT_SIZES[size],
+});
 
 /** Full height of a control */
 export const getControlHeight = (size: ControlSize): number => getControlSizing(size).height;

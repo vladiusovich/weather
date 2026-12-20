@@ -19,7 +19,7 @@ type Step = "main" | "period" | "symptoms";
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
     <UI.YStack gap="2">
-        <UI.Typo.Text fontSize="3" fontWeight="600" color="textSecondary">{title}</UI.Typo.Text>
+        <UI.Typo.Text fontSize="1" fontWeight="600" color="textSecondary">{title}</UI.Typo.Text>
         {children}
     </UI.YStack>
 );
@@ -119,7 +119,7 @@ const DiaryFilterSheet: React.FC = () => {
                             returnKeyType="search"
                             onSubmitEditing={apply}
                         />
-                        <UI.Typo.Text fontSize="2" color="textMuted">
+                        <UI.Typo.Text fontSize="1" color="textMuted">
                             {t("screens.diary.filter.searchHint")}
                         </UI.Typo.Text>
                     </UI.YStack>
@@ -170,7 +170,7 @@ const DiaryFilterSheet: React.FC = () => {
                                     />
                                 )}
                             </UI.XStack>
-                            <UI.Typo.Text fontSize="2" color="textMuted">
+                            <UI.Typo.Text fontSize="1" color="textMuted">
                                 {t("screens.diary.filter.symptomsHint")}
                             </UI.Typo.Text>
                         </Section>

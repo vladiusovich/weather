@@ -24,18 +24,18 @@ const Row: React.FC<{ label: string; group: ImpactGroup; showDelta: boolean }> =
     return (
         <UI.XStack gap="3" items="center">
             <UI.YStack flex={1}>
-                <UI.Typo.Text fontSize="3">{label}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="1">{label}</UI.Typo.Text>
                 <UI.Typo.Text fontSize="1" color="textMuted">
                     {t("screens.healthStatistic.stormImpact.days", { count: group.days })}
                 </UI.Typo.Text>
             </UI.YStack>
-            <UI.Typo.Text fontSize="5" fontWeight="600">
+            <UI.Typo.Text fontSize="3" fontWeight="600">
                 {group.average === null ? "—" : group.average.toFixed(1)}
             </UI.Typo.Text>
             <UI.Typo.Text
                 w={44}
                 text="right"
-                fontSize="2"
+                fontSize="1"
                 color={showDelta && group.delta !== null ? deltaColor(group.delta) as any : "textMuted"}
             >
                 {showDelta && group.delta !== null ? formatDelta(group.delta) : ""}
@@ -59,12 +59,12 @@ const StormImpactCard: React.FC<Props> = ({ healthStatisticStore }) => {
 
     let body: React.ReactNode;
     if (healthStatisticStore.isKpLoading && healthStatisticStore.kp.length === 0) {
-        body = <UI.Typo.Text fontSize="2" color="textMuted">{t("screens.healthStatistic.stormImpact.loading")}</UI.Typo.Text>;
+        body = <UI.Typo.Text fontSize="1" color="textMuted">{t("screens.healthStatistic.stormImpact.loading")}</UI.Typo.Text>;
     } else if (healthStatisticStore.kpError) {
-        body = <UI.Typo.Text fontSize="2" color="red-10">{t("screens.healthStatistic.kpError")}</UI.Typo.Text>;
+        body = <UI.Typo.Text fontSize="1" color="red-10">{t("screens.healthStatistic.kpError")}</UI.Typo.Text>;
     } else if (!impact.enoughData) {
         body = (
-            <UI.Typo.Text fontSize="2" color="textMuted">
+            <UI.Typo.Text fontSize="1" color="textMuted">
                 {t("screens.healthStatistic.stormImpact.notEnough", {
                     min: MIN_IMPACT_DAYS,
                     storm: impact.lags[0].days,
@@ -89,11 +89,11 @@ const StormImpactCard: React.FC<Props> = ({ healthStatisticStore }) => {
         <UI.Paper gap="2-5">
             <UI.XStack gap="2" items="center">
                 <Zap size={16} />
-                <UI.Typo.Text fontSize="4" fontWeight="600">{t("screens.healthStatistic.stormImpact.title")}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="2" fontWeight="600">{t("screens.healthStatistic.stormImpact.title")}</UI.Typo.Text>
             </UI.XStack>
-            <UI.Typo.Text fontSize="2" color="textMuted">{t("screens.healthStatistic.stormImpact.hint")}</UI.Typo.Text>
+            <UI.Typo.Text fontSize="1" color="textMuted">{t("screens.healthStatistic.stormImpact.hint")}</UI.Typo.Text>
             {impact.stormDays > 0 && !healthStatisticStore.kpError && (
-                <UI.Typo.Text fontSize="2" color="textMuted">
+                <UI.Typo.Text fontSize="1" color="textMuted">
                     {t("screens.healthStatistic.stormImpact.stormDays", { count: impact.stormDays })}
                 </UI.Typo.Text>
             )}

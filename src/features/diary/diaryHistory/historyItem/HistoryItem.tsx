@@ -45,7 +45,7 @@ const HistoryItem: React.FC<HistoryItemProps> = ({
 
             <UI.YStack gap="2-5">
                 <Format.Date
-                    fontSize="2"
+                    fontSize="1"
                     fontWeight="600"
                     color="textMuted"
                     value={data.date}

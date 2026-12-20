@@ -16,7 +16,7 @@ const NoMatches: React.FC = () => {
                 icon={<SearchX size={52} color="textMuted" />}
                 header={t("screens.diary.filter.noMatches.header")}
                 description={
-                    <UI.Typo.Text text="center" color="textMuted">
+                    <UI.Typo.Text fontSize="2" text="center" color="textMuted">
                         {t("screens.diary.filter.noMatches.description")}
                     </UI.Typo.Text>
                 }

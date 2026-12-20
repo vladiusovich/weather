@@ -3,9 +3,9 @@ import { TextArea as BaseTextArea } from "tamagui/unstyled";
 
 const StyledTextArea = styled(BaseTextArea, {
     fontFamily: "body",
-    fontSize: "4",
+    fontSize: "2",
     // line height breaks the native input
-    lineHeight: isWeb ? "4" : undefined,
+    lineHeight: isWeb ? "2" : undefined,
     fontWeight: "400",
     color: "color",
     bg: "background",

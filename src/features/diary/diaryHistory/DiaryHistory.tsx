@@ -76,7 +76,7 @@ const DiaryHistory: React.FC<DiaryHistoryProps> = ({ notes, bottomPadding }) => 
                         py="2"
                         color="red-10"
                         text="center"
-                        fontSize="2"
+                        fontSize="1"
                         accessibilityLiveRegion="polite"
                     >
                         {t("screens.diary.loadError.stale")}

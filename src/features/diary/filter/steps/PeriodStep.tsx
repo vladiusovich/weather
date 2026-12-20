@@ -35,8 +35,8 @@ const DayField: React.FC<DayFieldProps> = ({ label, value, active, onPress, onCl
             accessibilityRole="button"
         >
             <UI.YStack flex={1}>
-                <UI.Typo.Text fontSize="2" color="textMuted">{label}</UI.Typo.Text>
-                <UI.Typo.Text fontSize="4" color={value ? "color" : "textFaint"}>
+                <UI.Typo.Text fontSize="1" color="textMuted">{label}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="2" color={value ? "color" : "textFaint"}>
                     {value ? dayjs(value).format(DATE_FORMAT) : t("screens.diary.filter.anyDay")}
                 </UI.Typo.Text>
             </UI.YStack>

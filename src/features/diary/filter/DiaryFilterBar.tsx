@@ -27,7 +27,7 @@ const DiaryFilterBar: React.FC<DiaryFilterBarProps> = ({ shown, total }) => {
                 onPress={() => diaryFilterStore.openSheet()}
                 accessibilityRole="button"
             >
-                <UI.Typo.Text fontSize="3" color="textSecondary">
+                <UI.Typo.Text fontSize="1" color="textSecondary">
                     {t("screens.diary.filter.shown", { shown, total })}
                 </UI.Typo.Text>
             </UI.XStack>

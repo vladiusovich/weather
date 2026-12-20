@@ -35,7 +35,7 @@ const Input: React.FC<InputProps> = ({
     // defaults instead of undefined: in v3 an undefined value removes the style of StyledInput
     color = "color",
     bg,
-    fontSize = "4",
+    fontSize = "2",
     ...props
 }) => {
     const [isFocused, setIsFocused] = useState(false);

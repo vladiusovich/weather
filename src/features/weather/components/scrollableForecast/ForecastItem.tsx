@@ -64,16 +64,16 @@ const ForecastItem: React.FC<ForecastItemProps> = ({
             bg={current ? "surfaceHighlight" : "surfaceNested"}
         >
             <Slot height={18}>
-                <Format.Date fontSize="2" variant={labelVariant} value={time} />
+                <Format.Date fontSize="1" variant={labelVariant} value={time} />
             </Slot>
             <Slot height={32}>
                 <Format.WmoIcon size={26} strokeWidth={1.5} value={weatherCode} />
             </Slot>
             <Slot height={24}>
-                <Format.Temp fontSize="5" fontWeight="600" value={temperature} />
+                <Format.Temp fontSize="3" fontWeight="600" value={temperature} />
             </Slot>
             <Slot height={18}>
-                <Format.Temp fontSize="2" opacity={0.7} value={secondaryTemperature} />
+                <Format.Temp fontSize="1" opacity={0.7} value={secondaryTemperature} />
             </Slot>
             <Slot height={18}>
                 {precipitation != null && (

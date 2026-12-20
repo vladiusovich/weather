@@ -77,9 +77,9 @@ const GeoMagnetic = () => {
                 <UI.Paper px="2" gap="1">
                     <UI.XStack gap="2" items="center" px="2" pb="1">
                         <ChartColumn size={16} />
-                        <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.geo.byDays")}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="2" fontWeight="600">{t("meteo.geo.byDays")}</UI.Typo.Text>
                     </UI.XStack>
-                    <UI.Typo.Text px="2" pb="2" fontSize="2" opacity={0.7}>{t("meteo.geo.chartHint")}</UI.Typo.Text>
+                    <UI.Typo.Text px="2" pb="2" fontSize="1" opacity={0.7}>{t("meteo.geo.chartHint")}</UI.Typo.Text>
 
                     {days.map(day => <KpDayRow key={day.key} day={day} current={current} />)}
 

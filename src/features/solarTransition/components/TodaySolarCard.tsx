@@ -20,9 +20,9 @@ const TimeLabel: React.FC<{ icon: React.ReactNode; label: string; time: Dayjs; a
     <UI.YStack items={align} gap="1">
         <UI.XStack gap="1-5" items="center">
             {icon}
-            <UI.Typo.Text fontSize="2" opacity={0.7}>{label}</UI.Typo.Text>
+            <UI.Typo.Text fontSize="1" opacity={0.7}>{label}</UI.Typo.Text>
         </UI.XStack>
-        <UI.Typo.Text fontSize="7" fontWeight="600">{time.format(TIME_FORMAT)}</UI.Typo.Text>
+        <UI.Typo.Text fontSize="5" fontWeight="600">{time.format(TIME_FORMAT)}</UI.Typo.Text>
     </UI.YStack>
 );
 
@@ -44,7 +44,7 @@ const TodaySolarCard: React.FC<Props> = ({ today, tomorrow, now }) => {
         <UI.Paper p={0} overflow="hidden">
             <UI.View>
                 <SunArc sunrise={today.sunrise} sunset={today.sunset} now={now} />
-                <UI.Typo.Text position="absolute" t="3" l="4" fontSize="4" fontWeight="600">
+                <UI.Typo.Text position="absolute" t="3" l="4" fontSize="2" fontWeight="600">
                     {t("meteo.solar.today")}
                 </UI.Typo.Text>
             </UI.View>
@@ -69,8 +69,8 @@ const TodaySolarCard: React.FC<Props> = ({ today, tomorrow, now }) => {
 
                 <UI.XStack gap="3">
                     <UI.YStack flex={1} gap="1">
-                        <UI.Typo.Text fontSize="2" opacity={0.7}>{t("meteo.solar.daylight")}</UI.Typo.Text>
-                        <UI.Typo.Text fontSize="5" fontWeight="600">{formatDuration(t, today.daylight)}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="1" opacity={0.7}>{t("meteo.solar.daylight")}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="3" fontWeight="600">{formatDuration(t, today.daylight)}</UI.Typo.Text>
                         {today.delta != null && (
                             <UI.XStack gap="1" items="center" opacity={0.7}>
                                 <DeltaIcon size={12} />
@@ -83,8 +83,8 @@ const TodaySolarCard: React.FC<Props> = ({ today, tomorrow, now }) => {
 
                     {countdown && (
                         <UI.YStack flex={1} gap="1" items="flex-end">
-                            <UI.Typo.Text fontSize="2" opacity={0.7}>{countdown.label}</UI.Typo.Text>
-                            <UI.Typo.Text fontSize="5" fontWeight="600">{formatDuration(t, countdown.seconds)}</UI.Typo.Text>
+                            <UI.Typo.Text fontSize="1" opacity={0.7}>{countdown.label}</UI.Typo.Text>
+                            <UI.Typo.Text fontSize="3" fontWeight="600">{formatDuration(t, countdown.seconds)}</UI.Typo.Text>
                         </UI.YStack>
                     )}
                 </UI.XStack>

@@ -46,7 +46,7 @@ const ExtendedSymptomsList: React.FC<Props> = ({ searchingValue = "", onSymptomA
     return (
         <UI.YStack gap={"3"}>
             {query && filtered.length === 0 && (
-                <UI.Typo.Text color="textMuted" text="center">
+                <UI.Typo.Text fontSize="2" color="textMuted" text="center">
                     {t("screens.newDiaryNote.extendedSymptomsList.emptySymptomsList")}
                 </UI.Typo.Text>
             )}
@@ -82,7 +82,7 @@ const ExtendedSymptomsList: React.FC<Props> = ({ searchingValue = "", onSymptomA
             </UI.XStack>
 
             {!query && (
-                <UI.Typo.Text fontSize="2" color="textFaint" text="center">
+                <UI.Typo.Text fontSize="1" color="textFaint" text="center">
                     {t("screens.newDiaryNote.addSymptom.hint")}
                 </UI.Typo.Text>
             )}

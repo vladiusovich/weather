@@ -5,7 +5,7 @@ import {
     SwitchFrame as BaseSwitchFrame,
     SwitchThumbFrame as BaseSwitchThumbFrame,
 } from "tamagui/unstyled";
-import { ControlSize, getControlHeight, sizing } from "@theme/sizing";
+import { ControlSize, getControlHeight, getControlSizing } from "@theme/sizing";
 
 const DEFAULT_SIZE: ControlSize = "md";
 
@@ -96,7 +96,7 @@ const Switch: React.FC<SwitchProps> = ({
         <XStack items="center" gap="3">
             {control}
             <Label
-                size={sizing.sizes[size].fontSize}
+                size={getControlSizing(size).fontSize}
                 lineHeight={`${getControlHeight(size)}px`}
                 htmlFor={switchId}
                 disabled={props.disabled}

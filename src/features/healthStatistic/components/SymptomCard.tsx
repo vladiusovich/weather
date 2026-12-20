@@ -37,7 +37,7 @@ const SymptomCard: React.FC<Props> = ({ symptom, xDomain }) => {
 
             {symptom.series.length === 0
                 ? (
-                    <UI.Typo.Text fontSize="2" color="textMuted">
+                    <UI.Typo.Text fontSize="1" color="textMuted">
                         {t("screens.healthStatistic.noPeriodData")}
                     </UI.Typo.Text>
                 )

@@ -22,7 +22,7 @@ const Overlays: React.FC = () => {
             <UI.SheetView open={sheet.open} onClose={sheet.onClose}>
                 <UI.YStack gap="2">
                     <UI.Typo.H6>Sheet view</UI.Typo.H6>
-                    <UI.Typo.Text color="textMuted">Any content goes here</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2" color="textMuted">Any content goes here</UI.Typo.Text>
                 </UI.YStack>
             </UI.SheetView>
 
@@ -33,7 +33,7 @@ const Overlays: React.FC = () => {
                 onConfirm={modal.onClose}
                 onCancel={modal.onClose}
             >
-                <UI.Typo.Text>Modal content</UI.Typo.Text>
+                <UI.Typo.Text fontSize="2">Modal content</UI.Typo.Text>
             </UI.Modal>
 
             <UI.ConfirmSheet

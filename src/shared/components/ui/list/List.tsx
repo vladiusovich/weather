@@ -20,11 +20,11 @@ const defaultProps = {
 // own texts instead of the ones ListItem creates from strings: in v3 those give the title
 // and the subtitle the same size and don't cut a long line on native
 const renderTitle = (title: React.ReactNode) => typeof title === "string"
-    ? <SizableText size="5" numberOfLines={1}>{title}</SizableText>
+    ? <SizableText size="3" numberOfLines={1}>{title}</SizableText>
     : title;
 
 const renderSubtitle = (subTitle: React.ReactNode) => typeof subTitle === "string"
-    ? <SizableText size="4" numberOfLines={1} opacity={0.6}>{subTitle}</SizableText>
+    ? <SizableText size="2" numberOfLines={1} opacity={0.6}>{subTitle}</SizableText>
     : subTitle;
 
 const List: React.FC<ListProps> = ({ items = [] }) => {

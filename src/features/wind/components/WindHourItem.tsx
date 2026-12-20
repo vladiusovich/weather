@@ -34,11 +34,11 @@ const WindHourItem: React.FC<Props> = ({ hour, label, maxSpeed, selected, onSele
             accessibilityState={{ selected }}
             accessibilityLabel={[label, format.from(direction), format.speed(speed)].join(", ")}
         >
-            <UI.Typo.Text fontSize="2" numberOfLines={1}>{label}</UI.Typo.Text>
+            <UI.Typo.Text fontSize="1" numberOfLines={1}>{label}</UI.Typo.Text>
             <UI.View h="6" justify="center">
                 {direction !== null && <WindArrow from={direction} size={20} />}
             </UI.View>
-            <UI.Typo.Text fontSize="2" color="textMuted">
+            <UI.Typo.Text fontSize="1" color="textMuted">
                 {direction === null ? "—" : format.point(direction)}
             </UI.Typo.Text>
 
@@ -57,8 +57,8 @@ const WindHourItem: React.FC<Props> = ({ hour, label, maxSpeed, selected, onSele
                 <UI.View position="absolute" b={0} w="100%" h={height(speed)} rounded="10" bg="accentIcon" />
             </UI.View>
 
-            <UI.Typo.Text fontSize="3" fontWeight="600" numberOfLines={1}>{format.speed(speed)}</UI.Typo.Text>
-            <UI.Typo.Text fontSize="2" color="textMuted" numberOfLines={1}>
+            <UI.Typo.Text fontSize="1" fontWeight="600" numberOfLines={1}>{format.speed(speed)}</UI.Typo.Text>
+            <UI.Typo.Text fontSize="1" color="textMuted" numberOfLines={1}>
                 {gust === null ? "—" : format.speed(gust)}
             </UI.Typo.Text>
         </UI.YStack>

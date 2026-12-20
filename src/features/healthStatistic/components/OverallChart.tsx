@@ -57,14 +57,14 @@ const OverallChart: React.FC<Props> = ({ healthStatisticStore, allowKpOverlay })
         <UI.Paper gap="3">
             <UI.YStack gap="1">
                 <UI.Typo.H6>{t("screens.healthStatistic.overall")}</UI.Typo.H6>
-                <UI.Typo.Text fontSize="2" color="textMuted">
+                <UI.Typo.Text fontSize="1" color="textMuted">
                     {t("screens.healthStatistic.overallHint")}
                 </UI.Typo.Text>
             </UI.YStack>
 
             {painSeries.length === 0
                 ? (
-                    <UI.Typo.Text color="textMuted" py="6" text="center">
+                    <UI.Typo.Text fontSize="2" color="textMuted" py="6" text="center">
                         {t("screens.healthStatistic.noPeriodData")}
                     </UI.Typo.Text>
                 )
@@ -89,7 +89,7 @@ const OverallChart: React.FC<Props> = ({ healthStatisticStore, allowKpOverlay })
             {allowKpOverlay && (
                 <UI.YStack gap="1">
                     <UI.XStack justify="space-between" items="center">
-                        <UI.Typo.Text>{t("screens.healthStatistic.kpOverlay")}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="2">{t("screens.healthStatistic.kpOverlay")}</UI.Typo.Text>
                         {healthStatisticStore.isKpLoading
                             ? (
                                 // Fixed box: Loader's own wrapper is flex={1} and would stretch across the row
@@ -106,7 +106,7 @@ const OverallChart: React.FC<Props> = ({ healthStatisticStore, allowKpOverlay })
                             )}
                     </UI.XStack>
                     {showKp && !!healthStatisticStore.kpError && (
-                        <UI.Typo.Text fontSize="2" color="red-10">
+                        <UI.Typo.Text fontSize="1" color="red-10">
                             {t("screens.healthStatistic.kpError")}
                         </UI.Typo.Text>
                     )}

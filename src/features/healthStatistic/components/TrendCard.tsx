@@ -32,7 +32,7 @@ const TrendCard: React.FC<Props> = ({ title, trend, compact = false }) => {
         return (
             <UI.XStack gap="1-5" items="center" accessibilityLabel={`${title}: ${label}`}>
                 <Icon size={16} color={view.color as any} />
-                <UI.Typo.Text fontSize="2" color={view.color as any}>
+                <UI.Typo.Text fontSize="1" color={view.color as any}>
                     {label}
                     {trend.delta !== null && ` (${formatDelta(trend.delta)})`}
                 </UI.Typo.Text>
@@ -42,20 +42,20 @@ const TrendCard: React.FC<Props> = ({ title, trend, compact = false }) => {
 
     return (
         <UI.Paper flex={1} gap="1-5">
-            <UI.Typo.Text fontSize="2" color="textMuted">{title}</UI.Typo.Text>
+            <UI.Typo.Text fontSize="1" color="textMuted">{title}</UI.Typo.Text>
             <UI.XStack gap="2" items="center">
                 <Icon size={20} color={view.color as any} />
-                <UI.Typo.Text fontSize="4" fontWeight="600" color={view.color as any} shrink={1}>
+                <UI.Typo.Text fontSize="2" fontWeight="600" color={view.color as any} shrink={1}>
                     {label}
                 </UI.Typo.Text>
             </UI.XStack>
             {trend.current !== null && (
-                <UI.Typo.Text fontSize="2" color="textMuted">
+                <UI.Typo.Text fontSize="1" color="textMuted">
                     {t("screens.healthStatistic.trend.average", { value: trend.current.toFixed(1) })}
                 </UI.Typo.Text>
             )}
             {trend.delta !== null && (
-                <UI.Typo.Text fontSize="2" color="textMuted">
+                <UI.Typo.Text fontSize="1" color="textMuted">
                     {t("screens.healthStatistic.trend.vsPrevious", { delta: formatDelta(trend.delta) })}
                 </UI.Typo.Text>
             )}

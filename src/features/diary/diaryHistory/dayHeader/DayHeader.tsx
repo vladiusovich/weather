@@ -55,7 +55,7 @@ const DayHeader: React.FC<DayHeaderProps> = ({ dayKey }) => {
         // opaque background: the sticky header must hide the cards scrolling beneath it
         <UI.View bg="background" pt="3" pb="2">
             <UI.Typo.Text
-                fontSize="3"
+                fontSize="1"
                 fontWeight="700"
                 color="textSecondary"
                 textTransform="capitalize"

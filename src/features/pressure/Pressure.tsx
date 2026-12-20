@@ -42,13 +42,13 @@ const Pressure = () => {
         <UI.ScreenWrapper Component={ScrollView} showsVerticalScrollIndicator={false}>
             <UI.YStack gap="3" py="3">
                 <UI.Paper gap="1">
-                    <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.pressure.now")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="2" fontWeight="600">{t("meteo.pressure.now")}</UI.Typo.Text>
                     <UI.XStack gap="2" items="baseline">
-                        <UI.Typo.Text fontSize="10" fontWeight="700">{formatPressure(current.pressure, unit)}</UI.Typo.Text>
-                        <UI.Typo.Text fontSize="3" opacity={0.7}>{unitLabel}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="8" fontWeight="700">{formatPressure(current.pressure, unit)}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="1" opacity={0.7}>{unitLabel}</UI.Typo.Text>
                     </UI.XStack>
                     {before && (
-                        <UI.Typo.Text fontSize="2" opacity={0.7}>
+                        <UI.Typo.Text fontSize="1" opacity={0.7}>
                             {t("meteo.pressure.last3h", {
                                 delta: `${formatPressureDelta(current.pressure - before.pressure, unit)} ${unitLabel}`,
                             })}
@@ -62,17 +62,17 @@ const Pressure = () => {
                 <PressureChart points={points} now={now.valueOf()} unit={unit} />
 
                 <UI.Paper gap="2">
-                    <UI.Typo.Text fontSize="4" fontWeight="600">{t("meteo.pressure.about.title")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2">{t("meteo.pressure.about.text")}</UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2">
+                    <UI.Typo.Text fontSize="2" fontWeight="600">{t("meteo.pressure.about.title")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1">{t("meteo.pressure.about.text")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1">
                         {t("meteo.pressure.about.levels24h",
                             thresholdParams(DEFAULT_PRESSURE_THRESHOLDS.change24h, unit, unitLabel))}
                     </UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2">
+                    <UI.Typo.Text fontSize="1">
                         {t("meteo.pressure.about.levels3h",
                             thresholdParams(DEFAULT_PRESSURE_THRESHOLDS.change3h, unit, unitLabel))}
                     </UI.Typo.Text>
-                    <UI.Typo.Text fontSize="2" opacity={0.7}>{t("meteo.pressure.about.disclaimer")}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="1" opacity={0.7}>{t("meteo.pressure.about.disclaimer")}</UI.Typo.Text>
                 </UI.Paper>
 
                 <UI.Typo.Text px="2" fontSize="1" opacity={0.5} text="center">

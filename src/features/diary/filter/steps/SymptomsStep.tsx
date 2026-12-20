@@ -41,7 +41,7 @@ const SymptomsStep: React.FC<SymptomsStepProps> = ({ options, selectedIds, onTog
                 keyboardShouldPersistTaps="handled"
             >
                 {found.length === 0 ? (
-                    <UI.Typo.Text color="textMuted" text="center" pt="4">
+                    <UI.Typo.Text fontSize="2" color="textMuted" text="center" pt="4">
                         {t("screens.diary.filter.noSymptomsFound")}
                     </UI.Typo.Text>
                 ) : (

@@ -17,22 +17,22 @@ const ImportPreview = ({ summary, importing, onConfirm, onCancel }: ImportPrevie
 
     return (
         <UI.Paper gap="2">
-            <UI.Typo.Text fontWeight="600">
+            <UI.Typo.Text fontSize="2" fontWeight="600">
                 {t("screens.backup.import.preview.total", { count: summary.totalNotes })}
             </UI.Typo.Text>
-            <UI.Typo.Text>{t("screens.backup.import.preview.added", { count: summary.addedNotes })}</UI.Typo.Text>
+            <UI.Typo.Text fontSize="2">{t("screens.backup.import.preview.added", { count: summary.addedNotes })}</UI.Typo.Text>
             {summary.skippedNotes > 0 && (
-                <UI.Typo.Text color="textMuted">
+                <UI.Typo.Text fontSize="2" color="textMuted">
                     {t("screens.backup.import.preview.skipped", { count: summary.skippedNotes })}
                 </UI.Typo.Text>
             )}
             {summary.addedSymptoms > 0 && (
-                <UI.Typo.Text>
+                <UI.Typo.Text fontSize="2">
                     {t("screens.backup.import.preview.symptoms", { count: summary.addedSymptoms })}
                 </UI.Typo.Text>
             )}
             {nothingNew && (
-                <UI.Typo.Text color="textMuted">{t("screens.backup.import.preview.nothingNew")}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="2" color="textMuted">{t("screens.backup.import.preview.nothingNew")}</UI.Typo.Text>
             )}
 
             <UI.XStack gap="2" mt="2">

@@ -10,7 +10,7 @@ const Legend: React.FC<Props> = ({ items }) => (
         {items.map(i => (
             <UI.XStack key={i.label} gap="1-5" items="center">
                 <UI.View w={12} h={3} rounded={2} bg={i.color as any} />
-                <UI.Typo.Text fontSize="2" color="textMuted">{i.label}</UI.Typo.Text>
+                <UI.Typo.Text fontSize="1" color="textMuted">{i.label}</UI.Typo.Text>
             </UI.XStack>
         ))}
     </UI.XStack>

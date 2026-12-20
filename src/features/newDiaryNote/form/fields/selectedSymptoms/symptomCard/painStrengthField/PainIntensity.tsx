@@ -31,12 +31,12 @@ const PainIntensity: React.FC<Symptom> = ({
     return (
         <UI.YStack gap="2-5">
             <UI.XStack items='center' justify="space-between" gap="2">
-                <UI.Typo.Text color="textMuted">
+                <UI.Typo.Text fontSize="2" color="textMuted">
                     {t("screens.newDiaryNote.fields.painPower.title")}
                 </UI.Typo.Text>
 
                 <UI.XStack items="center" gap="2">
-                    <UI.Typo.Text color="textSecondary" fontSize="3">
+                    <UI.Typo.Text color="textSecondary" fontSize="1">
                         {t(getPainLabelKey(value))}
                     </UI.Typo.Text>
                     <UI.View
@@ -48,7 +48,7 @@ const PainIntensity: React.FC<Symptom> = ({
                         justify="center"
                         bg={colors.accent as any}
                     >
-                        <UI.Typo.Text fontWeight="800" color={colors.onAccent as any}>
+                        <UI.Typo.Text fontSize="2" fontWeight="800" color={colors.onAccent as any}>
                             {value}
                         </UI.Typo.Text>
                     </UI.View>
