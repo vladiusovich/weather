@@ -7,8 +7,11 @@ const useRefreshController = (
 
     const handleRefresh = async () => {
         setRefreshing(true);
-        await refreshCallback();
-        setRefreshing(false);
+        try {
+            await refreshCallback();
+        } finally {
+            setRefreshing(false);
+        }
     };
 
     return {
