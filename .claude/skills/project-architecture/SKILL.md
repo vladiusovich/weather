@@ -84,7 +84,7 @@ the app is created in `src/appInit`:
 
 ### Getting dependencies in the UI
 
-`useAppContext()` returns `{ appStore, services, unitOfWork, api }`. Components use `appStore`:
+`useAppContext()` returns `{ appStore, services }`. Components use `appStore`:
 
 ```ts
 const { appStore } = useAppContext();
@@ -93,7 +93,7 @@ const { spaceWeatherStore } = appStore.weather;
 
 - Take `services` from the context only to construct a feature store, not to call a service from a component:
   loading, errors and races would then have to be handled again in every component.
-- `unitOfWork` and `api` are in the context for historical reasons. Don't use them in new UI code.
+- `UnitOfWork` and the API clients are not in the context: only services use them.
 - Outside React (stores, services, utils) there is no context: pass the dependency in.
 
 ## Startup
@@ -129,7 +129,8 @@ Consequences for new startup code:
 | Simple state of one component | `useState` | the component |
 
 A feature store may take `AppStoreType` to read or refresh global state (`BackupStore` reloads the diary after
-an import). A global store must not know about a feature store.
+an import), or one global store (`HealthStatisticStore` counts over the notes of `DiaryHistoryStore`).
+A global store must not know about a feature store.
 
 Rules that stores follow:
 
@@ -263,8 +264,6 @@ independent of repositories.
 These exist in the code. Don't copy them, and don't fix them along the way unless asked: each is a separate
 change.
 
-- `HealthStatistic` creates `DiaryStatisticService` from `unitOfWork` in the component, and the service lives
-  in `features/healthStatistic/service`. New services go to `src/services` and `appServices.init.ts`.
 - Feature → feature imports: `backup` → `export`
   (`isPickerCancelled`), `weather` → `geoMagnetic` and `solarTransition` (helpers).
 - `shared` → `features`: `HourlyChart` takes `Legend` and `useChartTheme` from `healthStatistic`.

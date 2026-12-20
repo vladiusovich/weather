@@ -1,54 +1,116 @@
 import dayjs from "dayjs";
 import HealthStatisticStore from "../store/HealthStatisticStore";
-import DiaryStatisticService from "../service/DiaryStatisticService";
 import GeoMagneticService from "@services/geoMagnetic/geoMagneticService";
-import { UnitOfWork } from "@db/repositories/unitOfWork";
+import DiaryHistoryStore from "@store/diary/DiaryHistoryStore";
+import DiaryHistoryService from "@services/diary/diaryHistoryService";
+import { DiaryHistoryItem } from "@domain/diary/types";
 
 // Lets the request started by a store action finish
 const flush = () => new Promise(resolve => setTimeout(resolve, 0));
 
 const daysAgo = (n: number) => dayjs().subtract(n, "day").hour(12).toISOString();
 
-const records = [
-    {
-        id: "1",
-        date: daysAgo(10),
-        diaryHistoryRecordsToSymptoms: [
-            { strengthOfPain: 8, symptom: { id: "h", name: "Headache" } },
-        ],
-    },
-    // "feeling good" notes
-    { id: "2", date: daysAgo(1), diaryHistoryRecordsToSymptoms: [] },
-    { id: "3", date: daysAgo(0), diaryHistoryRecordsToSymptoms: [] },
+const note = (id: string, date: string, symptoms: DiaryHistoryItem["symptoms"] = []): DiaryHistoryItem =>
+    ({ id, date, comment: null, symptoms });
+
+// newest first, like the diary store keeps them; notes without symptoms are "feeling good"
+const diaryNotes = [
+    note("3", daysAgo(0)),
+    note("2", daysAgo(1)),
+    note("1", daysAgo(10), [{ id: "h", name: "Headache", strengthOfPain: 8 }]),
 ];
 
 const createStore = (geoFetch = jest.fn()) => {
-    const unitOfWork = {
-        diaryStatisticRepository: { getAll: jest.fn().mockResolvedValue(records) },
-    } as unknown as UnitOfWork;
+    const getHistory = jest.fn(async () => diaryNotes);
+    const diaryHistoryStore = new DiaryHistoryStore({
+        getHistory,
+        addNote: jest.fn(),
+    } as unknown as DiaryHistoryService);
 
     const healthStatisticStore = new HealthStatisticStore({
-        diaryStatisticService: new DiaryStatisticService(unitOfWork),
+        diaryHistoryStore,
         geoMagneticService: { fetch: geoFetch } as unknown as GeoMagneticService,
     });
 
-    return { healthStatisticStore, geoFetch };
+    return { healthStatisticStore, diaryHistoryStore, getHistory, geoFetch };
 };
 
-describe("DiaryStatisticService", () => {
-    it("keeps 'feeling good' notes and sorts by date", async () => {
-        const { healthStatisticStore } = createStore();
-        await healthStatisticStore.fetch();
-
-        expect(healthStatisticStore.notes.map(n => n.id)).toEqual(["1", "2", "3"]);
-        expect(healthStatisticStore.notes[0].symptoms).toEqual([{ id: "h", name: "Headache", strengthOfPain: 8 }]);
-    });
-});
-
 describe("HealthStatisticStore", () => {
+    afterEach(() => {
+        jest.restoreAllMocks();
+    });
+
+    describe("notes of the diary", () => {
+        it("is loading until the notes are read", async () => {
+            const { healthStatisticStore } = createStore();
+            // before the first refresh too: "no data" must not flash
+            expect(healthStatisticStore.isLoading).toBe(true);
+
+            const promise = healthStatisticStore.refresh();
+            expect(healthStatisticStore.isLoading).toBe(true);
+            await promise;
+
+            expect(healthStatisticStore.isLoading).toBe(false);
+            expect(healthStatisticStore.hasData).toBe(true);
+        });
+
+        it("doesn't read the DB again when the diary store has the notes", async () => {
+            const { healthStatisticStore, diaryHistoryStore, getHistory } = createStore();
+            await diaryHistoryStore.fetch();
+
+            await healthStatisticStore.refresh();
+            await healthStatisticStore.refresh();
+
+            expect(getHistory).toHaveBeenCalledTimes(1);
+            expect(healthStatisticStore.overallSeries).toHaveLength(3);
+        });
+
+        it("follows a note added to the diary", async () => {
+            const { healthStatisticStore, diaryHistoryStore, getHistory } = createStore();
+            await healthStatisticStore.refresh();
+
+            const added = note("4", daysAgo(2), [{ id: "h", name: "Headache", strengthOfPain: 4 }]);
+            getHistory.mockResolvedValue([...diaryNotes, added]);
+            await diaryHistoryStore.addNote(added);
+            await flush();
+
+            expect(healthStatisticStore.overallSeries.map(i => i.value)).toEqual([8, 4, 0, 0]);
+        });
+
+        it("reports a failed first read and recovers on a retry", async () => {
+            jest.spyOn(console, "warn").mockImplementation(() => { });
+            const { healthStatisticStore, getHistory } = createStore();
+            const error = new Error("DB is locked");
+            getHistory.mockRejectedValueOnce(error);
+
+            await expect(healthStatisticStore.refresh()).resolves.toBeUndefined();
+            expect(healthStatisticStore.error).toBe(error);
+            expect(healthStatisticStore.isLoading).toBe(false);
+
+            await healthStatisticStore.refresh();
+            expect(healthStatisticStore.error).toBeNull();
+            expect(healthStatisticStore.hasData).toBe(true);
+        });
+
+        it("keeps the statistic when a reload fails, and reads the notes on the next visit", async () => {
+            jest.spyOn(console, "warn").mockImplementation(() => { });
+            const { healthStatisticStore, diaryHistoryStore, getHistory } = createStore();
+            await healthStatisticStore.refresh();
+
+            getHistory.mockRejectedValueOnce(new Error("DB is locked"));
+            await diaryHistoryStore.fetch();
+
+            expect(healthStatisticStore.error).toBeNull();
+            expect(healthStatisticStore.overallSeries).toHaveLength(3);
+
+            await healthStatisticStore.refresh();
+            expect(getHistory).toHaveBeenCalledTimes(3);
+        });
+    });
+
     it("shows the recovery as a weekly 'better' trend", async () => {
         const { healthStatisticStore } = createStore();
-        await healthStatisticStore.fetch();
+        await healthStatisticStore.refresh();
 
         expect(healthStatisticStore.overallSeries.map(i => i.value)).toEqual([8, 0, 0]);
         expect(healthStatisticStore.weekTrend.direction).toBe("better");
@@ -56,7 +118,7 @@ describe("HealthStatisticStore", () => {
 
     it("filters the charts by the selected period", async () => {
         const { healthStatisticStore } = createStore();
-        await healthStatisticStore.fetch();
+        await healthStatisticStore.refresh();
 
         healthStatisticStore.setPeriod("week");
         expect(healthStatisticStore.visibleOverallSeries).toHaveLength(2);
@@ -73,7 +135,7 @@ describe("HealthStatisticStore", () => {
             meta: { source: "", license: "" },
         });
         const { healthStatisticStore } = createStore(geoFetch);
-        await healthStatisticStore.fetch();
+        await healthStatisticStore.refresh();
 
         expect(healthStatisticStore.showKpOverlay).toBe(false);
         expect(geoFetch).not.toHaveBeenCalled();
@@ -89,7 +151,7 @@ describe("HealthStatisticStore", () => {
     it("does not refetch Kp for a range it already has", async () => {
         const geoFetch = jest.fn().mockResolvedValue({ datetime: [], Kp: [], meta: { source: "", license: "" } });
         const { healthStatisticStore } = createStore(geoFetch);
-        await healthStatisticStore.fetch();
+        await healthStatisticStore.refresh();
 
         healthStatisticStore.setShowKpOverlay(true);
         healthStatisticStore.fetchKp(); // a second call while the first request is in flight
@@ -103,7 +165,7 @@ describe("HealthStatisticStore", () => {
     it("keeps the error of a failed Kp request", async () => {
         jest.spyOn(console, "warn").mockImplementation(() => { });
         const { healthStatisticStore } = createStore(jest.fn().mockRejectedValue(new Error("offline")));
-        await healthStatisticStore.fetch();
+        await healthStatisticStore.refresh();
 
         healthStatisticStore.setShowKpOverlay(true);
         await flush();
@@ -122,7 +184,7 @@ describe("HealthStatisticStore", () => {
         healthStatisticStore.setShowStormImpact(true);
         expect(geoFetch).not.toHaveBeenCalled();
 
-        await healthStatisticStore.fetch();
+        await healthStatisticStore.refresh();
         await flush();
 
         expect(geoFetch).toHaveBeenCalledTimes(1);
@@ -138,7 +200,7 @@ describe("HealthStatisticStore", () => {
             meta: { source: "", license: "" },
         });
         const { healthStatisticStore } = createStore(geoFetch);
-        await healthStatisticStore.fetch();
+        await healthStatisticStore.refresh();
 
         healthStatisticStore.setShowStormImpact(true);
         await flush();

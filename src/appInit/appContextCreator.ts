@@ -44,8 +44,6 @@ export class AppContextCreator {
         return {
             appStore: this?.appStore,
             services: this?.services,
-            unitOfWork: this?.dbContext?.unitOfWork,
-            api: this?.api,
         };
     }
 

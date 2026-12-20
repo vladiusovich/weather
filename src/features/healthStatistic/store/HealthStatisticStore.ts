@@ -2,10 +2,10 @@ import { makeAutoObservable, runInAction } from "mobx";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import GeoMagneticService from "@services/geoMagnetic/geoMagneticService";
+import DiaryHistoryStore from "@store/diary/DiaryHistoryStore";
 import { buildDailyPain, PainNote } from "@domain/diary/dailyPain";
 import { DailyValue } from "@domain/time/dailySeries";
 import { toDayKey } from "@domain/time/localDay";
-import DiaryStatisticService from "../service/DiaryStatisticService";
 import {
     StatisticPeriod,
     StormImpact,
@@ -24,7 +24,7 @@ import {
 } from "../utils/statistic.utils";
 
 type ConstructorArgsType = {
-    diaryStatisticService: DiaryStatisticService;
+    diaryHistoryStore: DiaryHistoryStore;
     geoMagneticService: GeoMagneticService;
 };
 
@@ -35,12 +35,8 @@ const toGfzDate = (d: dayjs.Dayjs) => d.utc().format("YYYY-MM-DDTHH:mm:ss[Z]");
 class HealthStatisticStore {
     // Every field needs an initializer: Babel strips bare declarations,
     // so makeAutoObservable would not see them and the UI would not react
-    public notes: PainNote[] = [];
-    public isLoading: boolean = false;
-    public error: unknown = null;
-
     public period: StatisticPeriod = "month";
-    /** "Today" for all computations; refreshed on every fetch */
+    /** "Today" for all computations; updated on every visit of the screen */
     public now: Date = new Date();
 
     public showKpOverlay: boolean = false;
@@ -56,10 +52,30 @@ class HealthStatisticStore {
     private kpRequestId: number = 0;
 
     constructor(protected args: ConstructorArgsType) {
-        // Services are not state: keep them out of MobX
+        // Dependencies are not state of this store: keep them out of its MobX annotations
         makeAutoObservable<HealthStatisticStore, "args">(this, {
             args: false,
         });
+    }
+
+    /**
+     * All notes of the diary. "Feeling good" notes (without symptoms) are kept:
+     * the statistic counts them as pain = 0, otherwise the charts show only bad days.
+     */
+    public get notes(): PainNote[] {
+        return this.args.diaryHistoryStore.data;
+    }
+
+    /** The notes have not been read yet */
+    public get isLoading(): boolean {
+        const { isLoaded, error } = this.args.diaryHistoryStore;
+        return !isLoaded && error === null;
+    }
+
+    /** Only while there are no notes to show: the ones read before stay after a failed reload */
+    public get error(): unknown {
+        const { isLoaded, error } = this.args.diaryHistoryStore;
+        return isLoaded ? null : error;
     }
 
     public get hasData() {
@@ -148,39 +164,24 @@ class HealthStatisticStore {
     public setShowStormImpact(value: boolean) {
         this.showStormImpact = value;
 
-        // without notes the range is unknown yet; fetch() will load Kp once they arrive
+        // without notes the range is unknown yet; refresh() will load Kp once they arrive
         if (value && this.hasData) {
             this.fetchKp();
         }
     }
 
-    async fetch() {
-        runInAction(() => {
-            this.isLoading = true;
-            this.error = null;
-        });
+    /** For every visit of the screen. Reads the notes only if the diary store doesn't have the latest ones. Never rejects */
+    async refresh() {
+        this.now = new Date();
 
-        try {
-            const notes = await this.args.diaryStatisticService.getDiaryData();
+        const { diaryHistoryStore } = this.args;
+        if (!diaryHistoryStore.isLoaded || diaryHistoryStore.isLoading || diaryHistoryStore.error !== null) {
+            await diaryHistoryStore.fetch();
+        }
 
-            runInAction(() => {
-                this.notes = notes;
-                this.now = new Date();
-            });
-
-            if (this.needsKp) {
-                this.fetchKp();
-            }
-        } catch (e) {
-            console.warn("HealthStatisticStore: failed to load statistic", e);
-
-            runInAction(() => {
-                this.error = e;
-            });
-        } finally {
-            runInAction(() => {
-                this.isLoading = false;
-            });
+        // the range of Kp depends on the notes
+        if (this.needsKp && this.hasData) {
+            this.fetchKp();
         }
     }
 

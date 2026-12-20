@@ -1,7 +1,6 @@
 import { DbClient } from "./types/dbClient";
 import { SymptomRepository } from "./symptomRepository";
 import { DiaryHistoryRepository } from "./diaryHistoryRepository";
-import { DiaryStatisticRepository } from "./diaryStatisticRepository";
 import { DiaryBackupRepository } from "./diaryBackupRepository";
 
 /**
@@ -21,7 +20,6 @@ type TableModels = {
 export class UnitOfWork {
     public readonly symptomRepository: SymptomRepository;
     public readonly diaryHistoryRepository: DiaryHistoryRepository;
-    public readonly diaryStatisticRepository: DiaryStatisticRepository;
     public readonly diaryBackupRepository: DiaryBackupRepository;
 
     /**
@@ -34,7 +32,6 @@ export class UnitOfWork {
     constructor(db: DbClient) {
         this.symptomRepository = new SymptomRepository(db);
         this.diaryHistoryRepository = new DiaryHistoryRepository(db);
-        this.diaryStatisticRepository = new DiaryStatisticRepository(db);
         this.diaryBackupRepository = new DiaryBackupRepository(db);
     }
 

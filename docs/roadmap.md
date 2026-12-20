@@ -172,12 +172,6 @@ Dependabot: 3 moderate alerts are left in dev tooling only (esbuild via `drizzle
 - `d3` is imported as a whole (`import * as d3` in `src/shared/components/charts/d3/lineChart/`); `d3-scale` and `d3-shape` are probably enough
 - The `android` script in `package.json` hardcodes the `Pixel_6_API_30` device
 
-### Tests
-
-There are 12 test files now (stores, statistic utils, export, form, helpers). Still not covered:
-- `DiaryStatisticService`
-- `WeatherDataStore` computed fields (`daily`, `hourly`)
-
 ## Suggested order
 
 1. ~~Make the diary the default tab~~ ✅; rename the app — still open

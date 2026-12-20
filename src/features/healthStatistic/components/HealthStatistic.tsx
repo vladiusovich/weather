@@ -7,7 +7,6 @@ import { ScrollView, View } from "react-native";
 import UI from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import HealthStatisticStore from "../store/HealthStatisticStore";
-import DiaryStatisticService from "../service/DiaryStatisticService";
 import TrendCard from "./TrendCard";
 import PeriodSelector from "./PeriodSelector";
 import OverallChart from "./OverallChart";
@@ -16,10 +15,10 @@ import StormImpactCard from "./StormImpactCard";
 
 const HealthStatistic = (() => {
     const { t } = useTranslation();
-    const { unitOfWork, services, appStore } = useAppContext();
+    const { services, appStore } = useAppContext();
 
     const [healthStatisticStore] = useState(() => new HealthStatisticStore({
-        diaryStatisticService: new DiaryStatisticService(unitOfWork),
+        diaryHistoryStore: appStore.diary.history,
         geoMagneticService: services.geoMagneticService,
     }));
 
@@ -28,9 +27,8 @@ const HealthStatistic = (() => {
         healthStatisticStore.setShowStormImpact(showWeatherFactors);
     }, [healthStatisticStore, showWeatherFactors]);
 
-    // Reload on every visit: notes may have been added on the diary tab
     useFocusEffect(useCallback(() => {
-        healthStatisticStore.fetch();
+        healthStatisticStore.refresh();
     }, [healthStatisticStore]));
 
     if (healthStatisticStore.error) {
@@ -41,7 +39,7 @@ const HealthStatistic = (() => {
                     description={t("screens.healthStatistic.errors.description")}
                     actions={[{
                         children: t("screens.healthStatistic.errors.submit"),
-                        onPress: () => healthStatisticStore.fetch(),
+                        onPress: () => healthStatisticStore.refresh(),
                         mt: "3",
                     }]}
                 />
