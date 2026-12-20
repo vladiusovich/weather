@@ -29,7 +29,7 @@ Done: the diary is `app/(tabs)/index.tsx`, weather moved to `weather.tsx`; the t
 - Count "feeling good" notes (no symptoms) as pain = 0
 - Weather/Kp overlay: an optional toggle, off by default
 
-Done: values are aggregated per local day (`src/features/healthStatistic/utils/statistic.utils.ts`). The trend compares the last 7/30 days with the 7/30 days before them, and a change under 0.5 counts as "no change". The Kp overlay loads daily max Kp from the GFZ archive only after it is turned on, and the toggle is shown only while weather factors are enabled.
+Done: values are aggregated per local day (`src/domain/diary/dailyPain.ts`, per symptom in `src/features/healthStatistic/utils/statistic.utils.ts`). The trend compares the last 7/30 days with the 7/30 days before them, and a change under 0.5 counts as "no change". The Kp overlay loads daily max Kp from the GFZ archive only after it is turned on, and the toggle is shown only while weather factors are enabled.
 Also done: the "Wellbeing and geomagnetic storms" card compares pain on storm days, 1 and 2 days after them, and calm days over the whole diary (see [geomagnetic.md](geomagnetic.md)).
 Not done: a pressure overlay. It needs a location and the Open-Meteo archive API, so it fits better with the weather snapshots in section 4.
 

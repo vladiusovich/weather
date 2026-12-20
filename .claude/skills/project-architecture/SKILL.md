@@ -158,8 +158,10 @@ Code belongs in `src/domain` when both are true:
 | File | Holds |
 | --- | --- |
 | `time/localDay.ts` | Local day keys (`YYYY-MM-DD`) and the start of a "last N days" period |
+| `time/dailySeries.ts` | `DailyValue`: one value per local day, and building a sorted series |
 | `diary/types.ts` | `Symptom` (in the user's list), `NoteSymptom` (in a note), `DiaryHistoryItem` |
 | `diary/symptomName.ts` | Which names count as equal, and the check of a new name |
+| `diary/dailyPain.ts` | Pain of a note and average pain per day |
 
 - Name a file after one responsibility, not after an entity: `symptomName.ts`, not `symptoms.ts`.
 - Code for one screen stays in its feature, even if it is pure: the order of the "My symptoms" list is in
@@ -248,7 +250,7 @@ change.
 
 - `HealthStatistic` creates `DiaryStatisticService` from `unitOfWork` in the component, and the service lives
   in `features/healthStatistic/service`. New services go to `src/services` and `appServices.init.ts`.
-- Feature → feature imports: `export` → `healthStatistic` (statistics utils and types), `backup` → `export`
+- Feature → feature imports: `backup` → `export`
   (`isPickerCancelled`), `weather` → `geoMagnetic` and `solarTransition` (helpers).
 - `shared` → `features`: `HourlyChart` takes `Legend` and `useChartTheme` from `healthStatistic`.
 - `shared` → `appStore`: `LocalizedFormStore` depends on `AppStoreType`.
