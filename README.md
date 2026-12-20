@@ -98,7 +98,7 @@ Import through these aliases, not through `src/...` paths. When you add an alias
 
 Data flows in one direction: **screen → feature component → store → service → repository / API client**.
 
-- **API clients** (`src/infrastructure/api/rest`) only make HTTP calls. Base URLs are in `core/apiUrls.ts`.
+- **API clients** (`src/infrastructure/api/rest`) only make HTTP calls. Base URLs are in `apiUrls.ts`.
 - **Repositories** (`src/infrastructure/db/repositories`) only make DB queries. They are grouped in `UnitOfWork`.
 - **Services** map raw data to app models and hold the business logic.
 - **Stores** (MobX) hold UI state and call services. Components read stores through `useAppContext()`.

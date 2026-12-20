@@ -75,8 +75,9 @@ the app is created in `src/appInit`:
 - `UnitOfWork` only groups repositories. It has no transaction method: a write that must be atomic is one
   repository method using `db.transaction`. Drizzle's expo-sqlite transaction commits when the callback
   returns, so inside it use only sync calls (`.run()`, `.all()`, `.get()`); anything awaited runs outside.
-- An API client creates its own `AxiosHttpClient`, typed as `IHttpClient`. `cacheTimeInSeconds` is passed but
-  does nothing yet: there is no cache.
+- An API client takes an `IHttpClient` through its constructor. `apiLayer.init.ts` creates a separate
+  `AxiosHttpClient` for each API, with its base URL. `cacheTimeInSeconds` is passed but does nothing yet: there
+  is no cache.
 
 ### Getting dependencies in the UI
 
