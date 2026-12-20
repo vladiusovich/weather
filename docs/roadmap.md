@@ -46,7 +46,7 @@ Not done: a pressure overlay. It needs a location and the Open-Meteo archive API
   - Air quality done: a card on the weather screen opens an "Air quality" screen. Today and tomorrow are rated for sensitive people (asthma, COPD, heart disease) by the worst hour of the European AQI: calm up to "fair", moderate from 40, strong from 60, after the EEA advice. Also the main pollutant, hours with the index from 40, the cleanest 3 daytime hours, each pollutant against the WHO 2021 guidelines, the EEA advice for the current band and three charts (see [airQuality.md](airQuality.md)). Separate request to the Open-Meteo Air Quality API (`AirQualityStore`), never blocks the weather screen.
   - Pollen done: a separate card and "Pollen" screen from the same data. Six types (alder, birch, olive, grasses, mugwort, ragweed), Europe only; each rated by its daily mean with thresholds per plant, peak hour shown; a chart per type in the air (see [pollen.md](pollen.md)). Next for pollen: "my allergens" (pick the plants that matter) as part of personal thresholds.
   - Wind done: a card on the weather screen opens a "Wind" screen with a compass, the hours until the end of tomorrow (speed, gusts, direction) and both days' speed range and strongest gust; the hourly forecast has a wind row. No levels on purpose: the app doesn't know how a person feels the wind (see [wind.md](wind.md)).
-  - Combined index done as "Weather load": a card for today and a screen with three days; the worst factor gives the level (see [weatherLoad.md](weatherLoad.md)). Open: which factors to keep or make optional.
+  - Combined index done as "Weather load": a card for today and a screen with three days; the worst factor gives the level (see [weatherLoad.md](weatherLoad.md)). Open: which factors to keep. On live data "High" came out almost every day; the proposal is to make air quality and pollen optional. Look again between 2026-12-27 and 2027-01-03, after a week or two of use.
   - Personal thresholds: the default thresholds are general guidelines. Plan: first a sensitivity setting (low / normal / high), then thresholds learned from the user's own diary (pain on days grouped by pressure change, like the storm analysis). Needs past pressure per note day and some "felt fine" notes.
 - Generalize to a "diary + factors" model. Other factors are likely more relevant for recovery: **sleep, medications/procedures, physical activity**.
 
@@ -122,7 +122,7 @@ In-app part done: the geomagnetic screen shows the NOAA 3-day Kp forecast, curre
 
 ### 8. Offline cache
 
-Weather data lives only in memory. Persisting the last response (AsyncStorage or SQLite) gives instant start and offline mode.
+Weather data lives only in memory. Persisting the last response (AsyncStorage or SQLite) gives instant start and offline mode. See "Weather updates" below, step 3.
 
 ### 9. Choosing the place manually
 
@@ -136,9 +136,13 @@ Next: let the user pick a city instead of the GPS position. Use the Open-Meteo G
 
 Done: a failed refresh keeps the earlier forecast and shows a notice with the time of the data; the full-screen error is only for when there is no forecast yet. The screen error depends on the weather request only; a NOAA Kp failure is silent by design (the Kp tile hides).
 
-### HTTP cache
+### Weather updates
 
-API clients pass `cacheTimeInSeconds`, but `AxiosHttpClient` ignores it (TODO in the file), so every call goes to the network. Implement it (or drop the option) before relying on it.
+Planned, in this order, each as a separate change:
+
+1. **Refresh when the user comes back.** The weather loads once, when its tab is first opened; then only by hand, so an app kept in memory for days shows an old forecast. Refresh on return to the app (`useAppStateChange` exists, unused) and on opening the weather tab, if the forecast is older than 30 minutes or the last load failed. The earlier forecast stays on screen meanwhile; a second load must not start while one is running.
+2. **Find the place again on a refresh.** The location is read once per launch (`useCurrentLocation`), so after a trip even a manual refresh loads the forecast of the old place. If the new position can't be read, keep the earlier one. A failed load for a new place must not show the old place's forecast under the new name.
+3. **Persistent cache.** API clients pass `cacheTimeInSeconds`, but `AxiosHttpClient` ignores it (TODO in the file), so every call goes to the network. Decide where to store the responses, how long they live and what to do with the old format after an app update; or drop the option.
 
 ### Dependency updates
 
@@ -153,6 +157,26 @@ Checked on 2026-12-04. Done: drizzle-orm 0.45.4 (security fix), Expo SDK 58 patc
 | `drizzle-orm` | 0.45 → 1.0 | After 1.0 is stable | Breaking for us: relational queries v1 removed for SQLite, SQLite migrators renamed (`migrateSync` / `migrateAsync`), errors wrapped in `DrizzleQueryError`, expo-sqlite `get` returns `undefined` when nothing is found. Needs a migration check on a device. |
 
 Dependabot: 3 moderate alerts are left in dev tooling only (esbuild via `drizzle-kit` → `@esbuild-kit`, minimatch via `@expo/fingerprint` and jest, glob via jest); they don't reach the app and go away with upstream updates. Never run `npm audit fix --force`: it suggests downgrading `expo` to 52 and `drizzle-kit` to 0.18.
+
+### CI and import rules
+
+Postponed on 2026-12-20. There is no CI, and ESLint checks the imports of `src/domain` only.
+
+- GitHub Actions on every push to master and every pull request: `npm ci`, lint, `tsc`, jest. Needs Node 24 (the DB tests use `node:sqlite`). `tsc` passes without the files that are not in git.
+- Import rules for the other layers with `import/no-restricted-paths`: the plugin already comes with `eslint-config-expo`. Allow the factors' `*Card` components on the weather screen.
+- Imports that break the rules now: `backup` → `export`, `weather` → `geoMagnetic` and `solarTransition`, `HourlyChart` → `healthStatistic` (`Legend`, `useChartTheme`), `LocalizedFormStore` → `AppStoreType`.
+
+### Foreign keys
+
+Postponed on 2026-12-20. SQLite doesn't check foreign keys in the app: `PRAGMA foreign_keys` is never turned on, and the Android build of expo-sqlite doesn't turn it on by default (checked in the built library, not on a running device). In the tests they are on, so the tests are stricter than the app.
+
+Why it matters: if a note links to a symptom that doesn't exist, `DiaryHistoryService.getHistory` throws and the whole diary fails to load. It is unlikely: `SymptomsService.delete` checks the usage and deletes in two steps, and a note saved between them would cause it.
+
+Plan, on every start:
+
+1. Turn the keys off explicitly (a retried start can reuse a connection where they are on, and a migration that recreates a table would fail), then run the migrations.
+2. Repair what `PRAGMA foreign_key_check` finds, in one transaction. A missing symptom: create a hidden "Unknown symptom" with the same id, so the note and its pain are kept. A link without its note: delete it.
+3. Turn the keys on, outside a transaction: inside one the PRAGMA does nothing.
 
 ### Database schema
 
@@ -175,6 +199,7 @@ Dependabot: 3 moderate alerts are left in dev tooling only (esbuild via `drizzle
 3. ~~Weather visibility toggle~~ ✅; background weather snapshots — still open
 4. Recovery features: ~~export~~ ✅, ~~custom symptoms~~ ✅; reminders and event markers — still open
 5. Condition-specific note fields (section 6, Trello #88): postponed, the plan is kept in section 6
-6. Technical cleanup and tests along the way (schema typo first)
+6. Weather updates: refresh on return, then the place, then the cache
+7. Technical cleanup and tests along the way (schema typo first); foreign keys, CI and import rules are postponed
 
 Also done outside the plan: a theme setting (system / light / dark); the geomagnetic activity screen (Kp now and forecast, storms, Ap, NOAA bulletins); the pressure, temperature swing and humidity cards and screens.
