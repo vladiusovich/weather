@@ -36,6 +36,9 @@ const fullResponse: MeteoResponse = {
         precipitation_probability: [20, 55],
         pressure_msl: [1012.4, 1011.8],
         surface_pressure: [1001.2, 1000.6],
+        wind_speed_10m: [5.2, null],
+        wind_direction_10m: [315, null],
+        wind_gusts_10m: [9.4, null],
     },
     daily: {
         time: ["2026-12-01", "2026-12-02"],
@@ -70,6 +73,9 @@ const fullResponse: MeteoResponse = {
         precipitation_probability: "%",
         pressure_msl: "hPa",
         surface_pressure: "hPa",
+        wind_speed_10m: "m/s",
+        wind_direction_10m: "°",
+        wind_gusts_10m: "m/s",
     },
 };
 
@@ -84,6 +90,10 @@ describe("OpenMeteoService", () => {
                 ...openMeteo.requestConfiguration,
                 ...request,
             });
+        });
+
+        it("asks for wind in m/s: the API answers in km/h by default", () => {
+            expect(openMeteo.requestConfiguration.wind_speed_unit).toBe("ms");
         });
 
         it("lets the caller override the configured variables", async () => {
@@ -133,6 +143,9 @@ describe("OpenMeteoService", () => {
                     precipitationProbability: [20, 55],
                     pressureMsl: [1012.4, 1011.8],
                     surfacePressure: [1001.2, 1000.6],
+                    windSpeed10m: [5.2, null],
+                    windDirection10m: [315, null],
+                    windGusts10m: [9.4, null],
                 },
                 daily: {
                     time: ["2026-12-01", "2026-12-02"],
@@ -167,6 +180,9 @@ describe("OpenMeteoService", () => {
                     precipitationProbability: "%",
                     pressureMsl: "hPa",
                     surfacePressure: "hPa",
+                    windSpeed10m: "m/s",
+                    windDirection10m: "°",
+                    windGusts10m: "m/s",
                 },
             });
         });

@@ -31,8 +31,12 @@ const requestConfiguration: Settings = {
         "weather_code",
         "pressure_msl",
         "surface_pressure",
+        "wind_speed_10m",
+        "wind_direction_10m",
+        "wind_gusts_10m",
     ],
-    // weather factors (pressure, temperature, humidity) need all of yesterday and all of tomorrow
+    wind_speed_unit: "ms",
+    // weather factors (pressure, temperature, humidity, wind) need all of yesterday and all of tomorrow
     past_hours: 48,
     forecast_hours: 72,
 } as const;

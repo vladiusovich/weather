@@ -22,6 +22,7 @@ const weatherVariables = [
     "daylight_duration",
     "wind_speed_10m",
     "wind_direction_10m",
+    "wind_gusts_10m",
 ] as const;
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -41,8 +42,14 @@ export type HourlyRangeRequest = {
     forecast_hours?: number;
 };
 
+export type UnitsRequest = {
+    /** km/h without it */
+    wind_speed_unit?: "ms";
+};
+
 export type MeteoRequest = {
     timezone?: string;
 } & WeatherPeriodsRequest &
     HourlyRangeRequest &
+    UnitsRequest &
     LocationCoords;

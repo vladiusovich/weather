@@ -75,6 +75,8 @@ class WeatherDataStore {
                 precipitationProbability: hourly!.precipitationProbability[index],
                 pressureMsl: hourly!.pressureMsl[index],
                 surfacePressure: hourly!.surfacePressure[index],
+                windSpeed10m: hourly!.windSpeed10m[index],
+                windDirection10m: hourly!.windDirection10m[index],
             };
         });
     }

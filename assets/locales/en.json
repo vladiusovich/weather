@@ -26,7 +26,8 @@
         },
         "hourly": {
             "hourlyForecast": {
-                "title": "Hourly forecast"
+                "title": "Hourly forecast",
+                "hint": "below: feels like"
             }
         },
         "glossary": {
@@ -264,6 +265,70 @@
                 "indoor": "The data is for outdoors. In winter the air at home is much drier: outdoor air heated to {{temperature}} loses relative humidity; the estimate is in the \"Now\" block when it is colder outside. A stuffy room with little fresh air is something else: the app can't see it."
             },
             "source": "Data: Open-Meteo, relative humidity and dew point at 2 m."
+        },
+        "wind": {
+            "title": "Wind",
+            "unit": "m/s",
+            "speed": "{{value}} m/s",
+            "gusts": "gusts",
+            "gustsUpTo": "gusts up to {{value}}",
+            "dayGusts": "Gusts up to {{value}}",
+            "around": "around {{time}}",
+            "blowsFrom": "blows from",
+            "calm": "Calm",
+            "byHours": "By hour",
+            "legend": {
+                "speed": "speed",
+                "gusts": "gusts"
+            },
+            "beaufort": "{{value}} Bft",
+            "beaufortNames": {
+                "0": "calm",
+                "1": "light air",
+                "2": "light breeze",
+                "3": "gentle breeze",
+                "4": "moderate breeze",
+                "5": "fresh breeze",
+                "6": "strong breeze",
+                "7": "near gale",
+                "8": "gale",
+                "9": "strong gale",
+                "10": "storm",
+                "11": "violent storm",
+                "12": "hurricane"
+            },
+            "points": {
+                "n": "N",
+                "ne": "NE",
+                "e": "E",
+                "se": "SE",
+                "s": "S",
+                "sw": "SW",
+                "w": "W",
+                "nw": "NW"
+            },
+            "from": {
+                "n": "North wind",
+                "ne": "North-east wind",
+                "e": "East wind",
+                "se": "South-east wind",
+                "s": "South wind",
+                "sw": "South-west wind",
+                "w": "West wind",
+                "nw": "North-west wind"
+            },
+            "to": {
+                "n": "blowing to the north",
+                "ne": "blowing to the north-east",
+                "e": "blowing to the east",
+                "se": "blowing to the south-east",
+                "s": "blowing to the south",
+                "sw": "blowing to the south-west",
+                "w": "blowing to the west",
+                "nw": "blowing to the north-west"
+            },
+            "empty": "No wind data",
+            "source": "Data: Open-Meteo, wind at 10 m above the ground."
         },
         "airQuality": {
             "title": "Air quality",

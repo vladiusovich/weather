@@ -22,6 +22,9 @@ const makeHourly = (time: string[]) => {
         pressureMsl: series(500),
         surfacePressure: series(600),
         dewPoint2m: series(700),
+        windSpeed10m: series(800),
+        windDirection10m: series(900),
+        windGusts10m: series(1000),
         temperature2mMax: [],
         temperature2mMin: [],
     };
@@ -101,6 +104,8 @@ describe("WeatherDataStore", () => {
                 precipitationProbability: 410,
                 pressureMsl: 510,
                 surfacePressure: 610,
+                windSpeed10m: 810,
+                windDirection10m: 910,
             });
         });
 

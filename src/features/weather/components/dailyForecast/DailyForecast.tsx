@@ -26,8 +26,7 @@ const DailyForecast: React.FC = () => {
                     labelVariant="dayOfWeek"
                     weatherCode={i.weatherCode}
                     temperature={i.temperature2mMax}
-                    secondaryType="temperature"
-                    secondaryValue={i.temperature2mMin}
+                    secondaryTemperature={i.temperature2mMin}
                     precipitation={i.precipitationProbabilityMean}
                 />
             ))}

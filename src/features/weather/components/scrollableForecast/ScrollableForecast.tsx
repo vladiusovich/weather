@@ -4,6 +4,8 @@ import UI from "@shared/components/ui";
 interface ScrollableForecastProps {
     header: string | React.ReactNode;
     headerIcon?: React.ReactNode;
+    /** Small text on the right of the header */
+    hint?: string;
     children: React.ReactNode[];
     isLoading?: boolean;
 }
@@ -11,6 +13,7 @@ interface ScrollableForecastProps {
 const ScrollableForecast: React.FC<ScrollableForecastProps> = ({
     header,
     headerIcon,
+    hint,
     children,
     isLoading = false,
 }) => {
@@ -21,9 +24,10 @@ const ScrollableForecast: React.FC<ScrollableForecastProps> = ({
                 <UI.YStack gap="3">
                     <UI.XStack gap="2" items="center" px="4">
                         {headerIcon}
-                        <UI.Typo.Text fontSize="4" fontWeight="600">
+                        <UI.Typo.Text flex={1} fontSize="4" fontWeight="600">
                             {header}
                         </UI.Typo.Text>
+                        {hint && <UI.Typo.Text fontSize="2" color="textMuted">{hint}</UI.Typo.Text>}
                     </UI.XStack>
 
                     <UI.ScrollView horizontal showsHorizontalScrollIndicator={false}>

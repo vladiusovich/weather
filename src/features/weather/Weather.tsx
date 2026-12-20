@@ -12,6 +12,7 @@ import DailyForecast from "./components/dailyForecast/DailyForecast";
 import PressureCard from "@features/pressure/components/PressureCard";
 import TemperatureCard from "@features/temperature/components/TemperatureCard";
 import HumidityCard from "@features/humidity/components/HumidityCard";
+import WindCard from "@features/wind/components/WindCard";
 import AirQualityCard from "@features/airQuality/components/AirQualityCard";
 import PollenCard from "@features/pollen/components/PollenCard";
 import { useWeatherData } from "./hooks/useWeatherData";
@@ -77,6 +78,7 @@ const Weather = () => {
                 <PressureCard />
                 <TemperatureCard />
                 <HumidityCard />
+                <WindCard />
                 <AirQualityCard />
                 <PollenCard />
                 <HourlyForecast />

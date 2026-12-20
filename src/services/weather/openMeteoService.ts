@@ -61,6 +61,9 @@ class OpenMeteoService {
                 precipitationProbability: (response.hourly.precipitation_probability ?? []) as number[],
                 pressureMsl: (response.hourly.pressure_msl ?? []) as number[],
                 surfacePressure: (response.hourly.surface_pressure ?? []) as number[],
+                windSpeed10m: response.hourly.wind_speed_10m ?? [],
+                windDirection10m: response.hourly.wind_direction_10m ?? [],
+                windGusts10m: response.hourly.wind_gusts_10m ?? [],
             } : undefined,
 
             currentUnits: response.current_units ? {
@@ -87,7 +90,10 @@ class OpenMeteoService {
                 dewPoint2m: response.hourly_units.dew_point_2m,
                 precipitationProbability: response.hourly_units.precipitation_probability,
                 pressureMsl: response.hourly_units.pressure_msl,
-                surfacePressure: response.hourly_units.surface_pressure
+                surfacePressure: response.hourly_units.surface_pressure,
+                windSpeed10m: response.hourly_units.wind_speed_10m,
+                windDirection10m: response.hourly_units.wind_direction_10m,
+                windGusts10m: response.hourly_units.wind_gusts_10m,
             } : undefined
         };
     }

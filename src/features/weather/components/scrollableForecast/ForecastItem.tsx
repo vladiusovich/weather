@@ -1,7 +1,9 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Umbrella } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import Format from "@shared/components/format";
+import WindArrow from "@shared/components/windArrow/WindArrow";
 
 /**
  * All props are primitives, so React.memo can skip re-rendering
@@ -16,19 +18,22 @@ interface ForecastItemProps {
     weatherCode?: number | null;
     /** Main temperature */
     temperature?: number | null;
-    /** What the secondary value is: humidity (%) or min temperature */
-    secondaryType: "humidity" | "temperature";
-    secondaryValue?: number | null;
+    /** Smaller temperature below the main one: "feels like" of an hour, min of a day */
+    secondaryTemperature?: number | null;
     /** Precipitation probability, % */
     precipitation?: number | null;
+    /** Wind speed, m/s; the row is left out without it (daily forecast) */
+    windSpeed?: number | null;
+    /** Where the wind blows from, degrees */
+    windDirection?: number | null;
     current?: boolean;
 }
 
 export const FORECAST_ITEM_WIDTH = 64;
 
 /**
- * Every row has a fixed height, so hourly and daily forecasts
- * render items of exactly the same size regardless of content.
+ * Every row has a fixed height, so all items of a forecast are of the same size
+ * regardless of content. Hours have one more row than days, the wind.
  */
 const Slot: React.FC<{ height: number; children?: React.ReactNode }> = ({ height, children }) => (
     <UI.View h={height} items="center" justify="center">
@@ -41,11 +46,14 @@ const ForecastItem: React.FC<ForecastItemProps> = ({
     labelVariant,
     weatherCode,
     temperature,
-    secondaryType,
-    secondaryValue,
+    secondaryTemperature,
     precipitation,
+    windSpeed,
+    windDirection,
     current,
 }) => {
+    const { t } = useTranslation();
+
     return (
         <UI.YStack
             w={FORECAST_ITEM_WIDTH}
@@ -65,11 +73,7 @@ const ForecastItem: React.FC<ForecastItemProps> = ({
                 <Format.Temp fontSize="5" fontWeight="600" value={temperature} />
             </Slot>
             <Slot height={18}>
-                {secondaryType === "humidity" ? (
-                    <Format.Humidity fontSize="1" opacity={0.7} value={secondaryValue ?? undefined} />
-                ) : (
-                    <Format.Temp fontSize="2" opacity={0.7} value={secondaryValue} />
-                )}
+                <Format.Temp fontSize="2" opacity={0.7} value={secondaryTemperature} />
             </Slot>
             <Slot height={18}>
                 {precipitation != null && (
@@ -79,6 +83,16 @@ const ForecastItem: React.FC<ForecastItemProps> = ({
                     </UI.XStack>
                 )}
             </Slot>
+            {windSpeed != null && (
+                <Slot height={18}>
+                    <UI.XStack gap="0-5" items="center">
+                        {windDirection != null && <WindArrow from={windDirection} size={12} />}
+                        <UI.Typo.Text fontSize="1">
+                            {t("meteo.wind.speed", { value: Math.round(windSpeed) })}
+                        </UI.Typo.Text>
+                    </UI.XStack>
+                </Slot>
+            )}
         </UI.YStack>
     );
 };

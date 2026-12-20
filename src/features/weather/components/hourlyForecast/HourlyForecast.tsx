@@ -3,6 +3,7 @@ import { observer } from "mobx-react-lite";
 import { Clock3 } from "@shared/components/icons";
 import useAppContext from "@hooks/useAppContext";
 import { getNow, isSameHour } from "@utils/datetime.helper";
+import { getWindDirection } from "@utils/wind.helper";
 import ScrollableForecast from "../scrollableForecast/ScrollableForecast";
 import ForecastItem from "../scrollableForecast/ForecastItem";
 
@@ -17,6 +18,7 @@ const HourlyForecast: React.FC = () => {
         <ScrollableForecast
             header={t("meteo.hourly.hourlyForecast.title")}
             headerIcon={<Clock3 size={16} />}
+            hint={t("meteo.hourly.hourlyForecast.hint")}
         >
             {hourly.map((i) => (
                 <ForecastItem
@@ -26,9 +28,10 @@ const HourlyForecast: React.FC = () => {
                     labelVariant="time"
                     weatherCode={i.weatherCode}
                     temperature={i.temperature2m}
-                    secondaryType="humidity"
-                    secondaryValue={i.relativeHumidity2m}
+                    secondaryTemperature={i.apparentTemperature}
                     precipitation={i.precipitationProbability}
+                    windSpeed={i.windSpeed10m}
+                    windDirection={getWindDirection(i.windSpeed10m, i.windDirection10m)}
                 />
             ))}
         </ScrollableForecast>

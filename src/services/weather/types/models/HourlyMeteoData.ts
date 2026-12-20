@@ -11,4 +11,10 @@ export interface HourlyMeteoData {
     precipitationProbability: number[];
     pressureMsl: number[];
     surfacePressure: number[];
+    /** m/s */
+    windSpeed10m: (number | null)[];
+    /** Where the wind blows from, degrees */
+    windDirection10m: (number | null)[];
+    /** m/s */
+    windGusts10m: (number | null)[];
 };
