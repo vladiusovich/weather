@@ -3,7 +3,7 @@
 ## Why this exists
 
 Six factors with their own cards don't answer the simple question "what is today like?". The "Weather load"
-card under the current weather gives today one level and names what caused it. The screen behind it
+card above the current weather gives today one level and names what caused it. The screen behind it
 (`app/weatherLoad`) shows three days with every factor.
 
 The name is neutral on purpose: the app doesn't know how a person will feel, so it doesn't call a day bad.
