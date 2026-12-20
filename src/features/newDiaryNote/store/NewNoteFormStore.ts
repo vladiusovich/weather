@@ -8,7 +8,7 @@ import { generateUUID } from "@utils/generateUUID";
 import LocalizedFormStore from "@shared/form/formStore/LocalizedFormStore";
 
 export const DEFAULT_PAIN = 5;
-export const COMMENT_MAX_LENGTH = 150;
+export const COMMENT_MAX_LENGTH = 450;
 
 type NewNoteFormFields = {
     date: Date;
