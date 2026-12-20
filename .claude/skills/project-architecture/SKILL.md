@@ -24,6 +24,7 @@ app/                     routes: screen title + one feature component
                       db/           schema, repositories, migrations, seeds
 
 src/appInit/             composition root: creates everything above, in order
+src/domain/              app types and pure rules, used by all the layers
 src/shared/ hooks/ theme/ utils/ types/    support code used by the layers
 ```
 
@@ -37,18 +38,20 @@ Calls go down, data comes back up. Each layer has one reason to change:
 | `services/` | Maps responses and rows to app models, enforces business rules | Hold UI state, know about stores |
 | `infrastructure/api` | One class per external API, returns the response body as is | Map or interpret the response |
 | `infrastructure/db` | Queries and transactions, one repository per topic | Decide business rules: it receives them (see `importInTransaction(plan)`) |
+| `domain/` | Defines app types (`diary/types.ts`) and pure rules | Know about React, MobX, the DB, translations, colors or any other layer |
 
 ### Which imports are allowed
 
 | From | May import |
 | --- | --- |
 | `app` | `features`, `shared`, `hooks`, `theme`, `appInit` (root layout only) |
-| `features` | `shared`, `hooks`, `utils`, `theme`, `types`; only *types and constants* from `services` and `appStore` |
-| `appStore` | `services`, `utils`, `types` |
-| `services` | `infrastructure`, `utils`, `types` |
-| `infrastructure` | `utils`, `types` |
-| `shared`, `hooks`, `theme` | each other, `utils`, `types`; `hooks` also reach the app context |
+| `features` | `domain`, `shared`, `hooks`, `utils`, `theme`, `types`; only *types and constants* from `services` and `appStore` |
+| `appStore` | `services`, `domain`, `utils`, `types` |
+| `services` | `infrastructure`, `domain`, `utils`, `types` |
+| `infrastructure` | `domain`, `utils`, `types` |
+| `shared`, `hooks`, `theme` | each other, `domain`, `utils`, `types`; `hooks` also reach the app context |
 | `utils`, `types` | each other |
+| `domain` | itself and `dayjs`, nothing else (ESLint `no-restricted-imports` checks it) |
 
 Nothing imports upwards: not `services` → `appStore`, not `appStore` → `features`, not `shared` → `features`.
 That is what lets a service be tested without stores, and a store without React. Import across folders through
@@ -145,6 +148,27 @@ Rules that stores follow:
 - Name variables and fields after the class: `spaceWeatherStore`, never `store` or `form`. Older fields
   (`weather.weatherData`, `diary.history`) keep their names.
 
+## Domain
+
+Code belongs in `src/domain` when both are true:
+
+1. It makes sense without a screen: what a note is, when two symptom names are the same.
+2. More than one feature or layer needs it.
+
+| File | Holds |
+| --- | --- |
+| `time/localDay.ts` | Local day keys (`YYYY-MM-DD`) and the start of a "last N days" period |
+| `diary/types.ts` | `Symptom` (in the user's list), `NoteSymptom` (in a note), `DiaryHistoryItem` |
+| `diary/symptomName.ts` | Which names count as equal, and the check of a new name |
+
+- Name a file after one responsibility, not after an entity: `symptomName.ts`, not `symptoms.ts`.
+- Code for one screen stays in its feature, even if it is pure: the order of the "My symptoms" list is in
+  `settings/utils`, the search of the note form in `newDiaryNote/utils`.
+- Formatting, units, colors and labels are not domain. If a rule needs a translated name, take it as a function
+  argument (`getLabel`).
+- Domain types don't extend DB entities. Services turn rows into them field by field, so a schema change
+  stops at the service.
+
 ## Features
 
 One folder in `src/features` is one topic the user would name: a screen, or a screen with its card elsewhere.
@@ -189,10 +213,11 @@ A feature doesn't import another feature. Move what two of them need to:
 | --- | --- |
 | UI kit, with no domain knowledge | `src/shared/components/ui`, exported through `UI` |
 | Domain UI | `src/shared/components/` (`format`, `charts`, `weatherFactor`) |
-| Pure logic | `src/utils/<topic>.helper.ts`, tests in `src/utils/__tests__` |
+| App types and rules | `src/domain/<topic>`, tests in its `__tests__/` |
+| Technical helpers with no app meaning (arrays, formatting) | `src/utils/<topic>.helper.ts`, tests in `src/utils/__tests__` |
 | React hooks | `src/hooks` |
 | Shared state | `src/appStore` |
-| Types used by several layers, API requests and responses | `src/types` |
+| API requests and responses, other types used by several layers | `src/types` |
 | App models a service returns | `src/services/<topic>/types` |
 
 The one accepted exception is composition: the weather screen imports the factors' `*Card` components. To open
@@ -206,10 +231,10 @@ and the forms use each other, and the index would close an import cycle.
 Take the first row that fits:
 
 1. An HTTP request or SQL → `infrastructure`
-2. Turning raw data into an app model, or a rule that must hold whoever calls it ("a used symptom can't be
+2. Turning raw data into an app model, or a rule that needs stored data ("a used symptom can't be
    deleted") → `services`
 3. State that several screens need → `appStore`
-4. A calculation for one feature → its `utils/`; for two or more → `src/utils`
+4. A pure calculation or rule for one feature → its `utils/`; for two or more → `src/domain`
 5. Device APIs (location, files, sharing, printing) → the feature's `hooks/` or `service/`
 6. Anything else about showing things → the feature's components
 
@@ -227,8 +252,9 @@ change.
   (`isPickerCancelled`), `weather` → `geoMagnetic` and `solarTransition` (helpers).
 - `shared` → `features`: `HourlyChart` takes `Legend` and `useChartTheme` from `healthStatistic`.
 - `shared` → `appStore`: `LocalizedFormStore` depends on `AppStoreType`.
-- The Drizzle entity types leak upwards: `SymptomEntity` is used in `SymptomsStore`, `src/utils` and the
-  settings screens, and `DiaryHistoryItem` extends a DB entity.
+- Some shared rules are still in `src/utils` instead of `src/domain`: `factorLevel.helper.ts`,
+  `hourlySeries.helper.ts`, `kp.helper.ts` and `painLevel.ts`. The last two also hold colors, which must not
+  move to the domain with them.
 - `runSeeds` logs a failed seeder and doesn't rethrow, so `SeedService` still sets the "seeded" flag: a failed seed
   neither shows `StartupError` nor runs again.
 - Response mapping is a private method in `OpenMeteoService` and `AirQualityService`. The preferred form is a
@@ -241,7 +267,7 @@ constructor:
 
 | Code | Test with |
 | --- | --- |
-| `utils`, parsers | plain calls, fixed `now` |
+| `domain`, `utils`, parsers | plain calls, fixed `now` |
 | Service | a fake `UnitOfWork` or API client |
 | Store | a fake service |
 | Repository | `createTestDb()` from `infrastructure/db/testing`: real SQL and migrations in memory |

@@ -66,6 +66,7 @@ app/                      expo-router screens (thin: render a feature component)
 src/
   appInit/                app bootstrap and DI (see "App startup")
   appStore/               global MobX stores (weather, diary)
+  domain/                 diary types and pure rules shared by features and layers; imports only itself and dayjs
   services/               business logic between stores and api/db
   infrastructure/
     api/rest/             HTTP clients: openMeteo, openMeteoAirQuality, gfzGeoMagnetic, noaaSpaceWeather, core/httpClient
@@ -84,6 +85,7 @@ Defined in `tsconfig.json` and resolved by Expo's Metro natively, with no babel 
 | Alias | Path |
 | --- | --- |
 | `@features/*` | `src/features/*` |
+| `@domain/*` | `src/domain/*` |
 | `@store/*` | `src/appStore/*` |
 | `@services/*` | `src/services/*` |
 | `@api/*` | `src/infrastructure/api/*` |
@@ -101,8 +103,9 @@ Data flows in one direction: **screen → feature component → store → servic
 - **API clients** (`src/infrastructure/api/rest`) only make HTTP calls. Base URLs are in `apiUrls.ts`.
 - **Repositories** (`src/infrastructure/db/repositories`) only make DB queries. They are grouped in `UnitOfWork`.
 - **Services** map raw data to app models and hold the business logic.
+- **Domain** (`src/domain`) holds app types and pure rules that make sense without a screen and are needed by more than one feature or layer: what a diary note is, which symptom names count as equal, what a local day is. It imports only itself and `dayjs` (checked by ESLint); every other layer may import it.
 - **Stores** (MobX) hold UI state and call services. Components read stores through `useAppContext()`.
-- **Parsing and calculations are pure functions** in a `utils/` folder (of the service or the feature), tested without mocks. Services and stores call them; they don't hold the logic in static or private methods.
+- **Parsing and calculations are pure functions** in `src/domain` or in a `utils/` folder (of the service or the feature), tested without mocks. Services and stores call them; they don't hold the logic in static or private methods.
 
 ### Conventions
 
