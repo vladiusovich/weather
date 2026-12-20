@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 import UI from "@shared/components/ui";
 import { TIME_FORMAT } from "@utils/datetime.helper";
 import FactorValueRow from "@shared/components/weatherFactor/FactorValueRow";
-import { DayAirQuality, DEFAULT_AIR_QUALITY_THRESHOLDS, formatAqi } from "../utils/airQuality.utils";
+import { DEFAULT_AIR_QUALITY_THRESHOLDS } from "@domain/factors/airQuality";
+import { DayAirQuality, formatAqi } from "../utils/airQuality.utils";
 import { EAQI_CATEGORY_COLORS } from "../utils/eaqiColors";
 import PollutantGuidelineRows from "./PollutantGuidelineRows";
 

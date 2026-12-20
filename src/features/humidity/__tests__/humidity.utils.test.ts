@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import { HourlyPoint } from "@domain/factors/hourlySeries";
 import {
-    calcCurrentHumidity, calcDayHumidity, calcHumidityOutlook, DEFAULT_HUMIDITY_THRESHOLDS, formatHumidity,
+    calcCurrentHumidity, calcDayHumidity, calcHumidityOutlook, formatHumidity,
     INDOOR_TEMPERATURE, relativeHumidityAt, saturationVapourPressure,
 } from "../utils/humidity.utils";
 
@@ -129,12 +129,8 @@ describe("calcCurrentHumidity", () => {
     });
 });
 
-describe("humidity formatting and defaults", () => {
+describe("formatHumidity", () => {
     it("formats whole percent", () => {
         expect(formatHumidity(87.6)).toBe("88%");
-    });
-
-    it("keeps the documented thresholds", () => {
-        expect(DEFAULT_HUMIDITY_THRESHOLDS.dewPoint).toEqual({ moderate: 16, strong: 21 });
     });
 });

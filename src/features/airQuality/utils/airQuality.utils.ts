@@ -1,7 +1,9 @@
 import { Dayjs } from "dayjs";
 import { AIR_POLLUTANTS, AirPollutant } from "@domain/factors/airPollutant";
 import { findCurrentPoint, HourlyPoint, MIN_HOURS_PER_DAY, RangeSummary, summarizeRange } from "@domain/factors/hourlySeries";
-import { FactorLevel, getValueLevel, LevelThresholds } from "@domain/factors/level";
+import { AirQualityThresholds, calcDayAqi, DEFAULT_AIR_QUALITY_THRESHOLDS } from "@domain/factors/airQuality";
+import { FactorLevel, getValueLevel } from "@domain/factors/level";
+import { getDayBounds, toDayKey } from "@domain/time/localDay";
 
 const HOUR = 3_600_000;
 
@@ -23,21 +25,6 @@ export const getEaqiCategory = (aqi: number): EaqiCategory => {
         if (aqi >= band.from) category = band.category;
     }
     return category;
-};
-
-export type AirQualityThresholds = {
-    /** European AQI from which the air counts as moderate / strong for sensitive people */
-    aqi: LevelThresholds;
-};
-
-/**
- * Levels for sensitive groups (asthma, COPD, heart disease, children, older people), after the EEA's advice
- * for each EAQI band: nothing to change up to "fair"; from "moderate" consider reducing intense outdoor
- * activity if symptoms appear; from "poor" reduce physical activity outdoors.
- * Kept as a parameter of the helpers, so personal thresholds can replace it later.
- */
-export const DEFAULT_AIR_QUALITY_THRESHOLDS: AirQualityThresholds = {
-    aqi: { moderate: 40, strong: 60 },
 };
 
 export type GuidelineAveraging = "24h" | "8h";
@@ -216,17 +203,16 @@ export const calcDayAirQuality = (
     notBefore?: number,
     thresholds: AirQualityThresholds = DEFAULT_AIR_QUALITY_THRESHOLDS,
 ): DayAirQuality => {
-    const start = day.startOf("day").valueOf();
-    const end = day.startOf("day").add(1, "day").valueOf();
-    const aqi = summarizeRange(series.aqi, start, end);
+    const { start, end } = getDayBounds(day);
+    const { summary: aqi, level } = calcDayAqi(series.aqi, day, thresholds);
     const dayPoints = series.aqi.filter(p => p.time >= start && p.time < end);
     const worst = aqi ? dayPoints.find(p => p.value === aqi.max) ?? null : null;
 
     return {
-        day: day.startOf("day").format("YYYY-MM-DD"),
+        day: toDayKey(day),
         aqi,
         category: aqi ? getEaqiCategory(aqi.max) : null,
-        level: aqi ? getValueLevel(aqi.max, thresholds.aqi) : null,
+        level,
         worstHour: worst?.time ?? null,
         dominant: worst ? dominantPollutant(series.pollutantAqi, worst.time) : null,
         elevatedHours: aqi ? dayPoints.filter(p => p.value >= thresholds.aqi.moderate).length : null,

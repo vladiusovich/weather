@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { DayTemperature, getTemperatureDirection } from "../utils/temperature.utils";
+import { DayTemperature } from "@domain/factors/temperature";
+import { getTemperatureDirection } from "../utils/temperature.utils";
 
 /** A function giving "Sharp cold snap" for a day's level and the sign of its change; calm has one wording */
 const useTemperatureLevelLabel = () => {

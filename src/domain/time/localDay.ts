@@ -13,3 +13,9 @@ export const dayKeyToDate = (day: string): Date => dayjs(day).hour(12).toDate();
 /** First day of a period of `days` local days that ends today, today included */
 export const getLastDaysStart = (days: number, now: dayjs.ConfigType = new Date()): string =>
     toDayKey(dayjs(now).subtract(days - 1, "day"));
+
+/** Epoch ms of the local day [start, end) that contains the moment; 23 or 25 hours long when clocks change */
+export const getDayBounds = (date: dayjs.ConfigType): { start: number; end: number } => {
+    const start = dayjs(date).startOf("day");
+    return { start: start.valueOf(), end: start.add(1, "day").valueOf() };
+};

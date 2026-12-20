@@ -8,7 +8,7 @@ import { POLLEN_TYPES } from "@domain/factors/pollenType";
 import usePollen from "./hooks/usePollen";
 import PollenDayCard from "./components/PollenDayCard";
 import PollenChart from "./components/PollenChart";
-import { DEFAULT_POLLEN_THRESHOLDS } from "./utils/pollen.utils";
+import { DEFAULT_POLLEN_THRESHOLDS } from "@domain/factors/pollen";
 
 /** Today's and tomorrow's pollen by type, hourly charts of the types in the air and how pollen is rated */
 const Pollen = () => {

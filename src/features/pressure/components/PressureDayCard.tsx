@@ -3,7 +3,7 @@ import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 import UI from "@shared/components/ui";
 import { TIME_FORMAT } from "@utils/datetime.helper";
-import { DayPressure, PressureChange } from "../utils/pressure.utils";
+import { DayPressure, PressureChange } from "@domain/factors/pressure";
 import { formatPressureDelta, PressureUnit } from "../utils/pressureUnits";
 import { FACTOR_LEVEL_COLORS } from "@shared/components/weatherFactor/levelColors";
 

@@ -3,10 +3,11 @@ import { ScrollView } from "react-native";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import UI from "@shared/components/ui";
+import { LevelThresholds } from "@domain/factors/level";
+import { DEFAULT_PRESSURE_THRESHOLDS } from "@domain/factors/pressure";
 import usePressure from "./hooks/usePressure";
 import PressureChart from "./components/PressureChart";
 import PressureDayCard from "./components/PressureDayCard";
-import { DEFAULT_PRESSURE_THRESHOLDS, LevelThresholds } from "./utils/pressure.utils";
 import { convertPressure, formatPressure, formatPressureDelta, PressureUnit } from "./utils/pressureUnits";
 
 const HOUR_MS = 3_600_000;
@@ -44,13 +45,13 @@ const Pressure = () => {
                 <UI.Paper gap="1">
                     <UI.Typo.Text fontSize="2" fontWeight="600">{t("meteo.pressure.now")}</UI.Typo.Text>
                     <UI.XStack gap="2" items="baseline">
-                        <UI.Typo.Text fontSize="8" fontWeight="700">{formatPressure(current.pressure, unit)}</UI.Typo.Text>
+                        <UI.Typo.Text fontSize="8" fontWeight="700">{formatPressure(current.value, unit)}</UI.Typo.Text>
                         <UI.Typo.Text fontSize="1" opacity={0.7}>{unitLabel}</UI.Typo.Text>
                     </UI.XStack>
                     {before && (
                         <UI.Typo.Text fontSize="1" opacity={0.7}>
                             {t("meteo.pressure.last3h", {
-                                delta: `${formatPressureDelta(current.pressure - before.pressure, unit)} ${unitLabel}`,
+                                delta: `${formatPressureDelta(current.value - before.value, unit)} ${unitLabel}`,
                             })}
                         </UI.Typo.Text>
                     )}

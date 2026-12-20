@@ -8,7 +8,8 @@ import HourlyChart from "@shared/components/weatherFactor/HourlyChart";
 import HumidityDayCard from "./components/HumidityDayCard";
 import FactorValueRow from "@shared/components/weatherFactor/FactorValueRow";
 import { FACTOR_LEVEL_COLORS } from "@shared/components/weatherFactor/levelColors";
-import { DEFAULT_HUMIDITY_THRESHOLDS, formatHumidity, INDOOR_TEMPERATURE } from "./utils/humidity.utils";
+import { DEFAULT_HUMIDITY_THRESHOLDS } from "@domain/factors/humidity";
+import { formatHumidity, INDOOR_TEMPERATURE } from "./utils/humidity.utils";
 import { formatTemperature } from "@utils/temperature.helper";
 
 const PERCENT_DOMAIN: [number, number] = [0, 100];

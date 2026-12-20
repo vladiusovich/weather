@@ -7,7 +7,7 @@ import useTemperature from "./hooks/useTemperature";
 import HourlyChart from "@shared/components/weatherFactor/HourlyChart";
 import TemperatureDayCard from "./components/TemperatureDayCard";
 import { formatTemperature } from "@utils/temperature.helper";
-import { DEFAULT_TEMPERATURE_THRESHOLDS } from "./utils/temperature.utils";
+import { DEFAULT_TEMPERATURE_THRESHOLDS } from "@domain/factors/temperature";
 
 /** Temperature now, today's and tomorrow's change against the previous day, hourly chart and how changes are rated */
 const Temperature = () => {

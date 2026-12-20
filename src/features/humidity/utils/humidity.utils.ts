@@ -1,21 +1,8 @@
 import { Dayjs } from "dayjs";
 import { findCurrentPoint, HourlyPoint, RangeSummary, summarizeRange } from "@domain/factors/hourlySeries";
-import { FactorLevel, getValueLevel, LevelThresholds } from "@domain/factors/level";
-
-export type HumidityThresholds = {
-    /** Dew point, °C: the day is rated by its most humid hour, the current hour by itself */
-    dewPoint: LevelThresholds;
-};
-
-/**
- * Starting point, not a medical norm. Mugginess is rated by the dew point, not by relative humidity:
- * people used to a temperate climate start to notice humid air from a dew point of about 15–16 °C
- * (~60 °F, "muggy" in US forecasts), and from about 21 °C (70 °F) most find it oppressive.
- * Kept as a parameter of the helpers, so personal thresholds can replace it later.
- */
-export const DEFAULT_HUMIDITY_THRESHOLDS: HumidityThresholds = {
-    dewPoint: { moderate: 16, strong: 21 },
-};
+import { calcDayDewPoint, DEFAULT_HUMIDITY_THRESHOLDS, HumidityThresholds } from "@domain/factors/humidity";
+import { FactorLevel, getValueLevel } from "@domain/factors/level";
+import { getDayBounds, toDayKey } from "@domain/time/localDay";
 
 /** Room temperature for the "outdoor air heated indoors" estimate, °C */
 export const INDOOR_TEMPERATURE = 22;
@@ -69,18 +56,17 @@ export const calcDayHumidity = (
     day: Dayjs,
     thresholds: HumidityThresholds = DEFAULT_HUMIDITY_THRESHOLDS,
 ): DayHumidity => {
-    const start = day.startOf("day").valueOf();
-    const end = day.startOf("day").add(1, "day").valueOf();
-    const dewPointSummary = summarizeRange(dewPoint, start, end);
+    const { start, end } = getDayBounds(day);
+    const { summary, level } = calcDayDewPoint(dewPoint, day, thresholds);
 
     return {
-        day: day.startOf("day").format("YYYY-MM-DD"),
+        day: toDayKey(day),
         humidity: summarizeRange(humidity, start, end),
-        dewPoint: dewPointSummary,
-        humidHours: dewPointSummary
+        dewPoint: summary,
+        humidHours: summary
             ? dewPoint.filter(p => p.time >= start && p.time < end && p.value >= thresholds.dewPoint.moderate).length
             : null,
-        level: dewPointSummary ? getValueLevel(dewPointSummary.max, thresholds.dewPoint) : null,
+        level,
     };
 };
 

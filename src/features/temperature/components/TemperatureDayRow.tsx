@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { formatTemperatureDelta } from "@utils/temperature.helper";
-import { DayTemperature } from "../utils/temperature.utils";
+import { DayTemperature } from "@domain/factors/temperature";
 import useTemperatureLevelLabel from "../hooks/useTemperatureLevelLabel";
 import FactorDayRow from "@shared/components/weatherFactor/FactorDayRow";
 

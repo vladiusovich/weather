@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { dayKeyToDate, getLastDaysStart, toDayKey } from "../localDay";
+import { dayKeyToDate, getDayBounds, getLastDaysStart, toDayKey } from "../localDay";
 
 // jest.global-setup.js pins the timezone to UTC+4
 describe("toDayKey", () => {
@@ -38,5 +38,14 @@ describe("getLastDaysStart", () => {
 
         expect(getLastDaysStart(30, day)).toBe("2026-02-02");
         expect(day.toDate()).toEqual(now);
+    });
+});
+
+describe("getDayBounds", () => {
+    it("runs from local midnight to the next one", () => {
+        const bounds = { start: new Date(2026, 11, 31).getTime(), end: new Date(2027, 0, 1).getTime() };
+
+        expect(getDayBounds(new Date(2026, 11, 31, 23, 59))).toEqual(bounds);
+        expect(getDayBounds(new Date(2026, 11, 31))).toEqual(bounds);
     });
 });

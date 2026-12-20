@@ -2,7 +2,9 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
-import { calcPressureOutlook, findCurrentPressure, toPressurePoints } from "../utils/pressure.utils";
+import { findCurrentPoint } from "@domain/factors/hourlySeries";
+import { toHourlyPoints } from "@utils/openMeteoSeries.helper";
+import { calcPressureOutlook } from "../utils/pressure.utils";
 import { getPressureUnit } from "../utils/pressureUnits";
 
 /**
@@ -16,7 +18,7 @@ const usePressure = () => {
     const hourly = appStore.weather.weatherData.data?.hourly;
 
     const points = useMemo(
-        () => toPressurePoints(hourly?.time ?? [], hourly?.pressureMsl ?? []),
+        () => toHourlyPoints(hourly?.time ?? [], hourly?.pressureMsl ?? []),
         [hourly],
     );
 
@@ -27,7 +29,7 @@ const usePressure = () => {
 
     return {
         points,
-        current: findCurrentPressure(points, now.valueOf()),
+        current: findCurrentPoint(points, now.valueOf()),
         outlook,
         unit: getPressureUnit(i18n.language),
         now,

@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Flower2 } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import usePollen from "../hooks/usePollen";
-import { DayPollen, formatPollen } from "../utils/pollen.utils";
+import { DayPollen } from "@domain/factors/pollen";
+import { formatPollen } from "../utils/pollen.utils";
 import FactorCard from "@shared/components/weatherFactor/FactorCard";
 import FactorDayRow from "@shared/components/weatherFactor/FactorDayRow";
 

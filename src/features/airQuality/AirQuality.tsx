@@ -9,10 +9,11 @@ import HourlyChart, { HourlySeries } from "@shared/components/weatherFactor/Hour
 import FactorValueRow from "@shared/components/weatherFactor/FactorValueRow";
 import { zeroBasedDomain } from "@shared/components/weatherFactor/zeroBasedDomain";
 import { AIR_POLLUTANTS, AirPollutant } from "@domain/factors/airPollutant";
+import { DEFAULT_AIR_QUALITY_THRESHOLDS } from "@domain/factors/airQuality";
 import useAirQuality from "./hooks/useAirQuality";
 import AirQualityDayCard from "./components/AirQualityDayCard";
 import {
-    AirQualitySeries, CLEAN_WINDOW_HOURS, DAYTIME_HOURS, DEFAULT_AIR_QUALITY_THRESHOLDS, EAQI_CATEGORIES, formatAqi, formatConcentration,
+    AirQualitySeries, CLEAN_WINDOW_HOURS, DAYTIME_HOURS, EAQI_CATEGORIES, formatAqi, formatConcentration,
 } from "./utils/airQuality.utils";
 import { EAQI_CATEGORY_COLORS } from "./utils/eaqiColors";
 

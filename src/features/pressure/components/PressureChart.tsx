@@ -1,11 +1,11 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { PressurePoint } from "../utils/pressure.utils";
+import { HourlyPoint } from "@domain/factors/hourlySeries";
 import { convertPressure, PressureUnit } from "../utils/pressureUnits";
 import HourlyChart from "@shared/components/weatherFactor/HourlyChart";
 
 type Props = {
-    points: PressurePoint[];
+    points: HourlyPoint[];
     now: number;
     unit: PressureUnit;
 };
@@ -15,7 +15,7 @@ const PressureChart: React.FC<Props> = ({ points, now, unit }) => {
     const { t } = useTranslation();
     const series = useMemo(() => [{
         id: "pressure",
-        points: points.map(p => ({ time: p.time, value: convertPressure(p.pressure, unit) })),
+        points: points.map(p => ({ time: p.time, value: convertPressure(p.value, unit) })),
         colorToken: "chartPressure",
     }], [points, unit]);
 

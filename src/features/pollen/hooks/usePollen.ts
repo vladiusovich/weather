@@ -3,7 +3,8 @@ import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
 import { toHourlyPoints } from "@utils/openMeteoSeries.helper";
 import { POLLEN_TYPES } from "@domain/factors/pollenType";
-import { activePollenTypes, calcPollenOutlook, hasPollenData, PollenSeries } from "../utils/pollen.utils";
+import { hasPollenData, PollenSeries } from "@domain/factors/pollen";
+import { activePollenTypes, calcPollenOutlook } from "../utils/pollen.utils";
 
 /**
  * Hourly pollen of the weather screen's location (48 h back, 72 h ahead), today's and tomorrow's pollen

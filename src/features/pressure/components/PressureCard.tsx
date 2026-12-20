@@ -31,7 +31,7 @@ const PressureCard: React.FC = () => {
             title={t("meteo.pressure.title")}
             value={(
                 <>
-                    <UI.Typo.Text fontSize="3" fontWeight="600">{formatPressure(current.pressure, unit)}</UI.Typo.Text>
+                    <UI.Typo.Text fontSize="3" fontWeight="600">{formatPressure(current.value, unit)}</UI.Typo.Text>
                     <UI.Typo.Text fontSize="1" opacity={0.7}>{t(`meteo.pressure.unit.${unit}`)}</UI.Typo.Text>
                 </>
             )}
