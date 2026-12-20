@@ -2,11 +2,11 @@ import { makeAutoObservable, runInAction } from "mobx";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import GeoMagneticService from "@services/geoMagnetic/geoMagneticService";
+import { buildDailyPain, PainNote } from "@domain/diary/dailyPain";
+import { DailyValue } from "@domain/time/dailySeries";
 import { toDayKey } from "@domain/time/localDay";
 import DiaryStatisticService from "../service/DiaryStatisticService";
-import { DiaryHealthItem } from "../types/DiaryHealthItem";
 import {
-    DailyValue,
     StatisticPeriod,
     StormImpact,
     SymptomStatistic,
@@ -14,7 +14,6 @@ import {
 } from "../types/DiaryHealthStatisticItem";
 import {
     aggregateDailyMax,
-    buildOverallSeries,
     buildSymptomSeries,
     calcStormImpact,
     calcTrend,
@@ -36,7 +35,7 @@ const toGfzDate = (d: dayjs.Dayjs) => d.utc().format("YYYY-MM-DDTHH:mm:ss[Z]");
 class HealthStatisticStore {
     // Every field needs an initializer: Babel strips bare declarations,
     // so makeAutoObservable would not see them and the UI would not react
-    public notes: DiaryHealthItem[] = [];
+    public notes: PainNote[] = [];
     public isLoading: boolean = false;
     public error: unknown = null;
 
@@ -68,7 +67,7 @@ class HealthStatisticStore {
     }
 
     public get overallSeries(): DailyValue[] {
-        return buildOverallSeries(this.notes);
+        return buildDailyPain(this.notes);
     }
 
     /** First day shown on the charts */

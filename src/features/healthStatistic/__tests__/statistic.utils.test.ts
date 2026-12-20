@@ -1,18 +1,16 @@
 import dayjs from "dayjs";
 import {
     aggregateDailyMax,
-    buildOverallSeries,
     buildSymptomSeries,
     calcStormImpact,
     calcTrend,
     filterFromDay,
-    getNoteScore,
     getPeriodStartDay,
     listSymptoms,
 } from "../utils/statistic.utils";
+import { buildDailyPain, PainNote } from "@domain/diary/dailyPain";
+import { DailyValue } from "@domain/time/dailySeries";
 import { toDayKey } from "@domain/time/localDay";
-import { DiaryHealthItem } from "../types/DiaryHealthItem";
-import { DailyValue } from "../types/DiaryHealthStatisticItem";
 
 // Local noon of a given day, so a note never crosses a day boundary in any timezone
 const at = (day: string, hour = 12) => dayjs(day).hour(hour).toISOString();
@@ -20,7 +18,7 @@ const at = (day: string, hour = 12) => dayjs(day).hour(hour).toISOString();
 const headache = (strengthOfPain: number) => ({ id: "h", name: "Headache", strengthOfPain });
 const backPain = (strengthOfPain: number) => ({ id: "b", name: "Back pain", strengthOfPain });
 
-const note = (id: string, date: string, symptoms: DiaryHealthItem["symptoms"] = []): DiaryHealthItem => ({
+const note = (id: string, date: string, symptoms: PainNote["symptoms"] = []): PainNote => ({
     id, date, symptoms,
 });
 
@@ -28,41 +26,6 @@ const series = (values: Record<string, number>): DailyValue[] =>
     Object.entries(values).map(([day, value]) => ({ day, value }));
 
 const NOW = dayjs("2026-03-31").hour(18).toDate();
-
-describe("getNoteScore", () => {
-    it("is the average pain of the note symptoms", () => {
-        expect(getNoteScore(note("1", at("2026-03-01"), [headache(6), backPain(2)]))).toBe(4);
-    });
-
-    it("is 0 for a 'feeling good' note", () => {
-        expect(getNoteScore(note("1", at("2026-03-01")))).toBe(0);
-    });
-});
-
-describe("buildOverallSeries", () => {
-    it("counts 'feeling good' notes as 0 instead of dropping them", () => {
-        const result = buildOverallSeries([
-            note("1", at("2026-03-01"), [headache(8)]),
-            note("2", at("2026-03-02")),
-        ]);
-
-        expect(result).toEqual(series({ "2026-03-01": 8, "2026-03-02": 0 }));
-    });
-
-    it("averages several notes of one day and sorts days", () => {
-        const result = buildOverallSeries([
-            note("3", at("2026-03-05"), [headache(2)]),
-            note("1", at("2026-03-01", 9), [headache(6)]),
-            note("2", at("2026-03-01", 20)),
-        ]);
-
-        expect(result).toEqual(series({ "2026-03-01": 3, "2026-03-05": 2 }));
-    });
-
-    it("skips notes with an invalid date", () => {
-        expect(buildOverallSeries([note("1", "not a date", [headache(5)])])).toEqual([]);
-    });
-});
 
 describe("buildSymptomSeries", () => {
     const notes = [
@@ -159,7 +122,7 @@ describe("calcTrend", () => {
             note("3", at("2026-03-30")),
         ];
 
-        expect(calcTrend(buildOverallSeries(notes), 7, NOW).direction).toBe("better");
+        expect(calcTrend(buildDailyPain(notes), 7, NOW).direction).toBe("better");
     });
 });
 

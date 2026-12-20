@@ -1,8 +1,8 @@
 import dayjs from "dayjs";
+import { buildDailyPain } from "@domain/diary/dailyPain";
 import { DiaryHistoryItem } from "@domain/diary/types";
+import { DailyValue } from "@domain/time/dailySeries";
 import { getLastDaysStart, toDayKey } from "@domain/time/localDay";
-import { buildOverallSeries } from "@features/healthStatistic/utils/statistic.utils";
-import { DailyValue } from "@features/healthStatistic/types/DiaryHealthStatisticItem";
 
 export type ExportPeriod = "month" | "quarter" | "halfYear" | "all";
 export type ExportFormat = "pdf" | "csv";
@@ -112,7 +112,7 @@ export const buildDiaryReport = (
     const fromDay = getExportStartDay(period, allNotes, now);
     const toDay = toDayKey(now);
     const notes = filterNotesByDays(allNotes, fromDay, toDay);
-    const daily = buildOverallSeries(notes);
+    const daily = buildDailyPain(notes);
 
     const symptomDays = new Set(notes.filter((n) => n.symptoms.length > 0).map((n) => toDayKey(n.date)));
     const goodDays = daily.filter((d) => !symptomDays.has(d.day)).length;

@@ -1,10 +1,4 @@
-
-/** One value per local calendar day */
-export interface DailyValue {
-    /** Local day, "YYYY-MM-DD" */
-    day: string;
-    value: number;
-};
+import { DailyValue } from "@domain/time/dailySeries";
 
 export type StatisticPeriod = "week" | "month" | "all";
 

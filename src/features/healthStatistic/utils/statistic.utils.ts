@@ -1,7 +1,8 @@
 import dayjs from "dayjs";
+import { groupNotesByDay, PainNote } from "@domain/diary/dailyPain";
+import { DailyValue, toDailySeries } from "@domain/time/dailySeries";
 import { getLastDaysStart, toDayKey } from "@domain/time/localDay";
-import { DiaryHealthItem } from "../types/DiaryHealthItem";
-import { DailyValue, ImpactGroup, StatisticPeriod, StormImpact, Trend } from "../types/DiaryHealthStatisticItem";
+import { ImpactGroup, StatisticPeriod, StormImpact, Trend } from "../types/DiaryHealthStatisticItem";
 
 /** A change of the average pain smaller than this is "stable" */
 export const TREND_THRESHOLD = 0.5;
@@ -11,53 +12,11 @@ export const PERIOD_DAYS: Record<Exclude<StatisticPeriod, "all">, number> = {
     month: 30,
 };
 
-/** Pain of one note: the average over its symptoms, 0 for a "feeling good" note */
-export const getNoteScore = (note: DiaryHealthItem): number => {
-    if (note.symptoms.length === 0) return 0;
-
-    const sum = note.symptoms.reduce((acc, s) => acc + s.strengthOfPain, 0);
-    return sum / note.symptoms.length;
-};
-
-const groupNotesByDay = (notes: DiaryHealthItem[]): Map<string, DiaryHealthItem[]> => {
-    const byDay = new Map<string, DiaryHealthItem[]>();
-
-    notes.forEach((note) => {
-        const d = dayjs(note.date);
-        if (!d.isValid()) return;
-
-        const key = toDayKey(d);
-        const list = byDay.get(key) ?? [];
-        list.push(note);
-        byDay.set(key, list);
-    });
-
-    return byDay;
-};
-
-const toSortedSeries = (byDay: Map<string, number>): DailyValue[] => {
-    return [...byDay.entries()]
-        .map(([day, value]) => ({ day, value }))
-        .sort((a, b) => a.day.localeCompare(b.day));
-};
-
-/** Average pain per day. Every note counts, "feeling good" notes count as 0 */
-export const buildOverallSeries = (notes: DiaryHealthItem[]): DailyValue[] => {
-    const result = new Map<string, number>();
-
-    groupNotesByDay(notes).forEach((dayNotes, day) => {
-        const sum = dayNotes.reduce((acc, n) => acc + getNoteScore(n), 0);
-        result.set(day, sum / dayNotes.length);
-    });
-
-    return toSortedSeries(result);
-};
-
 /**
  * Pain of one symptom per day: the strongest value of that day.
  * A day with notes that do not mention the symptom counts as 0 (the symptom was absent).
  */
-export const buildSymptomSeries = (notes: DiaryHealthItem[], symptomId: string): DailyValue[] => {
+export const buildSymptomSeries = (notes: PainNote[], symptomId: string): DailyValue[] => {
     const result = new Map<string, number>();
 
     groupNotesByDay(notes).forEach((dayNotes, day) => {
@@ -68,11 +27,11 @@ export const buildSymptomSeries = (notes: DiaryHealthItem[], symptomId: string):
         result.set(day, max);
     });
 
-    return toSortedSeries(result);
+    return toDailySeries(result);
 };
 
 /** Symptoms mentioned at least once, the most frequent first */
-export const listSymptoms = (notes: DiaryHealthItem[]): { id: string; name: string }[] => {
+export const listSymptoms = (notes: PainNote[]): { id: string; name: string }[] => {
     const counts = new Map<string, { id: string; name: string; count: number }>();
 
     notes.forEach(n => n.symptoms.forEach((s) => {
@@ -154,7 +113,7 @@ export const aggregateDailyMax = (datetime: string[], values: number[]): DailyVa
         result.set(key, Math.max(result.get(key) ?? 0, v));
     });
 
-    return toSortedSeries(result);
+    return toDailySeries(result);
 };
 
 /** Daily max Kp from which a day is a storm day: "5−" (4.67) already counts as G1 */
