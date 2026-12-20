@@ -4,6 +4,7 @@ type V6Theme = typeof themes.light;
 
 interface OwnGrays {
     card: string;
+    press: string;
     highlight: string;
     control: string;
     controlPress: string;
@@ -15,14 +16,16 @@ interface OwnGrays {
 // Own grays instead of the palette steps: in the dark theme the steps are too far from the screen color,
 // so cards and buttons stood out too much. The light card is as dark as it can be:
 // on a darker one `textFaint` gets below 4.5:1 and the chart colors come close to 3:1.
-const createSurfaces = (theme: V6Theme, { card, highlight, control, controlPress }: OwnGrays) => ({
+const createSurfaces = (theme: V6Theme, { card, press, highlight, control, controlPress }: OwnGrays) => ({
     /** Cards on the screen: Paper, List, chips */
     surfaceCard: card,
+    /** Pressed card or row: a soft change, between the card and `surfaceHighlight` */
+    surfacePress: press,
     /** Block inside a card. The same as the screen: level and chart colors lose contrast on the next gray */
     surfaceNested: theme["color-1"],
     /** Input field on a sheet */
     surfaceField: card,
-    /** Selected or current item, pressed row */
+    /** Selected or current item */
     surfaceHighlight: highlight,
     bottomSheetBg: theme["color-1"],
 
@@ -38,6 +41,7 @@ export const palette = {
         ...themes.light,
         ...createSurfaces(themes.light, {
             card: "#ebe8ed",
+            press: "#e3e0e6",
             highlight: "#dcd8e0",
             control: "#d7d3dc",
             controlPress: "#cbc6d1",
@@ -62,6 +66,7 @@ export const palette = {
         ...themes.dark,
         ...createSurfaces(themes.dark, {
             card: "#2a282d",
+            press: "#312f35",
             highlight: "#3a373e",
             control: "#423f47",
             controlPress: "#514e57",

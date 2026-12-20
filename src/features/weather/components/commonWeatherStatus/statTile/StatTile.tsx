@@ -23,7 +23,7 @@ const StatTile: React.FC<Props> = ({ icon, label, children, onPress }) => {
             items="center"
             justify="center"
             onPress={onPress}
-            opacity={onPress ? "1 press:0.7" : undefined}
+            pressable={!!onPress}
         >
             {icon}
             {children}

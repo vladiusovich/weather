@@ -20,7 +20,7 @@ const defaultProps = {
     py: "3-5",
     // space between the icons and the text
     gap: "2",
-    bg: "surfaceCard hover:surfaceHighlight press:surfaceHighlight",
+    bg: "surfaceCard hover:surfacePress press:surfacePress",
 } as const;
 
 // own texts instead of the ones ListItem creates from strings: in v3 those give the title

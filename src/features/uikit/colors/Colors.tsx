@@ -5,7 +5,7 @@ import UiSection, { UiVariant } from "../UiSection";
 
 const backgrounds = [
     "background", "surfaceNested", "bottomSheetBg",
-    "surfaceCard", "surfaceField", "surfaceHighlight",
+    "surfaceCard", "surfacePress", "surfaceField", "surfaceHighlight",
 ];
 
 const stateBackgrounds = [

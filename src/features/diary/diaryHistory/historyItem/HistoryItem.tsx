@@ -26,9 +26,8 @@ const HistoryItem: React.FC<HistoryItemProps> = ({
         <UI.Paper
             overflow="hidden"
             pl="4"
-            opacity="1 press:0.85"
+            pressable
             scale="1 press:0.99"
-            transition="quick"
             onPress={() => onPress?.(data)}
             onLongPress={() => onLongPress?.(data)}
             accessibilityRole="button"
