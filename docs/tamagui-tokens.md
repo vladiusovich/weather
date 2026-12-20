@@ -17,7 +17,7 @@ npx tsx -e 'import { themes } from "./themes"; console.log(themes.light.surfaceC
 
 ## Themes
 
-There are two themes, `light` and `dark`: v6 grays with our teal accent. The app follows the system or the setting.
+There are two themes, `light` and `dark`: v6 grays with our teal accent. Cards, highlights and button fills have their own grays, see "Surfaces". The app follows the system or the setting.
 
 **Use the names below, not the palette steps.** `color-1`…`color-11` exist (11 is the main text), but the same step reads differently in the light and in the dark theme. The other v6 themes (`accent`, `level2`, `red`…) are not included, so the `theme` prop has nothing to switch to: use color tokens.
 
@@ -27,10 +27,15 @@ There are two themes, `light` and `dark`: v6 grays with our teal accent. The app
 | --- | --- |
 | `background` | screen |
 | `surfaceCard` | cards: `Paper`, `List`, chips |
+| `surfacePress` | pressed card or list row, between the card and `surfaceHighlight` |
 | `surfaceNested` | block inside a card: forecast item, comment, today row. It is the same color as the screen, so never put it directly on the screen |
 | `surfaceField` | input field on a sheet |
-| `surfaceHighlight` | selected chip, current forecast hour, pressed row, empty part of a track. Level and chart colors have too little contrast on it |
+| `surfaceHighlight` | selected chip, current forecast hour, empty part of a track, lines between rows. Level and chart colors have too little contrast on it |
 | `bottomSheetBg` | sheet body (`SheetView`) |
+
+`surfaceCard`, `surfacePress`, `surfaceField`, `surfaceHighlight`, `control` and `controlPress` are not palette steps: their values are set for each theme in `src/theme/palette.ts`. In the dark theme the v6 steps are too far from the screen color, and cards stood out too much. Don't make the light card darker: `textFaint` on it has a contrast of 4.51:1 (4.5:1 is the minimum for text), and the weakest chart color 3.08:1 (the minimum is 3:1).
+
+A `Paper` with `onPress` also gets `pressable`: it changes the background to `surfacePress` while pressed. Don't use `opacity` for that, it fades the text too.
 
 ```tsx
 <UI.Paper>                                   {/* surfaceCard */}
@@ -110,14 +115,16 @@ Also `xs` 2, `sm` 4, `md` 6, `lg` 8, `xl` 12, `2xl` 16, `3xl` 24, `4xl` 32, `ful
 
 ### Font size
 
-| `1` | `2` | `3` | `4` | `5` | `6` | `7` | `8` | `9` | `10` | `11` | `12` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 11 | 12 | 13 | 14 | 16 | 18 | 21 | 25 | 30 | 36 | 42 | 50 |
+| | `1` | `2` | `3` | `4` | `5` | `6` | `7` | `8` | `9` | `10` | `11` | `12` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Android, iOS | 13 | 14 | 15 | 17 | 19 | 22 | 25 | 30 | 35 | 42 | 50 | 60 |
+| Web | 11 | 12 | 13 | 14 | 16 | 18 | 21 | 25 | 30 | 36 | 42 | 50 |
 
-These are the v6 sizes. `FONT_SCALE` in `src/theme/fonts.ts` changes all of them at once, `MIN_FONT_SIZE` (11) is the lower limit. Control heights don't depend on this scale. The body font has weight 400, headings 600–800.
+These are the v6 sizes; v6 has a larger scale on phones than on the web. `xs` is 12 on both, so on a phone it is one step below `1`. `2xs` is our own size, equal to `MIN_FONT_SIZE` (11). `FONT_SCALE` in `src/theme/fonts.ts` changes all of them at once, `MIN_FONT_SIZE` (11) is the lower limit. Control heights don't depend on this scale. The body font has weight 400, headings 600–800.
 
 Which size to take:
 
+- `2xs`, `xs`: text of chips and their counters only;
 - `1`: captions, hints, details, the "Today" / "Tomorrow" rows;
 - `2`: card titles, input text, ordinary text;
 - `3`: the main value of a card;
@@ -138,7 +145,7 @@ Icons take numbers: `<Plus size={20} />`. A string there means a font size.
 Write them inside the value, after the base value:
 
 ```tsx
-<UI.Paper opacity="1 press:0.7" />
+<UI.View opacity="1 press:0.7" />
 <UI.Button bg="red-9 press:red-10" />
 <UI.XStack transition="quick" opacity="1 enter:0" y="0 enter:-8px" />
 <UI.View p="3 md:5" />
