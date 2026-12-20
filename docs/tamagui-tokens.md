@@ -1,6 +1,6 @@
 # Tamagui tokens in this project
 
-We use Tamagui 3 with Config v6 (`createV6Config` from `@tamagui/config/v6-base`). On top of it: our themes (`themes.ts`; surfaces, text and accent are in `src/theme/palette.ts`) and animation presets (`src/theme/animations*.ts`), see `tamagui.config.ts`. Spacing and control sizes are the v6 defaults, fonts are the v6 ones made a bit smaller (`src/theme/fonts.ts`). Only the presets `100ms`, `quick`, `quicker` and `quickest` exist; add a new one to both the native and the web file. The Tailwind colors of v6 (`blue-500`) are not included.
+We use Tamagui 3 with Config v6 (`createV6Config` from `@tamagui/config/v6-base`). On top of it: our themes (`themes.ts`; surfaces, text and accent are in `src/theme/palette.ts`) and animation presets (`src/theme/animations*.ts`), see `tamagui.config.ts`. Spacing, control heights and font sizes are the v6 defaults (`src/theme/fonts.ts`, `src/theme/sizing.ts`); headings and the text of controls are smaller than in v6, see "Font size". Only the presets `100ms`, `quick`, `quicker` and `quickest` exist; add a new one to both the native and the web file. The Tailwind colors of v6 (`blue-500`) are not included.
 
 To check a value, build the themes and print them:
 
@@ -112,13 +112,22 @@ Also `xs` 2, `sm` 4, `md` 6, `lg` 8, `xl` 12, `2xl` 16, `3xl` 24, `4xl` 32, `ful
 
 | `1` | `2` | `3` | `4` | `5` | `6` | `7` | `8` | `9` | `10` | `11` | `12` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 11 | 11 | 11 | 12 | 14 | 15 | 18 | 21 | 26 | 31 | 36 | 43 |
+| 11 | 12 | 13 | 14 | 16 | 18 | 21 | 25 | 30 | 36 | 42 | 50 |
 
-These are the v6 sizes × 0.85, but not less than 11, so `1`–`3` differ only in line height (`FONT_SCALE` and `MIN_FONT_SIZE` in `src/theme/fonts.ts`). Button heights don't depend on this scale. The body font has weight 400, headings 600–800.
+These are the v6 sizes. `FONT_SCALE` in `src/theme/fonts.ts` changes all of them at once, `MIN_FONT_SIZE` (11) is the lower limit. Control heights don't depend on this scale. The body font has weight 400, headings 600–800.
+
+Which size to take:
+
+- `1`: captions, hints, details, the "Today" / "Tomorrow" rows;
+- `2`: card titles, input text, ordinary text;
+- `3`: the main value of a card;
+- `4` and up: large figures; the current temperature is `10`.
+
+`UI.Typo.H1`–`H6` use the sizes `8`–`3`, two steps smaller than in Tamagui. Always set `fontSize` on `UI.Typo.Text`: without it the text is 14 and ignores the scale.
 
 ## Control sizes (`size`)
 
-Buttons, switches, checkboxes and list items take `xs`, `sm`, `md` (default), `lg`, `xl`: 24, 32, 36, 40 and 48 high. They are set in `src/theme/sizing.ts`; own sizes go there too. Main buttons are `xl`. Anything below 48 needs `hitSlop` when it is an important target.
+Buttons, switches, checkboxes and list items take `xs`, `sm`, `md` (default), `lg`, `xl`: 24, 32, 36, 40 and 48 high. They are set in `src/theme/sizing.ts`; own sizes go there too. Main buttons are `xl`. Anything below 48 needs `hitSlop` when it is an important target. The text of buttons and of checkbox and switch labels is set separately, in `TEXT_SIZES` in the same file: `1`, `2`, `2`, `3`, `4` for `xs`–`xl`. The heights are calculated from the v6 fonts, so changing the text doesn't change them.
 
 A button with `flex` shares the row with others and has narrow side padding, so that a long label fits.
 
