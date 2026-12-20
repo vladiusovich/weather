@@ -500,6 +500,12 @@
                 "description": "Log how you feel to see how the weather affects you",
                 "action": "Add note"
             },
+            "loadError": {
+                "header": "Couldn't load the diary",
+                "description": "Something went wrong while reading your notes. Please try again.",
+                "action": "Try again",
+                "stale": "Couldn't refresh the list. Pull down to try again."
+            },
             "menu": {
                 "title": "Note"
             },

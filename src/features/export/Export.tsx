@@ -97,6 +97,14 @@ const Export = () => {
     };
 
     const isEmpty = report.notes.length === 0;
+    // the diary could not be read at all: "no notes" would be wrong
+    const hasLoadError = history.error !== null && !history.isLoaded;
+
+    const getSummary = () => {
+        if (hasLoadError) return t("screens.diary.loadError.header");
+        if (isEmpty) return t("screens.export.empty");
+        return t("screens.export.summary", { count: report.notes.length, days: report.daysWithNotes });
+    };
 
     return (
         <UI.ScreenWrapper Component={ScrollView} contentContainerStyle={{ gap: 20 }}>
@@ -158,9 +166,7 @@ const Export = () => {
 
             <UI.YStack gap="2">
                 <UI.Typo.Text color="textMuted" text="center">
-                    {isEmpty
-                        ? t("screens.export.empty")
-                        : t("screens.export.summary", { count: report.notes.length, days: report.daysWithNotes })}
+                    {getSummary()}
                 </UI.Typo.Text>
                 <UI.XStack gap="2">
                     {!isWebExport() && (

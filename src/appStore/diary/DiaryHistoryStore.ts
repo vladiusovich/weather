@@ -16,8 +16,10 @@ export interface DiaryNotice {
 class DiaryHistoryStore {
     public data: DiaryHistoryItem[] = [];
     public isLoading: boolean = false;
-    /** True once the first fetch has finished: lets the UI tell "loading" from "empty" */
+    /** True once the notes have been read: lets the UI tell "loading" and "failed" from "empty" */
     public isLoaded: boolean = false;
+    /** Why the last fetch failed; `data` then keeps what was read before */
+    public error: unknown = null;
     /** Short confirmation shown on the diary screen after a change */
     public notice: DiaryNotice | null = null;
 
@@ -27,13 +29,16 @@ class DiaryHistoryStore {
             data: observable.ref,
             isLoading: observable,
             isLoaded: observable,
+            error: observable.ref,
             notice: observable,
         });
     }
 
+    /** Never rejects: a failure is kept in `error` */
     public async fetch() {
         runInAction(() => {
             this.isLoading = true;
+            this.error = null;
         });
 
         try {
@@ -42,11 +47,16 @@ class DiaryHistoryStore {
             runInAction(() => {
                 // unchanged notes keep their objects, so memoized list rows skip re-rendering
                 this.data = reuseUnchanged(this.data, history, "id");
+                this.isLoaded = true;
+            });
+        } catch (e) {
+            console.warn("Diary: failed to read the notes", e);
+            runInAction(() => {
+                this.error = e;
             });
         } finally {
             runInAction(() => {
                 this.isLoading = false;
-                this.isLoaded = true;
             });
         }
     }

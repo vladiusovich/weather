@@ -27,6 +27,16 @@ const makeService = (notes: TestNote[] = [note("a"), note("b")]) => {
 const ids = (diaryHistoryStore: DiaryHistoryStore) => diaryHistoryStore.data.map((n) => n.id);
 
 describe("DiaryHistoryStore", () => {
+    let warn: jest.SpyInstance;
+
+    beforeEach(() => {
+        warn = jest.spyOn(console, "warn").mockImplementation(() => { });
+    });
+
+    afterEach(() => {
+        warn.mockRestore();
+    });
+
     describe("fetch", () => {
         it("loads the history and marks it as loaded", async () => {
             const diaryHistoryStore = new DiaryHistoryStore(makeService() as any);
@@ -46,23 +56,39 @@ describe("DiaryHistoryStore", () => {
             const diaryHistoryStore = new DiaryHistoryStore(service as any);
             await diaryHistoryStore.fetch();
 
-            service.getHistory.mockRejectedValueOnce(new Error("db is locked"));
-            await expect(diaryHistoryStore.fetch()).rejects.toThrow("db is locked");
+            const error = new Error("db is locked");
+            service.getHistory.mockRejectedValueOnce(error);
+            await diaryHistoryStore.fetch();
 
+            expect(diaryHistoryStore.error).toBe(error);
             expect(ids(diaryHistoryStore)).toEqual(["a", "b"]);
             expect(diaryHistoryStore.isLoading).toBe(false);
             expect(diaryHistoryStore.isLoaded).toBe(true);
         });
 
-        it("marks the first load as finished even when it fails, so the UI leaves the skeleton", async () => {
+        it("does not pass a failed first load off as an empty diary", async () => {
             const service = makeService();
             service.getHistory.mockRejectedValueOnce(new Error("db is locked"));
             const diaryHistoryStore = new DiaryHistoryStore(service as any);
 
-            await expect(diaryHistoryStore.fetch()).rejects.toThrow();
+            await diaryHistoryStore.fetch();
 
-            expect(diaryHistoryStore.data).toEqual([]);
+            expect(diaryHistoryStore.error).not.toBeNull();
+            expect(diaryHistoryStore.isLoading).toBe(false);
+            expect(diaryHistoryStore.isLoaded).toBe(false);
+        });
+
+        it("clears the error when a retry succeeds", async () => {
+            const service = makeService();
+            service.getHistory.mockRejectedValueOnce(new Error("db is locked"));
+            const diaryHistoryStore = new DiaryHistoryStore(service as any);
+            await diaryHistoryStore.fetch();
+
+            await diaryHistoryStore.fetch();
+
+            expect(diaryHistoryStore.error).toBeNull();
             expect(diaryHistoryStore.isLoaded).toBe(true);
+            expect(ids(diaryHistoryStore)).toEqual(["a", "b"]);
         });
     });
 
@@ -128,7 +154,6 @@ describe("DiaryHistoryStore", () => {
         });
 
         it("brings the note back and says so when the delete fails", async () => {
-            const warn = jest.spyOn(console, "warn").mockImplementation(() => { });
             const service = makeService();
             service.deleteNote.mockRejectedValueOnce(new Error("db is locked"));
             const diaryHistoryStore = new DiaryHistoryStore(service as any);
@@ -139,7 +164,6 @@ describe("DiaryHistoryStore", () => {
 
             expect(ids(diaryHistoryStore)).toEqual(["a", "b"]);
             expect(diaryHistoryStore.notice?.kind).toBe("deleteFailed");
-            warn.mockRestore();
         });
     });
 
