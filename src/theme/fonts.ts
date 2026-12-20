@@ -12,12 +12,19 @@ const mapScale = <T extends object>(scale: T, fn: (value: number, name: string) 
 
 const isNumericName = (name: string) => Number.isFinite(Number(name));
 
-const scaleFont = <T extends { size: object; lineHeight: object }>(font: T): T => ({
+const scaleFont = <T extends { size: object; lineHeight: object }>(font: T) => ({
     ...font,
-    size: mapScale(font.size, value => Math.max(MIN_FONT_SIZE, Math.round(value * FONT_SCALE))),
+    size: {
+        ...mapScale(font.size, value => Math.max(MIN_FONT_SIZE, Math.round(value * FONT_SCALE))),
+        /** The smallest text: one step below `xs`, the smallest size of v6 on a phone */
+        "2xs": MIN_FONT_SIZE,
+    },
     // control heights are calculated from the named line heights ("sm", "lg"): those stay, or buttons get lower
-    lineHeight: mapScale(font.lineHeight, (value, name) =>
-        (isNumericName(name) ? Math.round(value * FONT_SCALE) : value)),
+    lineHeight: {
+        ...mapScale(font.lineHeight, (value, name) =>
+            (isNumericName(name) ? Math.round(value * FONT_SCALE) : value)),
+        "2xs": Math.round(MIN_FONT_SIZE * 1.4),
+    },
 });
 
 export const fonts = {

@@ -24,10 +24,10 @@ const CounterLabel = styled(Text, {
         size: {
             sm: { fontSize: 10 },
             md: {
-                fontSize: "1"
+                fontSize: "2xs"
             },
             lg: {
-                fontSize: "1"
+                fontSize: "xs"
             },
         },
     },
