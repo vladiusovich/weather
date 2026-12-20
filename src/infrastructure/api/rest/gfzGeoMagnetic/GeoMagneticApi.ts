@@ -1,14 +1,9 @@
 import GfzGeoMagneticRequest from "@appTypes/geoMagnetic/gfzGeoMagneticRequest";
 import GfzGeoMagneticResponse from "@appTypes/geoMagnetic/gfzGeoMagneticResponse";
-import apiUrls from "../apiUrls";
-import AxiosHttpClient from "../core/httpClient/AxiosHttpClient";
 import { IHttpClient } from "../core/httpClient/IHttpClient";
 
 class GeoMagneticApi {
-    private httpClient: IHttpClient = new AxiosHttpClient({
-        baseURL: apiUrls.geoMagnetic,
-        timeout: 10000,
-    });
+    constructor(private readonly httpClient: IHttpClient) {}
 
     public async fetchData(request: GfzGeoMagneticRequest) {
         const d = await this.httpClient.request<GfzGeoMagneticResponse>({

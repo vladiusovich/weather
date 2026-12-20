@@ -1,15 +1,10 @@
 import { NoaaKpForecastResponse } from "@appTypes/spaceWeather/noaaKpForecastResponse";
 import { NoaaAlertsResponse } from "@appTypes/spaceWeather/noaaAlertsResponse";
-import apiUrls from "../apiUrls";
-import AxiosHttpClient from "../core/httpClient/AxiosHttpClient";
 import { IHttpClient } from "../core/httpClient/IHttpClient";
 
 /** NOAA Space Weather Prediction Center: public, keyless JSON products */
 class NoaaSpaceWeatherApi {
-    private httpClient: IHttpClient = new AxiosHttpClient({
-        baseURL: apiUrls.noaaSpaceWeather,
-        timeout: 10000,
-    });
+    constructor(private readonly httpClient: IHttpClient) {}
 
     /** Planetary Kp for the past week plus the ~3-day forecast, 3-hour steps */
     public async fetchKpForecast() {
