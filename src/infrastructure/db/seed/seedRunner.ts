@@ -2,18 +2,13 @@ import { DbContextType } from "..";
 import { BaseSeederType, SeederOptionsType } from "./baseSeedType";
 import { SymptomsSeed } from "./seeders/symptoms.seeder";
 
-const seeders: BaseSeederType[] = [];
-
-export const addSeeder = (seeder: BaseSeederType) => {
-    seeders.push(seeder);
-};
-
-const registrateSeeders = (dbContext: DbContextType) => {
-    addSeeder(new SymptomsSeed(dbContext));
-};
+// a new list on every run: startup can be retried with another DB context
+const createSeeders = (dbContext: DbContextType): BaseSeederType[] => [
+    new SymptomsSeed(dbContext),
+];
 
 export const runSeeds = async (dbContext: DbContextType, options: SeederOptionsType) => {
-    registrateSeeders(dbContext);
+    const seeders = createSeeders(dbContext);
 
     // console.log(`🌱 Running seeders (count: ${seeders.length})...\n`);
 

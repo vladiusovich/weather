@@ -1,4 +1,9 @@
 {
+    "startupError": {
+        "header": "The app couldn't start",
+        "description": "Your notes are still on this device. Try again, and if it doesn't help, restart the app. Don't uninstall it: that would delete your notes.",
+        "retry": "Try again"
+    },
     "meteo": {
         "errors": {
             "location": {

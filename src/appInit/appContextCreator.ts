@@ -23,10 +23,11 @@ export class AppContextCreator {
 
     private async init() {
         try {
+            // first, so that the error screen is translated whatever fails next
+            await this.runStep(this.initI18n);
             await this.runStep(this.initDb);
             await this.runStep(this.runMigrations);
             await this.runStep(this.seedData);
-            await this.runStep(this.initI18n);
             await this.runStep(this.initApi);
             await this.runStep(this.initServices);
             await this.runStep(this.initStores);

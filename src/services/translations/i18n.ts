@@ -19,7 +19,8 @@ const resources = {
 
 
 const resolveInitialLanguage = async (): Promise<LangCode> => {
-    const savedLang = await AsyncStorage.getItem("appLang") as LangCode;
+    // an unreadable setting must not stop the app from starting
+    const savedLang = await AsyncStorage.getItem("appLang").catch(() => null) as LangCode | null;
 
     if (savedLang) {
         return savedLang;
@@ -43,11 +44,9 @@ export const initResources = async (): Promise<TFunction> => {
     if (initialized) {
         return Promise.resolve(t);
     }
-    initialized = true;
-
     const lng = await resolveInitialLanguage();
 
-    return registerPlugin(initReactI18next)
+    const translate = await registerPlugin(initReactI18next)
         .init({
             resources,
             lng,
@@ -61,6 +60,10 @@ export const initResources = async (): Promise<TFunction> => {
             returnNull: false,
             returnEmptyString: false,
         });
+
+    // only now: a failed init must run again on a startup retry
+    initialized = true;
+    return translate;
 };
 
 export const currentLanguage = () => (i18n.language);
