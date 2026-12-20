@@ -62,7 +62,7 @@ A well-being diary with weather and geomagnetic context. Notes with symptoms and
 ```
 app/                      expo-router screens (thin: render a feature component)
   (tabs)/                 bottom tabs: diary (index), healthStatistic, weather (hideable in settings)
-  diary/ settings/ solarTransition/ geoMagnetic/ pressure/ temperature/ humidity/ airQuality/ pollen/ dev/
+  diary/ settings/ solarTransition/ geoMagnetic/ pressure/ temperature/ humidity/ wind/ airQuality/ pollen/ dev/
 src/
   appInit/                app bootstrap and DI (see "App startup")
   appStore/               global MobX stores (weather, diary)
@@ -165,12 +165,12 @@ Never edit migrations that are already applied: add a new one. To start from an 
 
 No API keys are needed.
 
-- [Open-Meteo](https://open-meteo.com/en/docs): forecast (current / hourly / daily); hourly data runs 48 hours back and 72 hours ahead for the weather factors (pressure changes, temperature swings, humidity and mugginess). Notes: `src/infrastructure/api/rest/openMeteo/README.md`
+- [Open-Meteo](https://open-meteo.com/en/docs): forecast (current / hourly / daily); hourly data runs 48 hours back and 72 hours ahead for the weather factors (pressure changes, temperature swings, humidity and mugginess, wind). Notes: `src/infrastructure/api/rest/openMeteo/README.md`
 - [Open-Meteo Air Quality](https://open-meteo.com/en/docs/air-quality-api): CAMS European AQI, pollutants and pollen (Europe only), hourly over the same range; a separate request that never blocks the weather screen. Notes: `src/infrastructure/api/rest/openMeteoAirQuality/README.md`
 - [NOAA SWPC](https://services.swpc.noaa.gov/): real-time Kp with the 3-day forecast and storm bulletins, for the Kp tile and the geomagnetic screen. Notes: `src/infrastructure/api/rest/noaaSpaceWeather/README.md`
 - [GFZ Kp index](https://kp.gfz-potsdam.de/en/data): definitive Kp archive, for the statistics (Kp overlay, storm analysis). Notes: `src/infrastructure/api/rest/gfzGeoMagnetic/README.md`
 
-Why two Kp sources, how time zones and scales work: [docs/geomagnetic.md](docs/geomagnetic.md). How pressure changes are rated: [docs/pressure.md](docs/pressure.md); temperature swings: [docs/temperature.md](docs/temperature.md); humidity and mugginess: [docs/humidity.md](docs/humidity.md); air quality: [docs/airQuality.md](docs/airQuality.md); pollen: [docs/pollen.md](docs/pollen.md). Note: `cacheTimeInSeconds` in the API clients has no effect yet, `AxiosHttpClient` does not implement caching.
+Why two Kp sources, how time zones and scales work: [docs/geomagnetic.md](docs/geomagnetic.md). How pressure changes are rated: [docs/pressure.md](docs/pressure.md); temperature swings: [docs/temperature.md](docs/temperature.md); humidity and mugginess: [docs/humidity.md](docs/humidity.md); wind: [docs/wind.md](docs/wind.md); air quality: [docs/airQuality.md](docs/airQuality.md); pollen: [docs/pollen.md](docs/pollen.md). Note: `cacheTimeInSeconds` in the API clients has no effect yet, `AxiosHttpClient` does not implement caching.
 
 Location comes from `expo-location` (foreground permission), see `src/features/weather/hooks/useCurrentLocation.ts`. The weather screen shows the nearest place (city, or the closest area plus country) from `Location.reverseGeocodeAsync`: the system geocoder, no API key and no extra package. It is resolved after the coordinates and doesn't block the weather; until it resolves, or if the geocoder finds nothing (for example, Android without Google Play Services or offline), coordinates are shown. The place can't be chosen manually yet.
 
@@ -200,6 +200,7 @@ eas build -p android --profile production   # store build, version auto-incremen
 - [Atmospheric pressure](docs/pressure.md): hourly data range, how 24-hour and 3-hour changes are rated, default thresholds and the plan for personal ones, units
 - [Temperature swings](docs/temperature.md): day means against the previous day, why not hourly changes, thresholds
 - [Humidity and mugginess](docs/humidity.md): why the dew point and not relative humidity, levels and their nuances (cold, heat, one humid hour), outdoor vs indoor air and the indoor estimate, the two charts
+- [Wind](docs/wind.md): why there are no levels, m/s units, where the arrow points, calm, prevailing direction of a day, the compass and the hourly strip
 - [Air quality](docs/airQuality.md): why it matters for asthma, the European AQI bands and EEA advice, levels for sensitive people, WHO guidelines, cleanest daytime hours, what the model doesn't see
 - [Pollen](docs/pollen.md): six types (Europe only), daily mean vs hourly peak, default thresholds per plant, thunderstorm asthma and cross-reactions, limitations
 

@@ -12,7 +12,8 @@ weather screen was removed: the card shows the same current value. It is the thi
 ## Data
 
 - Source: Open-Meteo forecast, hourly series for the weather screen's location, all at 2 m:
-  - `relative_humidity_2m` (%): was already requested for the hourly forecast strip;
+  - `relative_humidity_2m` (%): shown on the card and the screen (the hourly forecast strip had it
+    before; now it shows "feels like" there, see [wind.md](wind.md#screen));
   - `dew_point_2m` (°C): added for this feature;
   - `temperature_2m` (°C): already requested; drawn next to the dew point and used for the indoor estimate.
 - It comes with the weather; no extra request. The hourly range is 48 hours back to 72 hours

@@ -13,4 +13,5 @@ Experience the precision and convenience of Open-Meteo's Forecast API, providing
 - Variables are listed in `src/services/weather/openMeteo.constants.ts`; the store adds the location and `timezone: "GMT"`, so all times come in UTC without a suffix (`2026-12-02T20:00`).
 - `past_hours=48` and `forecast_hours=72` set the hourly range for the pressure changes (see [docs/pressure.md](../../../../../docs/pressure.md)). They don't touch `daily`, which stays "today + 6 days". Don't use `past_days`: it shifts `daily` too.
 - Hourly `relative_humidity_2m` and `dew_point_2m` feed the humidity screen (see [docs/humidity.md](../../../../../docs/humidity.md)). The API also has daily humidity and dew point aggregates (`relative_humidity_2m_mean/max/min`, `dew_point_2m_mean/max/min`), but with `timezone: "GMT"` they are computed over GMT days, so the app builds local days from hourly values instead.
+- Hourly `wind_speed_10m`, `wind_gusts_10m` and `wind_direction_10m` feed the wind screen (see [docs/wind.md](../../../../../docs/wind.md)). `wind_speed_unit: "ms"` is required: the default is km/h.
 - Free for non-commercial use, with daily request limits.
