@@ -47,6 +47,8 @@ export type DayPollen = {
     types: PollenTypeDay[];
     /** The worst type's level; null without data or with no pollen in the air: there is nothing to rate */
     level: FactorLevel | null;
+    /** Whether the forecast covers most of the day: tells "no pollen" from "no data" */
+    hasData: boolean;
     /** The type that matters most: the highest level, then the highest share of its "high" threshold */
     main: PollenTypeDay | null;
 };
@@ -85,6 +87,7 @@ export const calcDayPollen = (
         day: toDayKey(day),
         types,
         level: types[0]?.level ?? null,
+        hasData: withData.length > 0,
         main: types[0] ?? null,
     };
 };

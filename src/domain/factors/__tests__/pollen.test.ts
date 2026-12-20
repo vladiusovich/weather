@@ -61,6 +61,7 @@ describe("calcDayPollen", () => {
     it("has no rating with no pollen in the air", () => {
         const day = calcDayPollen(makeSeries(), now);
 
+        expect(day.hasData).toBe(true);
         expect(day.level).toBeNull();
         expect(day.types).toEqual([]);
         expect(day.main).toBeNull();
@@ -76,6 +77,7 @@ describe("calcDayPollen", () => {
     it("has no rating without data", () => {
         const day = calcDayPollen(emptySeries, now);
 
+        expect(day.hasData).toBe(false);
         expect(day.level).toBeNull();
         expect(day.main).toBeNull();
     });
