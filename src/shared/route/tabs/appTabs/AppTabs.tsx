@@ -71,8 +71,12 @@ const AppTabs: React.FC<AppTabsProps> = ({
                     borderColor={isDark ? "rgba(255,255,255,0.12)" : theme["border-color"]}
                 >
                     <BlurView
-                        intensity={70}
-                        tint={isDark ? "dark" : "light"}
+                        // it sets both the blur and the opacity of the tint: a higher one hides what is behind the bar
+                        intensity={50}
+                        // Android: makes up for the lower intensity, so the blur stays as strong as with 70
+                        blurReductionFactor={3}
+                        // the "dark" tint is the color of the screen: the bar was not visible on it
+                        tint={isDark ? "systemUltraThinMaterialDark" : "light"}
                         // real blur on Android: needs a blurTarget (the focused screen, see AppTabsRouter)
                         blurMethod="dimezisBlurView"
                         blurTarget={blurTarget}
