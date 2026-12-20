@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { generateUUID } from "@utils/generateUUID";
 import { diaryHistoryRecords, diaryHistoryRecordsToSymptoms } from "../schema";
 import { DbClient, DbTransaction } from "./types/dbClient";
-import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
+import { DiaryHistoryItem } from "@domain/diary/types";
 
 const insertSymptomLinks = (tx: DbTransaction, recordId: string, data: DiaryHistoryItem) => {
     if (data.symptoms.length === 0) {

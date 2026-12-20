@@ -8,12 +8,12 @@ import {
     normalizeDayRange,
 } from "../utils/filterNotes";
 import { DiaryFilter, EMPTY_DIARY_FILTER, NO_SYMPTOMS_ID } from "@appTypes/diary/DiaryFilter";
-import { DiaryHistoryItem, Symptom } from "@appTypes/diary/DiaryHistoryItem";
+import { DiaryHistoryItem, NoteSymptom } from "@domain/diary/types";
 
-const headache: Symptom = { id: "s1", name: "headache", code: "headache", strengthOfPain: 5 };
-const nausea: Symptom = { id: "s2", name: "Nausea", strengthOfPain: 3 };
+const headache: NoteSymptom = { id: "s1", name: "headache", strengthOfPain: 5 };
+const nausea: NoteSymptom = { id: "s2", name: "Nausea", strengthOfPain: 3 };
 
-const note = (id: string, date: Date, symptoms: Symptom[] = [], comment: string | null = null): DiaryHistoryItem => ({
+const note = (id: string, date: Date, symptoms: NoteSymptom[] = [], comment: string | null = null): DiaryHistoryItem => ({
     id,
     date: date.toISOString(),
     comment,
@@ -31,7 +31,7 @@ const notes = [
 const labels: Record<string, string> = { headache: "Головная боль" };
 const options = {
     now,
-    getSymptomLabel: (s: Symptom) => labels[s.code ?? ""] ?? s.name,
+    getSymptomLabel: (s: NoteSymptom) => labels[s.name] ?? s.name,
     noSymptomsLabel: "Без симптомов",
 };
 
@@ -153,10 +153,10 @@ describe("pickShownSymptoms", () => {
 
 describe("searchSymptomOptions", () => {
     const all = [
-        { id: "s1", name: "headache", code: "headache", count: 2 },
+        { id: "s1", name: "headache", count: 2 },
         { id: "s2", name: "Nausea", count: 1 },
     ];
-    const getLabel = (o: { code?: string; name: string }) => labels[o.code ?? ""] ?? o.name;
+    const getLabel = (o: { name: string }) => labels[o.name] ?? o.name;
 
     it("matches the shown and the stored name", () => {
         expect(searchSymptomOptions(all, "голов", getLabel).map((o) => o.id)).toEqual(["s1"]);

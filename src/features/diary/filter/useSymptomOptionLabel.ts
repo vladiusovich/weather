@@ -9,7 +9,7 @@ const useSymptomOptionLabel = () => {
     const { t } = useTranslation();
     const { getTranslate } = useSymptomTranslation();
 
-    return useCallback((o: Pick<NoteSymptomOption, "id" | "name" | "code">) => (
+    return useCallback((o: Pick<NoteSymptomOption, "id" | "name">) => (
         o.id === NO_SYMPTOMS_ID ? t("screens.diary.noSymptoms") : getTranslate(o)
     ), [t, getTranslate]);
 };

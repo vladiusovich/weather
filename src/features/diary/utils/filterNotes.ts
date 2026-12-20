@@ -1,17 +1,14 @@
 import dayjs from "dayjs";
-import { DiaryHistoryItem, Symptom } from "@appTypes/diary/DiaryHistoryItem";
+import { DiaryHistoryItem, NoteSymptom } from "@domain/diary/types";
 import { DiaryDayRange, DiaryFilter, DiaryFilterPeriod, NO_SYMPTOMS_ID } from "@appTypes/diary/DiaryFilter";
+import { getLastDaysStart, toDayKey } from "@domain/time/localDay";
 import { DATE_FORMAT } from "@utils/datetime.helper";
-
-const DAY_FORMAT = "YYYY-MM-DD";
 
 export const FILTER_PERIOD_DAYS: Record<Exclude<DiaryFilterPeriod, "all" | "custom">, number> = {
     week: 7,
     month: 30,
     quarter: 90,
 };
-
-export const toDayKey = (date: dayjs.ConfigType): string => dayjs(date).format(DAY_FORMAT);
 
 /** Days the period covers, both ends included; null when it doesn't limit the dates */
 export const getPeriodRange = (
@@ -22,7 +19,7 @@ export const getPeriodRange = (
     if (period === "all") return null;
     if (period === "custom") return range && (range.from || range.to) ? range : null;
     return {
-        from: dayjs(now).subtract(FILTER_PERIOD_DAYS[period] - 1, "day").format(DAY_FORMAT),
+        from: getLastDaysStart(FILTER_PERIOD_DAYS[period], now),
         to: toDayKey(now),
     };
 };
@@ -42,7 +39,7 @@ export const normalizeDayRange = (from?: dayjs.ConfigType, to?: dayjs.ConfigType
 export interface FilterNotesOptions {
     now?: Date;
     /** Name of a symptom as the user sees it (seeded symptoms are translated) */
-    getSymptomLabel?: (s: Symptom) => string;
+    getSymptomLabel?: (s: NoteSymptom) => string;
     /** What a note without symptoms is called in the list, so the search finds it too */
     noSymptomsLabel?: string;
 }
@@ -106,7 +103,6 @@ export const filterNotes = (
 export interface NoteSymptomOption {
     id: string;
     name: string;
-    code?: string;
     /** Number of notes that mention it */
     count: number;
 }
@@ -119,12 +115,12 @@ export interface NoteSymptomOption {
 export const collectNoteSymptoms = (items: DiaryHistoryItem[]): NoteSymptomOption[] => {
     const byId = new Map<string, NoteSymptomOption>();
 
-    const count = (id: string, name: string, code?: string) => {
+    const count = (id: string, name: string) => {
         const option = byId.get(id);
         if (option) {
             option.count += 1;
         } else {
-            byId.set(id, { id, name, code, count: 1 });
+            byId.set(id, { id, name, count: 1 });
         }
     };
 
@@ -132,7 +128,7 @@ export const collectNoteSymptoms = (items: DiaryHistoryItem[]): NoteSymptomOptio
         if (item.symptoms.length === 0) {
             count(NO_SYMPTOMS_ID, "");
         }
-        item.symptoms.forEach((s) => count(s.id, s.name, s.code ?? undefined));
+        item.symptoms.forEach((s) => count(s.id, s.name));
     });
 
     return [...byId.values()].sort((a, b) => b.count - a.count);

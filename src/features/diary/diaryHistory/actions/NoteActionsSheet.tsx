@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Pencil, Trash2 } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import Format from "@shared/components/format";
-import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
+import { DiaryHistoryItem } from "@domain/diary/types";
 
 type Step = "menu" | "confirmDelete";
 

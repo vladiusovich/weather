@@ -1,6 +1,6 @@
 import Format from "@shared/components/format";
 import UI from "@shared/components/ui";
-import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
+import { DiaryHistoryItem } from "@domain/diary/types";
 import React from "react";
 import SymptomItems from "../../common/symptomItems/SymptomItems";
 import Comment from "./comment/Comment";

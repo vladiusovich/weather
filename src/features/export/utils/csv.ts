@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
+import { DiaryHistoryItem } from "@domain/diary/types";
 import { ReportTranslator } from "./translator";
 
 /** Lets Excel detect UTF-8, otherwise Cyrillic comes out garbled */

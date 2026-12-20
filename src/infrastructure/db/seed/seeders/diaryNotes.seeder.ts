@@ -1,6 +1,6 @@
 import { DbContextType } from "@db/index";
 import { generateUUID } from "@utils/generateUUID";
-import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
+import { DiaryHistoryItem } from "@domain/diary/types";
 
 export interface DiaryNotesSeedOptions {
     /** How many days back from today the notes are spread over */

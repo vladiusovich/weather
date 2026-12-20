@@ -6,7 +6,8 @@ import DateTimePicker, { useDefaultStyles } from "react-native-ui-datepicker";
 import UI from "@shared/components/ui";
 import { DATE_FORMAT } from "@utils/datetime.helper";
 import { DiaryDayRange } from "@appTypes/diary/DiaryFilter";
-import { normalizeDayRange, toDayKey } from "../../utils/filterNotes";
+import { toDayKey } from "@domain/time/localDay";
+import { normalizeDayRange } from "../../utils/filterNotes";
 
 type Field = "from" | "to";
 

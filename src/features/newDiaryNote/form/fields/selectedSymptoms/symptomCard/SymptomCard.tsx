@@ -6,10 +6,10 @@ import { useTranslation } from "react-i18next";
 import PainIntensity from "./painStrengthField/PainIntensity";
 import NewNoteFormStore from "../../../../store/NewNoteFormStore";
 import Format from "@shared/components/format";
-import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
+import { NoteSymptom } from "@domain/diary/types";
 import { useFormContext } from "@shared/form/formStore/FormContext";
 
-const SymptomCard: React.FC<Symptom> = ({
+const SymptomCard: React.FC<NoteSymptom> = ({
     ...props
 }) => {
     const { t } = useTranslation();

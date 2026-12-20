@@ -3,7 +3,7 @@ import React from "react";
 import * as Haptics from "expo-haptics";
 import UI from "@shared/components/ui";
 import { useTranslation } from "react-i18next";
-import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
+import { NoteSymptom } from "@domain/diary/types";
 import NewNoteFormStore from "@features/newDiaryNote/store/NewNoteFormStore";
 import { useFormContext } from "@shared/form/formStore/FormContext";
 import { getPainLabelKey, getPainLevel, painColors } from "@utils/painLevel";
@@ -11,7 +11,7 @@ import { getPainLabelKey, getPainLevel, painColors } from "@utils/painLevel";
 const MIN_PAIN = 1;
 const MAX_PAIN = 10;
 
-const PainIntensity: React.FC<Symptom> = ({
+const PainIntensity: React.FC<NoteSymptom> = ({
     strengthOfPain,
     ...props
 }) => {

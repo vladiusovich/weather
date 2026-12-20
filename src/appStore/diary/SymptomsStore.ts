@@ -1,11 +1,11 @@
-import { SymptomEntity } from "@db/schema";
+import { Symptom } from "@domain/diary/types";
 import SymptomsService from "@services/diary/symptomsService";
 import { computed, makeObservable, observable, runInAction } from "mobx";
 
 const POPULAR_COUNT = 6;
 
 class SymptomsStore {
-    public all: SymptomEntity[] = [];
+    public all: Symptom[] = [];
     /** symptomId -> number of diary notes that mention it */
     public usage: Record<string, number> = {};
 

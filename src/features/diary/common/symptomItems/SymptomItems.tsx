@@ -1,12 +1,12 @@
 import UI from "@shared/components/ui";
-import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
+import { NoteSymptom } from "@domain/diary/types";
 import React, { useMemo } from "react";
 import SymptomChip from "./SymptomChip";
 import FeelingGood from "./FeelingGood";
 import { sortByPainDesc } from "@utils/painLevel";
 
 interface SymptomItemsProps {
-    data: Symptom[];
+    data: NoteSymptom[];
 }
 
 const SymptomItems: React.FC<SymptomItemsProps> = ({

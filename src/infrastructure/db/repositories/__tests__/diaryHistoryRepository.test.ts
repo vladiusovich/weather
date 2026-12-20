@@ -1,4 +1,4 @@
-import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
+import { DiaryHistoryItem } from "@domain/diary/types";
 import { symptoms } from "../../schema";
 import { DiaryHistoryRepository } from "../diaryHistoryRepository";
 import { createTestDb, TestSqlite } from "../../testing/testDb";

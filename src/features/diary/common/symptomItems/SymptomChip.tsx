@@ -1,11 +1,11 @@
 import Format from "@shared/components/format";
 import UI from "@shared/components/ui";
-import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
+import { NoteSymptom } from "@domain/diary/types";
 import React from "react";
 import { getPainLevel, painColors } from "@utils/painLevel";
 
 interface SymptomProps {
-    data: Symptom;
+    data: NoteSymptom;
 }
 
 const SymptomChip: React.FC<SymptomProps> = ({

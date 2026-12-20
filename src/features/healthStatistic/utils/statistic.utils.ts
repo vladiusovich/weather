@@ -1,8 +1,7 @@
 import dayjs from "dayjs";
+import { getLastDaysStart, toDayKey } from "@domain/time/localDay";
 import { DiaryHealthItem } from "../types/DiaryHealthItem";
 import { DailyValue, ImpactGroup, StatisticPeriod, StormImpact, Trend } from "../types/DiaryHealthStatisticItem";
-
-const DAY_FORMAT = "YYYY-MM-DD";
 
 /** A change of the average pain smaller than this is "stable" */
 export const TREND_THRESHOLD = 0.5;
@@ -11,13 +10,6 @@ export const PERIOD_DAYS: Record<Exclude<StatisticPeriod, "all">, number> = {
     week: 7,
     month: 30,
 };
-
-/** Local calendar day of an ISO date, "YYYY-MM-DD" */
-export const toDayKey = (date: string | Date): string => dayjs(date).format(DAY_FORMAT);
-
-/** The middle of a local day, used as the chart X coordinate of a daily value */
-// dayjs parses a date-only string in local time (unlike `new Date`)
-export const dayKeyToDate = (day: string): Date => dayjs(day).hour(12).toDate();
 
 /** Pain of one note: the average over its symptoms, 0 for a "feeling good" note */
 export const getNoteScore = (note: DiaryHealthItem): number => {
@@ -34,7 +26,7 @@ const groupNotesByDay = (notes: DiaryHealthItem[]): Map<string, DiaryHealthItem[
         const d = dayjs(note.date);
         if (!d.isValid()) return;
 
-        const key = d.format(DAY_FORMAT);
+        const key = toDayKey(d);
         const list = byDay.get(key) ?? [];
         list.push(note);
         byDay.set(key, list);
@@ -104,7 +96,7 @@ export const getPeriodStartDay = (
         return series[0]?.day ?? toDayKey(now);
     }
 
-    return dayjs(now).subtract(PERIOD_DAYS[period] - 1, "day").format(DAY_FORMAT);
+    return getLastDaysStart(PERIOD_DAYS[period], now);
 };
 
 export const filterFromDay = (series: DailyValue[], startDay: string): DailyValue[] => {
@@ -125,10 +117,9 @@ export const calcTrend = (
     windowDays: number,
     now: Date = new Date(),
 ): Trend => {
-    const today = dayjs(now);
-    const currentStart = today.subtract(windowDays - 1, "day").format(DAY_FORMAT);
-    const previousStart = today.subtract(windowDays * 2 - 1, "day").format(DAY_FORMAT);
-    const end = today.format(DAY_FORMAT);
+    const currentStart = getLastDaysStart(windowDays, now);
+    const previousStart = getLastDaysStart(windowDays * 2, now);
+    const end = toDayKey(now);
 
     const current = average(series
         .filter(i => i.day >= currentStart && i.day <= end)
@@ -159,7 +150,7 @@ export const aggregateDailyMax = (datetime: string[], values: number[]): DailyVa
         // GFZ marks missing values with -1
         if (v === undefined || v === null || v < 0 || !d.isValid()) return;
 
-        const key = d.format(DAY_FORMAT);
+        const key = toDayKey(d);
         result.set(key, Math.max(result.get(key) ?? 0, v));
     });
 
@@ -191,7 +182,7 @@ export const calcStormImpact = (series: DailyValue[], kp: DailyValue[]): StormIm
 
         let afterStorm = false;
         STORM_LAGS.forEach((lag) => {
-            if (isStormDay(dayjs(day).subtract(lag, "day").format(DAY_FORMAT))) {
+            if (isStormDay(toDayKey(dayjs(day).subtract(lag, "day")))) {
                 lagValues[lag].push(value);
                 afterStorm = true;
             }

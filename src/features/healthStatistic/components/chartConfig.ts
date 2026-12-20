@@ -1,5 +1,5 @@
 import { DailyValue } from "../types/DiaryHealthStatisticItem";
-import { dayKeyToDate } from "../utils/statistic.utils";
+import { dayKeyToDate } from "@domain/time/localDay";
 
 export const PAIN_DOMAIN: [number, number] = [0, 10];
 export const KP_DOMAIN: [number, number] = [0, 9];

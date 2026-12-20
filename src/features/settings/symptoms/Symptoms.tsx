@@ -6,9 +6,10 @@ import { ChevronRight, EyeOff, Plus } from "@shared/components/icons";
 import UI, { ListItemProps } from "@shared/components/ui";
 import useAppContext from "@hooks/useAppContext";
 import useSymptomTranslation from "@shared/components/format/symptom/useSymptomTranslation";
-import { SymptomEntity } from "@db/schema";
+import { Symptom } from "@domain/diary/types";
 import SymptomActionsSheet from "./SymptomActionsSheet";
-import { SymptomNameError, sortSymptomsForManagement, validateSymptomName } from "@utils/symptoms.helper";
+import { SymptomNameError, validateSymptomName } from "@domain/diary/symptomName";
+import { sortSymptomsForManagement } from "../utils/sortSymptoms";
 
 /** Settings screen to add, rename, hide and delete symptoms */
 const Symptoms = () => {
@@ -20,14 +21,14 @@ const Symptoms = () => {
     const [newName, setNewName] = useState("");
     const [addError, setAddError] = useState<SymptomNameError>();
     const [adding, setAdding] = useState(false);
-    const [selected, setSelected] = useState<SymptomEntity | null>(null);
+    const [selected, setSelected] = useState<Symptom | null>(null);
 
     useEffect(() => {
         symptomsStore.fetch();
     }, [symptomsStore]);
 
-    const getLabel = (s: SymptomEntity) => getTranslate({ name: s.name });
-    const usageOf = (s: SymptomEntity) => symptomsStore.usage[s.id] ?? 0;
+    const getLabel = (s: Symptom) => getTranslate({ name: s.name });
+    const usageOf = (s: Symptom) => symptomsStore.usage[s.id] ?? 0;
 
     // names shown in the diary come from the history store: reload it after a rename
     const refreshHistory = () => {
@@ -52,7 +53,7 @@ const Symptoms = () => {
         }
     };
 
-    const rename = async (symptom: SymptomEntity, name: string) => {
+    const rename = async (symptom: Symptom, name: string) => {
         // unchanged name: nothing to save
         if (name.trim() === getLabel(symptom)) return undefined;
 
@@ -64,13 +65,13 @@ const Symptoms = () => {
         return undefined;
     };
 
-    const toggleHidden = (symptom: SymptomEntity) => {
+    const toggleHidden = (symptom: Symptom) => {
         symptomsStore.setHidden(symptom.id, !symptom.isHidden).catch((e) => {
             console.warn("Symptoms: failed to change visibility", e);
         });
     };
 
-    const remove = (symptom: SymptomEntity) => {
+    const remove = (symptom: Symptom) => {
         symptomsStore.delete(symptom.id).catch((e) => {
             console.warn("Symptoms: failed to delete a symptom", e);
         });

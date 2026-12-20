@@ -4,6 +4,7 @@
         "strict": true,
         "types": ["jest"],
         "paths": {
+            "@domain/*": ["./src/domain/*"],
             "@api/*": ["./src/infrastructure/api/*"],
             "@services/*": ["./src/services/*"],
             "@store/*": ["./src/appStore/*"],

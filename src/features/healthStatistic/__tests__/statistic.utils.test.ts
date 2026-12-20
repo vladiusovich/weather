@@ -9,8 +9,8 @@ import {
     getNoteScore,
     getPeriodStartDay,
     listSymptoms,
-    toDayKey,
 } from "../utils/statistic.utils";
+import { toDayKey } from "@domain/time/localDay";
 import { DiaryHealthItem } from "../types/DiaryHealthItem";
 import { DailyValue } from "../types/DiaryHealthStatisticItem";
 

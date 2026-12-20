@@ -1,4 +1,5 @@
 import dayjs from "dayjs";
+import { toDayKey } from "@domain/time/localDay";
 import { getPainLevel } from "@utils/painLevel";
 import { DailyValue } from "@features/healthStatistic/types/DiaryHealthStatisticItem";
 import { DiaryReport } from "./report";
@@ -42,7 +43,7 @@ export const buildPainChartSvg = (daily: DailyValue[], fromDay: string, toDay: s
         <line x1="${left}" x2="${width - right}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e3e3" />
         <text x="${left - 6}" y="${y(v) + 3}" font-size="9" text-anchor="end" fill="#888">${v}</text>`).join("");
 
-    const middleDay = start.add(Math.round(totalDays / 2), "day").format("YYYY-MM-DD");
+    const middleDay = toDayKey(start.add(Math.round(totalDays / 2), "day"));
     const xLabels = [
         { day: fromDay, anchor: "start" },
         { day: middleDay, anchor: "middle" },

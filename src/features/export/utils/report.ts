@@ -1,6 +1,7 @@
 import dayjs from "dayjs";
-import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
-import { buildOverallSeries, toDayKey } from "@features/healthStatistic/utils/statistic.utils";
+import { DiaryHistoryItem } from "@domain/diary/types";
+import { getLastDaysStart, toDayKey } from "@domain/time/localDay";
+import { buildOverallSeries } from "@features/healthStatistic/utils/statistic.utils";
 import { DailyValue } from "@features/healthStatistic/types/DiaryHealthStatisticItem";
 
 export type ExportPeriod = "month" | "quarter" | "halfYear" | "all";
@@ -58,7 +59,7 @@ export const getExportStartDay = (
         return first ?? toDayKey(now);
     }
 
-    return dayjs(now).subtract(PERIOD_DAYS[period] - 1, "day").format("YYYY-MM-DD");
+    return getLastDaysStart(PERIOD_DAYS[period], now);
 };
 
 export const filterNotesByDays = (notes: DiaryHistoryItem[], fromDay: string, toDay: string) => {

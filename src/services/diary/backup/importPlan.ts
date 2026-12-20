@@ -1,4 +1,5 @@
 import { SymptomEntity } from "@db/schema";
+import { normalizeSymptomName } from "@domain/diary/symptomName";
 import { DiaryImportNote, DiaryImportRows, DiarySnapshot } from "@db/repositories/diaryBackupRepository";
 import { CurrentBackupData } from "./format/types";
 
@@ -18,8 +19,6 @@ export interface ImportPlan {
     result: ImportSummary;
 }
 
-const normalizeName = (name: string) => name.trim().toLocaleLowerCase();
-
 /**
  * Decides what a backup adds to the diary. Nothing existing is changed:
  * - a note whose id is already in the diary is skipped;
@@ -30,8 +29,8 @@ export const buildImportPlan = (data: CurrentBackupData, snapshot: DiarySnapshot
     const byId = new Map(snapshot.symptoms.map((s) => [s.id, s]));
     const byName = new Map<string, SymptomEntity>();
     for (const s of snapshot.symptoms) {
-        if (!byName.has(normalizeName(s.name))) {
-            byName.set(normalizeName(s.name), s);
+        if (!byName.has(normalizeSymptomName(s.name))) {
+            byName.set(normalizeSymptomName(s.name), s);
         }
     }
 
@@ -40,7 +39,7 @@ export const buildImportPlan = (data: CurrentBackupData, snapshot: DiarySnapshot
     const symptomsToAdd: SymptomEntity[] = [];
 
     for (const s of data.symptoms) {
-        const local = byId.get(s.id) ?? byName.get(normalizeName(s.name));
+        const local = byId.get(s.id) ?? byName.get(normalizeSymptomName(s.name));
         if (local) {
             symptomMap.set(s.id, local.id);
             continue;
@@ -49,7 +48,7 @@ export const buildImportPlan = (data: CurrentBackupData, snapshot: DiarySnapshot
         const created: SymptomEntity = { id: s.id, name: s.name, isHidden: s.isHidden };
         symptomsToAdd.push(created);
         byId.set(created.id, created);
-        byName.set(normalizeName(created.name), created);
+        byName.set(normalizeSymptomName(created.name), created);
         symptomMap.set(s.id, created.id);
     }
 

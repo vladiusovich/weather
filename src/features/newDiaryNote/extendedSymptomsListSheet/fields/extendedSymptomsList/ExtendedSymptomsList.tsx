@@ -7,7 +7,7 @@ import NewNoteFormStore from "../../../store/NewNoteFormStore";
 import Format from "@shared/components/format";
 import useSymptomTranslation from "@shared/components/format/symptom/useSymptomTranslation";
 import { useFormContext } from "@shared/form/formStore/FormContext";
-import { searchSymptoms } from "@utils/symptoms.helper";
+import { searchSymptoms } from "../../../utils/searchSymptoms";
 
 interface Props {
     searchingValue?: string;
@@ -25,7 +25,7 @@ const ExtendedSymptomsList: React.FC<Props> = ({ searchingValue = "", onSymptomA
     const { filtered, hiddenMatch, canAdd } = searchSymptoms(
         newNoteFormStore.allSymptoms ?? [],
         searchingValue,
-        (s) => getTranslate({ name: s.name, code: (s as { code?: string }).code }),
+        (s) => getTranslate({ name: s.name }),
         selectedSymptoms.map((s) => s.id),
     );
 

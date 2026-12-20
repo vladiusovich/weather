@@ -5,7 +5,7 @@ import { RefreshControl, SectionList, SectionListRenderItem } from "react-native
 import useAppContext from "@hooks/useAppContext";
 import useRefreshController from "@hooks/useRefreshController";
 import UI from "@shared/components/ui";
-import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
+import { DiaryHistoryItem } from "@domain/diary/types";
 import HistoryItem from "./historyItem/HistoryItem";
 import DayHeader from "./dayHeader/DayHeader";
 import DiaryHistorySkeleton from "./DiaryHistorySkeleton";

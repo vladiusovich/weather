@@ -1,38 +1,7 @@
-import { SymptomEntity } from "@db/schema";
+import { normalizeSymptomName } from "@domain/diary/symptomName";
+import { Symptom } from "@domain/diary/types";
 
-export const normalizeSymptomName = (s: string) => s.trim().toLocaleLowerCase();
-
-export type SymptomNameError = "required" | "duplicate";
-
-/**
- * Checks a new name against the other symptoms, both the stored name and what the user sees
- * (seeded symptoms are shown translated).
- */
-export const validateSymptomName = (
-    name: string,
-    symptoms: SymptomEntity[],
-    getLabel: (s: SymptomEntity) => string,
-    exceptId?: string,
-): SymptomNameError | undefined => {
-    const query = normalizeSymptomName(name);
-    if (!query) return "required";
-
-    const taken = symptoms.some((s) => s.id !== exceptId
-        && (normalizeSymptomName(s.name) === query || normalizeSymptomName(getLabel(s)) === query));
-
-    return taken ? "duplicate" : undefined;
-};
-
-/** Visible first, then hidden; alphabetical by what the user sees inside each group */
-export const sortSymptomsForManagement = (
-    symptoms: SymptomEntity[],
-    getLabel: (s: SymptomEntity) => string,
-): SymptomEntity[] => {
-    return [...symptoms].sort((a, b) => Number(a.isHidden) - Number(b.isHidden)
-        || getLabel(a).localeCompare(getLabel(b)));
-};
-
-export interface SymptomSearchResult<T extends SymptomEntity> {
+export interface SymptomSearchResult<T extends Symptom> {
     /** Symptoms to show for the query */
     filtered: T[];
     /** The query is the name of a symptom that is already offered */
@@ -47,7 +16,7 @@ export interface SymptomSearchResult<T extends SymptomEntity> {
  * Search in the note form. Matches what the user sees (translated) and the stored name.
  * Hidden symptoms are not offered, unless the note already has them.
  */
-export const searchSymptoms = <T extends SymptomEntity>(
+export const searchSymptoms = <T extends Symptom>(
     symptoms: T[],
     query: string,
     getLabel: (s: T) => string,

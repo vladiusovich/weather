@@ -2,23 +2,23 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Eye, EyeOff, Pencil, Trash2 } from "@shared/components/icons";
 import UI from "@shared/components/ui";
-import { SymptomEntity } from "@db/schema";
-import { SymptomNameError } from "@utils/symptoms.helper";
+import { Symptom } from "@domain/diary/types";
+import { SymptomNameError } from "@domain/diary/symptomName";
 
 type Step = "menu" | "rename" | "confirmDelete";
 
 interface SymptomActionsSheetProps {
     /** Symptom the sheet acts on; null keeps the sheet closed */
-    symptom: SymptomEntity | null;
+    symptom: Symptom | null;
     /** What the user sees as its name (seeded symptoms are translated) */
     label: string;
     /** Number of diary notes that mention it */
     usage: number;
     onClose: () => void;
     /** Returns an error to show under the input, or nothing when the name was saved */
-    onRename: (symptom: SymptomEntity, name: string) => Promise<SymptomNameError | undefined>;
-    onToggleHidden: (symptom: SymptomEntity) => void;
-    onDelete: (symptom: SymptomEntity) => void;
+    onRename: (symptom: Symptom, name: string) => Promise<SymptomNameError | undefined>;
+    onToggleHidden: (symptom: Symptom) => void;
+    onDelete: (symptom: Symptom) => void;
 }
 
 /** Menu of one symptom; rename and delete confirmation are steps of the same sheet */
@@ -47,7 +47,7 @@ const SymptomActionsSheet: React.FC<SymptomActionsSheetProps> = ({
         }
     }
 
-    const run = (action: (s: SymptomEntity) => void) => () => {
+    const run = (action: (s: Symptom) => void) => () => {
         if (!symptom) return;
         onClose();
         action(symptom);

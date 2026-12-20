@@ -1,4 +1,4 @@
-import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
+import { NoteSymptom } from "@domain/diary/types";
 
 /** Pain is scored 1–10 in the form (0 may exist in older notes) */
 export type PainLevel = "none" | "low" | "medium" | "high";
@@ -26,12 +26,12 @@ export const painColors: Record<PainLevel, PainColors> = {
     high: { accent: "red-9", onAccent: "white", soft: "red-3" },
 };
 
-export const getMaxPain = (symptoms: Symptom[]): number => {
+export const getMaxPain = (symptoms: NoteSymptom[]): number => {
     return symptoms.reduce((max, s) => Math.max(max, s.strengthOfPain), 0);
 };
 
 /** Strongest first, so the most important symptom is read first */
-export const sortByPainDesc = (symptoms: Symptom[]): Symptom[] => {
+export const sortByPainDesc = (symptoms: NoteSymptom[]): NoteSymptom[] => {
     return [...symptoms].sort((a, b) => b.strengthOfPain - a.strengthOfPain);
 };
 

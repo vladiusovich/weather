@@ -1,4 +1,4 @@
-import { Symptom } from "@appTypes/diary/DiaryHistoryItem";
+import { NoteSymptom } from "@domain/diary/types";
 import AppStoreType from "@store/AppStoreType";
 import { TFunction } from "i18next";
 import { computed, makeObservable } from "mobx";
@@ -12,7 +12,7 @@ export const COMMENT_MAX_LENGTH = 450;
 
 type NewNoteFormFields = {
     date: Date;
-    symptoms: Symptom[];
+    symptoms: NoteSymptom[];
     comment?: string;
     /** "I feel good": a note without symptoms */
     feelingGood: boolean;
@@ -122,7 +122,7 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
         this.setSymptoms(last.symptoms.map((s) => ({ ...s })));
     }
 
-    public updateSymptom(s: Symptom) {
+    public updateSymptom(s: NoteSymptom) {
         const newState = (this.values?.symptoms ?? []).map(i =>
             i.id === s.id ? s : i
         );
@@ -168,7 +168,7 @@ class NewNoteFormStore extends LocalizedFormStore<NewNoteFormFields> {
     }
 
     /** Picking a symptom means the user doesn't "feel good" anymore */
-    private setSymptoms(symptoms: Symptom[]) {
+    private setSymptoms(symptoms: NoteSymptom[]) {
         if (this.values.feelingGood) {
             this.setValue("feelingGood", false);
         }

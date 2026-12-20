@@ -62,4 +62,16 @@ module.exports = defineConfig([
             "@typescript-eslint/no-shadow": "error",
         },
     },
+    {
+        // the domain is plain rules: no React, MobX, DB, translations or other layers of the app
+        files: ["src/domain/**/*.ts", "src/domain/**/*.tsx"],
+        rules: {
+            "no-restricted-imports": ["error", {
+                patterns: [{
+                    regex: "^(?!dayjs(/|$)|@domain/|\\./|\\.\\./(?!\\.\\.))",
+                    message: "src/domain may import only itself and dayjs.",
+                }],
+            }],
+        },
+    },
 ]);

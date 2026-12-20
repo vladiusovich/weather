@@ -2,6 +2,7 @@ import { makeAutoObservable, runInAction } from "mobx";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import GeoMagneticService from "@services/geoMagnetic/geoMagneticService";
+import { toDayKey } from "@domain/time/localDay";
 import DiaryStatisticService from "../service/DiaryStatisticService";
 import { DiaryHealthItem } from "../types/DiaryHealthItem";
 import {
@@ -93,7 +94,7 @@ class HealthStatisticStore {
         if (!this.showStormImpact || !firstNoteDay) return this.startDay;
 
         // 2 more days: a note can follow a storm that was before the first note
-        const analysisStart = dayjs(firstNoteDay).subtract(2, "day").format("YYYY-MM-DD");
+        const analysisStart = toDayKey(dayjs(firstNoteDay).subtract(2, "day"));
         return analysisStart < this.startDay ? analysisStart : this.startDay;
     }
 

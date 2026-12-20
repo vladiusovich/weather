@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 import useAppContext from "@hooks/useAppContext";
-import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
+import { DiaryHistoryItem } from "@domain/diary/types";
 
 /** Edit on tap; long press opens NoteActionsSheet for the pressed note */
 const useNoteActions = () => {

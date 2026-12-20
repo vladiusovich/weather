@@ -1,5 +1,5 @@
 import DiaryHistoryService from "@services/diary/diaryHistoryService";
-import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
+import { DiaryHistoryItem } from "@domain/diary/types";
 import { reuseUnchanged } from "@utils/array.helper";
 import { makeObservable, observable, runInAction } from "mobx";
 

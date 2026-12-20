@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
-import { DiaryHistoryItem } from "@appTypes/diary/DiaryHistoryItem";
+import { DiaryHistoryItem } from "@domain/diary/types";
+import { toDayKey } from "@domain/time/localDay";
 
 export interface DiaryDaySection {
     /** Local day, "YYYY-MM-DD" */
@@ -17,7 +18,7 @@ export const groupByDay = (items: DiaryHistoryItem[]): DiaryDaySection[] => {
 
     items.forEach((item) => {
         const d = dayjs(item.date);
-        const key = d.isValid() ? d.format("YYYY-MM-DD") : "unknown";
+        const key = d.isValid() ? toDayKey(d) : "unknown";
 
         let section = byKey.get(key);
         if (!section) {

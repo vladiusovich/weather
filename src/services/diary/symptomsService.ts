@@ -1,11 +1,12 @@
 import { UnitOfWork } from "@db/repositories/unitOfWork";
+import { Symptom } from "@domain/diary/types";
 import { generateUUID } from "@utils/generateUUID";
 
 class SymptomsService {
     constructor(private unitOfWork: UnitOfWork) {
     }
 
-    public async getList() {
+    public async getList(): Promise<Symptom[]> {
         const result = await this.unitOfWork.symptomRepository.getAll();
         return result.sort();
     }
@@ -40,7 +41,7 @@ class SymptomsService {
         await this.unitOfWork.symptomRepository.delete(id);
     }
 
-    public async add(symptom: { name: string }) {
+    public async add(symptom: { name: string }): Promise<Symptom> {
         return this.unitOfWork.symptomRepository.create({
             id: generateUUID(),
             ...symptom,
