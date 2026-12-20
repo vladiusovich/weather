@@ -157,7 +157,7 @@ Code belongs in `src/domain` when both are true:
 
 | File | Holds |
 | --- | --- |
-| `time/localDay.ts` | Local day keys (`YYYY-MM-DD`) and the start of a "last N days" period |
+| `time/localDay.ts` | Local day keys (`YYYY-MM-DD`), the bounds of a day and the start of a "last N days" period |
 | `time/dailySeries.ts` | `DailyValue`: one value per local day, and building a sorted series |
 | `diary/types.ts` | `Symptom` (in the user's list), `NoteSymptom` (in a note), `DiaryHistoryItem` |
 | `diary/symptomName.ts` | Which names count as equal, and the check of a new name |
@@ -167,6 +167,7 @@ Code belongs in `src/domain` when both are true:
 | `factors/hourlySeries.ts` | `HourlyPoint`, the current hour, mean / min / max of a day |
 | `factors/kpLevel.ts`, `factors/kpForecast.ts` | Kp levels; a point of the Kp forecast |
 | `factors/airPollutant.ts`, `factors/pollenType.ts` | The pollutants and pollen types the app knows |
+| `factors/pressure.ts`, `temperature.ts`, `humidity.ts`, `airQuality.ts`, `pollen.ts` | Default thresholds of the factor and the rating of one local day |
 
 - Name a file after one responsibility, not after an entity: `symptomName.ts`, not `symptoms.ts`.
 - Code for one screen stays in its feature, even if it is pure: the order of the "My symptoms" list is in
@@ -206,6 +207,9 @@ store data → use<Factor>() hook → utils/<factor>.utils.ts → { current, out
                                         ↓
               <Factor>Card (on the weather screen) and <Factor> (its own screen)
 ```
+
+The rating of one day and its thresholds are in `domain/factors/<factor>.ts`, so that other code can rate a day
+without importing the feature. `<factor>.utils.ts` adds today / tomorrow and what only the factor's screen shows.
 
 The weather screen owns loading: `useWeatherData` fetches the forecast, space weather and air quality together,
 and only a failed forecast is an error of the whole screen. Factor features read the stores, show an empty

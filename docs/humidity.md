@@ -34,6 +34,7 @@ WeatherDataStore.data.hourly ─► useHumidity (hook) ─► humidity.utils (pu
 
 - The feature lives in `features/humidity/`: `Humidity.tsx` (screen), `components/HumidityCard.tsx`
   (card on the weather screen), `components/HumidityDayCard.tsx`, `hooks/useHumidity.ts`.
+- `domain/factors/humidity.ts`: thresholds and the day's level by the dew point (`calcDayDewPoint`).
 - `features/humidity/utils/humidity.utils.ts`: day and current-hour calculations, the
   vapour-pressure formula and formatting, tested in `__tests__/humidity.utils.test.ts`.
 - Shared with the other weather factors (see [temperature.md](temperature.md#data-flow)):

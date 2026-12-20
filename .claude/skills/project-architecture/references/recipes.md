@@ -152,7 +152,8 @@ Examples: `pressure` (data from the forecast), `airQuality` (its own API and sto
    `openMeteoService.ts`. For another source: API + service + store in `WeatherStore`, and load it in
    `features/weather/hooks/useWeatherData.ts`. That store's `fetch` must not reject, so that its failure
    doesn't hide the weather.
-2. `src/features/<factor>/utils/<factor>.utils.ts`: pure rating with default thresholds as a parameter. Use
+2. `src/domain/factors/<factor>.ts`: pure rating of one local day with default thresholds as a parameter;
+   `src/features/<factor>/utils/<factor>.utils.ts`: today / tomorrow and what only the screen shows. Use
    `toHourlyPoints` from `@utils/openMeteoSeries.helper` to read the API series, `@domain/factors/hourlySeries`
    to work with it and `@domain/factors/level` for calm / moderate / strong levels.
 3. `hooks/use<Factor>.ts`: reads the store, returns `current`, `outlook` and `now`. Example: `usePressure.ts`.

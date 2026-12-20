@@ -29,8 +29,9 @@ what is deliberately left for later.
 WeatherDataStore.data.hourly ─► usePressure (hook) ─► pressure.utils (pure) ─► PressureCard, Pressure screen
 ```
 
-- `features/pressure/utils/pressure.utils.ts`: parsing and calculations, pure functions
-  tested without mocks (`__tests__/pressure.utils.test.ts`).
+- `domain/factors/pressure.ts`: thresholds and the rating of one day, pure functions tested without mocks
+  (`domain/factors/__tests__/pressure.test.ts`).
+- `features/pressure/utils/pressure.utils.ts`: today and tomorrow, the change shown on the card.
 - `features/pressure/utils/pressureUnits.ts`: display units and formatting.
 - `features/pressure/hooks/usePressure.ts`: reads the store, memoizes the points and the
   outlook (recalculated when the data or the hour changes). Stores don't import feature code, so
@@ -39,9 +40,9 @@ WeatherDataStore.data.hourly ─► usePressure (hook) ─► pressure.utils (pu
 ## Time
 
 - The weather request uses `timezone: "GMT"`, so hourly times come in UTC without a suffix
-  (`2026-12-02T20:00`). `toPressurePoints` parses them as UTC into epoch ms.
+  (`2026-12-02T20:00`). `toHourlyPoints` parses them as UTC into epoch ms.
 - **Days are local days**: "today" and "tomorrow" run from local midnight to local midnight
-  (`calcDayPressure` uses `dayjs().startOf("day")`), so they match what the user calls today.
+  (`getDayBounds` in `domain/time/localDay.ts`), so they match what the user calls today.
 - Tests build points from the local midnight of the test run, so they pass in any time zone.
 
 ## How a change is rated

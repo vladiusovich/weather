@@ -23,8 +23,9 @@ and the screen behind it (`app/temperature`). It is the second weather factor af
 WeatherDataStore.data.hourly ─► useTemperature (hook) ─► temperature.utils (pure) ─► TemperatureCard, Temperature screen
 ```
 
-- `features/temperature/utils/temperature.utils.ts`: day summaries and levels, tested in
-  `__tests__/temperature.utils.test.ts`.
+- `domain/factors/temperature.ts`: thresholds, day summaries and levels, tested in
+  `domain/factors/__tests__/temperature.test.ts`.
+- `features/temperature/utils/temperature.utils.ts`: today and tomorrow, the direction of a change.
 - Each weather factor is a separate feature (`features/pressure`, `features/temperature`,
   `features/humidity`) and they don't import each other. Code shared by them lives outside the
   features, with tests in the `__tests__/` next to it:

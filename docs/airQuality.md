@@ -49,6 +49,7 @@ OpenMeteoAirQualityApi ─► AirQualityService ─► AirQualityStore (appStore
   `AirQualityDayCard.tsx`, `PollutantGuidelineRows.tsx`, `hooks/useAirQuality.ts`; pure helpers in
   `utils/airQuality.utils.ts` (tested in `__tests__/airQuality.utils.test.ts`) and the band colors in
   `utils/eaqiColors.ts`.
+- `domain/factors/airQuality.ts`: thresholds and the day's level by the European AQI (`calcDayAqi`).
 - Shared with the other factors: `domain/factors/hourlySeries.ts` (`findCurrentPoint`, `summarizeRange`),
   `domain/factors/level.ts`, `utils/openMeteoSeries.helper.ts` (`toHourlyPoints`), and
   `shared/components/weatherFactor/` (`FactorCard`, `FactorDayRow`, `FactorValueRow`, `HourlyChart`,
