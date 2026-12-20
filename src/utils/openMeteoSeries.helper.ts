@@ -3,7 +3,7 @@ import { PollenSeries } from "@domain/factors/pollen";
 import { POLLEN_TYPES, PollenType } from "@domain/factors/pollenType";
 
 /**
- * Open-Meteo hourly series (requested with timezone=GMT, times like "2026-12-02T20:00" without an offset)
+ * Open-Meteo hourly series (times in UTC, like "2026-12-02T20:00" without an offset)
  * to points sorted by time; hours without a value are skipped.
  */
 export const toHourlyPoints = (time: string[], values: (number | null | undefined)[]): HourlyPoint[] =>

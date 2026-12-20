@@ -2,7 +2,8 @@ import { useTranslation } from "react-i18next";
 import { observer } from "mobx-react-lite";
 import { Calendar } from "@shared/components/icons";
 import useAppContext from "@hooks/useAppContext";
-import { isSameDay, getNow } from "@utils/datetime.helper";
+import { useNow } from "@hooks/useNow";
+import { findToday } from "../../utils/today.utils";
 import ScrollableForecast from "../scrollableForecast/ScrollableForecast";
 import ForecastItem from "../scrollableForecast/ForecastItem";
 
@@ -11,7 +12,7 @@ const DailyForecast: React.FC = () => {
     const { appStore } = useAppContext();
 
     const daily = appStore.weather.weatherData.daily;
-    const now = getNow();
+    const today = findToday(daily, useNow(60_000));
 
     return (
         <ScrollableForecast
@@ -21,7 +22,7 @@ const DailyForecast: React.FC = () => {
             {daily.map((i) => (
                 <ForecastItem
                     key={i.time}
-                    current={isSameDay(now, i.time)}
+                    current={i.time === today?.time}
                     time={i.time}
                     labelVariant="dayOfWeek"
                     weatherCode={i.weatherCode}

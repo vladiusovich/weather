@@ -8,15 +8,19 @@ const makeService = (response: MeteoResponse | null) => {
     return { service: new OpenMeteoService(api as any), api };
 };
 
-const request = { latitude: 52.5, longitude: 13.4, timezone: "GMT" };
+const request = { latitude: 52.5, longitude: 13.4 };
+
+/** Times come as epoch seconds */
+const epoch = (iso: string) => Date.parse(`${iso}Z`) / 1000;
 
 /** A trimmed-down real Open-Meteo answer: two hours, two days */
 const fullResponse: MeteoResponse = {
     latitude: 52.52,
     longitude: 13.42,
-    timezone: "GMT",
+    timezone: "Europe/Berlin",
+    utc_offset_seconds: 3600,
     current: {
-        time: "2026-12-01T10:00",
+        time: epoch("2026-12-01T10:00"),
         weather_code: 3,
         temperature_2m: 4.2,
         apparent_temperature: 1.1,
@@ -25,7 +29,7 @@ const fullResponse: MeteoResponse = {
         precipitation: 0.3,
     },
     hourly: {
-        time: ["2026-12-01T10:00", "2026-12-01T11:00"],
+        time: [epoch("2026-12-01T10:00"), epoch("2026-12-01T11:00")],
         weather_code: [3, 61],
         apparent_temperature: [1.1, 0.4],
         temperature_2m_max: [6, 6],
@@ -41,13 +45,14 @@ const fullResponse: MeteoResponse = {
         wind_gusts_10m: [9.4, null],
     },
     daily: {
-        time: ["2026-12-01", "2026-12-02"],
+        // local midnights
+        time: [epoch("2026-11-30T23:00"), epoch("2026-12-01T23:00")],
         weather_code: [3, 61],
         precipitation_probability_mean: [30, 70],
         temperature_2m_max: [6, 8],
         temperature_2m_min: [-2, 1],
-        sunrise: ["2026-12-01T07:10", "2026-12-02T07:12"] as any,
-        sunset: ["2026-12-01T15:55", "2026-12-02T15:54"] as any,
+        sunrise: [epoch("2026-12-01T07:10"), epoch("2026-12-02T07:12")],
+        sunset: [epoch("2026-12-01T15:55"), epoch("2026-12-02T15:54")],
         daylight_duration: [31_500, 31_320],
     },
     current_units: {
@@ -96,6 +101,11 @@ describe("OpenMeteoService", () => {
             expect(openMeteo.requestConfiguration.wind_speed_unit).toBe("ms");
         });
 
+        it("asks for days of the place and times in UTC", () => {
+            expect(openMeteo.requestConfiguration.timezone).toBe("auto");
+            expect(openMeteo.requestConfiguration.timeformat).toBe("unixtime");
+        });
+
         it("lets the caller override the configured variables", async () => {
             const { service, api } = makeService(null);
 
@@ -121,7 +131,7 @@ describe("OpenMeteoService", () => {
             expect(await service.fetch(request)).toEqual({
                 latitude: 52.52,
                 longitude: 13.42,
-                timezone: "GMT",
+                timezone: "Europe/Berlin",
                 current: {
                     weatherCode: 3,
                     temperature2m: 4.2,
@@ -129,7 +139,7 @@ describe("OpenMeteoService", () => {
                     temperature2mMax: 6,
                     temperature2mMin: -2,
                     precipitation: 0.3,
-                    timezone: "GMT",
+                    timezone: "Europe/Berlin",
                 },
                 hourly: {
                     time: ["2026-12-01T10:00", "2026-12-01T11:00"],
@@ -187,6 +197,32 @@ describe("OpenMeteoService", () => {
             });
         });
 
+        it("labels hours and days of a half-hour zone correctly", async () => {
+            const { service } = makeService({
+                latitude: 28.6,
+                longitude: 77.2,
+                utc_offset_seconds: 19_800,
+                // the API's label of the values for 18:00 UTC
+                hourly: { time: [epoch("2026-12-18T17:30")] },
+                daily: { time: [epoch("2026-12-18T18:30")] },
+            });
+
+            const data = await service.fetch(request);
+
+            expect(data?.hourly?.time).toEqual(["2026-12-18T18:00"]);
+            expect(data?.daily?.time).toEqual(["2026-12-19"]);
+        });
+
+        it("keeps the days in place when a sunrise is missing", async () => {
+            const { service } = makeService({
+                latitude: 1,
+                longitude: 2,
+                daily: { time: [0, 86_400], sunrise: [null, epoch("1970-01-02T06:00")] },
+            });
+
+            expect((await service.fetch(request))?.daily?.sunrise).toEqual(["", "1970-01-02T06:00"]);
+        });
+
         it("leaves out the periods the response does not have", async () => {
             const { service } = makeService({ latitude: 1, longitude: 2 });
 
@@ -205,8 +241,8 @@ describe("OpenMeteoService", () => {
             const { service } = makeService({
                 latitude: 1,
                 longitude: 2,
-                hourly: { time: ["2026-12-01T10:00"] },
-                daily: { time: ["2026-12-01"] },
+                hourly: { time: [epoch("2026-12-01T10:00")] },
+                daily: { time: [epoch("2026-12-01T00:00")] },
             });
 
             const data = await service.fetch(request);
@@ -223,7 +259,7 @@ describe("OpenMeteoService", () => {
             const { service } = makeService({
                 latitude: 1,
                 longitude: 2,
-                current: { time: "2026-12-01T10:00", temperature_2m: null, weather_code: 0 },
+                current: { time: epoch("2026-12-01T10:00"), temperature_2m: null, weather_code: 0 },
             });
 
             const data = await service.fetch(request);

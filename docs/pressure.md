@@ -16,10 +16,9 @@ what is deliberately left for later.
   hourly series runs from 48 hours ago to 72 hours ahead. That covers yesterday (today's first
   hours are compared with 24 hours earlier) and all of tomorrow.
 - These two parameters change only the **hourly** arrays. `daily` stays "today + 6 days".
-  Don't use `past_days` instead: it shifts `daily` too, and `daily[0]` is "today" on the weather
-  screen.
-- `WeatherDataStore.hourly` (the 24-hour forecast strip) finds the current hour in the series, so
-  the extra past hours don't change it.
+  Don't use `past_days` instead: it shifts `daily` too, and the daily forecast would start in the past.
+- The 24-hour forecast strip (`upcomingHours.utils.ts`) starts at the current hour, so the extra
+  past hours don't change it.
 - Sea-level pressure, not surface pressure: it is what forecasts and weather stations report, and
   it does not depend on the altitude of the place.
 
@@ -39,8 +38,7 @@ WeatherDataStore.data.hourly ─► usePressure (hook) ─► pressure.utils (pu
 
 ## Time
 
-- The weather request uses `timezone: "GMT"`, so hourly times come in UTC without a suffix
-  (`2026-12-02T20:00`). `toHourlyPoints` parses them as UTC into epoch ms.
+- `OpenMeteoService` gives hourly times in UTC without a suffix (`2026-12-02T20:00`). `toHourlyPoints` parses them as UTC into epoch ms.
 - **Days are local days**: "today" and "tomorrow" run from local midnight to local midnight
   (`getDayBounds` in `domain/time/localDay.ts`), so they match what the user calls today.
 - Tests build points from the local midnight of the test run, so they pass in any time zone.

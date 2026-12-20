@@ -1,6 +1,8 @@
 import { observer } from "mobx-react-lite";
 import useAppContext from "@hooks/useAppContext";
+import { useNow } from "@hooks/useNow";
 import CurrentTemperatureCard from "./currentTemperatureCard/CurrentTemperatureCard";
+import { findToday } from "../../utils/today.utils";
 
 /**
  * Layout:
@@ -13,7 +15,7 @@ import CurrentTemperatureCard from "./currentTemperatureCard/CurrentTemperatureC
 const CurrentWeatherStatus: React.FC = () => {
     const { appStore } = useAppContext();
     const current = appStore.weather.weatherData?.current ?? {};
-    const today = appStore.weather.weatherData?.daily[0];
+    const today = findToday(appStore.weather.weatherData.daily, useNow(60_000));
 
     return (
         <CurrentTemperatureCard

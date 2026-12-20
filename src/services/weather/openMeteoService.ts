@@ -2,6 +2,7 @@ import { MeteoData } from "./types/models/MeteoData";
 import { MeteoRequest } from "@appTypes/weather/MeteoRequest";
 import { MeteoResponse } from "@appTypes/weather/MeteoResponse";
 import { openMeteo } from "./openMeteo.constants";
+import { toHourlyTimes, toPlaceDay, toUtcTime } from "./utils/openMeteoTime";
 import OpenMeteoApi from "@api/rest/openMeteo/OpenMeteoApi";
 
 class OpenMeteoService {
@@ -22,6 +23,9 @@ class OpenMeteoService {
             return null;
         }
 
+        const utcOffset = response.utc_offset_seconds ?? 0;
+        const toSunTimes = (times: (number | null)[] = []) => times.map(time => (time === null ? "" : toUtcTime(time)));
+
         // TODO
         return {
             latitude: response.latitude,
@@ -39,18 +43,18 @@ class OpenMeteoService {
             } : undefined,
 
             daily: response.daily ? {
-                time: (response.daily.time ?? []) as string[],
+                time: (response.daily.time ?? []).map(day => toPlaceDay(day, utcOffset)),
                 weatherCode: (response.daily.weather_code ?? []) as number[],
                 precipitationProbabilityMean: (response.daily.precipitation_probability_mean ?? []) as number[],
                 temperature2mMax: (response.daily.temperature_2m_max ?? []) as number[],
                 temperature2mMin: (response.daily.temperature_2m_min ?? []) as number[],
-                sunrise: (response.daily?.sunrise ?? []) as unknown as string[],
-                sunset: (response.daily?.sunset ?? []) as unknown as string[],
+                sunrise: toSunTimes(response.daily.sunrise),
+                sunset: toSunTimes(response.daily.sunset),
                 daylightDuration: (response.daily?.daylight_duration ?? []) as unknown as number[]
             } : undefined,
 
             hourly: response.hourly ? {
-                time: (response.hourly.time ?? []) as string[],
+                time: toHourlyTimes(response.hourly.time ?? [], utcOffset),
                 weatherCode: (response.hourly.weather_code ?? []) as number[],
                 apparentTemperature: (response.hourly.apparent_temperature ?? []) as number[],
                 temperature2mMax: (response.hourly.temperature_2m_max ?? []) as number[],

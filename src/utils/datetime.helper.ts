@@ -1,4 +1,4 @@
-import dayjs, { ManipulateType, OpUnitType } from "dayjs";
+import dayjs, { ManipulateType } from "dayjs";
 import duration from "dayjs/plugin/duration";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
@@ -67,36 +67,10 @@ const cutMsInIsoString = (date: string): string => {
 };
 
 /**
- * Returns the current date and time (UTC) as ISO string.
- */
-export const getNow = (): string => {
-    return cutMsInIsoString(dayjs().utc().toISOString());
-};
-
-/**
  * Returns the added datetime (UTC).
  */
 export const add = (val: number, d: ManipulateType): string => {
     return cutMsInIsoString(dayjs().add(val, d).utc().toISOString());
-};
-
-const isSame = (date1: string, date2: string, unit: OpUnitType): boolean => {
-    return dayjs(parseUtcDate(date1)).isSame(parseUtcDate(date2), unit);
-};
-
-/**
- * Determines if two dates occur on the same calendar day.
- *
- * @param date1 - The first date.
- * @param date2 - The second date.
- * @returns true if both dates are on the same day, false otherwise.
- */
-export const isSameDay = (date1: string, date2: string): boolean => {
-    return isSame(date1, date2, "day");
-};
-
-export const isSameHour = (date1: string, date2: string): boolean => {
-    return isSame(date1, date2, "hours");
 };
 
 export const getDaylightDuration = (sunrise: string | Date, sunset: string | Date): string => {

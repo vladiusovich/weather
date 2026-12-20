@@ -32,7 +32,7 @@ WeatherDataStore.data.hourly ─► useTemperature (hook) ─► temperature.uti
   - `domain/factors/hourlySeries.ts`: `findCurrentPoint`, `summarizeRange` and `MIN_HOURS_PER_DAY`;
   - `domain/factors/level.ts`: `FactorLevel` (calm / moderate / strong), `getFactorLevel`,
     `getValueLevel`, `worseLevel`;
-  - `utils/openMeteoSeries.helper.ts`: `toHourlyPoints` (Open-Meteo GMT times → epoch ms);
+  - `utils/openMeteoSeries.helper.ts`: `toHourlyPoints` (Open-Meteo UTC times → epoch ms);
   - `utils/temperature.helper.ts`: `formatTemperature`, `formatTemperatureDelta`;
   - `shared/components/weatherFactor/`: `levelColors.ts` (level colors), `HourlyChart.tsx` (the
     hourly chart), `FactorCard`, `FactorDayRow`, `FactorValueRow` (the card on the weather screen

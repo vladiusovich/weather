@@ -1,5 +1,6 @@
 
 export interface HourlyMeteoData {
+    /** UTC without a suffix, "2026-12-02T20:00" */
     time: string[];
     weatherCode: number[];
     apparentTemperature: number[];

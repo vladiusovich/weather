@@ -1,23 +1,24 @@
 import { WeatherPeriod, WeatherVariable } from "./MeteoRequest";
 
-type Time = {
-    time: string | string[];
+/** Epoch seconds, see `timeformat` of the request */
+type Time<T> = {
+    time: T;
 };
 
 export type CurrentWeatherData = Partial<
     Record<WeatherVariable, number | null>
 > &
-    Time;
+    Time<number>;
 
 export type HourlyWeatherData = Partial<
     Record<WeatherVariable, (number | null)[]>
 > &
-    Time;
+    Time<number[]>;
 
 export type DailyWeatherData = Partial<
     Record<WeatherVariable, (number | null)[]>
 > &
-    Time;
+    Time<number[]>;
 
 export type WeatherPeriodsUnitsType = `${WeatherPeriod}_units`;
 
@@ -32,4 +33,5 @@ export type MeteoResponse = {
     latitude: number;
     longitude: number;
     timezone?: string;
+    utc_offset_seconds?: number;
 } & WeatherUnitsResponse;

@@ -2,8 +2,6 @@ import dayjs from "dayjs";
 import {
     toDate,
     formatDate,
-    getNow,
-    isSameHour,
 } from "../datetime.helper";
 
 describe("Datetime func", () => {
@@ -68,28 +66,5 @@ describe("Datetime func", () => {
             expect(date).toBeInstanceOf(Date);
             expect(date.toISOString()).toBe(new Date(dateStr).toISOString());
         });
-    });
-
-    describe("getNow", () => {
-        it("Return current date and time", () => {
-            const now = new Date().toISOString();
-            const result = getNow();
-
-            expect(formatDate(result, "HH:mm")).toBe(formatDate(now, "HH:mm"));
-        });
-    });
-
-    describe("isSameHour", () => {
-        const isSameHourCases: [string, string, boolean][] = [
-            ["2023-03-30T12:15:00Z", "2023-03-30T12:45:00Z", true],
-            ["2023-03-30T12:59:00Z", "2023-03-30T13:00:00Z", false],
-        ];
-
-        test.each(isSameHourCases)(
-            "Compare %s and %s by time. Return %s",
-            (date1, date2, expected) => {
-                expect(isSameHour(date1, date2)).toBe(expected);
-            }
-        );
     });
 });

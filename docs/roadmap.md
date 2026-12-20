@@ -140,10 +140,6 @@ Done: a failed refresh keeps the earlier forecast and shows a notice with the ti
 
 API clients pass `cacheTimeInSeconds`, but `AxiosHttpClient` ignores it (TODO in the file), so every call goes to the network. Implement it (or drop the option) before relying on it.
 
-### Timezone
-
-`WeatherDataStore.fetch()` sends `timezone: "GMT"`, so daily aggregates (min/max, precipitation probability) are computed over GMT days, not local ones. Use `timezone: "auto"`.
-
 ### Dependency updates
 
 Checked on 2026-12-04. Done: drizzle-orm 0.45.4 (security fix), Expo SDK 58 patch versions, in-range updates, Tamagui 3 with Config v6 ([tamagui-v3-migration.md](tamagui-v3-migration.md)). Planned, each as a separate task with its own commit:

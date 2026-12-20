@@ -26,7 +26,7 @@ wind itself, not its effect on a person.
 
 ```text
 WeatherDataStore.data.hourly ─► useWind (hook) ─► wind.utils (pure) ─► WindCard, Wind screen
-WeatherDataStore.hourly ─► HourlyForecast (wind row of the 24-hour strip)
+WeatherDataStore.data.hourly ─► upcomingHours.utils (pure) ─► HourlyForecast (wind row of the 24-hour strip)
 ```
 
 - `features/wind/`: `Wind.tsx` (screen), `components/WindCard.tsx` (card on the weather screen),

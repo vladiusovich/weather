@@ -47,9 +47,15 @@ export type UnitsRequest = {
     wind_speed_unit?: "ms";
 };
 
-export type MeteoRequest = {
+export type TimeRequest = {
+    /** Zone of the days in `daily`; "auto" is the zone of the place, GMT without it */
     timezone?: string;
-} & WeatherPeriodsRequest &
+    /** Epoch seconds in UTC; without it times are strings in `timezone`, with no offset */
+    timeformat?: "unixtime";
+};
+
+export type MeteoRequest = TimeRequest &
+    WeatherPeriodsRequest &
     HourlyRangeRequest &
     UnitsRequest &
     LocationCoords;

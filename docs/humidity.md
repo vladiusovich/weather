@@ -20,9 +20,8 @@ weather screen was removed: the card shows the same current value. It is the thi
   ahead (`past_hours` / `forecast_hours`, see [pressure.md](pressure.md#data)), so today and
   tomorrow are complete.
 - The `daily` aggregates that Open-Meteo also offers (`relative_humidity_2m_mean/max/min`,
-  `dew_point_2m_mean/max/min`) are **not** used: the request has `timezone: "GMT"`, so they are
-  computed over GMT days. Days are built from hourly values by local midnight instead, like the
-  other factors.
+  `dew_point_2m_mean/max/min`) are **not** used: days are built from hourly values by local
+  midnight, like for the other factors.
 - Absolute humidity (g/m³) is not provided by the API; the app doesn't show it. The dew point
   carries the same information (the amount of water in the air) in a unit people can compare.
 

@@ -36,6 +36,10 @@ const requestConfiguration: Settings = {
         "wind_gusts_10m",
     ],
     wind_speed_unit: "ms",
+    // `daily` is computed by the API over the days of this zone: with GMT they are not the user's days
+    timezone: "auto",
+    // all times in UTC whatever the zone is
+    timeformat: "unixtime",
     // weather factors (pressure, temperature, humidity, wind) need all of yesterday and all of tomorrow
     past_hours: 48,
     forecast_hours: 72,
