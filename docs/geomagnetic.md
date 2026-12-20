@@ -2,9 +2,9 @@
 
 ## Why this exists
 
-The app shows geomagnetic activity in three places: the Kp tile on the weather screen, the
-"Geomagnetic activity" screen behind it, and the "Wellbeing and geomagnetic storms" card in the
-statistics. They use two data sources, several scales (Kp, ap/Ap, G1–G5) and two time systems
+The app shows geomagnetic activity in four places: the Kp tile on the weather screen, the
+"Geomagnetic activity" screen behind it, the weather load (see [weatherLoad.md](weatherLoad.md)), and the
+"Wellbeing and geomagnetic storms" card in the statistics. They use two data sources, several scales (Kp, ap/Ap, G1–G5) and two time systems
 (UTC data, local-time display). None of this is obvious from any single file, and most mistakes
 here look like correct numbers. This doc collects the rules.
 

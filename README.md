@@ -1,6 +1,6 @@
 # WeatherSense app
 
-A well-being diary with weather and geomagnetic context. Notes with symptoms and pain intensity are stored locally; weather (Open-Meteo) and the Kp index (NOAA SWPC, GFZ Potsdam) are fetched for the current location. The weather screen also rates pressure changes, day-to-day temperature swings, mugginess (by the dew point), air quality (European AQI, pollutants against the WHO guidelines) and pollen (Europe only) for today and tomorrow.
+A well-being diary with weather and geomagnetic context. Notes with symptoms and pain intensity are stored locally; weather (Open-Meteo) and the Kp index (NOAA SWPC, GFZ Potsdam) are fetched for the current location. The weather screen also rates pressure changes, day-to-day temperature swings, mugginess (by the dew point), air quality (European AQI, pollutants against the WHO guidelines) and pollen (Europe only) for today and tomorrow, and sums them up with Kp as one "weather load" level a day.
 
 ## Stack
 
@@ -62,7 +62,7 @@ A well-being diary with weather and geomagnetic context. Notes with symptoms and
 ```
 app/                      expo-router screens (thin: render a feature component)
   (tabs)/                 bottom tabs: diary (index), healthStatistic, weather (hideable in settings)
-  diary/ settings/ solarTransition/ geoMagnetic/ pressure/ temperature/ humidity/ wind/ airQuality/ pollen/ dev/
+  diary/ settings/ solarTransition/ geoMagnetic/ weatherLoad/ pressure/ temperature/ humidity/ wind/ airQuality/ pollen/ dev/
 src/
   appInit/                app bootstrap and DI (see "App startup")
   appStore/               global MobX stores (weather, diary)
@@ -204,6 +204,7 @@ eas build -p android --profile production   # store build, version auto-incremen
 - [Temperature swings](docs/temperature.md): day means against the previous day, why not hourly changes, thresholds
 - [Humidity and mugginess](docs/humidity.md): why the dew point and not relative humidity, levels and their nuances (cold, heat, one humid hour), outdoor vs indoor air and the indoor estimate, the two charts
 - [Wind](docs/wind.md): why there are no levels, m/s units, where the arrow points, calm, prevailing direction of a day, the compass and the hourly strip
+- [Weather load](docs/weatherLoad.md): one level a day from all factors, why the worst one wins, missing data, the three-day screen
 - [Air quality](docs/airQuality.md): why it matters for asthma, the European AQI bands and EEA advice, levels for sensitive people, WHO guidelines, cleanest daytime hours, what the model doesn't see
 - [Pollen](docs/pollen.md): six types (Europe only), daily mean vs hourly peak, default thresholds per plant, thunderstorm asthma and cross-reactions, limitations
 

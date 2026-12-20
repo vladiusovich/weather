@@ -32,7 +32,7 @@ WeatherDataStore.data.hourly ─► usePressure (hook) ─► pressure.utils (pu
 - `domain/factors/pressure.ts`: thresholds and the rating of one day, pure functions tested without mocks
   (`domain/factors/__tests__/pressure.test.ts`).
 - `features/pressure/utils/pressure.utils.ts`: today and tomorrow, the change shown on the card.
-- `features/pressure/utils/pressureUnits.ts`: display units and formatting.
+- `utils/pressureUnits.helper.ts`: display units and formatting.
 - `features/pressure/hooks/usePressure.ts`: reads the store, memoizes the points and the
   outlook (recalculated when the data or the hour changes). Stores don't import feature code, so
   the calculation lives in the hook, not in `WeatherDataStore`.
@@ -106,5 +106,5 @@ not a medical assessment. No promises about symptoms.
 
 - Only today and tomorrow are rated; the chart shows the whole series, 48 hours back and 72 hours ahead.
 - Pressure is not compared with the diary yet: that needs the note's location (see above).
-- Temperature swings and humidity are done (see [temperature.md](temperature.md), [humidity.md](humidity.md)); the combined "unfavourable day" index is next.
+- Temperature swings and humidity are done (see [temperature.md](temperature.md), [humidity.md](humidity.md)); all factors together are the weather load (see [weatherLoad.md](weatherLoad.md)).
 - No HTTP cache yet, so every weather load fetches the extra 120 hourly values again.

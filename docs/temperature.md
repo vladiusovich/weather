@@ -80,4 +80,4 @@ weather. The mean of a whole day removes that cycle.
 
 - Only the mean temperature: humidity and wind (felt temperature) are not taken into account. Humidity is rated separately as mugginess (see [humidity.md](humidity.md)).
 - Not compared with the diary yet: like pressure, it needs the note's location.
-- The combined "unfavourable day" index (pressure, temperature, Kp) is the next step.
+- Together with the other factors it is part of the weather load (see [weatherLoad.md](weatherLoad.md)).

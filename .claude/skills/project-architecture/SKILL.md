@@ -168,6 +168,8 @@ Code belongs in `src/domain` when both are true:
 | `factors/kpLevel.ts`, `factors/kpForecast.ts` | Kp levels; a point of the Kp forecast |
 | `factors/airPollutant.ts`, `factors/pollenType.ts` | The pollutants and pollen types the app knows |
 | `factors/pressure.ts`, `temperature.ts`, `humidity.ts`, `airQuality.ts`, `pollen.ts` | Default thresholds of the factor and the rating of one local day |
+| `factors/geoMagnetic.ts` | The day's level by its strongest geomagnetic storm |
+| `factors/dayIndex.ts` | One level a day from all rated factors; `INDEX_FACTORS` lists them |
 
 - Name a file after one responsibility, not after an entity: `symptomName.ts`, not `symptoms.ts`.
 - Code for one screen stays in its feature, even if it is pure: the order of the "My symptoms" list is in
@@ -215,6 +217,9 @@ The weather screen owns loading: `useWeatherData` fetches the forecast, space we
 and only a failed forecast is an error of the whole screen. Factor features read the stores, show an empty
 state without data and, if their data has its own store, offer a retry. Features may share one source: pollen
 and air quality both read `airQualityStore`.
+
+`weatherLoad` puts all rated factors together. It calls `domain/factors` directly and doesn't import the factor
+features.
 
 ### Sharing between features
 

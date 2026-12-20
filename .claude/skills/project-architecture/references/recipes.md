@@ -161,6 +161,8 @@ Examples: `pressure` (data from the forecast), `airQuality` (its own API and sto
    without data. Add it to `features/weather/Weather.tsx`.
 5. The factor's screen and route.
 6. Colors as tokens in `themes.ts`, in light and dark shades.
+7. If it has levels: add it to `RatedFactor` and `INDEX_FACTORS` in `domain/factors/dayIndex.ts`, to
+   `weatherLoad.utils.ts`, `useFactorDetail.ts` and `FactorRow.tsx`, and its name to `meteo.weatherLoad.factors`.
 
 Times come in GMT without a suffix (`2026-12-02T20:00`). Parse them with the hourly series helper, not with
 `new Date(value)`, which would read them as local time.
