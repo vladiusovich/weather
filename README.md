@@ -120,14 +120,14 @@ Data flows in one direction: **screen → feature component → store → servic
 
 `AppContextProvider` runs `AppContextCreator.create()` (`src/appInit/appContextCreator.ts`) while the splash screen is visible. The steps run in this order:
 
-1. Open the SQLite DB (`weatherSense.db`)
-2. Run Drizzle migrations
-3. Run seeds (base symptom list), once, guarded by the `app:seeded:v1` AsyncStorage flag
-4. Init i18n (saved language → device language → `en`)
+1. Init i18n (saved language → device language → `en`), first, so that the startup error screen is translated
+2. Open the SQLite DB (`weatherSense.db`)
+3. Run Drizzle migrations
+4. Run seeds (base symptom list), once, guarded by the `app:seeded:v1` AsyncStorage flag
 5. Create API clients → services → stores
 6. Install dev tools (`devSeed`, dev builds only)
 
-A failure in any step is logged and rethrown.
+A failure in any step is logged and rethrown; `AppContextProvider` then shows `StartupError` with a retry, which runs all the steps again.
 
 ### MobX rules
 
