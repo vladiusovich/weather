@@ -7,6 +7,7 @@ import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
 import Format from "@shared/components/format";
 import { getKpLevel } from "@domain/factors/kpLevel";
+import { formatKp } from "@utils/kp.helper";
 import { KP_LEVEL_COLORS } from "@shared/components/weatherFactor/kpLevelColors";
 import { findCurrentPoint } from "@features/geoMagnetic/utils/geoMagnetic.helpers";
 import StatTile from "../statTile/StatTile";
@@ -31,11 +32,12 @@ const KIndexCard: React.FC = () => {
 
     return (
         <StatTile
-            icon={<Magnet size={22} strokeWidth={1.5} color={KP_LEVEL_COLORS[getKpLevel(value)]} />}
-            label={t("meteo.glossary.kp_index")}
+            flex={2}
+            accessibilityLabel={`${t("meteo.glossary.kp_index")} ${formatKp(value)}`}
             onPress={() => router.push("/geoMagnetic")}
         >
-            <Format.KIndex value={value} fontSize="5" fontWeight="600" />
+            <Magnet size={18} strokeWidth={1.5} color={KP_LEVEL_COLORS[getKpLevel(value)]} />
+            <Format.KIndex value={value} fontSize="3" fontWeight="600" />
         </StatTile>
     );
 };

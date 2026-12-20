@@ -14,10 +14,9 @@ import LocationStatus from "../locationStatus/LocationStatus";
  * │ Cloudy                       │
  * │ Feels like 10° Max 14° Min 8°│
  * └──────────────────────────────┘
- * ┌──────────────┐ ┌──────────────┐
- * │  🧲          │ │ ☀ 07:12      │  equal tiles
- * │  3 Kp        │ │ ☾ 16:40      │
- * └──────────────┘ └──────────────┘
+ * ┌──────────┐ ┌─────────────────┐
+ * │ 🧲 3 Kp  │ │ ☀ 07:12 ☾ 16:40 │  slim tiles, one line
+ * └──────────┘ └─────────────────┘
  */
 const CurrentWeatherStatus: React.FC = () => {
     const { appStore } = useAppContext();

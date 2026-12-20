@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import { observer } from "mobx-react-lite";
 import { useRouter } from "expo-router";
 import { Dayjs } from "dayjs";
+import { useTranslation } from "react-i18next";
 import { Moon, Sun } from "@shared/components/icons";
 import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
@@ -10,28 +11,28 @@ import { TIME_FORMAT } from "@utils/datetime.helper";
 import { toSolarDays } from "@features/solarTransition/utils/solar.helpers";
 import StatTile from "../statTile/StatTile";
 
-type RowProps = {
+type SunTimeProps = {
     Icon: typeof Sun;
     time: Dayjs;
     /** The nearest upcoming event is bright, the other one is dimmed */
     active: boolean;
 };
 
-const Row: React.FC<RowProps> = ({ Icon, time, active }) => (
-    <UI.XStack gap="2" items="center" opacity={active ? 1 : 0.45}>
+const SunTime: React.FC<SunTimeProps> = ({ Icon, time, active }) => (
+    <UI.XStack gap="1-5" items="center" opacity={active ? 1 : 0.45}>
         <Icon size={18} strokeWidth={1.5} />
-        <UI.Typo.Text fontSize="4" fontWeight={active ? "600" : "400"}>
+        <UI.Typo.Text fontSize="3" fontWeight={active ? "600" : "400"}>
             {time.format(TIME_FORMAT)}
         </UI.Typo.Text>
     </UI.XStack>
 );
 
 /**
- * ☀ 07:12
- * ☾ 16:40
+ * ☀ 07:12   ☾ 16:40
  * Opens the detailed "Sunrise and sunset" screen on press.
  */
 const SolarTransitionCard: React.FC = () => {
+    const { t } = useTranslation();
     const { appStore } = useAppContext();
     const router = useRouter();
     const now = useNow();
@@ -50,11 +51,18 @@ const SolarTransitionCard: React.FC = () => {
     const isDay = now.isAfter(today.sunrise) && now.isBefore(today.sunset);
 
     return (
-        <StatTile onPress={() => router.push("/solarTransition")}>
-            <UI.YStack gap="2">
-                <Row Icon={Sun} time={today.sunrise} active={!isDay} />
-                <Row Icon={Moon} time={today.sunset} active={isDay} />
-            </UI.YStack>
+        <StatTile
+            flex={3}
+            accessibilityLabel={[
+                `${t("meteo.solar.sunrise")} ${today.sunrise.format(TIME_FORMAT)}`,
+                `${t("meteo.solar.sunset")} ${today.sunset.format(TIME_FORMAT)}`,
+            ].join(", ")}
+            onPress={() => router.push("/solarTransition")}
+        >
+            <UI.XStack gap="4" items="center">
+                <SunTime Icon={Sun} time={today.sunrise} active={!isDay} />
+                <SunTime Icon={Moon} time={today.sunset} active={isDay} />
+            </UI.XStack>
         </StatTile>
     );
 };
