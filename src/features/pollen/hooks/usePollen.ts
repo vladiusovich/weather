@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
-import { toHourlyPoints } from "@utils/hourlySeries.helper";
-import { POLLEN_TYPES } from "@services/airQuality/types/AirQualityData";
+import { toHourlyPoints } from "@utils/openMeteoSeries.helper";
+import { POLLEN_TYPES } from "@domain/factors/pollenType";
 import { activePollenTypes, calcPollenOutlook, hasPollenData, PollenSeries } from "../utils/pollen.utils";
 
 /**

@@ -1,13 +1,5 @@
-/** Pollutants of the European Air Quality Index (EAQI) */
-export type AirPollutant = "pm25" | "pm10" | "nitrogenDioxide" | "ozone" | "sulphurDioxide";
-
-export const AIR_POLLUTANTS: readonly AirPollutant[] = ["pm25", "pm10", "nitrogenDioxide", "ozone", "sulphurDioxide"];
-
-/** Pollen types of the CAMS European forecast */
-export type PollenType = "alder" | "birch" | "grass" | "mugwort" | "olive" | "ragweed";
-
-/** In the order they usually appear in a season: trees in spring, grass in summer, weeds in late summer */
-export const POLLEN_TYPES: readonly PollenType[] = ["alder", "birch", "olive", "grass", "mugwort", "ragweed"];
+import { AirPollutant } from "@domain/factors/airPollutant";
+import { PollenType } from "@domain/factors/pollenType";
 
 type HourlyValues = (number | null)[];
 

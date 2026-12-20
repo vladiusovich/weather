@@ -1,4 +1,4 @@
-import { compareLevels, getFactorLevel, getValueLevel, worseLevel } from "../factorLevel.helper";
+import { compareLevels, getFactorLevel, getValueLevel, worseLevel } from "../level";
 
 describe("getFactorLevel", () => {
     it("rates a change by its absolute value", () => {

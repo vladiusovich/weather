@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import { DailyValue } from "@domain/time/dailySeries";
 import { toDayKey } from "@domain/time/localDay";
-import { getPainLevel } from "@utils/painLevel";
+import { getPainLevel } from "@domain/diary/painLevel";
 import { DiaryReport } from "./report";
 import { ReportTranslator } from "./translator";
 

@@ -6,7 +6,8 @@ import { useTranslation } from "react-i18next";
 import { NoteSymptom } from "@domain/diary/types";
 import NewNoteFormStore from "@features/newDiaryNote/store/NewNoteFormStore";
 import { useFormContext } from "@shared/form/formStore/FormContext";
-import { getPainLabelKey, getPainLevel, painColors } from "@utils/painLevel";
+import { getPainLevel } from "@domain/diary/painLevel";
+import { painColors } from "@shared/components/painLevel/painColors";
 
 const MIN_PAIN = 1;
 const MAX_PAIN = 10;
@@ -20,7 +21,8 @@ const PainIntensity: React.FC<NoteSymptom> = ({
 
     // older notes may hold 0: show it as the minimum of the scale
     const value = Math.min(MAX_PAIN, Math.max(MIN_PAIN, strengthOfPain));
-    const colors = painColors[getPainLevel(value)];
+    const level = getPainLevel(value);
+    const colors = painColors[level];
 
     const onValueChange = (next: number[]) => {
         if (next[0] === strengthOfPain) return;
@@ -37,7 +39,7 @@ const PainIntensity: React.FC<NoteSymptom> = ({
 
                 <UI.XStack items="center" gap="2">
                     <UI.Typo.Text color="textSecondary" fontSize="1">
-                        {t(getPainLabelKey(value))}
+                        {t(`common.painLevel.${level}`)}
                     </UI.Typo.Text>
                     <UI.View
                         minW={28}

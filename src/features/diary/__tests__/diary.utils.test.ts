@@ -1,5 +1,5 @@
 import { groupByDay } from "../utils/groupByDay";
-import { getMaxPain, getPainLevel, sortByPainDesc } from "@utils/painLevel";
+import { getMaxPain, sortByPainDesc } from "../utils/notePain";
 
 const note = (id: string, date: Date) => ({ id, date: date.toISOString(), comment: null, symptoms: [] });
 
@@ -22,13 +22,7 @@ describe("groupByDay", () => {
     });
 });
 
-describe("painLevel", () => {
-    it.each([
-        [0, "none"], [1, "low"], [3, "low"], [4, "medium"], [6, "medium"], [7, "high"], [10, "high"],
-    ])("%i -> %s", (strength, level) => {
-        expect(getPainLevel(strength)).toBe(level);
-    });
-
+describe("notePain", () => {
     it("finds the strongest pain and sorts by it", () => {
         const symptoms = [
             { id: "1", name: "a", strengthOfPain: 2 },

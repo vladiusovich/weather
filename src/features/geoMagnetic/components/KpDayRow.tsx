@@ -1,9 +1,12 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import UI from "@shared/components/ui";
-import { KpForecastPoint } from "@services/spaceWeather/types/KpForecast";
-import { formatKp, getApLevel, getKpLevel, KP_LEVEL_COLORS } from "@utils/kp.helper";
+import { KpForecastPoint } from "@domain/factors/kpForecast";
+import { getKpLevel } from "@domain/factors/kpLevel";
+import { KP_LEVEL_COLORS } from "@shared/components/weatherFactor/kpLevelColors";
+import { formatKp } from "@utils/kp.helper";
 import { getDayOfWeek } from "@utils/datetime.helper";
+import { getApLevel } from "../utils/ap.utils";
 import { KpDay } from "../utils/geoMagnetic.helpers";
 
 type Props = {

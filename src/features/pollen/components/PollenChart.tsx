@@ -1,8 +1,9 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import HourlyChart from "@shared/components/weatherFactor/HourlyChart";
-import { HourlyPoint, zeroBasedDomain } from "@utils/hourlySeries.helper";
-import { PollenType } from "@services/airQuality/types/AirQualityData";
+import { HourlyPoint } from "@domain/factors/hourlySeries";
+import { zeroBasedDomain } from "@shared/components/weatherFactor/zeroBasedDomain";
+import { PollenType } from "@domain/factors/pollenType";
 
 type Props = {
     type: PollenType;

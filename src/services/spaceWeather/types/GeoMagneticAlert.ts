@@ -1,15 +1,4 @@
-import { NoaaKpStatus } from "@appTypes/spaceWeather/noaaKpForecastResponse";
-
-/** NOAA geomagnetic storm scale: 0 = no storm, 1..5 = G1..G5 */
-export type GeoStormLevel = 0 | 1 | 2 | 3 | 4 | 5;
-
-export interface KpForecastPoint {
-    /** Start of the 3-hour slot, ISO UTC ("...Z") */
-    time: string;
-    kp: number;
-    status: NoaaKpStatus;
-    stormLevel: GeoStormLevel;
-}
+import { GeoStormLevel } from "@domain/factors/kpForecast";
 
 export type GeoAlertKind = "watch" | "warning" | "alert" | "summary" | "cancel";
 

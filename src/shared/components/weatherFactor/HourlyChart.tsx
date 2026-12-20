@@ -5,7 +5,7 @@ import Charts from "@shared/components/charts";
 import { DataSet } from "@shared/components/charts/d3/lineChart/types";
 import useChartTheme from "@features/healthStatistic/components/useChartTheme";
 import Legend from "@features/healthStatistic/components/Legend";
-import { HourlyPoint } from "@utils/hourlySeries.helper";
+import { HourlyPoint } from "@domain/factors/hourlySeries";
 
 export type HourlySeries = {
     id: string;

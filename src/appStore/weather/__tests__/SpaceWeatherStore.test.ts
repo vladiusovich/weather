@@ -1,5 +1,6 @@
 import SpaceWeatherStore from "../SpaceWeatherStore";
-import { GeoMagneticAlert, KpForecastPoint } from "@services/spaceWeather/types/KpForecast";
+import { KpForecastPoint } from "@domain/factors/kpForecast";
+import { GeoMagneticAlert } from "@services/spaceWeather/types/GeoMagneticAlert";
 
 const kpPoint: KpForecastPoint = { time: "2026-12-03T00:00:00.000Z", kp: 2.33, status: "observed", stormLevel: 0 };
 const alert: GeoMagneticAlert = {

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import UI from "@shared/components/ui";
 import { formatTemperature, formatTemperatureDelta } from "@utils/temperature.helper";
 import { DayTemperature } from "../utils/temperature.utils";
-import { RangeSummary } from "@utils/hourlySeries.helper";
+import { RangeSummary } from "@domain/factors/hourlySeries";
 import { FACTOR_LEVEL_COLORS } from "@shared/components/weatherFactor/levelColors";
 import useTemperatureLevelLabel from "../hooks/useTemperatureLevelLabel";
 import FactorValueRow from "@shared/components/weatherFactor/FactorValueRow";

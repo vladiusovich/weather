@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { HourlyPoint } from "@utils/hourlySeries.helper";
+import { HourlyPoint } from "@domain/factors/hourlySeries";
 import { calcDayTemperature, calcTemperatureOutlook, getTemperatureDirection } from "../utils/temperature.utils";
 
 const HOUR = 3_600_000;

@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
-import { HourlyPoint } from "@utils/hourlySeries.helper";
-import { POLLEN_TYPES, PollenType } from "@services/airQuality/types/AirQualityData";
+import { HourlyPoint } from "@domain/factors/hourlySeries";
+import { POLLEN_TYPES, PollenType } from "@domain/factors/pollenType";
 import {
     activePollenTypes, calcDayPollen, calcPollenOutlook, formatPollen, hasPollenData, PollenSeries,
 } from "../utils/pollen.utils";

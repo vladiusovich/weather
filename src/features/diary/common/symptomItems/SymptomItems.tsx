@@ -3,7 +3,7 @@ import { NoteSymptom } from "@domain/diary/types";
 import React, { useMemo } from "react";
 import SymptomChip from "./SymptomChip";
 import FeelingGood from "./FeelingGood";
-import { sortByPainDesc } from "@utils/painLevel";
+import { sortByPainDesc } from "../../utils/notePain";
 
 interface SymptomItemsProps {
     data: NoteSymptom[];

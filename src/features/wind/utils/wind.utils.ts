@@ -1,5 +1,6 @@
 import { Dayjs } from "dayjs";
-import { RangeSummary, summarizeRange, toHourlyPoints } from "@utils/hourlySeries.helper";
+import { RangeSummary, summarizeRange } from "@domain/factors/hourlySeries";
+import { toHourlyPoints } from "@utils/openMeteoSeries.helper";
 import { getWindDirection, normalizeDegrees } from "@utils/wind.helper";
 
 export type WindHour = {

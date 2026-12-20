@@ -1,4 +1,4 @@
-import { FactorLevel } from "@utils/factorLevel.helper";
+import { FactorLevel } from "@domain/factors/level";
 
 /** Theme tokens shared with the Kp scale: green, amber, red */
 export const FACTOR_LEVEL_COLORS = {

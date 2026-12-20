@@ -4,7 +4,9 @@ import { DiaryHistoryItem } from "@domain/diary/types";
 import React from "react";
 import SymptomItems from "../../common/symptomItems/SymptomItems";
 import Comment from "./comment/Comment";
-import { getMaxPain, getPainLevel, painColors } from "@utils/painLevel";
+import { getPainLevel } from "@domain/diary/painLevel";
+import { painColors } from "@shared/components/painLevel/painColors";
+import { getMaxPain } from "../../utils/notePain";
 
 const STRIPE_WIDTH = 4;
 

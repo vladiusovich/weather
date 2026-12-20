@@ -1,6 +1,6 @@
 import { Dayjs } from "dayjs";
-import { findCurrentPoint, HourlyPoint, RangeSummary, summarizeRange } from "@utils/hourlySeries.helper";
-import { FactorLevel, getValueLevel, LevelThresholds } from "@utils/factorLevel.helper";
+import { findCurrentPoint, HourlyPoint, RangeSummary, summarizeRange } from "@domain/factors/hourlySeries";
+import { FactorLevel, getValueLevel, LevelThresholds } from "@domain/factors/level";
 
 export type HumidityThresholds = {
     /** Dew point, °C: the day is rated by its most humid hour, the current hour by itself */

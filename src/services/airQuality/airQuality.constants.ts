@@ -1,5 +1,6 @@
 import { AirQualityVariable } from "@appTypes/weather/AirQualityRequest";
-import { AirPollutant, PollenType } from "./types/AirQualityData";
+import { AirPollutant } from "@domain/factors/airPollutant";
+import { PollenType } from "@domain/factors/pollenType";
 
 /** API variable of each pollutant's concentration and EAQI sub-index */
 export const POLLUTANT_VARIABLES: Record<AirPollutant, { concentration: AirQualityVariable; aqi: AirQualityVariable }> = {

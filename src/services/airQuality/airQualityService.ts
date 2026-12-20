@@ -3,7 +3,9 @@ import { AirQualityResponse } from "@appTypes/weather/AirQualityResponse";
 import { AirQualityVariable } from "@appTypes/weather/AirQualityRequest";
 import { LocationCoords } from "@appTypes/LocationCoords";
 import { airQualityRequestConfiguration, POLLEN_VARIABLES, POLLUTANT_VARIABLES } from "./airQuality.constants";
-import { AIR_POLLUTANTS, AirPollutant, AirQualityData, POLLEN_TYPES, PollenType } from "./types/AirQualityData";
+import { AIR_POLLUTANTS, AirPollutant } from "@domain/factors/airPollutant";
+import { POLLEN_TYPES, PollenType } from "@domain/factors/pollenType";
+import { AirQualityData } from "./types/AirQualityData";
 
 class AirQualityService {
     constructor(private api: OpenMeteoAirQualityApi) { }

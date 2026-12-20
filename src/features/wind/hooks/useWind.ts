@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
-import { findCurrentPoint } from "@utils/hourlySeries.helper";
+import { findCurrentPoint } from "@domain/factors/hourlySeries";
 import { calcDayWind, selectUpcomingHours, toWindHours } from "../utils/wind.utils";
 
 /**

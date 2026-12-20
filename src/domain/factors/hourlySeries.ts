@@ -2,16 +2,6 @@
 export type HourlyPoint = { time: number; value: number };
 
 /**
- * Open-Meteo hourly series (requested with timezone=GMT, times like "2026-12-02T20:00" without an offset)
- * to points sorted by time; hours without a value are skipped.
- */
-export const toHourlyPoints = (time: string[], values: (number | null | undefined)[]): HourlyPoint[] =>
-    time
-        .map((t, i) => ({ time: Date.parse(`${t}:00Z`), value: values[i] }))
-        .filter((p): p is HourlyPoint => Number.isFinite(p.time) && typeof p.value === "number" && Number.isFinite(p.value))
-        .sort((a, b) => a.time - b.time);
-
-/**
  * A day counts only with most of its hours: a mean of a few night hours would look like a change.
  * 18 of 24 also accepts days of 23 and 25 hours when clocks change.
  */
@@ -39,13 +29,4 @@ export const findCurrentPoint = <T extends { time: number }>(points: T[], now: n
         current = p;
     }
     return current;
-};
-
-/**
- * Y range from 0 to the highest value (rounded up), for values that can't be negative (pollutants, pollen):
- * an axis from 0 shows how much there is, not only how it changes. At least [0, `minTop`].
- */
-export const zeroBasedDomain = (series: HourlyPoint[][], minTop: number = 1): [number, number] => {
-    const highest = series.reduce((max, points) => points.reduce((m, p) => Math.max(m, p.value), max), minTop);
-    return [0, Math.ceil(highest)];
 };

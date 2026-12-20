@@ -2,8 +2,10 @@ import React from "react";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 import UI from "@shared/components/ui";
-import { KpForecastPoint } from "@services/spaceWeather/types/KpForecast";
-import { formatKp, getKpLevel, KP_LEVEL_COLORS } from "@utils/kp.helper";
+import { KpForecastPoint } from "@domain/factors/kpForecast";
+import { getKpLevel } from "@domain/factors/kpLevel";
+import { KP_LEVEL_COLORS } from "@shared/components/weatherFactor/kpLevelColors";
+import { formatKp } from "@utils/kp.helper";
 import { getDayOfWeek, TIME_FORMAT } from "@utils/datetime.helper";
 
 type Props = {

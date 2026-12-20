@@ -2,7 +2,8 @@ import Format from "@shared/components/format";
 import UI from "@shared/components/ui";
 import { NoteSymptom } from "@domain/diary/types";
 import React from "react";
-import { getPainLevel, painColors } from "@utils/painLevel";
+import { getPainLevel } from "@domain/diary/painLevel";
+import { painColors } from "@shared/components/painLevel/painColors";
 
 interface SymptomProps {
     data: NoteSymptom;

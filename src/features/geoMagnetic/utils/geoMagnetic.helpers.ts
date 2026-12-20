@@ -1,6 +1,7 @@
 import dayjs, { Dayjs } from "dayjs";
-import { GeoMagneticAlert, GeoStormLevel, KpForecastPoint } from "@services/spaceWeather/types/KpForecast";
-import { kpToAp } from "@utils/kp.helper";
+import { GeoStormLevel, KpForecastPoint } from "@domain/factors/kpForecast";
+import { GeoMagneticAlert } from "@services/spaceWeather/types/GeoMagneticAlert";
+import { kpToAp } from "./ap.utils";
 
 /** Kp is given per 3-hour slot */
 export const SLOT_MS = 3 * 60 * 60 * 1000;

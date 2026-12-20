@@ -3,8 +3,9 @@ import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 import { TriangleAlert } from "@shared/components/icons";
 import UI from "@shared/components/ui";
-import { GeoMagneticAlert } from "@services/spaceWeather/types/KpForecast";
-import { KP_LEVEL_COLORS, KpLevel } from "@utils/kp.helper";
+import { GeoMagneticAlert } from "@services/spaceWeather/types/GeoMagneticAlert";
+import { KpLevel } from "@domain/factors/kpLevel";
+import { KP_LEVEL_COLORS } from "@shared/components/weatherFactor/kpLevelColors";
 
 type Props = { alert?: GeoMagneticAlert };
 

@@ -1,6 +1,7 @@
 import { NoaaKpForecastResponse, NoaaKpStatus } from "@appTypes/spaceWeather/noaaKpForecastResponse";
 import { NoaaAlertsResponse } from "@appTypes/spaceWeather/noaaAlertsResponse";
-import { GeoAlertKind, GeoMagneticAlert, GeoStormLevel, KpForecastPoint } from "../types/KpForecast";
+import { GeoStormLevel, KpForecastPoint } from "@domain/factors/kpForecast";
+import { GeoAlertKind, GeoMagneticAlert } from "../types/GeoMagneticAlert";
 
 const KP_STATUSES: readonly NoaaKpStatus[] = ["observed", "estimated", "predicted"];
 

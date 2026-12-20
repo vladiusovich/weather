@@ -6,7 +6,8 @@ import { Magnet } from "@shared/components/icons";
 import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
 import Format from "@shared/components/format";
-import { getKpLevel, KP_LEVEL_COLORS } from "@utils/kp.helper";
+import { getKpLevel } from "@domain/factors/kpLevel";
+import { KP_LEVEL_COLORS } from "@shared/components/weatherFactor/kpLevelColors";
 import { findCurrentPoint } from "@features/geoMagnetic/utils/geoMagnetic.helpers";
 import StatTile from "../statTile/StatTile";
 

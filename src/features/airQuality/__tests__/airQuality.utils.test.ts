@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
-import { HourlyPoint } from "@utils/hourlySeries.helper";
-import { AIR_POLLUTANTS, AirPollutant } from "@services/airQuality/types/AirQualityData";
+import { HourlyPoint } from "@domain/factors/hourlySeries";
+import { AIR_POLLUTANTS, AirPollutant } from "@domain/factors/airPollutant";
 import {
     AirQualitySeries, calcAirQualityOutlook, calcCurrentAirQuality, calcDayAirQuality, dominantPollutant,
     findCleanestWindow, formatConcentration, getEaqiCategory, maxEightHourMean,

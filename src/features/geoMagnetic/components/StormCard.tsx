@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next";
 import { Zap } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import { getDayOfWeek, TIME_FORMAT } from "@utils/datetime.helper";
-import { KP_LEVEL_COLORS, KpLevel } from "@utils/kp.helper";
+import { KpLevel } from "@domain/factors/kpLevel";
+import { KP_LEVEL_COLORS } from "@shared/components/weatherFactor/kpLevelColors";
 import { StormEpisode, StormSummary } from "../utils/geoMagnetic.helpers";
 
 type Props = {

@@ -1,6 +1,7 @@
 import { makeObservable, observable, runInAction } from "mobx";
 import SpaceWeatherService from "@services/spaceWeather/spaceWeatherService";
-import { GeoMagneticAlert, KpForecastPoint } from "@services/spaceWeather/types/KpForecast";
+import { KpForecastPoint } from "@domain/factors/kpForecast";
+import { GeoMagneticAlert } from "@services/spaceWeather/types/GeoMagneticAlert";
 
 type ConstructorArgsType = {
     spaceWeatherService: SpaceWeatherService;

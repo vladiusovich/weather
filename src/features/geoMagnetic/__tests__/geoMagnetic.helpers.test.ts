@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
-import { GeoMagneticAlert, KpForecastPoint } from "@services/spaceWeather/types/KpForecast";
+import { KpForecastPoint } from "@domain/factors/kpForecast";
+import { GeoMagneticAlert } from "@services/spaceWeather/types/GeoMagneticAlert";
 import { kpToStormLevel } from "@services/spaceWeather/utils/spaceWeather.parsers";
 import {
     findCurrentPoint, findPeak, findStorms, getActiveStormAlert, getSlotLabels, getSlotShift, getStormSummary, groupByDay,

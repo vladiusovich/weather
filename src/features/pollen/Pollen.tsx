@@ -4,7 +4,7 @@ import { View } from "tamagui";
 import { observer } from "mobx-react-lite";
 import { useTranslation } from "react-i18next";
 import UI from "@shared/components/ui";
-import { POLLEN_TYPES } from "@services/airQuality/types/AirQualityData";
+import { POLLEN_TYPES } from "@domain/factors/pollenType";
 import usePollen from "./hooks/usePollen";
 import PollenDayCard from "./components/PollenDayCard";
 import PollenChart from "./components/PollenChart";

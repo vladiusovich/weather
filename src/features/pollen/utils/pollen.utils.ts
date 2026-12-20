@@ -1,7 +1,7 @@
 import { Dayjs } from "dayjs";
-import { POLLEN_TYPES, PollenType } from "@services/airQuality/types/AirQualityData";
-import { HourlyPoint, summarizeRange } from "@utils/hourlySeries.helper";
-import { compareLevels, FactorLevel, getValueLevel, LevelThresholds } from "@utils/factorLevel.helper";
+import { POLLEN_TYPES, PollenType } from "@domain/factors/pollenType";
+import { HourlyPoint, summarizeRange } from "@domain/factors/hourlySeries";
+import { compareLevels, FactorLevel, getValueLevel, LevelThresholds } from "@domain/factors/level";
 
 /** Daily mean pollen, grains/m³, from which a type counts as moderate / high */
 export type PollenThresholds = Record<PollenType, LevelThresholds>;

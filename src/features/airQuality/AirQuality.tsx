@@ -7,8 +7,8 @@ import { useTranslation } from "react-i18next";
 import UI from "@shared/components/ui";
 import HourlyChart, { HourlySeries } from "@shared/components/weatherFactor/HourlyChart";
 import FactorValueRow from "@shared/components/weatherFactor/FactorValueRow";
-import { zeroBasedDomain } from "@utils/hourlySeries.helper";
-import { AIR_POLLUTANTS, AirPollutant } from "@services/airQuality/types/AirQualityData";
+import { zeroBasedDomain } from "@shared/components/weatherFactor/zeroBasedDomain";
+import { AIR_POLLUTANTS, AirPollutant } from "@domain/factors/airPollutant";
 import useAirQuality from "./hooks/useAirQuality";
 import AirQualityDayCard from "./components/AirQualityDayCard";
 import {

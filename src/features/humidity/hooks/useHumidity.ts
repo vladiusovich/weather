@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
-import { toHourlyPoints } from "@utils/hourlySeries.helper";
+import { toHourlyPoints } from "@utils/openMeteoSeries.helper";
 import { calcCurrentHumidity, calcHumidityOutlook } from "../utils/humidity.utils";
 
 /**

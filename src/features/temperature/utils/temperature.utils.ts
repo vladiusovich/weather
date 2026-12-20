@@ -1,6 +1,6 @@
 import { Dayjs } from "dayjs";
-import { HourlyPoint, RangeSummary, summarizeRange } from "@utils/hourlySeries.helper";
-import { FactorLevel, getFactorLevel, LevelThresholds } from "@utils/factorLevel.helper";
+import { HourlyPoint, RangeSummary, summarizeRange } from "@domain/factors/hourlySeries";
+import { FactorLevel, getFactorLevel, LevelThresholds } from "@domain/factors/level";
 
 export type TemperatureThresholds = {
     /** Change of the day's mean temperature against the previous day, °C */

@@ -1,5 +1,6 @@
 import NoaaSpaceWeatherApi from "@api/rest/noaaSpaceWeather/NoaaSpaceWeatherApi";
-import { GeoMagneticAlert, KpForecastPoint } from "./types/KpForecast";
+import { KpForecastPoint } from "@domain/factors/kpForecast";
+import { GeoMagneticAlert } from "./types/GeoMagneticAlert";
 import { parseAlerts, parseKpForecast } from "./utils/spaceWeather.parsers";
 
 class SpaceWeatherService {

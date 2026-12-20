@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { HourlyPoint } from "@utils/hourlySeries.helper";
+import { HourlyPoint } from "@domain/factors/hourlySeries";
 import {
     calcCurrentHumidity, calcDayHumidity, calcHumidityOutlook, DEFAULT_HUMIDITY_THRESHOLDS, formatHumidity,
     INDOOR_TEMPERATURE, relativeHumidityAt, saturationVapourPressure,

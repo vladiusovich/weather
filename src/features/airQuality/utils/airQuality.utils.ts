@@ -1,7 +1,7 @@
 import { Dayjs } from "dayjs";
-import { AIR_POLLUTANTS, AirPollutant } from "@services/airQuality/types/AirQualityData";
-import { findCurrentPoint, HourlyPoint, MIN_HOURS_PER_DAY, RangeSummary, summarizeRange } from "@utils/hourlySeries.helper";
-import { FactorLevel, getValueLevel, LevelThresholds } from "@utils/factorLevel.helper";
+import { AIR_POLLUTANTS, AirPollutant } from "@domain/factors/airPollutant";
+import { findCurrentPoint, HourlyPoint, MIN_HOURS_PER_DAY, RangeSummary, summarizeRange } from "@domain/factors/hourlySeries";
+import { FactorLevel, getValueLevel, LevelThresholds } from "@domain/factors/level";
 
 const HOUR = 3_600_000;
 

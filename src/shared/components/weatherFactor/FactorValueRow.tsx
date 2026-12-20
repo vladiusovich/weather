@@ -1,6 +1,6 @@
 import React from "react";
 import UI from "@shared/components/ui";
-import { FactorLevel } from "@utils/factorLevel.helper";
+import { FactorLevel } from "@domain/factors/level";
 import { FACTOR_LEVEL_COLORS } from "./levelColors";
 
 type Props = {

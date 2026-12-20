@@ -2,7 +2,20 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { Info } from "@shared/components/icons";
 import UI from "@shared/components/ui";
-import { KP_LEVEL_COLORS, KP_LEVEL_RANGES, KP_LEVELS } from "@utils/kp.helper";
+import { KP_LEVELS, KpLevel } from "@domain/factors/kpLevel";
+import { KP_LEVEL_COLORS } from "@shared/components/weatherFactor/kpLevelColors";
+
+/** Kp range for each level */
+const KP_LEVEL_RANGES: Record<KpLevel, string> = {
+    quiet: "0–2",
+    unsettled: "3",
+    active: "4",
+    g1: "5",
+    g2: "6",
+    g3: "7",
+    g4: "8",
+    g5: "9",
+};
 
 /** Kp scale with colors and a short explanation of the index */
 const KpLegend: React.FC = () => {
