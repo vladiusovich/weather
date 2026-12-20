@@ -9,6 +9,7 @@ import AccessDenied from "@shared/components/accessDenied/AccessDenied";
 import CurrentWeatherStatus from "./components/commonWeatherStatus/CommonWeatherStatus";
 import HourlyForecast from "./components/hourlyForecast/HourlyForecast";
 import DailyForecast from "./components/dailyForecast/DailyForecast";
+import WeatherLoadCard from "@features/weatherLoad/components/WeatherLoadCard";
 import PressureCard from "@features/pressure/components/PressureCard";
 import TemperatureCard from "@features/temperature/components/TemperatureCard";
 import HumidityCard from "@features/humidity/components/HumidityCard";
@@ -75,6 +76,7 @@ const Weather = () => {
         >
             <UI.YStack gap="3">
                 <CurrentWeatherStatus />
+                <WeatherLoadCard />
                 <PressureCard />
                 <TemperatureCard />
                 <HumidityCard />

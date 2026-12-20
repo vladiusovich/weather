@@ -8,7 +8,7 @@ import { DEFAULT_PRESSURE_THRESHOLDS } from "@domain/factors/pressure";
 import usePressure from "./hooks/usePressure";
 import PressureChart from "./components/PressureChart";
 import PressureDayCard from "./components/PressureDayCard";
-import { convertPressure, formatPressure, formatPressureDelta, PressureUnit } from "./utils/pressureUnits";
+import { convertPressure, formatPressure, formatPressureDelta, PressureUnit } from "@utils/pressureUnits.helper";
 
 const HOUR_MS = 3_600_000;
 

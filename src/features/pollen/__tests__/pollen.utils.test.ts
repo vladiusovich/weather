@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 import { HourlyPoint } from "@domain/factors/hourlySeries";
 import { PollenSeries } from "@domain/factors/pollen";
 import { POLLEN_TYPES } from "@domain/factors/pollenType";
-import { activePollenTypes, calcPollenOutlook, formatPollen } from "../utils/pollen.utils";
+import { activePollenTypes, calcPollenOutlook } from "../utils/pollen.utils";
 
 const HOUR = 3_600_000;
 
@@ -42,12 +42,5 @@ describe("activePollenTypes", () => {
         const series = makeSeries({ grass: hourly(72, i => (i === 60 ? 3 : 0)), alder: hourly(72, () => 0.5) });
 
         expect(activePollenTypes(series)).toEqual(["grass"]);
-    });
-});
-
-describe("formatPollen", () => {
-    it("keeps one decimal only for small values", () => {
-        expect(formatPollen(4.26)).toBe("4.3");
-        expect(formatPollen(123.4)).toBe("123");
     });
 });

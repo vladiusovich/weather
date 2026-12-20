@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Gauge } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import usePressure from "../hooks/usePressure";
-import { formatPressure } from "../utils/pressureUnits";
+import { formatPressure } from "@utils/pressureUnits.helper";
 import FactorCard from "@shared/components/weatherFactor/FactorCard";
 import PressureDayRow from "./PressureDayRow";
 

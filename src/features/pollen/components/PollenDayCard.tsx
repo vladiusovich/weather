@@ -6,7 +6,7 @@ import { TIME_FORMAT } from "@utils/datetime.helper";
 import { FACTOR_LEVEL_COLORS } from "@shared/components/weatherFactor/levelColors";
 import FactorValueRow from "@shared/components/weatherFactor/FactorValueRow";
 import { DayPollen } from "@domain/factors/pollen";
-import { formatPollen } from "../utils/pollen.utils";
+import { formatPollen } from "@utils/pollen.helper";
 
 type Props = {
     title: string;

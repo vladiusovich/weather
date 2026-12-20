@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { HourlyPoint } from "@domain/factors/hourlySeries";
-import { convertPressure, PressureUnit } from "../utils/pressureUnits";
+import { convertPressure, PressureUnit } from "@utils/pressureUnits.helper";
 import HourlyChart from "@shared/components/weatherFactor/HourlyChart";
 
 type Props = {

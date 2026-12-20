@@ -1,6 +1,7 @@
 import dayjs from "dayjs";
 import { HourlyPoint } from "../hourlySeries";
-import { calcDayPressure, findMaxChange } from "../pressure";
+import { FactorLevel } from "../level";
+import { calcDayPressure, DayPressure, findMaxChange, getMainChange, PressureChange } from "../pressure";
 
 const HOUR = 3_600_000;
 
@@ -76,5 +77,21 @@ describe("calcDayPressure", () => {
         });
 
         expect(day.level).toBe("strong");
+    });
+});
+
+describe("getMainChange", () => {
+    const change = (delta: number, level: FactorLevel) => ({ delta, from: 0, to: 1, level });
+    const day = (change24h: PressureChange | null, change3h: PressureChange | null): DayPressure =>
+        ({ day: "2026-12-04", change24h, change3h, level: null });
+
+    it("prefers the 24-hour change unless the 3-hour jump is rated worse", () => {
+        expect(getMainChange(day(change(-6, "moderate"), change(-4, "moderate")))?.window).toBe("24h");
+        expect(getMainChange(day(change(-4, "calm"), change(-4, "moderate")))?.window).toBe("3h");
+    });
+
+    it("falls back to whichever change exists", () => {
+        expect(getMainChange(day(null, change(-1, "calm")))?.window).toBe("3h");
+        expect(getMainChange(day(null, null))).toBeNull();
     });
 });

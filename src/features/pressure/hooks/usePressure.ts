@@ -5,7 +5,7 @@ import { useNow } from "@hooks/useNow";
 import { findCurrentPoint } from "@domain/factors/hourlySeries";
 import { toHourlyPoints } from "@utils/openMeteoSeries.helper";
 import { calcPressureOutlook } from "../utils/pressure.utils";
-import { getPressureUnit } from "../utils/pressureUnits";
+import { getPressureUnit } from "@utils/pressureUnits.helper";
 
 /**
  * Hourly sea-level pressure of the weather screen's location (48 h back, 72 h ahead),

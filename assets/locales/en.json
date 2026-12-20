@@ -169,6 +169,33 @@
             },
             "legendAp": "Ap is the daily activity on a linear scale: below 8 quiet, 8–15 unsettled, 16–29 active, 30 and above a storm. \"≈\" means the day is not over yet or is a forecast."
         },
+        "weatherLoad": {
+            "title": "Weather load",
+            "levels": {
+                "calm": "Low",
+                "moderate": "Moderate",
+                "strong": "High"
+            },
+            "factors": {
+                "pressure": "pressure",
+                "temperature": "temperature swing",
+                "humidity": "mugginess",
+                "geoMagnetic": "geomagnetic activity",
+                "airQuality": "air quality",
+                "pollen": "pollen"
+            },
+            "noData": "No data: {{factors}}",
+            "overview": "The next days",
+            "vsDayBefore": "vs day before",
+            "kpUpTo": "Kp up to {{value}}",
+            "noPollen": "none in the air",
+            "empty": "No weather data",
+            "about": {
+                "title": "How the load is rated",
+                "text": "Each factor is rated on its own, and the day takes the highest level among them. Factors are not added up, so you can always see what caused the level.",
+                "disclaimer": "These are general guidelines, not a medical assessment. People react differently."
+            }
+        },
         "pressure": {
             "title": "Pressure",
             "unit": {

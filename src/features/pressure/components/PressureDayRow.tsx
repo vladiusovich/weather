@@ -1,8 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { DayPressure } from "@domain/factors/pressure";
-import { getMainChange } from "../utils/pressure.utils";
-import { formatPressureDelta, PressureUnit } from "../utils/pressureUnits";
+import { DayPressure, getMainChange } from "@domain/factors/pressure";
+import { formatPressureDelta, PressureUnit } from "@utils/pressureUnits.helper";
 import FactorDayRow from "@shared/components/weatherFactor/FactorDayRow";
 
 type Props = {

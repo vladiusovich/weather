@@ -1,9 +1,8 @@
 import { useMemo } from "react";
 import useAppContext from "@hooks/useAppContext";
 import { useNow } from "@hooks/useNow";
-import { toHourlyPoints } from "@utils/openMeteoSeries.helper";
-import { POLLEN_TYPES } from "@domain/factors/pollenType";
-import { hasPollenData, PollenSeries } from "@domain/factors/pollen";
+import { toPollenSeries } from "@utils/openMeteoSeries.helper";
+import { hasPollenData } from "@domain/factors/pollen";
 import { activePollenTypes, calcPollenOutlook } from "../utils/pollen.utils";
 
 /**
@@ -16,12 +15,7 @@ const usePollen = () => {
     const now = useNow(60_000);
     const hourly = airQualityStore.data?.hourly;
 
-    const series = useMemo(() => {
-        const time = hourly?.time ?? [];
-        return Object.fromEntries(
-            POLLEN_TYPES.map(type => [type, toHourlyPoints(time, hourly?.pollen[type] ?? [])]),
-        ) as PollenSeries;
-    }, [hourly]);
+    const series = useMemo(() => toPollenSeries(hourly?.time ?? [], hourly?.pollen), [hourly]);
 
     const activeTypes = useMemo(() => activePollenTypes(series), [series]);
 

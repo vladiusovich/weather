@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import { getDayBounds, toDayKey } from "@domain/time/localDay";
 import { HourlyPoint } from "./hourlySeries";
-import { FactorLevel, getFactorLevel, LevelThresholds, worseLevel } from "./level";
+import { compareLevels, FactorLevel, getFactorLevel, LevelThresholds, worseLevel } from "./level";
 
 export type PressureThresholds = {
     /** Change over 24 hours: a general shift of the weather */
@@ -85,4 +85,18 @@ export const calcDayPressure = (
         change3h,
         level: worseLevel(change24h?.level ?? null, change3h?.level ?? null),
     };
+};
+
+export type ChangeWindow = "24h" | "3h";
+
+/**
+ * The change that explains the day's level, for a one-line summary:
+ * the 3-hour jump when it is rated worse than the 24-hour change, otherwise the 24-hour change.
+ */
+export const getMainChange = (day: DayPressure): { window: ChangeWindow; change: PressureChange } | null => {
+    const { change24h, change3h } = day;
+    if (change3h && (!change24h || compareLevels(change3h.level, change24h.level) > 0)) {
+        return { window: "3h", change: change3h };
+    }
+    return change24h ? { window: "24h", change: change24h } : null;
 };

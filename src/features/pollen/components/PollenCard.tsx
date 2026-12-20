@@ -5,7 +5,7 @@ import { Flower2 } from "@shared/components/icons";
 import UI from "@shared/components/ui";
 import usePollen from "../hooks/usePollen";
 import { DayPollen } from "@domain/factors/pollen";
-import { formatPollen } from "../utils/pollen.utils";
+import { formatPollen } from "@utils/pollen.helper";
 import FactorCard from "@shared/components/weatherFactor/FactorCard";
 import FactorDayRow from "@shared/components/weatherFactor/FactorDayRow";
 
